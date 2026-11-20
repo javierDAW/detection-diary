@@ -1,5 +1,45 @@
 [
  {
+  "date": "2026-11-20",
+  "year": "2026",
+  "month": "2026-11",
+  "slug": "2026-11-20_Java4Shell-CVE-2026-114938-HotSpot-AVX512-Base64-Intrinsic-Heap-Overflow-Calif",
+  "title": "Java4Shell (CVE-2026-114938): HotSpot AVX-512 Base64 intrinsic heap overflow in Java 17.0.6+, 21, 25 and 27",
+  "clusters": [
+   "Unattributed (no confirmed exploitation)"
+  ],
+  "country": "Unknown",
+  "platforms": [
+   "linux",
+   "windows",
+   "cloud-multi"
+  ],
+  "sectors": [
+   "technology",
+   "finance",
+   "cross-sector"
+  ],
+  "techniques": [
+   "T1190",
+   "T1203",
+   "T1595.002",
+   "T1059",
+   "T1105"
+  ],
+  "tech_count": 5,
+  "tldr": "Calif disclosed Java4Shell (CVE-2026-114938), an out-of-bounds write of 62-63 bytes in HotSpot's AVX-512 VBMI Base64 decode intrinsic, and Oracle and other vendors shipped fixed JDKs on 2026-11-17/18. Malformed final padding triggers the write before the Java layer rejects the input, and Calif reports pre-auth code execution through Base64 parsing in Keycloak, Jira, Confluence, JFrog Artifactory, ",
+  "thumb": "thumbs/2026-11-20_Java4Shell-CVE-2026-114938-HotSpot-AVX512-Base64-Intrinsic-Heap-Overflow-Calif.svg",
+  "case_rel": "../days/2026/11/2026-11-20_Java4Shell-CVE-2026-114938-HotSpot-AVX512-Base64-Intrinsic-Heap-Overflow-Calif/",
+  "category": "other",
+  "cat_label": "Other",
+  "cat_color": "#6a6a6a",
+  "actor": "Unattributed (no confirmed exploitation)",
+  "cve_count": 1,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "java4shell (cve-2026-114938): hotspot avx-512 base64 intrinsic heap overflow in java 17.0.6+, 21, 25 and 27 unattributed (no confirmed exploitation) unknown linux windows cloud-multi technology finance cross-sector t1190 t1203 t1595.002 t1059 t1105 other "
+ },
+ {
   "date": "2026-11-19",
   "year": "2026",
   "month": "2026-11",

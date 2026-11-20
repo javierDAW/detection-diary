@@ -197,6 +197,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Unattributed (agentic AI offensive framework)](./unattributed-agentic-ai-offensive-framework/) | 1 |
 | [Unattributed (help desk impersonation operators)](./unattributed-help-desk-impersonation-operators/) | 1 |
 | [Unattributed (no adversary identified)](./unattributed-no-adversary-identified/) | 1 |
+| [Unattributed (no confirmed exploitation)](./unattributed-no-confirmed-exploitation/) | 1 |
 | [Unattributed (no exploitation reported)](./unattributed-no-exploitation-reported/) | 1 |
 | [Unattributed (opportunistic exploitation)](./unattributed-opportunistic-exploitation/) | 1 |
 | [Unattributed (opportunistic mass exploitation)](./unattributed-opportunistic-mass-exploitation/) | 1 |

@@ -1,3 +1,21 @@
+## 2026.11.20 — Day 150 — Java4Shell (CVE-2026-114938): HotSpot AVX-512 Base64 intrinsic heap overflow
+
+### Added
+- `days/2026/11/2026-11-20_Java4Shell-CVE-2026-114938-HotSpot-AVX512-Base64-Intrinsic-Heap-Overflow-Calif/` — Calif disclosure with Oracle/OpenJDK fixes on 2026-11-17/18 (BleepingComputer, The Hacker News, Group-IB, Prophet Security): a 62-63 byte out-of-bounds write in the AVX-512 VBMI Base64 decode intrinsic of Java 17.0.6+, 21, 25 and 27; no confirmed exploitation and no public IOCs.
+- Sigma (4): `01` malformed Basic token padding; `02` shells or download tools under java; `03` mitigation flag verification (informational); `04` decoder exception messages.
+- KQL (3): JVM child processes; JVM egress versus a 14-day baseline; hs_err crash-log creation.
+- YARA (1 file, 2 rules): decoder exceptions in logs; any HotSpot crash banner (broad, low confidence).
+- Suricata (1 file, 4 sids 9120001-9120004): malformed Basic tokens in cleartext HTTP; heuristics, not compiled.
+- PEAK hunts (3): malformed Base64 tokens; JVM crashes and decoder exceptions; post-exploitation from Java services.
+- `iocs.csv` (12 entries) — CVE, published exception strings and WAF regex, mitigation flags, fixed builds. `kev.md` — 0/1 CVEs on KEV in a stale cache; analyst note, unverified against the live catalog.
+- `kill_chain.svg` — template C, canonical palette, six stages.
+
+### Pedagogy
+- A memory-safety bug in the runtime reaches every application on it: inventory the JDK layer.
+- Exploitability can hinge on hardware: record CPU flags and JVM flags beside the version.
+- With no public IOCs, detect the trigger shape and the crash, and label rules low confidence.
+- Interim JVM flags are not remediation; verify per process with `jcmd`.
+
 ## 2026.11.19 — Day 149 — Microsoft agent-framework 1.26.1 and 1.26.2: poisoned PyPI releases with a .pth startup-hook credential stealer
 
 ### Added
