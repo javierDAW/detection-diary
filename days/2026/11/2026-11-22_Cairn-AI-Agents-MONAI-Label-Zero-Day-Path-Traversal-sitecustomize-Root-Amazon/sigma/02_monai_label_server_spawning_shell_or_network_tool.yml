@@ -1,0 +1,41 @@
+title: MONAI Label Server Process Spawning a Shell or Network Utility
+id: 68b4b1af-6f07-4b52-bbbf-0160f8a60ad6
+status: experimental
+description: |
+  Detects a shell or network utility (sh, bash, dash, nc, ncat, socat, curl, wget) launched by a process whose command line contains 'monailabel'.
+  In the Cairn campaign (Amazon Threat Intelligence, 2026-11-20) AI agents planted a reverse shell in sitecustomize.py through a MONAI Label path traversal
+  (GHSA-qc22-rmgc-vg94) and then called a training API endpoint; the training step spawned a new Python process that imported the payload and connected back as root.
+  This is a parent-child heuristic: if the shell is spawned by the intermediate Python training process rather than by the server itself, the direct parent
+  command line may not contain 'monailabel'. Use kql/k2 (grandparent lineage) to cover that case. Confidence medium.
+references:
+  - https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+  - https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html
+  - https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94
+author: Jarmi
+date: 2026/11/22
+tags:
+  - attack.initial-access
+  - attack.t1190
+  - attack.execution
+  - attack.t1059.004
+  - attack.t1059.006
+logsource:
+  category: process_creation
+detection:
+  selection_parent:
+    ParentCommandLine|contains: 'monailabel'
+  selection_child:
+    Image|endswith:
+      - '/sh'
+      - '/bash'
+      - '/dash'
+      - '/nc'
+      - '/ncat'
+      - '/socat'
+      - '/curl'
+      - '/wget'
+  condition: selection_parent and selection_child
+falsepositives:
+  - Custom MONAI Label apps or training scripts that legitimately shell out (for example to call nvidia-smi through a shell or to download models with curl or wget); baseline per deployment
+
+level: medium

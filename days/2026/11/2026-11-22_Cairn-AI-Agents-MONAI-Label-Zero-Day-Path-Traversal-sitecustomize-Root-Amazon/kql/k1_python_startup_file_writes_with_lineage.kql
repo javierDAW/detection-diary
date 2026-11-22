@@ -1,0 +1,28 @@
+// Title: sitecustomize.py / usercustomize.py / .pth writes in Python library directories, with writer process lineage (MONAI Label / Cairn)
+// Id: 454eb935-7a14-489d-9bf4-0baa43cdc319
+// MITRE: T1546.018 (Python Startup Hooks), T1190 (Exploit Public-Facing Application), T1059.006 (Python)
+// Reference: https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/ ; https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94
+// Author: Jarmi
+// Date: 2026-11-22
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceFileEvents, Linux and Windows sensors); not tested against live data
+// FP notes: Package managers and image builds write these files legitimately; they are excluded by initiating process name and flagged otherwise.
+//           A write by a python process whose command line or parent contains 'monailabel' is the high-priority case (the server writes uploads as its own account).
+//           The exact path written in the Cairn intrusion was not published; no hashes exist for the payload.
+let lookback = 30d;
+let pkgManagers = dynamic(["pip", "pip3", "uv", "poetry", "conda", "mamba", "apt", "apt-get", "dpkg", "rpm", "dnf", "yum", "pip.exe", "pip3.exe", "uv.exe", "poetry.exe", "conda.exe", "msiexec.exe"]);
+DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("FileCreated", "FileModified", "FileRenamed")
+| where FileName in~ ("sitecustomize.py", "usercustomize.py") or FileName endswith ".pth"
+| where FolderPath has_any ("site-packages", "dist-packages", "/lib/python", @"\Lib\") or FileName in~ ("sitecustomize.py", "usercustomize.py")
+| where not(InitiatingProcessFileName in~ (pkgManagers))
+| where not(InitiatingProcessCommandLine has_any (" -m pip ", " -m uv ", "pip install", "conda install"))
+| extend MonaiContext = InitiatingProcessCommandLine has "monailabel" or InitiatingProcessParentFileName has "monailabel"
+| extend PriorityRank = case(MonaiContext, 1,
+                             FileName in~ ("sitecustomize.py", "usercustomize.py"), 2,
+                             3)
+| extend Priority = case(PriorityRank == 1, "high", PriorityRank == 2, "medium", "low")
+| project Timestamp, DeviceName, Priority, ActionType, FolderPath, FileName, SHA256,
+          InitiatingProcessAccountName, InitiatingProcessFileName, InitiatingProcessCommandLine,
+          InitiatingProcessParentFileName, MonaiContext
+| order by PriorityRank asc, Timestamp asc

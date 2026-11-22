@@ -1,0 +1,15 @@
+# Title: Cairn AI-agent campaign against MONAI Label - path traversal leads, published IPs and reverse-shell egress lead
+# Author: Jarmi
+# Date: 2026-11-22
+# Reference: https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+# Reference: https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94
+# Variables: $MONAI_SERVERS = MONAI Label hosts (define in suricata.yaml address-groups, e.g. MONAI_SERVERS: "[10.0.0.0/24]"); $HOME_NET internal space; $EXTERNAL_NET everything else.
+# Scope: sid 9152001 traversal sequence in the raw HTTP URI to $MONAI_SERVERS; sid 9152002 multipart filename with traversal in the HTTP request body to $MONAI_SERVERS;
+# sid 9152003 any traffic to or from 142.4.98.145 / 142.4.107.34; sid 9152004 outbound TCP SYN from $MONAI_SERVERS to $EXTERNAL_NET.
+# Caveats: the vulnerable endpoint path, parameter name and port were NOT published; 9152001 and 9152002 are generic, low-confidence leads and only see plaintext HTTP
+# (MONAI Label behind TLS needs inspection at the reverse proxy). The two IPs come from Amazon records dated 2026-09-08 to 2026-09-10 with no stated role.
+# 9152004 is deliberately noisy (model downloads, package updates): use it on servers that should have no internet egress, or as a baseline-deviation lead.
+alert http $EXTERNAL_NET any -> $MONAI_SERVERS any (msg:"JARMI MONAI Label path traversal lead - traversal sequence in raw URI (endpoint unknown, low confidence)"; flow:established,to_server; http.uri.raw; pcre:"/(\.\.\/|\.\.%2f|\.\.%5c|%2e%2e)/i"; classtype:web-application-attack; sid:9152001; rev:1; metadata:created_at 2026_11_22, confidence low;)
+alert http $EXTERNAL_NET any -> $MONAI_SERVERS any (msg:"JARMI MONAI Label path traversal lead - multipart filename with traversal in request body (endpoint unknown, low confidence)"; flow:established,to_server; http.method; content:"POST"; http.request_body; content:"filename="; nocase; content:"../"; distance:0; within:256; classtype:web-application-attack; sid:9152002; rev:1; metadata:created_at 2026_11_22, confidence low;)
+alert ip $HOME_NET any <> [142.4.98.145,142.4.107.34] any (msg:"JARMI Cairn AI-agent campaign - traffic with IP published by Amazon Threat Intelligence (role unknown, Sept 2026 records)"; classtype:trojan-activity; sid:9152003; rev:1; metadata:created_at 2026_11_22, confidence medium;)
+alert tcp $MONAI_SERVERS any -> $EXTERNAL_NET any (msg:"JARMI MONAI Label server initiating outbound TCP connection (reverse-shell lead, noisy)"; flags:S,12; classtype:bad-unknown; sid:9152004; rev:1; metadata:created_at 2026_11_22, confidence low;)

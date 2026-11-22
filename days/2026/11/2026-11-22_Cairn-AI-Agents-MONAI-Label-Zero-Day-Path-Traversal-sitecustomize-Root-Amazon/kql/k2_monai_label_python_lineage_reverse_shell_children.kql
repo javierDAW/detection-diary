@@ -1,0 +1,24 @@
+// Title: MONAI Label server lineage spawning Python training processes that launch shells or network tools, with uid 0 flag
+// Id: 6ea06675-c9b2-4207-ae85-fb80c4ca225f
+// MITRE: T1190 (Exploit Public-Facing Application), T1059.006 (Python), T1059.004 (Unix Shell), T1546.018 (Python Startup Hooks)
+// Reference: https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/ ; https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html
+// Author: Jarmi
+// Date: 2026-11-22
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceProcessEvents, Linux sensor); not tested against live data
+// FP notes: Custom MONAI Label apps may shell out legitimately (nvidia-smi, model downloads). Baseline per host with <add_known_monai_hosts>.
+//           In the Cairn case a training API call spawned a new Python process that imported a planted sitecustomize.py and connected back as root;
+//           the planted shell therefore appears as a grandchild of the MONAI Label server, which this query covers through the parent column.
+let lookback = 30d;
+let monaiHosts = dynamic(["<add_known_monai_hosts>"]);
+let shells = dynamic(["sh", "bash", "dash", "zsh", "nc", "ncat", "netcat", "socat", "curl", "wget", "python", "python3"]);
+DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where InitiatingProcessCommandLine has "monailabel" or InitiatingProcessParentFileName has "monailabel"
+    or (InitiatingProcessFileName startswith "python" and InitiatingProcessParentFileName startswith "python" and DeviceName in~ (monaiHosts))
+| where FileName in~ (shells) or ProcessCommandLine has_any ("/dev/tcp/", "pty.spawn", "socket.socket", " -i ", "-e /bin/sh", "-e /bin/bash")
+| where not(FileName startswith "python" and not(ProcessCommandLine has_any ("socket", "pty", "/dev/tcp", "-c ")))
+| extend RootContext = AccountName == "root" or InitiatingProcessAccountName == "root"
+| project Timestamp, DeviceName, AccountName, RootContext, FileName, ProcessCommandLine,
+          InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName,
+          InitiatingProcessParentFileName, ProcessId, InitiatingProcessId
+| order by RootContext desc, Timestamp asc

@@ -1,0 +1,64 @@
+title: Python sitecustomize.py or usercustomize.py Written by a Non-Package-Manager Process
+id: 2953da33-08e3-4395-9111-993a7a9e61cf
+status: experimental
+description: |
+  Detects creation or modification of sitecustomize.py or usercustomize.py in a Python library directory (site-packages, dist-packages, lib/pythonX.Y)
+  by a process that is not a package manager. Python imports these files automatically at interpreter startup, so any code written there runs in every
+  new Python process. In the Cairn campaign (Amazon Threat Intelligence, 2026-11-20) AI agents abused a path traversal in MONAI Label 0.8.5 and earlier
+  (GHSA-qc22-rmgc-vg94) to write a Python reverse-shell payload to sitecustomize.py, then triggered a training job whose new Python process imported it
+  and connected back as root. The exact path written was not published, so this rule covers the standard Python library locations; extend it with the
+  MONAI Label application directory of your deployment. Confidence medium: some images and distributions ship a legitimate sitecustomize.py.
+references:
+  - https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+  - https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html
+  - https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94
+author: Jarmi
+date: 2026/11/22
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1546.018
+  - attack.execution
+  - attack.t1059.006
+logsource:
+  category: file_event
+detection:
+  selection_name:
+    TargetFilename|endswith:
+      - '/sitecustomize.py'
+      - '/usercustomize.py'
+      - '\sitecustomize.py'
+      - '\usercustomize.py'
+  selection_dir:
+    TargetFilename|contains:
+      - '/site-packages/'
+      - '/dist-packages/'
+      - '/lib/python'
+      - '\site-packages\'
+      - '\Lib\'
+  filter_package_managers:
+    Image|endswith:
+      - '/pip'
+      - '/pip3'
+      - '/uv'
+      - '/poetry'
+      - '/conda'
+      - '/mamba'
+      - '/apt'
+      - '/apt-get'
+      - '/dpkg'
+      - '/rpm'
+      - '/dnf'
+      - '/yum'
+      - '\pip.exe'
+      - '\pip3.exe'
+      - '\uv.exe'
+      - '\poetry.exe'
+      - '\conda.exe'
+      - '\msiexec.exe'
+  condition: selection_name and selection_dir and not filter_package_managers
+falsepositives:
+  - Container image builds and distribution packages that ship a legitimate sitecustomize.py (for example coverage tooling or vendor Python builds)
+  - pip invoked as 'python -m pip' (the writer image is python); tune by checking the parent command line before alerting
+
+level: medium

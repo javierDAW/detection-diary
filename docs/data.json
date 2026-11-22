@@ -1,5 +1,48 @@
 [
  {
+  "date": "2026-11-22",
+  "year": "2026",
+  "month": "2026-11",
+  "slug": "2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon",
+  "title": "Cairn: Chinese-nexus operator uses autonomous AI agents to find and exploit a MONAI Label zero-day (path traversal to sitecustomize.py root shell)",
+  "clusters": [
+   "Unnamed China-nexus operator (Cairn framework)"
+  ],
+  "country": "China-nexus (moderate confidence, Amazon)",
+  "platforms": [
+   "linux",
+   "cloud-multi"
+  ],
+  "sectors": [
+   "education",
+   "healthcare",
+   "research"
+  ],
+  "techniques": [
+   "T1595.002",
+   "T1593",
+   "T1190",
+   "T1546.018",
+   "T1059.006",
+   "T1105",
+   "T1090",
+   "T1110",
+   "T1078"
+  ],
+  "tech_count": 9,
+  "tldr": "Amazon Threat Intelligence reported on 2026-11-20 that a Chinese-nexus operator pointed the open-source autonomous pentest framework Cairn at East Asian university servers in a roughly 48-hour campaign starting 2026-09-08, and that its AI agents found a path-traversal zero-day in MONAI Label (a medical-imaging labelling and training server, 0.8.5 and earlier, default no-login setup) and turned it ",
+  "thumb": "thumbs/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon.svg",
+  "case_rel": "../days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/",
+  "category": "other",
+  "cat_label": "Other",
+  "cat_color": "#6a6a6a",
+  "actor": "Unnamed China-nexus operator (Cairn framework)",
+  "cve_count": 1,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "cairn: chinese-nexus operator uses autonomous ai agents to find and exploit a monai label zero-day (path traversal to sitecustomize.py root shell) unnamed china-nexus operator (cairn framework) china-nexus (moderate confidence, amazon) linux cloud-multi education healthcare research t1595.002 t1593 t1190 t1546.018 t1059.006 t1105 t1090 t1110 t1078 other "
+ },
+ {
   "date": "2026-11-21",
   "year": "2026",
   "month": "2026-11",

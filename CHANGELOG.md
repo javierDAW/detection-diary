@@ -1,3 +1,20 @@
+## 2026.11.22 — Day 152 — Cairn: AI agents find and exploit a MONAI Label zero-day
+
+### Added
+- `days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/` — Amazon Threat Intelligence (2026-11-20) and The Hacker News (2026-11-21): a Chinese-nexus operator used the open-source Cairn agent framework against East Asian universities from 2026-09-08; the agents found a path traversal in MONAI Label 0.8.5 and earlier, wrote a `sitecustomize.py` reverse shell and triggered it through a training job; fix merged in source only.
+- Sigma (4): `sitecustomize.py` writes by non-package-manager processes; shells under a `monailabel` parent; traversal sequences in upload URIs (low confidence); the two campaign IPs.
+- KQL (3): startup-file writes with lineage; reverse-shell-like children under MONAI Label; IP hits and agent-shaped request bursts.
+- YARA (1 file, 2 rules): generic Python startup payload shapes, low confidence.
+- Suricata (1 file, 4 sids 9152001-9152004): traversal in URI and body, the two IPs, noisy outbound SYN lead; heuristics, not compiled.
+- PEAK hunts (3): MONAI Label exposure inventory; startup files and training jobs; AI-agent-shaped traffic.
+- `iocs.csv` (7 entries) — two IPs, startup file name, CVE and advisory. `kev.md` — 0/1 CVEs on KEV in a stale cache; analyst note, unverified against the live catalog.
+- `kill_chain.svg` — template C, canonical palette, six stages.
+
+### Pedagogy
+- AI agents found a plain bug quickly because the target had no authentication; shrinking exposure beats detecting the agent.
+- Python runs `sitecustomize.py` at startup, so an arbitrary file write in a Python service becomes code execution.
+- Failed agent attempts have a machine cadence that makes them detectable.
+
 ## 2026.11.21 — Day 151 — ARMORY CASTLE: vCenter zero-day CVE-2026-123890 to Golden SAML, ESXi and NTDS theft
 
 ### Added

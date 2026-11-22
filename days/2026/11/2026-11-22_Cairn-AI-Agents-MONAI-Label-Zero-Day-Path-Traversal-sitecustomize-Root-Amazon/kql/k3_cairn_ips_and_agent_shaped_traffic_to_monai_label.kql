@@ -1,0 +1,37 @@
+// Title: Cairn campaign IPs plus untrusted, agent-shaped request bursts against MONAI Label servers
+// Id: 41cf3f78-1cd9-4cb2-a6af-34871352be72
+// MITRE: T1190 (Exploit Public-Facing Application), T1595.002 (Vulnerability Scanning), T1071 (Application Layer Protocol)
+// Reference: https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/ ; https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html
+// Author: Jarmi
+// Date: 2026-11-22
+// Tested on: Microsoft Defender XDR (DeviceNetworkEvents) and Microsoft Sentinel (CommonSecurityLog); not tested against live data
+// FP notes: The two IPs come from Amazon records dated 2026-09-08 to 2026-09-10 with no stated role; re-validate before blocking.
+//           The burst section is a low-confidence behavioural lead: scanners, load tests and the MONAI Label web UI itself can exceed the threshold.
+//           No MONAI Label port, endpoint or user agent was published for the campaign; fill <add_known_monai_hosts> and <add_trusted_ranges>.
+let lookback = 90d;
+let cairnIps = dynamic(["142.4.98.145", "142.4.107.34"]);
+let monaiHosts = dynamic(["<add_known_monai_hosts>"]);
+let trustedRanges = dynamic(["<add_trusted_ranges>"]);
+let perMinuteThreshold = 30;
+// Part 1 - any endpoint or firewall record touching the published IPs
+let edrIpHits = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where RemoteIP in (cairnIps)
+| project Timestamp, Source = "DeviceNetworkEvents", DeviceName, ActionType, LocalIP, RemoteIP, RemotePort, InitiatingProcessFileName, InitiatingProcessCommandLine;
+let fwIpHits = CommonSecurityLog
+| where TimeGenerated > ago(lookback)
+| where SourceIP in (cairnIps) or DestinationIP in (cairnIps)
+| project Timestamp = TimeGenerated, Source = "CommonSecurityLog", DeviceName = DeviceVendor, ActionType = DeviceAction, LocalIP = SourceIP, RemoteIP = DestinationIP, RemotePort = DestinationPort, InitiatingProcessFileName = "", InitiatingProcessCommandLine = RequestURL;
+// Part 2 - inbound connections to MONAI Label hosts from untrusted sources at agent-like cadence
+let bursts = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where DeviceName in~ (monaiHosts)
+| where ActionType == "InboundConnectionAccepted"
+| where not(ipv4_is_in_any_range(RemoteIP, trustedRanges))
+| summarize Connections = count(), Ports = make_set(LocalPort, 10) by DeviceName, RemoteIP, Minute = bin(Timestamp, 1m)
+| where Connections >= perMinuteThreshold
+| summarize BurstMinutes = count(), PeakPerMinute = max(Connections), FirstSeen = min(Minute), LastSeen = max(Minute), Ports = make_set(Ports, 10) by DeviceName, RemoteIP
+| extend KnownCairnIp = RemoteIP in (cairnIps)
+| project Timestamp = FirstSeen, Source = "Burst", DeviceName, ActionType = strcat("BurstMinutes=", BurstMinutes, " Peak=", PeakPerMinute, " LastSeen=", LastSeen), LocalIP = "", RemoteIP, RemotePort = 0, InitiatingProcessFileName = tostring(Ports), InitiatingProcessCommandLine = iff(KnownCairnIp, "KNOWN CAIRN IP", "");
+union edrIpHits, fwIpHits, bursts
+| order by Timestamp asc

@@ -1,0 +1,39 @@
+title: Web Request With Path Traversal Sequence in URI or Query (MONAI Label Generic Lead)
+id: 99b2a1dd-d820-4563-ad41-d67214a5ddcc
+status: experimental
+description: |
+  Generic hunting lead for path traversal sequences ('../', '..%2f', '%2e%2e') in the URI or query string of requests reaching a web or reverse-proxy
+  access log. MONAI Label 0.8.5 and earlier (GHSA-qc22-rmgc-vg94) appends a caller-supplied file identifier to its storage folder without a containment check;
+  in the Cairn campaign (Amazon Threat Intelligence, 2026-11-20) AI agents tested an upload endpoint's filename parameter for traversal and reached arbitrary file write.
+  The vulnerable endpoint path, parameter name and request shape were NOT published, and a multipart filename usually travels in the request body, which access logs do not record.
+  Confidence low: scope this rule to MONAI Label hosts or the proxy in front of them, and pair it with sigma/01 and suricata sid 9152002 for body inspection.
+references:
+  - https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+  - https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html
+  - https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94
+author: Jarmi
+date: 2026/11/22
+tags:
+  - attack.initial-access
+  - attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_uri:
+    cs-uri-query|contains:
+      - '../'
+      - '..%2f'
+      - '..%5c'
+      - '%2e%2e'
+  selection_curi:
+    c-uri|contains:
+      - '../'
+      - '..%2f'
+      - '..%5c'
+      - '%2e%2e'
+  condition: selection_uri or selection_curi
+falsepositives:
+  - Vulnerability scanners and authorised penetration tests
+  - Applications that legitimately carry relative paths in query parameters
+
+level: low

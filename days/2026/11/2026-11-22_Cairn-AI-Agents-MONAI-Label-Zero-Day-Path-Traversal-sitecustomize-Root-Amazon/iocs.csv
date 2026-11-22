@@ -1,0 +1,8 @@
+type,value,context,confidence,source
+ipv4,142.4.98.145,Cairn campaign infrastructure; appears in Amazon records dated 2026-09-08 to 2026-09-10; role not stated; re-validate before blocking,medium,Amazon Threat Intelligence
+ipv4,142.4.107.34,Cairn campaign infrastructure; appears in Amazon records dated 2026-09-08 to 2026-09-10; role not stated; re-validate before blocking,medium,Amazon Threat Intelligence
+path,sitecustomize.py,Python startup module used as the payload location; exact path unpublished; standard module name so only non-package-manager writes are suspicious,medium,Amazon Threat Intelligence; The Hacker News
+cve,CVE-2026-133968,MONAI Label path traversal in upload code (CVSS 9.8 per THN; AWS gives no CVE); advisory GHSA-qc22-rmgc-vg94,medium,The Hacker News
+string,GHSA-qc22-rmgc-vg94,GitHub advisory for MONAI Label 0.8.5 and earlier,high,Amazon Threat Intelligence; The Hacker News
+note,No domains hashes or user agents published,Amazon published only two IP addresses; all other detections are behavioural and low confidence,high,Amazon Threat Intelligence
+note,Fix status,Fix merged in source 2026-10-19 (PR 1915) but no released package contains it as of THN 2026-11-21,medium,The Hacker News

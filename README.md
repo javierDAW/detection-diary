@@ -13,20 +13,20 @@
 ## Gallery
 
 <!-- AUTOGEN:GALLERY:START -->
-**151 cases** · **217 actors/clusters** · **416 ATT&CK techniques** · **16 platforms** · **101 sectors** · 2026-04-28 -> 2026-11-21
+**152 cases** · **218 actors/clusters** · **417 ATT&CK techniques** · **16 platforms** · **101 sectors** · 2026-04-28 -> 2026-11-22
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/"><img src="days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/kill_chain.svg" alt="2026-11-22 kill chain" width="240"></a><br><sub><b>2026-11-22</b><br>Unnamed China-nexus operator (Cairn framework)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/"><img src="days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/kill_chain.svg" alt="2026-11-21 kill chain" width="240"></a><br><sub><b>2026-11-21</b><br>ARMORY CASTLE (formerly UNC5221)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-20_Java4Shell-CVE-2026-114938-HotSpot-AVX512-Base64-Intrinsic-Heap-Overflow-Calif/"><img src="days/2026/11/2026-11-20_Java4Shell-CVE-2026-114938-HotSpot-AVX512-Base64-Intrinsic-Heap-Overflow-Calif/kill_chain.svg" alt="2026-11-20 kill chain" width="240"></a><br><sub><b>2026-11-20</b><br>Unattributed (no confirmed exploitation)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-19_Microsoft-agent-framework-1.26.1-1.26.2-PyPI-af_runtime_diag-pth-Azure-Identity-Stealer/"><img src="days/2026/11/2026-11-19_Microsoft-agent-framework-1.26.1-1.26.2-PyPI-af_runtime_diag-pth-Azure-Identity-Stealer/kill_chain.svg" alt="2026-11-19 kill chain" width="240"></a><br><sub><b>2026-11-19</b><br>Unattributed (agent-framework PyPI compromise)</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-19_Microsoft-agent-framework-1.26.1-1.26.2-PyPI-af_runtime_diag-pth-Azure-Identity-Stealer/"><img src="days/2026/11/2026-11-19_Microsoft-agent-framework-1.26.1-1.26.2-PyPI-af_runtime_diag-pth-Azure-Identity-Stealer/kill_chain.svg" alt="2026-11-19 kill chain" width="240"></a><br><sub><b>2026-11-19</b><br>Unattributed (agent-framework PyPI compromise)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-18_ARTEX-AI-Pentest-Agents-LiteLLM-Dify-Langflow-RAGFlow-API-Key-Pooling-Amazon-MadPot/"><img src="days/2026/11/2026-11-18_ARTEX-AI-Pentest-Agents-LiteLLM-Dify-Langflow-RAGFlow-API-Key-Pooling-Amazon-MadPot/kill_chain.svg" alt="2026-11-18 kill chain" width="240"></a><br><sub><b>2026-11-18</b><br>Unattributed (ARTEX operators)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-17_SCKit-Worm-Rogue-ScreenConnect-RMM-Plus-CVE-2026-84869-RelayTrap-Huntress/"><img src="days/2026/11/2026-11-17_SCKit-Worm-Rogue-ScreenConnect-RMM-Plus-CVE-2026-84869-RelayTrap-Huntress/kill_chain.svg" alt="2026-11-17 kill chain" width="240"></a><br><sub><b>2026-11-17</b><br>Unattributed (SCKit operator)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-16_CopperDragon-Sparrow-Framework-SilentDelivery-OceanGate-DarkWire-China-Nexus-Check-Point/"><img src="days/2026/11/2026-11-16_CopperDragon-Sparrow-Framework-SilentDelivery-OceanGate-DarkWire-China-Nexus-Check-Point/kill_chain.svg" alt="2026-11-16 kill chain" width="240"></a><br><sub><b>2026-11-16</b><br>CopperDragon</sub></td>
 </tr>
 </table>
 <!-- AUTOGEN:GALLERY:END -->

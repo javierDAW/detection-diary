@@ -1,0 +1,28 @@
+title: Network Connection to IP Addresses Listed by Amazon for the Cairn AI-Agent Campaign
+id: 61777023-5c55-4c1a-a736-668f36ff0171
+status: experimental
+description: |
+  Detects network connections to 142.4.98.145 or 142.4.107.34, the two IP addresses published by Amazon Threat Intelligence (2026-11-20) for the Cairn
+  AI-agent campaign that exploited a MONAI Label zero-day (GHSA-qc22-rmgc-vg94). Amazon did not state the role of each address (operator infrastructure,
+  callback or proxy); they appear in records dated 2026-09-08 to 2026-09-10. Infrastructure may have been reassigned since; treat hits as leads,
+  re-validate before blocking, and prioritise hits on MONAI Label or research GPU hosts. Confidence low to medium.
+references:
+  - https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+  - https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html
+author: Jarmi
+date: 2026/11/22
+tags:
+  - attack.command-and-control
+  - attack.t1071
+logsource:
+  category: network_connection
+detection:
+  selection:
+    DestinationIp:
+      - '142.4.98.145'
+      - '142.4.107.34'
+  condition: selection
+falsepositives:
+  - Unrelated services later hosted on the same addresses (records date from September 2026)
+
+level: medium
