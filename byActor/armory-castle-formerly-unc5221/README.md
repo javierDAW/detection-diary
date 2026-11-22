@@ -4,9 +4,10 @@
 
 # Actors: ARMORY CASTLE (formerly UNC5221)
 
-1 day(s) covering this actor.
+2 day(s) covering this actor.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-11-21 | ARMORY CASTLE: vCenter zero-day CVE-2026-123890 (SRP session key disclosure) to Golden SAML, ESXi and NTDS theft | ARMORY CASTLE (formerly UNC5221) | [`2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/`](../../days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/) |
 | 2026-10-19 | ARMORY CASTLE exploits BeyondTrust Remote Support zero-day CVE-2026-102764: SAWFLY web shell, SUID root, vault dumps and the BARECLAW tunnel | ARMORY CASTLE (formerly UNC5221) | [`2026-10-19_ARMORY-CASTLE-BeyondTrust-Remote-Support-CVE-2026-102764-SAWFLY-BARECLAW/`](../../days/2026/10/2026-10-19_ARMORY-CASTLE-BeyondTrust-Remote-Support-CVE-2026-102764-SAWFLY-BARECLAW/) |

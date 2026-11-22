@@ -1,3 +1,20 @@
+## 2026.11.21 — Day 151 — ARMORY CASTLE: vCenter zero-day CVE-2026-123890 to Golden SAML, ESXi and NTDS theft
+
+### Added
+- `days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/` — Google GTIG (2026-11-19): suspected PRC-nexus ARMORY CASTLE (ex-UNC5221) exploited an unauthenticated vmdir SRP session key disclosure in vCenter from early September until the 2026-11-19 patch, forged SAML assertions, took ESXi root and read NTDS.dit from guest VMDKs; second half of the 2026-10-19 BeyondTrust campaign.
+- Sigma (4): gdb command file and SUID `/bin/env`; curl -k of `r.js` and rar extraction; hidden `.a` on VMFS and `vmfs_browser.py`; BEARBONES, BONESAW, SAWSNAKE and LAZYBONES execution.
+- KQL (3): staged command artifacts; VAMI SSH toggles and `sps-` admins; the 11 obfuscation-network IPs and TCP 2012 to vCenter.
+- YARA (1 file, 2 rules): JSP webshells (low confidence) and ELF tooling (medium); written from published strings.
+- Suricata (1 file, 4 sids 9151001-9151004): TCP 2012 to vCenter, BEARBONES banner, VAMI SSH PUT, IP list; heuristics, not compiled.
+- PEAK hunts (3): vCenter exposure and VAMI toggles; Linux appliance staging; ESXi keys, VMDK NTDS reads and Golden SAML.
+- `iocs.csv` (29 entries) — CVEs, 11 IPs, tool paths, banner. `kev.md` — 1/2 CVEs on CISA KEV (BeyondTrust); CVE-2026-123890 unverified against the live catalog.
+- `kill_chain.svg` — template C, canonical palette, six stages.
+
+### Pedagogy
+- The vCenter STS signing key is an identity root: Golden SAML bypasses MFA and survives SSH being turned off.
+- Guest disks are readable from the hypervisor: NTDS.dit can leave through ESXi without touching guest EDR.
+- Banners and tool names (Dropbear banner, LAZYBONES) link campaigns better than IPs.
+
 ## 2026.11.20 — Day 150 — Java4Shell (CVE-2026-114938): HotSpot AVX-512 Base64 intrinsic heap overflow
 
 ### Added

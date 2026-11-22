@@ -1,5 +1,59 @@
 [
  {
+  "date": "2026-11-21",
+  "year": "2026",
+  "month": "2026-11",
+  "slug": "2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG",
+  "title": "ARMORY CASTLE: vCenter zero-day CVE-2026-123890 (SRP session key disclosure) to Golden SAML, ESXi and NTDS theft",
+  "clusters": [
+   "ARMORY CASTLE (formerly UNC5221)"
+  ],
+  "country": "China-nexus (suspected PRC)",
+  "platforms": [
+   "linux",
+   "network-edge",
+   "cloud-multi"
+  ],
+  "sectors": [
+   "government",
+   "cross-sector"
+  ],
+  "techniques": [
+   "T1190",
+   "T1078",
+   "T1055.008",
+   "T1105",
+   "T1036.008",
+   "T1606.002",
+   "T1136.003",
+   "T1098",
+   "T1021.004",
+   "T1003.003",
+   "T1090",
+   "T1071",
+   "T1048",
+   "T1070.004"
+  ],
+  "tech_count": 14,
+  "tldr": "Google Threat Intelligence Group (Mandiant) reported on 2026-11-19 that ARMORY CASTLE, the suspected PRC-nexus espionage actor formerly tracked as UNC5221, exploited a vCenter Server zero-day, CVE-2026-123890, from early September 2026 until Broadcom patched it on 2026-11-19. The flaw is an unauthenticated SRP-6a session key disclosure in the vmdir service over DCE/RPC on TCP 2012; it yields an `a",
+  "thumb": "thumbs/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG.svg",
+  "case_rel": "../days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/",
+  "category": "espionage",
+  "cat_label": "Espionage / APT",
+  "cat_color": "#2a4a6a",
+  "actor": "ARMORY CASTLE (formerly UNC5221)",
+  "cve_count": 2,
+  "kev_count": 1,
+  "kev_cves": [
+   {
+    "cve": "CVE-2026-102764",
+    "due": "2026-10-19",
+    "ransom": false
+   }
+  ],
+  "q": "armory castle: vcenter zero-day cve-2026-123890 (srp session key disclosure) to golden saml, esxi and ntds theft armory castle (formerly unc5221) china-nexus (suspected prc) linux network-edge cloud-multi government cross-sector t1190 t1078 t1055.008 t1105 t1036.008 t1606.002 t1136.003 t1098 t1021.004 t1003.003 t1090 t1071 t1048 t1070.004 espionage / apt cve-2026-102764"
+ },
+ {
   "date": "2026-11-20",
   "year": "2026",
   "month": "2026-11",

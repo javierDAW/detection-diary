@@ -17,7 +17,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [APT36](./apt36/) | 1 |
 | [APT41](./apt41/) | 1 |
 | [APT42](./apt42/) | 1 |
-| [ARMORY CASTLE (formerly UNC5221)](./armory-castle-formerly-unc5221/) | 1 |
+| [ARMORY CASTLE (formerly UNC5221)](./armory-castle-formerly-unc5221/) | 2 |
 | [ARToken (EvilTokens affiliate PhaaS)](./artoken-eviltokens-affiliate-phaas/) | 1 |
 | [Agenda](./agenda/) | 1 |
 | [Agentjacking-unattributed (Tenet Threat Labs tracking)](./agentjacking-unattributed-tenet-threat-labs-tracking/) | 1 |
