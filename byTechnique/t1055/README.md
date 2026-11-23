@@ -4,11 +4,12 @@
 
 # Techniques: T1055
 
-6 day(s) covering this technique.
+7 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-11-23 | Operation ShadowCloud: GraphDoor and GitDoor backdoors use Microsoft Graph, SharePoint, GitHub and Ably as C2 against government networks in Asia and Africa | Unattributed (Chinese-speaking, tool overlap with FamousSparrow and CopperTurtle) | [`2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/`](../../days/2026/11/2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/) |
 | 2026-09-02 | Sality: CrowdStrike and law enforcement poison the peer lists of a 23-year-old P2P botnet | SALTY SPIDER | [`2026-09-02_Sality-P2P-Botnet-Sinkhole-EggJagger-Takedown/`](../../days/2026/09/2026-09-02_Sality-P2P-Botnet-Sinkhole-EggJagger-Takedown/) |
 | 2026-08-03 | OctLurk & SilkLurk: In-Memory, Victim-Keyed Backdoors Hitting Central Asian Governments | OctLurk/SilkLurk operator (unattributed, Chinese-speaking) | [`2026-08-03_OctLurk-SilkLurk-CentralAsia-InMemory-Backdoors/`](../../days/2026/08/2026-08-03_OctLurk-SilkLurk-CentralAsia-InMemory-Backdoors/) |
 | 2026-07-03 | From Bing search to NTDS.dit: BumbleBee sideloads, AdaptixC2 drives, Akira encrypts (DFIR Report x Swisscom) | Unattributed e-crime (BumbleBee -> AdaptixC2 -> Akira) | [`2026-07-03_BumbleBee-AdaptixC2-Akira-SEO-to-NTDS/`](../../days/2026/07/2026-07-03_BumbleBee-AdaptixC2-Akira-SEO-to-NTDS/) |

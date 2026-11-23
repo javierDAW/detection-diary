@@ -4,11 +4,12 @@
 
 # Techniques: T1056.001
 
-6 day(s) covering this technique.
+7 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-11-23 | Operation ShadowCloud: GraphDoor and GitDoor backdoors use Microsoft Graph, SharePoint, GitHub and Ably as C2 against government networks in Asia and Africa | Unattributed (Chinese-speaking, tool overlap with FamousSparrow and CopperTurtle) | [`2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/`](../../days/2026/11/2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/) |
 | 2026-11-16 | CopperDragon's Sparrow framework: three China-nexus clusters (SilentDelivery, OceanGate, DarkWire) share one toolset against telecom, government and research targets | CopperDragon | [`2026-11-16_CopperDragon-Sparrow-Framework-SilentDelivery-OceanGate-DarkWire-China-Nexus-Check-Point/`](../../days/2026/11/2026-11-16_CopperDragon-Sparrow-Framework-SilentDelivery-OceanGate-DarkWire-China-Nexus-Check-Point/) |
 | 2026-08-10 | CaptiveCrunch: Midnight Blizzard (Storm-2945) turns hotel captive portals into an AitM malware and credential-theft channel | Storm-2945 | [`2026-08-10_CaptiveCrunch-MidnightBlizzard-CaptivePortal-AitM/`](../../days/2026/08/2026-08-10_CaptiveCrunch-MidnightBlizzard-CaptivePortal-AitM/) |
 | 2026-08-03 | OctLurk & SilkLurk: In-Memory, Victim-Keyed Backdoors Hitting Central Asian Governments | OctLurk/SilkLurk operator (unattributed, Chinese-speaking) | [`2026-08-03_OctLurk-SilkLurk-CentralAsia-InMemory-Backdoors/`](../../days/2026/08/2026-08-03_OctLurk-SilkLurk-CentralAsia-InMemory-Backdoors/) |

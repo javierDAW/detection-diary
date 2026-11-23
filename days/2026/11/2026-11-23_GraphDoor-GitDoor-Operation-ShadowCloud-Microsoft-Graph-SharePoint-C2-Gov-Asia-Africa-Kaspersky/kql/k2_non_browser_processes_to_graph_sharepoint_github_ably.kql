@@ -1,0 +1,31 @@
+// Title: Operation ShadowCloud - non-browser, non-Office processes talking to Microsoft Graph, SharePoint, GitHub API or Ably, plus known ShadowCloud infrastructure
+// Id: c93ff8b7-295c-46b8-bf27-3b3726105111
+// MITRE: T1102.002 (Web Service: Bidirectional Communication), T1071.001 (Web Protocols), T1090 (Proxy), T1574.002 (DLL Side-Loading)
+// Reference: https://securelist.com/operation-shadowcloud-graphdoor/122005/ ; https://securelist.com/operation-shadowcloud-gitdoor/122004/ ; https://cybersecuritynews.com/graphdoor-sharepoint-backdoor/
+// Author: Jarmi
+// Date: 2026-11-23
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceNetworkEvents); derived from vendor-published artifacts only, no sample analysed, not run on real telemetry
+// FP notes: Many legitimate agents call Graph/SharePoint/GitHub (sync clients, backup tools, IDEs, CI runners). The allowlist below removes browsers,
+//           Office, Teams, OneDrive and svchost; extend it with <add_known_graph_clients>. Prioritise rows flagged SideloadHost or InfraHit.
+//           RemoteUrl is not always populated for TLS sessions; the IP list (InfraHit) is second-hand from news reporting and may be decayed.
+let lookback = 14d;
+let cloudC2 = dynamic(["login.microsoftonline.com", "graph.microsoft.com", "sharepoint.com", "api.github.com", "rest.ably.io", "pusher.ably.net"]);
+let attackerTenants = dynamic(["buildersemp.sharepoint.com", "cskautogo.sharepoint.com", "twnic.top", "ekmt.tw"]);
+let sideloadHosts = dynamic(["javaw.exe", "pythonw.exe", "zoomit.exe", "start.exe", "dtsapo4service.exe"]);
+let allowlist = dynamic(["chrome.exe", "msedge.exe", "firefox.exe", "iexplore.exe", "brave.exe", "opera.exe",
+    "winword.exe", "excel.exe", "powerpnt.exe", "outlook.exe", "onenote.exe", "msaccess.exe", "officeclicktorun.exe",
+    "teams.exe", "ms-teams.exe", "msteams.exe", "onedrive.exe", "filecoauth.exe", "svchost.exe", "msedgewebview2.exe",
+    "<add_known_graph_clients>"]);
+let infraIps = dynamic(["27.102.66.162", "104.194.154.28", "216.73.158.72", "122.147.252.16", "103.106.230.33", "123.58.205.105",
+    "223.165.4.203", "172.86.66.19", "103.214.68.20", "216.146.25.173", "103.137.63.39"]);
+DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| extend Url = tolower(RemoteUrl), Proc = tolower(InitiatingProcessFileName)
+| extend CloudHit = Url has_any (cloudC2), TenantHit = Url has_any (attackerTenants), InfraHit = RemoteIP in (infraIps)
+| where TenantHit or InfraHit or (CloudHit and not(Proc in~ (allowlist)))
+| extend SideloadHost = Proc in~ (sideloadHosts)
+| extend OddPath = InitiatingProcessFolderPath has_any (@"\windows\system32\", @"\programdata\") and Proc in~ (sideloadHosts)
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Connections = count(),
+            Urls = make_set(Url, 20), RemoteIPs = make_set(RemoteIP, 20)
+            by DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA256, SideloadHost, OddPath, TenantHit, InfraHit
+| order by InfraHit desc, TenantHit desc, OddPath desc, SideloadHost desc, Connections desc

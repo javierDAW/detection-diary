@@ -1,0 +1,31 @@
+// Title: Operation ShadowCloud - loader DLL names (jli.dll, SbieDll.dll, python39.dll, WINMM.dll, libcef.dll) loaded from System32 root, dts\pc\ or ProgramData, plus MD5 lead
+// Id: 53dff42c-a043-437e-8b72-25af05b13dfe
+// MITRE: T1574.002 (DLL Side-Loading), T1027 (Obfuscated Files or Information), T1543.003 (Windows Service)
+// Reference: https://securelist.com/operation-shadowcloud-graphdoor/122005/ ; https://securelist.com/operation-shadowcloud-gitdoor/122004/
+// Author: Jarmi
+// Date: 2026-11-23
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceImageLoadEvents); derived from vendor-published artifacts only, no sample analysed, not run on real telemetry
+// FP notes: winmm.dll legitimately lives in System32 and is loaded by almost everything; it is only kept when loaded from outside
+//           System32 / SysWOW64 by a known sideload host, or from ProgramData / dts\pc\. jli.dll and libcef.dll ship with Java and CEF apps
+//           under Program Files; those paths are excluded. Add vetted exceptions with <add_known_sideload_exceptions>.
+let lookback = 30d;
+let loaderDlls = dynamic(["jli.dll", "sbiedll.dll", "python39.dll", "winmm.dll", "libcef.dll"]);
+let sideloadHosts = dynamic(["javaw.exe", "pythonw.exe", "zoomit.exe", "start.exe", "dtsapo4service.exe"]);
+let exceptions = dynamic(["<add_known_sideload_exceptions>"]);
+let shadowMd5 = dynamic(["32151547d912488ac5242731057170a3", "e63ec733393e4e7e3424cbff918003a3", "14ec33ea808e697870d00c5e434c2952",
+    "552f0a9cc5fc3755721fa49be05e8035", "be739a7036dc8e2ee8608fba13c8c3a4", "84802caf2579cfe7a38f079a64a3cd22",
+    "d955d03104f988582cbd2967177693d3", "8b78ef5609d942036e93721d75bd1f29"]);
+DeviceImageLoadEvents
+| where Timestamp > ago(lookback)
+| extend Dll = tolower(FileName), Dir = tolower(FolderPath), Host = tolower(InitiatingProcessFileName)
+| where Dll in (loaderDlls) or MD5 in (shadowMd5) or InitiatingProcessMD5 in (shadowMd5)
+| extend OddDir = Dir has @"\windows\system32\dts\pc\" or Dir has @"\programdata\"
+       or (Dll in ("jli.dll", "sbiedll.dll", "python39.dll", "libcef.dll") and Dir startswith @"c:\windows\system32\")
+| extend HostHit = Host in (sideloadHosts)
+| extend HashHit = MD5 in (shadowMd5) or InitiatingProcessMD5 in (shadowMd5)
+| extend StdWinmm = Dll == "winmm.dll" and (Dir startswith @"c:\windows\system32\winmm.dll" or Dir startswith @"c:\windows\syswow64\winmm.dll")
+| where HashHit or OddDir or (HostHit and Dll in (loaderDlls) and not(Dir has @"\program files") and not(StdWinmm))
+| where not(FolderPath in~ (exceptions))
+| project Timestamp, DeviceName, FileName, FolderPath, MD5, SHA256, HashHit, OddDir, HostHit,
+          InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessMD5, InitiatingProcessParentFileName, InitiatingProcessAccountName
+| order by HashHit desc, OddDir desc, Timestamp asc

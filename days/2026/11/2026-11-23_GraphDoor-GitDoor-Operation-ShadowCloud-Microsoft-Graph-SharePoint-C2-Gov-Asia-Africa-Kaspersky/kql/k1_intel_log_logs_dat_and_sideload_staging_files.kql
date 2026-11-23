@@ -1,0 +1,39 @@
+// Title: Operation ShadowCloud - GraphDoor working directory, keylogger output and sideload staging files (config.ini + loader DLL in System32 / dts\pc\apo4x)
+// Id: 3dff2ac8-9c79-4d18-ba88-179ace41f2d6
+// MITRE: T1574.002 (DLL Side-Loading), T1027 (Obfuscated Files or Information), T1056.001 (Keylogging), T1036.005 (Match Legitimate Name or Location)
+// Reference: https://securelist.com/operation-shadowcloud-graphdoor/122005/ ; https://securelist.com/operation-shadowcloud-gitdoor/122004/
+// Author: Jarmi
+// Date: 2026-11-23
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceFileEvents); derived from vendor-published artifacts only, no sample analysed, not run on real telemetry
+// FP notes: Intel software may write under a ProgramData folder named Intel_Log; DTS audio packages ship files under System32\dts\.
+//           Exclude known installers with <add_known_installer_processes>. The MD5 list is the Kaspersky-published set (no SHA256 published).
+let lookback = 30d;
+let knownInstallers = dynamic(["<add_known_installer_processes>"]);
+let shadowMd5 = dynamic([
+    "74b025084026d8d9a64661bf995d835b", // MeshCentral Agent (wss://27.102.66.162:443/agent.ashx)
+    "14ec33ea808e697870d00c5e434c2952", // GraphDoor
+    "552f0a9cc5fc3755721fa49be05e8035", // GitDoor
+    "be739a7036dc8e2ee8608fba13c8c3a4", // start.exe sideload host
+    "84802caf2579cfe7a38f079a64a3cd22", // pythonw.exe sideload host
+    "d955d03104f988582cbd2967177693d3", // zoomit.exe sideload host
+    "8b78ef5609d942036e93721d75bd1f29", // javaw.exe sideload host
+    "32151547d912488ac5242731057170a3", // jli.dll loader
+    "3896d44bc6d517291c60ee3f70543a31", // config.ini payload
+    "e63ec733393e4e7e3424cbff918003a3"  // type-2 loader
+]);
+DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("FileCreated", "FileModified", "FileRenamed")
+| extend PathLower = tolower(FolderPath)
+| extend Hit = case(
+    PathLower has @"\programdata\intel_log\", "GraphDoor working directory (Intel_Log)",
+    PathLower endswith @"\microsoft\systemcertificates\cache\logs.dat", "GraphDoor keylogger output (logs.dat)",
+    PathLower in (@"c:\windows\system32\config.ini", @"c:\windows\system32\sbiedll.dll", @"c:\windows\system32\python39.dll", @"c:\windows\system32\jli.dll"), "Sideload staging in System32",
+    PathLower has @"\system32\dts\pc\apo4x\" and FileName in~ ("config.ini", "python39.dll", "dtsapo4service.exe"), "Sideload staging in dts\\pc\\apo4x",
+    MD5 in (shadowMd5), "Kaspersky-published MD5",
+    "")
+| where isnotempty(Hit)
+| where not(InitiatingProcessFileName in~ (knownInstallers))
+| project Timestamp, DeviceName, Hit, ActionType, FolderPath, FileName, MD5, SHA256,
+          InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessCommandLine, InitiatingProcessAccountName
+| order by DeviceName asc, Timestamp asc

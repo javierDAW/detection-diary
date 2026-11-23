@@ -188,6 +188,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Unattributed (ARTEX operators)](./unattributed-artex-operators/) | 1 |
 | [Unattributed (C3RB3R ransomware family)](./unattributed-c3rb3r-ransomware-family/) | 1 |
 | [Unattributed (Chinese-nexus indicators, Dream)](./unattributed-chinese-nexus-indicators-dream/) | 1 |
+| [Unattributed (Chinese-speaking, tool overlap with FamousSparrow and CopperTurtle)](./unattributed-chinese-speaking-tool-overlap-with-famoussparrow-and-copperturtle/) | 1 |
 | [Unattributed (LiteLLM 1.107.0 release-pipeline compromise)](./unattributed-litellm-1-107-0-release-pipeline-compromise/) | 1 |
 | [Unattributed (Montana Empire operator)](./unattributed-montana-empire-operator/) | 1 |
 | [Unattributed (SCKit operator)](./unattributed-sckit-operator/) | 1 |

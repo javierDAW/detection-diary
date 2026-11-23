@@ -1,3 +1,20 @@
+## 2026.11.23 — Day 153 — Operation ShadowCloud: GraphDoor and GitDoor cloud-service backdoors
+
+### Added
+- `days/2026/11/2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/` — Kaspersky GReAT (2026-11-17): two Windows backdoors that use Microsoft Graph and SharePoint (GraphDoor) or GitHub issues and Ably (GitDoor) as C2 against government networks in Asia and Africa; staged by DLL sideloading from `System32`, earlier foothold via MeshCentral Agent; Chinese-speaking actors suggested, no group named (low-medium).
+- Sigma (4): `Intel_Log` and `logs.dat` file creation; `config.ini` plus loader DLL staging in `System32`; sideload hosts resolving cloud C2 domains; DNS for the two SharePoint tenants.
+- KQL (3): staging and keylog files; non-browser processes reaching Graph, SharePoint, GitHub and Ably; loader DLL names from unusual paths.
+- YARA (1 file, 2 rules): GraphDoor and GitDoor published strings, low confidence, memory-scan oriented.
+- Suricata (1 file, 4 sids 9153001-9153004): MeshAgent IP, tenant SNI, second-hand IP list, `rest.ably.io` lead; not compiled.
+- PEAK hunts (3): non-browser cloud traffic; sideload staging and MeshCentral inventory; own-tenant app review and tenant egress.
+- `iocs.csv` (43 entries) — MD5 hashes, MeshAgent IP, tenants, paths, strings, second-hand proxy IPs. No CVEs, so no `kev.md`.
+- `kill_chain.svg` — template C, canonical palette, six stages, espionage accent.
+
+### Pedagogy
+- When C2 rides on Microsoft 365, GitHub or Ably, the process opening the connection is the indicator, not the domain.
+- A signed host, a loader DLL and an encrypted blob side by side leave a durable file-level pattern.
+- An attacker-owned Entra app never appears in the victim tenant's sign-in logs; defend with egress and DNS.
+
 ## 2026.11.22 — Day 152 — Cairn: AI agents find and exploit a MONAI Label zero-day
 
 ### Added

@@ -1,0 +1,36 @@
+title: DNS Query for Operation ShadowCloud SharePoint Tenants or Cobalt Strike Domains
+id: faac4fa5-0a1b-437b-a242-71e5261de2d9
+status: experimental
+description: |
+  Detects DNS queries for the attacker-controlled SharePoint tenants used as GraphDoor C2 (buildersemp.sharepoint.com, cskautogo.sharepoint.com)
+  and for the Cobalt Strike domains seen on GraphDoor hosts (twnic.top including ms.twnic.top, ekmt.tw), as published by Kaspersky GReAT in
+  Operation ShadowCloud (2026-11-17). The MeshCentral Agent C2 (wss://27.102.66.162:443/agent.ashx) is an IP literal with no DNS query, so it is
+  covered by suricata sid 9153001 and kql/k2 rather than by this dns_query rule (a network_connection rule would need a separate logsource).
+  Limits: derived from vendor-published artifacts only; no sample analysed; not run on real telemetry. Infrastructure may be decayed or reassigned.
+references:
+  - https://securelist.com/operation-shadowcloud-graphdoor/122005/
+  - https://securelist.com/operation-shadowcloud-gitdoor/122004/
+  - https://cybersecuritynews.com/graphdoor-sharepoint-backdoor/
+author: Jarmi
+date: 2026/11/23
+tags:
+  - attack.command-and-control
+  - attack.t1102.002
+  - attack.t1071.001
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_tenants:
+    QueryName|contains:
+      - 'buildersemp.sharepoint.com'
+      - 'cskautogo.sharepoint.com'
+  selection_cs_domains:
+    QueryName|endswith:
+      - 'twnic.top'
+      - 'ekmt.tw'
+  condition: selection_tenants or selection_cs_domains
+falsepositives:
+  - Unlikely; a user browsing a shared document in one of these tenants would also match, which still warrants review
+
+level: high

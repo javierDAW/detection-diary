@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "detection-diary cumulative coverage — 152 cases; score = number of cases featuring the technique.",
+  "description": "detection-diary cumulative coverage — 153 cases; score = number of cases featuring the technique.",
   "sorting": 3,
   "showTacticRowBackground": true,
   "tacticRowBackground": "#2a4a6a",
@@ -15,8 +15,8 @@
   "techniques": [
     {
       "techniqueID": "T1071.001",
-      "score": 59,
-      "comment": "59 case(s); first 2026-04-28, last 2026-11-12",
+      "score": 60,
+      "comment": "60 case(s); first 2026-04-28, last 2026-11-23",
       "enabled": true
     },
     {
@@ -27,8 +27,8 @@
     },
     {
       "techniqueID": "T1027",
-      "score": 46,
-      "comment": "46 case(s); first 2026-04-29, last 2026-11-19",
+      "score": 47,
+      "comment": "47 case(s); first 2026-04-29, last 2026-11-23",
       "enabled": true
     },
     {
@@ -44,15 +44,15 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1552.001",
+      "techniqueID": "T1105",
       "score": 30,
-      "comment": "30 case(s); first 2026-04-29, last 2026-11-19",
+      "comment": "30 case(s); first 2026-05-22, last 2026-11-23",
       "enabled": true
     },
     {
-      "techniqueID": "T1105",
-      "score": 29,
-      "comment": "29 case(s); first 2026-05-22, last 2026-11-22",
+      "techniqueID": "T1552.001",
+      "score": 30,
+      "comment": "30 case(s); first 2026-04-29, last 2026-11-19",
       "enabled": true
     },
     {
@@ -80,6 +80,12 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1219",
+      "score": 24,
+      "comment": "24 case(s); first 2026-05-05, last 2026-11-23",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1583.001",
       "score": 24,
       "comment": "24 case(s); first 2026-05-02, last 2026-11-12",
@@ -89,12 +95,6 @@
       "techniqueID": "T1059.004",
       "score": 23,
       "comment": "23 case(s); first 2026-04-29, last 2026-11-14",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1219",
-      "score": 23,
-      "comment": "23 case(s); first 2026-05-05, last 2026-11-17",
       "enabled": true
     },
     {
@@ -122,6 +122,12 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1059.003",
+      "score": 19,
+      "comment": "19 case(s); first 2026-05-01, last 2026-11-23",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1059.007",
       "score": 19,
       "comment": "19 case(s); first 2026-04-29, last 2026-11-13",
@@ -137,12 +143,6 @@
       "techniqueID": "T1046",
       "score": 18,
       "comment": "18 case(s); first 2026-04-28, last 2026-08-16",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1059.003",
-      "score": 18,
-      "comment": "18 case(s); first 2026-05-01, last 2026-11-16",
       "enabled": true
     },
     {
@@ -176,9 +176,21 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1003.001",
+      "score": 16,
+      "comment": "16 case(s); first 2026-04-28, last 2026-11-23",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1068",
       "score": 16,
       "comment": "16 case(s); first 2026-05-12, last 2026-11-10",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1090",
+      "score": 16,
+      "comment": "16 case(s); first 2026-05-22, last 2026-11-23",
       "enabled": true
     },
     {
@@ -188,15 +200,15 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1657",
+      "techniqueID": "T1572",
       "score": 16,
-      "comment": "16 case(s); first 2026-05-06, last 2026-11-01",
+      "comment": "16 case(s); first 2026-05-05, last 2026-11-23",
       "enabled": true
     },
     {
-      "techniqueID": "T1003.001",
-      "score": 15,
-      "comment": "15 case(s); first 2026-04-28, last 2026-11-16",
+      "techniqueID": "T1657",
+      "score": 16,
+      "comment": "16 case(s); first 2026-05-06, last 2026-11-01",
       "enabled": true
     },
     {
@@ -209,12 +221,6 @@
       "techniqueID": "T1059.006",
       "score": 15,
       "comment": "15 case(s); first 2026-05-10, last 2026-11-22",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1090",
-      "score": 15,
-      "comment": "15 case(s); first 2026-05-22, last 2026-11-22",
       "enabled": true
     },
     {
@@ -233,12 +239,6 @@
       "techniqueID": "T1547.001",
       "score": 15,
       "comment": "15 case(s); first 2026-05-01, last 2026-11-17",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1572",
-      "score": 15,
-      "comment": "15 case(s); first 2026-05-05, last 2026-11-16",
       "enabled": true
     },
     {
@@ -284,6 +284,12 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1555.003",
+      "score": 13,
+      "comment": "13 case(s); first 2026-05-11, last 2026-11-23",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1567.002",
       "score": 13,
       "comment": "13 case(s); first 2026-05-05, last 2026-10-27",
@@ -308,9 +314,9 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1555.003",
+      "techniqueID": "T1574.002",
       "score": 12,
-      "comment": "12 case(s); first 2026-05-11, last 2026-10-29",
+      "comment": "12 case(s); first 2026-05-11, last 2026-11-23",
       "enabled": true
     },
     {
@@ -326,9 +332,9 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1574.002",
+      "techniqueID": "T1113",
       "score": 11,
-      "comment": "11 case(s); first 2026-05-11, last 2026-11-16",
+      "comment": "11 case(s); first 2026-05-18, last 2026-11-23",
       "enabled": true
     },
     {
@@ -347,12 +353,6 @@
       "techniqueID": "T1112",
       "score": 10,
       "comment": "10 case(s); first 2026-05-19, last 2026-11-17",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1113",
-      "score": 10,
-      "comment": "10 case(s); first 2026-05-18, last 2026-11-09",
       "enabled": true
     },
     {
@@ -377,6 +377,12 @@
       "techniqueID": "T1021.002",
       "score": 9,
       "comment": "9 case(s); first 2026-04-28, last 2026-11-13",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1057",
+      "score": 9,
+      "comment": "9 case(s); first 2026-05-01, last 2026-11-23",
       "enabled": true
     },
     {
@@ -422,12 +428,6 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1057",
-      "score": 8,
-      "comment": "8 case(s); first 2026-05-01, last 2026-08-17",
-      "enabled": true
-    },
-    {
       "techniqueID": "T1070.001",
       "score": 8,
       "comment": "8 case(s); first 2026-05-01, last 2026-10-27",
@@ -443,6 +443,12 @@
       "techniqueID": "T1102",
       "score": 8,
       "comment": "8 case(s); first 2026-04-29, last 2026-10-25",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1102.002",
+      "score": 8,
+      "comment": "8 case(s); first 2026-05-08, last 2026-11-23",
       "enabled": true
     },
     {
@@ -488,6 +494,18 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1055",
+      "score": 7,
+      "comment": "7 case(s); first 2026-05-18, last 2026-11-23",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1056.001",
+      "score": 7,
+      "comment": "7 case(s); first 2026-05-08, last 2026-11-23",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1078.002",
       "score": 7,
       "comment": "7 case(s); first 2026-05-04, last 2026-08-02",
@@ -497,12 +515,6 @@
       "techniqueID": "T1087.002",
       "score": 7,
       "comment": "7 case(s); first 2026-05-11, last 2026-10-30",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1102.002",
-      "score": 7,
-      "comment": "7 case(s); first 2026-05-08, last 2026-09-15",
       "enabled": true
     },
     {
@@ -545,18 +557,6 @@
       "techniqueID": "T1053.003",
       "score": 6,
       "comment": "6 case(s); first 2026-05-02, last 2026-10-22",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1055",
-      "score": 6,
-      "comment": "6 case(s); first 2026-05-18, last 2026-09-02",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1056.001",
-      "score": 6,
-      "comment": "6 case(s); first 2026-05-08, last 2026-11-16",
       "enabled": true
     },
     {
@@ -980,6 +980,12 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1027.007",
+      "score": 3,
+      "comment": "3 case(s); first 2026-05-12, last 2026-11-23",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1036.008",
       "score": 3,
       "comment": "3 case(s); first 2026-10-01, last 2026-11-21",
@@ -1256,12 +1262,6 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1027.007",
-      "score": 2,
-      "comment": "2 case(s); first 2026-05-12, last 2026-05-18",
-      "enabled": true
-    },
-    {
       "techniqueID": "T1027.009",
       "score": 2,
       "comment": "2 case(s); first 2026-05-02, last 2026-06-28",
@@ -1355,6 +1355,12 @@
       "techniqueID": "T1136",
       "score": 2,
       "comment": "2 case(s); first 2026-07-03, last 2026-07-14",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1187",
+      "score": 2,
+      "comment": "2 case(s); first 2026-11-13, last 2026-11-23",
       "enabled": true
     },
     {
@@ -1793,12 +1799,6 @@
       "techniqueID": "T1176",
       "score": 1,
       "comment": "1 case(s); first 2026-09-24, last 2026-09-24",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1187",
-      "score": 1,
-      "comment": "1 case(s); first 2026-11-13, last 2026-11-13",
       "enabled": true
     },
     {
@@ -2363,6 +2363,6 @@
       "#b03030"
     ],
     "minValue": 0,
-    "maxValue": 59
+    "maxValue": 60
   }
 }

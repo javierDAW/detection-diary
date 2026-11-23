@@ -1,0 +1,47 @@
+title: ShadowCloud Sideload Host Process Resolving Microsoft Graph, SharePoint, GitHub API or Ably Domains
+id: ca788e74-1156-4af7-9898-51aa1c869317
+status: experimental
+description: |
+  Detects DNS queries for login.microsoftonline.com, graph.microsoft.com, sharepoint.com, api.github.com, rest.ably.io or pusher.ably.net issued by
+  processes used as DLL sideload hosts in Operation ShadowCloud (javaw.exe, pythonw.exe, zoomit.exe, start.exe, dtsapo4service.exe).
+  Kaspersky GReAT (2026-11-17) reports GraphDoor using Microsoft Graph (OAuth client_credentials token from login.microsoftonline.com, file PUT into
+  SharePoint) and Ably / Pusher WebSocket channels, and GitDoor using the GitHub issues and contents API plus Ably REST. The services are legitimate,
+  so detection relies on the identity of the querying process. Uses Sysmon EID 22 (dns_query); network_connection telemetry needs a separate rule (see kql/k2).
+  Limits: derived from vendor-published artifacts only; no sample analysed; not run on real telemetry.
+references:
+  - https://securelist.com/operation-shadowcloud-graphdoor/122005/
+  - https://securelist.com/operation-shadowcloud-gitdoor/122004/
+author: Jarmi
+date: 2026/11/23
+tags:
+  - attack.command-and-control
+  - attack.t1102.002
+  - attack.t1071.001
+  - attack.defense-evasion
+  - attack.t1574.002
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\javaw.exe'
+      - '\pythonw.exe'
+      - '\zoomit.exe'
+      - '\start.exe'
+      - '\dtsapo4service.exe'
+  selection_query:
+    QueryName|contains:
+      - 'login.microsoftonline.com'
+      - 'graph.microsoft.com'
+      - 'sharepoint.com'
+      - 'api.github.com'
+      - 'rest.ably.io'
+      - 'pusher.ably.net'
+  condition: selection_image and selection_query
+falsepositives:
+  - Legitimate Java applications (javaw.exe) using Microsoft Graph, SharePoint or GitHub SDKs (IDEs, build tools, enterprise clients)
+  - Legitimate Python tools (pythonw.exe) using msal, Office365 or GitHub libraries
+  - Baseline per host; a javaw.exe or pythonw.exe running from System32 or ProgramData, or as a service, is a strong discriminator
+
+level: medium

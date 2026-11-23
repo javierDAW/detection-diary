@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1080" role="img" aria-labelledby="t d">
+<title id="t">Operation ShadowCloud GraphDoor and GitDoor kill chain</title>
+<desc id="d">Single-lane timeline of Operation ShadowCloud reported by Kaspersky GReAT: a prior MeshCentral Agent foothold, DLL sideload staging in System32, in-memory loader and API hashing, command and control through Microsoft Graph SharePoint, GitHub and Ably, plug-in tasking, and proxy tunnels with Cobalt Strike follow-on. Critical stages are the sideload staging, the cloud-service C2 and the proxy tunnels. Detection anchors are the Intel_Log folder, logs.dat, sideload hosts resolving cloud domains and the two SharePoint tenants.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent - header bar / pill only; lanes and stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1080"/>
+<rect class="acc-espionage" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">Operation ShadowCloud: GraphDoor and GitDoor cloud-service backdoors</text>
+<text class="meta" x="20" y="58">Vendor: Kaspersky GReAT (2026-11-17) · Date: 2026-11-23 · Cluster: unattributed, Chinese-speaking (low-medium) · Day 153</text>
+<rect class="laneL" x="20" y="85" width="840" height="890" rx="6"/>
+<text class="laneLabelL" x="690" y="104">WINDOWS HOST LANE</text>
+<rect class="stage" x="30" y="100" width="820" height="130" rx="6"/>
+<circle class="badge" cx="50" cy="120" r="14"/>
+<text class="badgeText" x="50" y="124">1</text>
+<text class="label" x="75" y="124">Prior foothold: MeshCentral Agent  [T1219 T1105]</text>
+<text class="sub" x="75" y="148">Initial access is not published; Kaspersky points to reuse of an earlier infection</text>
+<text class="sub" x="75" y="164">A MeshCentral Agent hard-coded to a remote C2 drops a legitimate sideload host, a malicious loader DLL and an encrypted config.ini</text>
+<text class="sub" x="75" y="180">Two instances seen on one Taiwanese organization; Part 1 of Operation ShadowCloud (GitDoor)</text>
+<text class="mono" x="75" y="206">wss://27.102.66[.]162:443/agent.ashx</text>
+<text class="mono" x="75" y="224">MD5 74b025084026d8d9a64661bf995d835b</text>
+<line class="arrow" x1="440" y1="230" x2="440" y2="245" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="245" width="820" height="130" rx="6"/>
+<circle class="badgeK" cx="50" cy="265" r="14"/>
+<text class="badgeText" x="50" y="269">2</text>
+<text class="label" x="75" y="269">DLL sideload staging in System32  [T1574.002]</text>
+<text class="sub" x="75" y="293">Signed host, loader DLL and encrypted payload placed together; hosts javaw, pythonw, zoomit, start.exe (some as service)</text>
+<text class="sub" x="75" y="309">Instance 1: system32\start.exe + sbiedll.dll + config.ini; instance 2: system32\dts\pc\apo4x\dtsapo4service.exe + python39.dll</text>
+<text class="sub" x="75" y="325">Other loader names seen: jli.dll, WINMM.dll, libcef.dll</text>
+<text class="mono" x="75" y="351">C:\windows\system32\config.ini  C:\Windows\System32\dts\pc\apo4x\config.ini</text>
+<text class="mono" x="75" y="369">jli.dll MD5 32151547d912488ac5242731057170a3</text>
+<line class="arrow" x1="440" y1="375" x2="440" y2="390" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="390" width="820" height="130" rx="6"/>
+<circle class="badge" cx="50" cy="410" r="14"/>
+<text class="badgeText" x="50" y="414">3</text>
+<text class="label" x="75" y="414">Loader decrypts payload, backdoor starts  [T1027 T1027.007]</text>
+<text class="sub" x="75" y="438">Loader reads config.ini, custom Base64 then RC4 then XOR, VirtualProtect to RWX, runs the backdoor in memory</text>
+<text class="sub" x="75" y="454">API names hashed (CRC32 in loader, DJB2 in GraphDoor with a vectored exception handler trick)</text>
+<text class="sub" x="75" y="470">GraphDoor creates a pipe named after its PID and a working folder with a random GUID</text>
+<text class="mono" x="75" y="496">\\.\pipe\p%lu   C:\ProgramData\Intel_Log\&lt;GUID&gt;</text>
+<text class="mono" x="75" y="514">GraphDoor MD5 14ec33ea808e697870d00c5e434c2952</text>
+<line class="arrow" x1="440" y1="520" x2="440" y2="535" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="535" width="820" height="130" rx="6"/>
+<circle class="badgeK" cx="50" cy="555" r="14"/>
+<text class="badgeText" x="50" y="559">4</text>
+<text class="label" x="75" y="559">Command and control through legitimate cloud services  [T1102.002 T1071.001]</text>
+<text class="sub" x="75" y="583">GraphDoor: client_credentials token from login.microsoftonline.com, Graph PUT of main.&lt;code&gt;.js.map to SharePoint, tasking from lists</text>
+<text class="sub" x="75" y="599">GitDoor: GitHub issues and contents API (public repo down, private repo up) plus Ably REST; commit message commit from INSOMNIA</text>
+<text class="sub" x="75" y="615">No fixed C2 domain; traffic looks like normal Microsoft 365, GitHub or Ably use unless the process identity is checked</text>
+<text class="mono" x="75" y="641">buildersemp[.]sharepoint[.]com  cskautogo[.]sharepoint[.]com</text>
+<text class="mono" x="75" y="659">api.github.com  rest.ably.io  main.pusher.ably.net</text>
+<line class="arrow" x1="440" y1="665" x2="440" y2="680" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="680" width="820" height="130" rx="6"/>
+<circle class="badge" cx="50" cy="700" r="14"/>
+<text class="badgeText" x="50" y="704">5</text>
+<text class="label" x="75" y="704">Plug-in tasking and collection  [T1056.001 T1113 T1057]</text>
+<text class="sub" x="75" y="728">Plug-ins pulled on demand: scr.ts screenshots, pr.ts process list, kl.ts keylogger (only if log.lock exists), moveDir.ts relocation</text>
+<text class="sub" x="75" y="744">Commands: shell (cmd.exe /C), adsmload (payload as fake MAC strings); GitDoor adds file manager, injection, Mimikatz-derived module, CookieKatz</text>
+<text class="sub" x="75" y="760">Keylog output stored XOR-encrypted in a certificate cache folder</text>
+<text class="mono" x="75" y="786">%APPDATA%\Microsoft\SystemCertificates\Cache\logs.dat</text>
+<text class="mono" x="75" y="804">log.lock  scr.ts  kl.ts  pr.ts</text>
+<line class="arrow" x1="440" y1="810" x2="440" y2="825" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="825" width="820" height="130" rx="6"/>
+<circle class="badgeK" cx="50" cy="845" r="14"/>
+<text class="badgeText" x="50" y="849">6</text>
+<text class="label" x="75" y="849">Proxy tunnels and Cobalt Strike follow-on  [T1090 T1572]</text>
+<text class="sub" x="75" y="873">Proxy plug-ins: Erfrp-derived Go reverse proxy (channel.ts), Ably channel (abchannel.ts), SOCKS5 over Ably WebSocket (ab2channel.ts)</text>
+<text class="sub" x="75" y="889">Cobalt Strike beacons observed on GraphDoor hosts; proxy list published second-hand (likely decayed)</text>
+<text class="sub" x="75" y="905">Attribution tentative: Chinese-speaking groups, tool overlap with FamousSparrow and CopperTurtle; no group named</text>
+<text class="mono" x="75" y="931">twnic[.]top  ekmt[.]tw  103.106.230[.]33  123.58.205[.]105</text>
+<text class="mono" x="75" y="949">UA Chrome/122.0.6261.96 in both backdoors</text>
+<rect class="footer" x="20" y="985" width="840" height="85" rx="6"/>
+<text class="footerH" x="35" y="1008">Detection anchors</text>
+<text class="footerT" x="35" y="1027">Sigma 01-04, KQL k1-k3, YARA (2 rules), Suricata sids 9153001-9153004, PEAK H1-H3. Heuristic; not compiled or run on telemetry.</text>
+<text class="footerT" x="35" y="1046">Break points: process identity for cloud traffic, Intel_Log and logs.dat files, config.ini beside loader DLLs, egress to the two SharePoint tenants.</text>
+</svg>

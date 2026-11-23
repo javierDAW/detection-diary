@@ -1,5 +1,55 @@
 [
  {
+  "date": "2026-11-23",
+  "year": "2026",
+  "month": "2026-11",
+  "slug": "2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky",
+  "title": "Operation ShadowCloud: GraphDoor and GitDoor backdoors use Microsoft Graph, SharePoint, GitHub and Ably as C2 against government networks in Asia and Africa",
+  "clusters": [
+   "Unattributed (Chinese-speaking, tool overlap with FamousSparrow and CopperTurtle)"
+  ],
+  "country": "China-nexus (low-medium confidence, Kaspersky GReAT)",
+  "platforms": [
+   "windows",
+   "cloud-multi"
+  ],
+  "sectors": [
+   "government",
+   "telecom"
+  ],
+  "techniques": [
+   "T1219",
+   "T1105",
+   "T1574.002",
+   "T1027",
+   "T1027.007",
+   "T1102.002",
+   "T1071.001",
+   "T1056.001",
+   "T1113",
+   "T1057",
+   "T1059.003",
+   "T1090",
+   "T1572",
+   "T1055",
+   "T1003.001",
+   "T1555.003",
+   "T1187"
+  ],
+  "tech_count": 17,
+  "tldr": "On 2026-11-17 Kaspersky GReAT published a two-part report on Operation ShadowCloud: two Windows backdoors, GitDoor and GraphDoor, that take commands and store stolen data in legitimate cloud services (GitHub issues and Ably for GitDoor; a Microsoft Graph application token and a SharePoint drive for GraphDoor) instead of a classic C2 server. Victims are government networks in Asia and Africa (one T",
+  "thumb": "thumbs/2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky.svg",
+  "case_rel": "../days/2026/11/2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/",
+  "category": "espionage",
+  "cat_label": "Espionage / APT",
+  "cat_color": "#2a4a6a",
+  "actor": "Unattributed (Chinese-speaking, tool overlap with FamousSparrow and CopperTurtle)",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "operation shadowcloud: graphdoor and gitdoor backdoors use microsoft graph, sharepoint, github and ably as c2 against government networks in asia and africa unattributed (chinese-speaking, tool overlap with famoussparrow and copperturtle) china-nexus (low-medium confidence, kaspersky great) windows cloud-multi government telecom t1219 t1105 t1574.002 t1027 t1027.007 t1102.002 t1071.001 t1056.001 t1113 t1057 t1059.003 t1090 t1572 t1055 t1003.001 t1555.003 t1187 espionage / apt "
+ },
+ {
   "date": "2026-11-22",
   "year": "2026",
   "month": "2026-11",

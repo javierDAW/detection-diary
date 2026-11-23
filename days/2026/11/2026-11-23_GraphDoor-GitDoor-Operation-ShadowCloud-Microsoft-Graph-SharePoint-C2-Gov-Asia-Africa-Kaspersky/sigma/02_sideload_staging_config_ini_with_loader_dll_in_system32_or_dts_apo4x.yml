@@ -1,0 +1,41 @@
+title: ShadowCloud Sideload Staging - config.ini or Loader DLL Written to System32 or DTS apo4x Folder
+id: 835b0971-6b9b-48e9-865b-3f633e311ba7
+status: experimental
+description: |
+  Detects creation of config.ini, SbieDll.dll, python39.dll or jli.dll directly in C:\Windows\System32\ or in C:\Windows\System32\dts\pc\apo4x\.
+  Kaspersky GReAT (Operation ShadowCloud, 2026-11-17) reports a MeshCentral Agent dropping a legitimate sideload host (Sandboxie start.exe or the
+  Python-based dtsapo4service.exe), a malicious loader DLL (sbiedll.dll / python39.dll) and an encrypted payload named config.ini in these folders.
+  The loader reads config.ini, decodes it (custom Base64 + RC4 + XOR) and runs it from RWX memory (GraphDoor / GitDoor).
+  Selections are atomic; each one alone is suspicious because none of these files belongs directly in System32 on a standard build.
+  Limits: derived from vendor-published artifacts only; no sample analysed; not run on real telemetry.
+references:
+  - https://securelist.com/operation-shadowcloud-graphdoor/122005/
+  - https://securelist.com/operation-shadowcloud-gitdoor/122004/
+author: Jarmi
+date: 2026/11/23
+tags:
+  - attack.defense-evasion
+  - attack.t1574.002
+  - attack.t1027
+  - attack.persistence
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_system32:
+    TargetFilename|endswith:
+      - '\Windows\System32\config.ini'
+      - '\Windows\System32\sbiedll.dll'
+      - '\Windows\System32\python39.dll'
+      - '\Windows\System32\jli.dll'
+  selection_apo4x:
+    TargetFilename|contains: '\System32\dts\pc\apo4x\'
+    TargetFilename|endswith:
+      - '\config.ini'
+      - '\python39.dll'
+  condition: selection_system32 or selection_apo4x
+falsepositives:
+  - Legacy installers that copy a Python 3.9 runtime or Java launcher DLL into System32 (rare; verify signer and parent process)
+  - DTS / audio driver packages that legitimately ship files under System32\dts\ (verify that python39.dll and config.ini are part of the vendor package)
+
+level: high

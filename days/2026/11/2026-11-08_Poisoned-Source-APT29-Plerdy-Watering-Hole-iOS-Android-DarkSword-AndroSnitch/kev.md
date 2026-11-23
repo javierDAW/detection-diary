@@ -1,6 +1,6 @@
 # CISA KEV status — 2026-11-08_Poisoned-Source-APT29-Plerdy-Watering-Hole-iOS-Android-DarkSword-AndroSnitch
 
-_Cross-referenced against the CISA Known Exploited Vulnerabilities catalog (cached copy, catalogVersion 2026.10.16; live fetch unavailable). Generated 2026-11-08._
+_Cross-referenced against the CISA Known Exploited Vulnerabilities catalog (cached copy, catalogVersion 2026.10.16; live fetch unavailable). Generated 2026-11-23._
 
 **7 of 8 CVE(s) in this case are on the CISA KEV list (confirmed exploited in the wild).**
 
@@ -17,5 +17,3 @@ _Cross-referenced against the CISA Known Exploited Vulnerabilities catalog (cach
 
 > KEV-listed CVEs are mandated for remediation in US federal agencies by the due date above; treat them as patch-now priorities, not theoretical risk.
 
-
-> **Analyst note (not verified against the live catalog):** the cached KEV catalog (2026.10.16) predates CVE-2024-27834's listing. The Hacker News (2026-11-05) reports that CISA added CVE-2024-27834 to KEV on 2026-11-04 with a federal remediation due date of 2026-11-18; the live catalog was not checked. The "no" row above reflects the stale cache, so effectively 8 of 8 CVEs are reported as KEV-listed. All eight are patched n-days; none is a zero-day in this campaign.

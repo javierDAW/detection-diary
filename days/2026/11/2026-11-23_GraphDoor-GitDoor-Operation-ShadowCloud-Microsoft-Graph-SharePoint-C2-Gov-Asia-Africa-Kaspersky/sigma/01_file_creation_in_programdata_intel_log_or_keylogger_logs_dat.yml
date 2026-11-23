@@ -1,0 +1,33 @@
+title: GraphDoor Working Directory or Keylogger Output File Created
+id: b2b3a812-1905-4df0-8437-b5a3b0c3d5ba
+status: experimental
+description: |
+  Detects file creation under C:\ProgramData\Intel_Log\ (GraphDoor creates a working directory C:\ProgramData\Intel_Log\<random GUID>)
+  or creation of %APPDATA%\Microsoft\SystemCertificates\Cache\logs.dat (XOR-encoded output of the kl.ts keylogger plug-in).
+  Both paths are published by Kaspersky GReAT in Operation ShadowCloud Part 2 (GraphDoor, 2026-11-17).
+  Limits: derived from vendor-published artifacts only; no sample analysed; not run on real telemetry. Indicators may be decayed or changed by the operator.
+references:
+  - https://securelist.com/operation-shadowcloud-graphdoor/122005/
+  - https://securelist.com/operation-shadowcloud-gitdoor/122004/
+  - https://cybersecuritynews.com/graphdoor-sharepoint-backdoor/
+author: Jarmi
+date: 2026/11/23
+tags:
+  - attack.defense-evasion
+  - attack.t1036.005
+  - attack.collection
+  - attack.t1056.001
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_intel_log:
+    TargetFilename|contains: '\ProgramData\Intel_Log\'
+  selection_keylog:
+    TargetFilename|endswith: '\Microsoft\SystemCertificates\Cache\logs.dat'
+  condition: selection_intel_log or selection_keylog
+falsepositives:
+  - Intel driver or utility software writing logs under a folder named Intel_Log in ProgramData (verify the writing process and whether the subfolder is a GUID)
+  - No known legitimate writer of SystemCertificates\Cache\logs.dat has been documented; validate before tuning
+
+level: high

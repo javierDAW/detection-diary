@@ -1,0 +1,44 @@
+type,value,context,confidence,source
+md5,14ec33ea808e697870d00c5e434c2952,GraphDoor backdoor (Microsoft Graph / SharePoint C2),high,Kaspersky GReAT Operation ShadowCloud part 2
+md5,552f0a9cc5fc3755721fa49be05e8035,GitDoor backdoor (GitHub issues / Ably C2),high,Kaspersky GReAT Operation ShadowCloud part 1
+md5,74b025084026d8d9a64661bf995d835b,MeshCentral Agent used as the earlier foothold; hard-coded to wss://27.102.66.162:443/agent.ashx,high,Kaspersky GReAT Operation ShadowCloud part 1
+md5,3896d44bc6d517291c60ee3f70543a31,config.ini encrypted payload read by the loader,medium,Kaspersky GReAT Operation ShadowCloud part 1
+md5,32151547d912488ac5242731057170a3,Type 1 loader jli.dll (a second MD5 is also labelled jli.dll in the report summary read; unresolved),medium,Kaspersky GReAT Operation ShadowCloud part 1
+md5,e63ec733393e4e7e3424cbff918003a3,Type 2 loader (SbieDll_st.dll internal name per report),medium,Kaspersky GReAT Operation ShadowCloud part 1
+md5,be739a7036dc8e2ee8608fba13c8c3a4,start.exe sideload host (Sandboxie Start; legitimate binary abused),low,Kaspersky GReAT Operation ShadowCloud part 1
+md5,84802caf2579cfe7a38f079a64a3cd22,pythonw.exe sideload host (legitimate binary abused),low,Kaspersky GReAT Operation ShadowCloud part 1
+md5,d955d03104f988582cbd2967177693d3,zoomit.exe sideload host (legitimate Sysinternals binary abused),low,Kaspersky GReAT Operation ShadowCloud part 1
+md5,8b78ef5609d942036e93721d75bd1f29,javaw.exe sideload host (legitimate OpenJDK binary abused),low,Kaspersky GReAT Operation ShadowCloud part 1
+ipv4,27.102.66.162,MeshCentral Agent C2 (wss port 443 path /agent.ashx); re-validate before blocking,medium,Kaspersky GReAT Operation ShadowCloud part 1
+domain,buildersemp.sharepoint.com,Attacker SharePoint tenant holding victim data plug-ins and command files; verbatim in vendor report,high,Kaspersky GReAT Operation ShadowCloud part 2
+domain,cskautogo.sharepoint.com,Second abused SharePoint tenant,medium,Kaspersky GReAT Operation ShadowCloud part 2 via Cyber Security News
+domain,twnic.top,Cobalt Strike domain seen on GraphDoor hosts (ms.twnic.top resolves to 103.106.230.33),medium,Cyber Security News 2026-11-17 citing Kaspersky
+domain,ekmt.tw,Cobalt Strike domain seen on GraphDoor hosts (resolves to 123.58.205.105),medium,Cyber Security News 2026-11-17 citing Kaspersky
+ipv4,103.106.230.33,Proxy or Cobalt Strike C2; second-hand list; likely decayed,low,Cyber Security News 2026-11-17 citing Kaspersky
+ipv4,123.58.205.105,Proxy or Cobalt Strike C2; second-hand list; likely decayed,low,Cyber Security News 2026-11-17 citing Kaspersky
+ipv4,104.194.154.28,Proxy C2 (second-hand list; likely decayed),low,Cyber Security News 2026-11-17 citing Kaspersky
+ipv4,216.73.158.72,Proxy C2 (second-hand list; likely decayed),low,Cyber Security News 2026-11-17 citing Kaspersky
+ipv4,122.147.252.16,Proxy C2 (second-hand list; likely decayed),low,Cyber Security News 2026-11-17 citing Kaspersky
+ipv4,223.165.4.203,Proxy C2 (second-hand list; likely decayed),low,Cyber Security News 2026-11-17 citing Kaspersky
+ipv4,172.86.66.19,Proxy C2 (second-hand list; likely decayed),low,Cyber Security News 2026-11-17 citing Kaspersky
+ipv4,103.214.68.20,Proxy C2 (second-hand list; likely decayed),low,Cyber Security News 2026-11-17 citing Kaspersky
+ipv4,216.146.25.173,Proxy C2 (second-hand list; likely decayed),low,Cyber Security News 2026-11-17 citing Kaspersky
+ipv4,103.137.63.39,Proxy C2 (second-hand list; likely decayed),low,Cyber Security News 2026-11-17 citing Kaspersky
+path,C:\ProgramData\Intel_Log\,GraphDoor working folder with a random GUID subfolder,high,Kaspersky GReAT Operation ShadowCloud part 2
+path,%APPDATA%\Microsoft\SystemCertificates\Cache\logs.dat,GraphDoor keylogger output (XOR-encrypted),high,Kaspersky GReAT Operation ShadowCloud part 2
+path,C:\windows\system32\config.ini,Encrypted payload beside sideload host start.exe and loader sbiedll.dll,high,Kaspersky GReAT Operation ShadowCloud part 1
+path,C:\Windows\System32\dts\pc\apo4x\config.ini,Encrypted payload beside dtsapo4service.exe and python39.dll,high,Kaspersky GReAT Operation ShadowCloud part 1
+path,C:\Windows\System32\dts\pc\apo4x\dtsapo4service.exe,Python-app sideload host in second MeshCentral instance,high,Kaspersky GReAT Operation ShadowCloud part 1
+string,Global\ExitEvent,Named event used by moveDir plug-in (not a mutex; listed for hunting),low,Kaspersky GReAT Operation ShadowCloud part 2 summary
+string,\\.\pipe\p%lu,GraphDoor named pipe pattern built from the process ID,high,Kaspersky GReAT Operation ShadowCloud part 2
+string,commit from INSOMNIA,Commit message in GitHub and Graph upload bodies,high,Kaspersky GReAT Operation ShadowCloud parts 1 and 2
+string,8f50c589-a4d6-4df4-95bb-2fb7f5983fe5,Tenant path in the OAuth token URL used by the attacker app (appears in the attacker tenant not the victim tenant),medium,Kaspersky GReAT Operation ShadowCloud part 2
+string,main.<8-char victim code>.js.map,File name pattern PUT to SharePoint and Ably channel data:main.<code>.js.map,high,Kaspersky GReAT Operation ShadowCloud parts 1 and 2
+string,log.lock,Marker file that triggers download of the kl.ts keylogger plug-in,high,Kaspersky GReAT Operation ShadowCloud part 2
+string,scr.ts pr.ts kl.ts moveDir.ts channel.ts abchannel.ts ab2channel.ts,Plug-in file names fetched from SharePoint or GitHub,high,Kaspersky GReAT Operation ShadowCloud parts 1 and 2
+string,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML like Gecko) Chrome/122.0.6261.96 Safari/537.36,User agent hard-coded in both backdoors (commas removed for CSV),medium,Kaspersky GReAT Operation ShadowCloud parts 1 and 2
+string,LatonyCharnleyaW,GitHub account used for GitDoor C2 (repos Trix and Havo; taken down),medium,Kaspersky GReAT Operation ShadowCloud part 1
+note,No CVEs published,Operation ShadowCloud does not use a published vulnerability; initial access is unknown,high,Kaspersky GReAT Operation ShadowCloud
+note,Hash types,Vendor reports publish MD5 only for these samples; no SHA-256 or SHA-1,high,Kaspersky GReAT Operation ShadowCloud
+note,Second-hand IP list,Proxy C2 IP list comes from a news article quoting the vendor table; the vendor table was truncated in the copy read; indicators likely decayed,medium,Cyber Security News 2026-11-17
+note,Attribution,Chinese-speaking groups possible with tool overlap to FamousSparrow and CopperTurtle; no group named,low,Kaspersky GReAT Operation ShadowCloud part 2

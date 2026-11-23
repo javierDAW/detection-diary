@@ -1,0 +1,18 @@
+# Title: Operation ShadowCloud (GraphDoor / GitDoor) - MeshCentral Agent C2, attacker SharePoint tenants, second-hand proxy C2 IPs, Ably REST lead
+# Author: Jarmi
+# Date: 2026-11-23
+# Reference: https://securelist.com/operation-shadowcloud-graphdoor/122005/
+# Reference: https://securelist.com/operation-shadowcloud-gitdoor/122004/
+# Reference: https://cybersecuritynews.com/graphdoor-sharepoint-backdoor/
+# Variables: $HOME_NET internal address space; $EXTERNAL_NET everything else (standard suricata.yaml address-groups). No custom variables.
+# Scope: sid 9153001 any IP traffic with 27.102.66.162 (MeshCentral Agent C2, wss://27.102.66.162:443/agent.ashx, Kaspersky, medium);
+# sid 9153002 TLS SNI buildersemp.sharepoint.com or cskautogo.sharepoint.com (attacker-controlled SharePoint tenants used by GraphDoor, high);
+# sid 9153003 any IP traffic with ten proxy C2 IPs listed by secondary news reporting (low, second-hand, likely decayed);
+# sid 9153004 TLS SNI rest.ably.io from $HOME_NET (GitDoor Ably REST channel; legitimate service, noisy, hunting lead only).
+# Caveats: derived from vendor-published artifacts only; no sample or pcap analysed; not run on real traffic. The Graph, SharePoint, GitHub and Ably
+# services are legitimate, so only tenant-specific names and IPs are alertable; process attribution needs endpoint telemetry (see kql/k2, sigma/03).
+# 9153002 and 9153004 require TLS SNI visibility (no ECH). IPs may have been reassigned; re-validate before blocking.
+alert ip $HOME_NET any <> 27.102.66.162 any (msg:"JARMI ShadowCloud - traffic with MeshCentral Agent C2 IP 27.102.66.162 (Kaspersky GReAT)"; classtype:trojan-activity; sid:9153001; rev:1; metadata:created_at 2026_11_23, confidence medium;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI ShadowCloud GraphDoor - TLS SNI to attacker SharePoint tenant (buildersemp or cskautogo)"; flow:established,to_server; tls.sni; content:".sharepoint.com"; nocase; endswith; pcre:"/^(buildersemp|cskautogo)\.sharepoint\.com$/i"; classtype:trojan-activity; sid:9153002; rev:1; metadata:created_at 2026_11_23, confidence high;)
+alert ip $HOME_NET any <> [104.194.154.28,216.73.158.72,122.147.252.16,103.106.230.33,123.58.205.105,223.165.4.203,172.86.66.19,103.214.68.20,216.146.25.173,103.137.63.39] any (msg:"JARMI ShadowCloud - traffic with proxy or Cobalt Strike C2 IP (second-hand list, likely decayed)"; classtype:trojan-activity; sid:9153003; rev:1; metadata:created_at 2026_11_23, confidence low;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI ShadowCloud GitDoor lead - TLS SNI rest.ably.io (legitimate service, noisy, correlate with endpoint process)"; flow:established,to_server; tls.sni; content:"rest.ably.io"; nocase; endswith; classtype:policy-violation; sid:9153004; rev:1; metadata:created_at 2026_11_23, confidence low;)
