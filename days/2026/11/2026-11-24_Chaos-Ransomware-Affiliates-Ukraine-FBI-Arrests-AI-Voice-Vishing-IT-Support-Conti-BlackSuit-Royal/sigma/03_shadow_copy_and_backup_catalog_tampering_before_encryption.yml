@@ -1,0 +1,58 @@
+title: Shadow Copy or Backup Catalog Deletion Before Encryption
+id: e6e2b1bb-8ff5-4df1-9f15-9b28ea241fcd
+status: experimental
+description: |
+  Detects common command lines that delete Volume Shadow Copies, the Windows backup catalog or disable recovery
+  (vssadmin delete shadows / resize shadowstorage, wmic shadowcopy delete, wbadmin delete catalog or systemstatebackup,
+  bcdedit recoveryenabled no, PowerShell Win32_ShadowCopy deletion).
+  The Chaos ransomware affiliate group (Ukraine / FBI arrests, BleepingComputer 2026-11-18; Help Net Security 2026-11-19) stole data,
+  encrypted systems and demanded crypto ransom under publication threat. The specific inhibit-recovery commands used were NOT published:
+  this is a generic, low-confidence hunting clue for the pre-encryption phase, not a published signature of this group.
+  For volume-based escalation (for example more than one such command per host in 10 minutes, or many hosts in one hour) aggregate in the SIEM.
+references:
+  - https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/
+  - https://attack.mitre.org/techniques/T1490/
+author: Jarmi
+date: 2026/11/24
+tags:
+  - attack.impact
+  - attack.t1490
+  - attack.defense-evasion
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_vssadmin:
+    Image|endswith: '\vssadmin.exe'
+    CommandLine|contains:
+      - 'delete shadows'
+      - 'resize shadowstorage'
+  selection_wmic:
+    Image|endswith: '\wmic.exe'
+    CommandLine|contains|all:
+      - 'shadowcopy'
+      - 'delete'
+  selection_wbadmin:
+    Image|endswith: '\wbadmin.exe'
+    CommandLine|contains:
+      - 'delete catalog'
+      - 'delete systemstatebackup'
+      - 'delete backup'
+  selection_bcdedit:
+    Image|endswith: '\bcdedit.exe'
+    CommandLine|contains:
+      - 'recoveryenabled no'
+      - 'ignoreallfailures'
+  selection_powershell:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+    CommandLine|contains|all:
+      - 'Win32_ShadowCopy'
+      - 'Delete'
+  condition: selection_vssadmin or selection_wmic or selection_wbadmin or selection_bcdedit or selection_powershell
+falsepositives:
+  - Backup software or administrators pruning old shadow copies (validate the parent process and change ticket)
+  - System imaging and deployment tooling that adjusts boot configuration
+
+level: high

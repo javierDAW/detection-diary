@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1080" role="img" aria-labelledby="t d">
+<title id="t">Chaos ransomware affiliates vishing kill chain</title>
+<desc id="d">Single-lane timeline of the Chaos ransomware affiliate operation described by Ukrainian police and court records: victim research, VPN-lookalike phishing with OTP relay, vishing calls with AI voice posing as IT support, remote access tool installation, valid-account access and credential cracking, data theft, then encryption and extortion. Red boxes are the vishing hand-off and the pre-encryption stage; detection anchors are remote access tool first-seen, OTP relay sign-ins and backup tampering.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent - header bar / pill only; lanes and stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1080"/>
+<rect class="acc-ransomware" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">Chaos ransomware affiliates: AI-voice vishing as IT support</text>
+<text class="meta" x="20" y="58">Vendor: Ukrainian National Police + FBI, BleepingComputer (2026-11-18) · Date: 2026-11-24 · Cluster: Chaos affiliates, ex-Conti network (medium) · Day 154</text>
+<rect class="laneL" x="20" y="85" width="840" height="890" rx="6"/>
+<text class="laneLabelL" x="690" y="104">VICTIM AND ATTACKER FLOW</text>
+<rect class="stage" x="30" y="100" width="820" height="130" rx="6"/>
+<circle class="badge" cx="50" cy="120" r="14"/>
+<text class="badgeText" x="50" y="124">1</text>
+<text class="label" x="75" y="124">Victim research and target selection  [T1589 T1591]</text>
+<text class="sub" x="75" y="148">Group studied victim finances, assets, employees and IT weaknesses before each attack (police statement)</text>
+<text class="sub" x="75" y="164">Sectors named by police: oil and gas, pharma, manufacturing, logistics, finance, critical infrastructure</text>
+<text class="sub" x="75" y="180">Roles per court records: phishing builder, phishing operator, hash cracker, caller</text>
+<text class="mono" x="75" y="206">Warren Oil 2024-08  Newpark 2024-12  Quantum Health 2026-06</text>
+<text class="mono" x="75" y="224">No technical indicators published for this stage</text>
+<line class="arrow" x1="440" y1="230" x2="440" y2="245" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="245" width="820" height="130" rx="6"/>
+<circle class="badge" cx="50" cy="265" r="14"/>
+<text class="badgeText" x="50" y="269">2</text>
+<text class="label" x="75" y="269">VPN-lookalike phishing and OTP relay  [T1566.002 T1111]</text>
+<text class="sub" x="75" y="293">Phishing pages impersonating corporate VPN services and remote-access interfaces (court records)</text>
+<text class="sub" x="75" y="309">Warren Oil: employee typed credentials into a phishing page, attackers obtained the 2FA code and got remote access</text>
+<text class="sub" x="75" y="325">Spoofed phone numbers support the pretext; page domains and IPs are not published</text>
+<text class="mono" x="75" y="351">Detection anchor: same user, two countries, minutes apart</text>
+<text class="mono" x="75" y="369">KQL k2, hunt H2</text>
+<line class="arrow" x1="440" y1="375" x2="440" y2="390" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="390" width="820" height="130" rx="6"/>
+<circle class="badgeK" cx="50" cy="410" r="14"/>
+<text class="badgeText" x="50" y="414">3</text>
+<text class="label" x="75" y="414">Vishing with AI voice, remote tool installed  [T1566.004 T1219]</text>
+<text class="sub" x="75" y="438">Callers posed as IT support; staff handed over credentials or installed remote access software (police)</text>
+<text class="sub" x="75" y="454">Custom platform with AI-generated voice messages; one member kept the employee on the line while another broke in</text>
+<text class="sub" x="75" y="470">Tools named in court records as alleged: TeamViewer and AnyDesk</text>
+<text class="mono" x="75" y="496">Detection anchor: remote tool first seen on host, run from user-writable path</text>
+<text class="mono" x="75" y="514">Sigma 01-02, KQL k1, Suricata 9154001-9154004</text>
+<line class="arrow" x1="440" y1="520" x2="440" y2="535" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="535" width="820" height="130" rx="6"/>
+<circle class="badge" cx="50" cy="555" r="14"/>
+<text class="badgeText" x="50" y="559">4</text>
+<text class="label" x="75" y="559">Valid accounts and credential cracking  [T1078 T1110.002 T1003]</text>
+<text class="sub" x="75" y="583">One member cracked hashes to obtain valid credentials (Warren Oil, Newpark; court records)</text>
+<text class="sub" x="75" y="599">Hash source is not published; offline cracking implies a credential store or hive export beforehand</text>
+<text class="sub" x="75" y="615">Generic hunting clue: SAM, SECURITY, SYSTEM hive saves and ntdsutil ifm exports</text>
+<text class="mono" x="75" y="641">Detection anchor: hive export for offline cracking</text>
+<text class="mono" x="75" y="659">Sigma 04</text>
+<line class="arrow" x1="440" y1="665" x2="440" y2="680" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="680" width="820" height="130" rx="6"/>
+<circle class="badge" cx="50" cy="700" r="14"/>
+<text class="badgeText" x="50" y="704">5</text>
+<text class="label" x="75" y="704">Data theft before encryption  [T1567 T1041]</text>
+<text class="sub" x="75" y="728">1.4 TB copied in the Warren Oil case; exfil tool and destination are not published</text>
+<text class="sub" x="75" y="744">Double extortion: stolen data is held as leverage with a publication threat</text>
+<text class="sub" x="75" y="760">Generic hunting clue: multi-GB outbound transfer from a server shortly after a new remote tool session</text>
+<text class="mono" x="75" y="786">Detection anchor: large outbound transfer per device in 10 minutes</text>
+<text class="mono" x="75" y="804">KQL k3, hunt H3</text>
+<line class="arrow" x1="440" y1="810" x2="440" y2="825" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="825" width="820" height="130" rx="6"/>
+<circle class="badgeK" cx="50" cy="845" r="14"/>
+<text class="badgeText" x="50" y="849">6</text>
+<text class="label" x="75" y="849">Encryption and crypto extortion  [T1486 T1490 T1657]</text>
+<text class="sub" x="75" y="873">Ransomware named in court records: Chaos (press lineage Royal, then BlackSuit, then Chaos); Maxxis claimed by BlackSuit in 2024-11</text>
+<text class="sub" x="75" y="889">Crypto ransom demanded; Warren Oil 84.5 BTC (about 5M USD), Newpark 1.5M USD, Quantum Health 5M USD after a 15M demand</text>
+<text class="sub" x="75" y="905">28 companies paid over 40.5M USD in total; 4 arrested, 66 searches, 27+ members, 60+ in the wider network</text>
+<text class="mono" x="75" y="931">Detection anchor: shadow copy and backup catalog tampering</text>
+<text class="mono" x="75" y="949">Sigma 03, KQL k3</text>
+<rect class="footer" x="20" y="985" width="840" height="85" rx="6"/>
+<text class="footerH" x="35" y="1008">Detection anchors</text>
+<text class="footerT" x="35" y="1027">Sigma 01-04, KQL k1-k3, YARA (2 rules), Suricata sids 9154001-9154004, PEAK H1-H3. All generic: no hashes, IPs or domains were published.</text>
+<text class="footerT" x="35" y="1046">Break points: remote tool first-seen after a call, OTP relay sign-ins, hive exports, backup tampering, large outbound transfers.</text>
+</svg>

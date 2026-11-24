@@ -1,3 +1,20 @@
+## 2026.11.24 — Day 154 — Chaos ransomware affiliates arrested in Ukraine: AI-voice vishing as IT support
+
+### Added
+- `days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/` — Ukrainian National Police and FBI arrests (BleepingComputer 2026-11-18, Help Net Security 2026-11-19): four suspected affiliates of a ransomware organization (Chaos per court records; ex-Conti network) behind 40.5M USD in ransoms, initial access by fake IT-support calls with AI-generated voice, VPN-lookalike phishing and relayed 2FA. No technical IOCs were published, so all detections are generic.
+- Sigma (4): remote tool run from user-writable paths; remote tool binary dropped in a user profile; shadow copy and backup tampering; hive and ntdsutil exports for offline cracking.
+- KQL (3): first-seen remote tool and time to first connection; two-country sign-ins plus new MFA method; backup tampering, mass rename and large outbound per 10 minutes.
+- YARA (1 file, 2 rules): generic RAT vendor strings and generic extortion-note wording.
+- Suricata (1 file, 4 sids 9154001-9154004): DNS and SNI visibility for AnyDesk and TeamViewer; high false-positive, policy class.
+- PEAK hunts (3): remote tool first-seen after helpdesk-style contact; VPN-lookalike phishing and OTP relay; pre-encryption staging.
+- `iocs.csv` (11 entries) — tool names, ransomware name, victims; no hashes, IPs or domains published. No CVEs, so no `kev.md`.
+- `kill_chain.svg` — template C, canonical palette, six stages, ransomware accent.
+
+### Pedagogy
+- A relayed OTP defeats SMS and app codes; phishing-resistant MFA breaks it.
+- A legitimate remote tool is the payload: detect first-seen and install path, not a signature.
+- Offline cracking implies a prior credential-store export.
+
 ## 2026.11.23 — Day 153 — Operation ShadowCloud: GraphDoor and GitDoor cloud-service backdoors
 
 ### Added

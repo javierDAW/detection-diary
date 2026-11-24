@@ -1,0 +1,42 @@
+// Title: Chaos ransomware affiliates - VPN-lookalike credential phishing with real-time OTP relay: same user, two countries within minutes, plus new MFA method registration
+// Id: 5a9d3e14-7b2c-4f61-8e0a-9c4d2f6b1e73
+// MITRE: T1566.002 (Spearphishing Link), T1566.004 (Spearphishing Voice), T1111 (Multi-Factor Authentication Interception), T1078 (Valid Accounts), T1098.005 (Device Registration)
+// Reference: https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/ ; https://computerweekly.com/news/366654831/Ukrainian-police-arrest-former-members-of-Conti-ransomware-group ; https://windowsforum.com/news/ukraine-arrests-ransomware-suspects-over-ai-voice-help-desk-scams-windows-admin-defenses.453117/
+// Author: Jarmi
+// Date: 2026-11-24
+// Tested on: Microsoft Sentinel (SigninLogs, AuditLogs); generic low-confidence hunting clue derived from the described behavior (phishing pages impersonating
+//            corporate VPN services; in the Warren Oil case an employee typed credentials into a phishing page and the attackers obtained a 2FA code).
+//            No phishing domain, IP or kit was published. Not run on real telemetry.
+// FP notes: Users on corporate VPN or mobile networks with exit nodes in another country, travel, cloud proxies (Zscaler, Netskope) that change egress country.
+//           Add trusted egress ranges to <add_known_egress_ips>. Window (15 min) is a tuning knob.
+let lookback = 14d;
+let window = 15m;
+let trustedEgress = dynamic(["<add_known_egress_ips>"]);
+let ok = SigninLogs
+    | where TimeGenerated > ago(lookback)
+    | where ResultType == "0"
+    | where not(IPAddress in (trustedEgress))
+    | extend Country = tostring(LocationDetails.countryOrRegion), DeviceIdS = tostring(DeviceDetail.deviceId),
+             Os = tostring(DeviceDetail.operatingSystem), Browser = tostring(DeviceDetail.browser),
+             MfaMethod = tostring(MfaDetail.authMethod)
+    | project TimeGenerated, UserPrincipalName, IPAddress, Country, AppDisplayName, ClientAppUsed, DeviceIdS, Os, Browser,
+              MfaMethod, AuthenticationRequirement, CorrelationId;
+let impossible = ok
+    | join kind=inner (ok | project T2 = TimeGenerated, UserPrincipalName, IP2 = IPAddress, Country2 = Country, App2 = AppDisplayName,
+                                 Device2 = DeviceIdS, Os2 = Os, Browser2 = Browser, Mfa2 = MfaMethod) on UserPrincipalName
+    | where T2 > TimeGenerated and T2 - TimeGenerated <= window
+    | where isnotempty(Country) and isnotempty(Country2) and Country != Country2
+    | project UserPrincipalName, FirstTime = TimeGenerated, FirstIP = IPAddress, FirstCountry = Country, FirstApp = AppDisplayName,
+              SecondTime = T2, SecondIP = IP2, SecondCountry = Country2, SecondApp = App2, SecondDevice = Device2,
+              SecondOs = Os2, SecondBrowser = Browser2, SecondMfa = Mfa2;
+let newMfa = AuditLogs
+    | where TimeGenerated > ago(lookback)
+    | where OperationName in ("User registered security info", "User registered all required security info", "Register device", "Add registered owner to device")
+    | extend UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName)
+    | summarize MfaChanges = make_set(OperationName, 10), MfaChangeTime = min(TimeGenerated) by UserPrincipalName;
+impossible
+| join kind=leftouter newMfa on UserPrincipalName
+| extend MfaChangeNearby = isnotnull(MfaChangeTime) and abs(datetime_diff("hour", MfaChangeTime, SecondTime)) <= 24
+| project FirstTime, UserPrincipalName, FirstIP, FirstCountry, FirstApp, SecondTime, SecondIP, SecondCountry, SecondApp,
+          SecondDevice, SecondOs, SecondBrowser, SecondMfa, MfaChangeNearby, MfaChanges
+| order by MfaChangeNearby desc, SecondTime desc

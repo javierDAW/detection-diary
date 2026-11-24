@@ -1,0 +1,16 @@
+# Title: Chaos ransomware affiliates (Ukraine / FBI arrests) - GENERIC remote access tool network leads (TeamViewer, AnyDesk)
+# Author: Jarmi
+# Date: 2026-11-24
+# Reference: https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/
+# Reference: https://computerweekly.com/news/366654831/Ukrainian-police-arrest-former-members-of-Conti-ransomware-group
+# Variables: $HOME_NET internal address space; $EXTERNAL_NET everything else (standard suricata.yaml address-groups). No custom variables.
+# Scope: sid 9154001 DNS query for anydesk.com or any subdomain; sid 9154002 DNS query for teamviewer.com or any subdomain;
+# sid 9154003 TLS SNI anydesk.com or subdomain; sid 9154004 TLS SNI teamviewer.com or subdomain.
+# Caveats: GENERIC, low-confidence hunting leads derived from the described behavior (callers posing as IT support persuaded staff to install
+# remote access software; court records name TeamViewer and AnyDesk, alleged). No domain, IP or phone number of the group was published.
+# These are legitimate vendor domains: expect noise wherever the tools are sanctioned. Suppress approved hosts (threshold/suppress by src ip)
+# and correlate with endpoint process data (sigma/01, kql/k1) and helpdesk call records. TLS rules need SNI visibility (no ECH).
+alert dns $HOME_NET any -> any any (msg:"JARMI Chaos affiliates lead - DNS query for anydesk.com (remote access tool, generic, correlate with vishing)"; dns.query; dotprefix; content:".anydesk.com"; nocase; endswith; classtype:policy-violation; sid:9154001; rev:1; metadata:created_at 2026_11_24, confidence low;)
+alert dns $HOME_NET any -> any any (msg:"JARMI Chaos affiliates lead - DNS query for teamviewer.com (remote access tool, generic, correlate with vishing)"; dns.query; dotprefix; content:".teamviewer.com"; nocase; endswith; classtype:policy-violation; sid:9154002; rev:1; metadata:created_at 2026_11_24, confidence low;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI Chaos affiliates lead - TLS SNI anydesk.com (remote access tool, generic)"; flow:established,to_server; tls.sni; dotprefix; content:".anydesk.com"; nocase; endswith; classtype:policy-violation; sid:9154003; rev:1; metadata:created_at 2026_11_24, confidence low;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI Chaos affiliates lead - TLS SNI teamviewer.com (remote access tool, generic)"; flow:established,to_server; tls.sni; dotprefix; content:".teamviewer.com"; nocase; endswith; classtype:policy-violation; sid:9154004; rev:1; metadata:created_at 2026_11_24, confidence low;)

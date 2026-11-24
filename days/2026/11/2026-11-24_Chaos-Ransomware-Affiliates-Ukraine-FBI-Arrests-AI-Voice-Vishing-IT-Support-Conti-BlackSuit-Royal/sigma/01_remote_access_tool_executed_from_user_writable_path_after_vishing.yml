@@ -1,0 +1,50 @@
+title: TeamViewer or AnyDesk Executed From a User-Writable Path (Vishing-Assisted Install)
+id: 7b86d477-da7e-4ea2-b47b-283058f97076
+status: experimental
+description: |
+  Detects TeamViewer or AnyDesk binaries (by original file name, product or image name) executed from a user-writable location
+  such as Downloads, Desktop, AppData or Temp. In the Chaos ransomware affiliate case (Ukrainian National Police and FBI arrests,
+  BleepingComputer 2026-11-18; LeMagIT court records relayed by World Today Journal 2026-11-21) callers posing as IT support
+  persuaded staff to install remote access software; court records name TeamViewer and AnyDesk (alleged).
+  Generic, low-confidence hunting clue derived from the described behavior, not a published signature: no hash, path or command line was published.
+  Correlate with inbound calls to the user, helpdesk tickets and the first-seen logic in kql/k1.
+references:
+  - https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/
+  - https://computerweekly.com/news/366654831/Ukrainian-police-arrest-former-members-of-Conti-ransomware-group
+  - https://windowsforum.com/news/ukraine-arrests-ransomware-suspects-over-ai-voice-help-desk-scams-windows-admin-defenses.453117/
+author: Jarmi
+date: 2026/11/24
+tags:
+  - attack.command-and-control
+  - attack.t1219
+  - attack.initial-access
+  - attack.t1566.004
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_tool:
+    - OriginalFileName:
+        - 'TeamViewer.exe'
+        - 'AnyDesk.exe'
+    - Product|contains:
+        - 'TeamViewer'
+        - 'AnyDesk'
+    - Image|endswith:
+        - '\TeamViewer.exe'
+        - '\TeamViewer_Setup.exe'
+        - '\TeamViewerQS.exe'
+        - '\AnyDesk.exe'
+  selection_path:
+    Image|contains:
+      - '\Downloads\'
+      - '\Desktop\'
+      - '\AppData\Local\Temp\'
+      - '\AppData\Roaming\'
+      - '\Users\Public\'
+  condition: selection_tool and selection_path
+falsepositives:
+  - Legitimate ad-hoc support sessions where an approved vendor asks the user to run a portable client (validate against the helpdesk ticket and the approved RMM list)
+  - Environments that sanction TeamViewer or AnyDesk; in those, alert only on hosts or users outside the approved inventory
+
+level: medium

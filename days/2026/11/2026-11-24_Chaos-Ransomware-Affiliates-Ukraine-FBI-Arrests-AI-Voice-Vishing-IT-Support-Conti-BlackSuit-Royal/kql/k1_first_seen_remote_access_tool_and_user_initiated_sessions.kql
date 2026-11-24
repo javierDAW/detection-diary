@@ -1,0 +1,44 @@
+// Title: Chaos ransomware affiliates - first-seen TeamViewer / AnyDesk execution per device and the first outbound sessions that follow (vishing-assisted install)
+// Id: 0c5e7c21-4a5f-4b9e-9d6e-3f1a2b7c8d41
+// MITRE: T1219 (Remote Access Software), T1566.004 (Spearphishing Voice), T1105 (Ingress Tool Transfer)
+// Reference: https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/ ; https://computerweekly.com/news/366654831/Ukrainian-police-arrest-former-members-of-Conti-ransomware-group ; https://windowsforum.com/news/ukraine-arrests-ransomware-suspects-over-ai-voice-help-desk-scams-windows-admin-defenses.453117/
+// Author: Jarmi
+// Date: 2026-11-24
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceProcessEvents, DeviceNetworkEvents); generic low-confidence hunting clue derived from the
+//            described behavior (callers posing as IT support persuaded staff to install remote access software; court records name TeamViewer and AnyDesk, alleged).
+//            No hash, path, domain or command line was published for this group. Not run on real telemetry.
+// FP notes: Sanctioned TeamViewer / AnyDesk deployments and legitimate vendor support sessions. Populate <add_known_rmm_devices> with hosts that are
+//           expected to run these tools and <add_known_it_accounts> with helpdesk accounts. Correlate hits with phone logs / helpdesk tickets.
+let lookback = 30d;
+let baseline = 90d;
+let rmmNames = dynamic(["teamviewer.exe", "teamviewer_setup.exe", "teamviewerqs.exe", "teamviewer_service.exe", "anydesk.exe"]);
+let knownRmmDevices = dynamic(["<add_known_rmm_devices>"]);
+let knownItAccounts = dynamic(["<add_known_it_accounts>"]);
+let rmmExec = DeviceProcessEvents
+    | where Timestamp > ago(baseline)
+    | where tolower(FileName) in (rmmNames) or ProcessVersionInfoProductName has_any ("TeamViewer", "AnyDesk")
+    | where not(DeviceName in~ (knownRmmDevices));
+let firstSeen = rmmExec
+    | summarize FirstSeen = min(Timestamp) by DeviceId, DeviceName
+    | where FirstSeen > ago(lookback);
+firstSeen
+| join kind=inner (
+    rmmExec
+    | where Timestamp > ago(lookback)
+    | where not(AccountName in~ (knownItAccounts))
+    | extend UserWritable = FolderPath has_any (@"\Downloads\", @"\Desktop\", @"\AppData\Local\Temp\", @"\AppData\Roaming\")
+    | project DeviceId, ExecTime = Timestamp, AccountName, FileName, FolderPath, SHA256, ProcessCommandLine,
+              InitiatingProcessFileName, UserWritable
+  ) on DeviceId
+| where ExecTime between (FirstSeen .. (FirstSeen + 1h))
+| join kind=leftouter (
+    DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where tolower(InitiatingProcessFileName) in (rmmNames)
+    | where ActionType == "ConnectionSuccess" and RemoteIPType == "Public"
+    | summarize FirstConn = min(Timestamp), Remotes = make_set(RemoteIP, 20), Urls = make_set(RemoteUrl, 20) by DeviceId
+  ) on DeviceId
+| extend MinutesToFirstConn = datetime_diff("minute", FirstConn, ExecTime)
+| project FirstSeen, DeviceName, AccountName, FileName, FolderPath, UserWritable, SHA256, ProcessCommandLine,
+          InitiatingProcessFileName, FirstConn, MinutesToFirstConn, Remotes, Urls
+| order by UserWritable desc, FirstSeen desc

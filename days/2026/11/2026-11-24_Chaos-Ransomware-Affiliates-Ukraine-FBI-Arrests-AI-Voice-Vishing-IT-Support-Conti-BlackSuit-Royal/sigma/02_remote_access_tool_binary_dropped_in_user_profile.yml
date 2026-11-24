@@ -1,0 +1,39 @@
+title: TeamViewer or AnyDesk Binary Written to a User Profile Folder
+id: 65c18e5a-c4fa-4d0b-8c2a-2d3dd61d9694
+status: experimental
+description: |
+  Detects creation of a TeamViewer or AnyDesk executable or installer in a user profile folder (Downloads, Desktop, Temp, AppData),
+  typically the browser download step of a remote access install that a caller talked the employee through.
+  Court records in the Chaos ransomware affiliate case (Ukraine / FBI arrests, BleepingComputer 2026-11-18; LeMagIT via World Today Journal 2026-11-21)
+  describe vishing callers posing as IT support and the use of TeamViewer and AnyDesk (alleged).
+  Generic, low-confidence hunting clue derived from the described behavior, not a published signature. File names of renamed or repackaged clients will be missed;
+  pair with sigma/01 and kql/k1.
+references:
+  - https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/
+author: Jarmi
+date: 2026/11/24
+tags:
+  - attack.command-and-control
+  - attack.t1219
+  - attack.t1105
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_name:
+    TargetFilename|contains:
+      - '\TeamViewer'
+      - '\AnyDesk'
+    TargetFilename|endswith: '.exe'
+  selection_path:
+    TargetFilename|contains:
+      - '\Downloads\'
+      - '\Desktop\'
+      - '\AppData\Local\Temp\'
+      - '\AppData\Roaming\'
+  condition: selection_name and selection_path
+falsepositives:
+  - Legitimate vendor support sessions and software updates of approved TeamViewer or AnyDesk deployments
+  - Users downloading the client for personal use (policy violation rather than intrusion; still worth a ticket)
+
+level: low

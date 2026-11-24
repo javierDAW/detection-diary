@@ -42,6 +42,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Candiru (Integrity Labs)](./candiru-integrity-labs/) | 1 |
 | [Cavern Manticore](./cavern-manticore/) | 1 |
 | [Certighost (CVE-2026-54121)](./certighost-cve-2026-54121/) | 1 |
+| [Chaos ransomware affiliates (ex-Conti network, lineage Royal and BlackSuit per press)](./chaos-ransomware-affiliates-ex-conti-network-lineage-royal-and-blacksuit-per-press/) | 1 |
 | [Chaotic Eclipse / Nightmare-Eclipse](./chaotic-eclipse-nightmare-eclipse/) | 1 |
 | [Chatty Spider](./chatty-spider/) | 2 |
 | [Cloud-Insider-Recruitment-unattributed](./cloud-insider-recruitment-unattributed/) | 1 |

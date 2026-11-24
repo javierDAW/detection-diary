@@ -13,20 +13,20 @@
 ## Gallery
 
 <!-- AUTOGEN:GALLERY:START -->
-**153 cases** · **219 actors/clusters** · **417 ATT&CK techniques** · **16 platforms** · **101 sectors** · 2026-04-28 -> 2026-11-23
+**154 cases** · **220 actors/clusters** · **418 ATT&CK techniques** · **16 platforms** · **101 sectors** · 2026-04-28 -> 2026-11-24
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/"><img src="days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/kill_chain.svg" alt="2026-11-24 kill chain" width="240"></a><br><sub><b>2026-11-24</b><br>Chaos ransomware affiliates (ex-Conti network, lineage Royal and BlackSuit per press)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/"><img src="days/2026/11/2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/kill_chain.svg" alt="2026-11-23 kill chain" width="240"></a><br><sub><b>2026-11-23</b><br>Unattributed (Chinese-speaking, tool overlap with FamousSparrow and CopperTurtle)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/"><img src="days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/kill_chain.svg" alt="2026-11-22 kill chain" width="240"></a><br><sub><b>2026-11-22</b><br>Unnamed China-nexus operator (Cairn framework)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/"><img src="days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/kill_chain.svg" alt="2026-11-21 kill chain" width="240"></a><br><sub><b>2026-11-21</b><br>ARMORY CASTLE (formerly UNC5221)</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/"><img src="days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/kill_chain.svg" alt="2026-11-21 kill chain" width="240"></a><br><sub><b>2026-11-21</b><br>ARMORY CASTLE (formerly UNC5221)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-20_Java4Shell-CVE-2026-114938-HotSpot-AVX512-Base64-Intrinsic-Heap-Overflow-Calif/"><img src="days/2026/11/2026-11-20_Java4Shell-CVE-2026-114938-HotSpot-AVX512-Base64-Intrinsic-Heap-Overflow-Calif/kill_chain.svg" alt="2026-11-20 kill chain" width="240"></a><br><sub><b>2026-11-20</b><br>Unattributed (no confirmed exploitation)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-19_Microsoft-agent-framework-1.26.1-1.26.2-PyPI-af_runtime_diag-pth-Azure-Identity-Stealer/"><img src="days/2026/11/2026-11-19_Microsoft-agent-framework-1.26.1-1.26.2-PyPI-af_runtime_diag-pth-Azure-Identity-Stealer/kill_chain.svg" alt="2026-11-19 kill chain" width="240"></a><br><sub><b>2026-11-19</b><br>Unattributed (agent-framework PyPI compromise)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-18_ARTEX-AI-Pentest-Agents-LiteLLM-Dify-Langflow-RAGFlow-API-Key-Pooling-Amazon-MadPot/"><img src="days/2026/11/2026-11-18_ARTEX-AI-Pentest-Agents-LiteLLM-Dify-Langflow-RAGFlow-API-Key-Pooling-Amazon-MadPot/kill_chain.svg" alt="2026-11-18 kill chain" width="240"></a><br><sub><b>2026-11-18</b><br>Unattributed (ARTEX operators)</sub></td>
 </tr>
 </table>
 <!-- AUTOGEN:GALLERY:END -->

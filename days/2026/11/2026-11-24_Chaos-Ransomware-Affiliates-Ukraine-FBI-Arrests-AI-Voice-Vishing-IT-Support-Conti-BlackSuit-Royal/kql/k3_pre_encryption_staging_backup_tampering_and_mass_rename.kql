@@ -1,0 +1,47 @@
+// Title: Chaos ransomware affiliates - pre-encryption staging per device: shadow copy / backup tampering, mass file rename and large outbound transfers in the same window
+// Id: c3f1a8b2-6d4e-4a97-b015-7e2d9f3c5a68
+// MITRE: T1490 (Inhibit System Recovery), T1486 (Data Encrypted for Impact), T1041 (Exfiltration Over C2 Channel), T1567 (Exfiltration Over Web Service), T1657 (Financial Theft)
+// Reference: https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/ ; https://computerweekly.com/news/366654831/Ukrainian-police-arrest-former-members-of-Conti-ransomware-group ; https://windowsforum.com/news/ukraine-arrests-ransomware-suspects-over-ai-voice-help-desk-scams-windows-admin-defenses.453117/
+// Author: Jarmi
+// Date: 2026-11-24
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceProcessEvents, DeviceFileEvents, DeviceNetworkEvents); generic low-confidence hunting clue derived from
+//            the described behavior (data theft such as 1.4 TB, then encryption and a crypto ransom demand under publication threat). The exfil tool,
+//            ransom note name and encrypted-file extension were NOT published. Not run on real telemetry.
+// FP notes: Backup software pruning shadow copies, bulk rename by sync clients (OneDrive, Dropbox) or build systems, large legitimate uploads (backups to cloud).
+//           Thresholds (renameThreshold, bytesThreshold) are tuning knobs; add backup servers to <add_known_backup_devices>.
+let lookback = 7d;
+let bin_size = 10m;
+let renameThreshold = 200;
+let bytesThreshold = 5000000000; // 5 GB per device per bin
+let knownBackup = dynamic(["<add_known_backup_devices>"]);
+let tamper = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where (FileName =~ "vssadmin.exe" and ProcessCommandLine has_any ("delete shadows", "resize shadowstorage"))
+         or (FileName =~ "wmic.exe" and ProcessCommandLine has "shadowcopy" and ProcessCommandLine has "delete")
+         or (FileName =~ "wbadmin.exe" and ProcessCommandLine has "delete")
+         or (FileName =~ "bcdedit.exe" and ProcessCommandLine has_any ("recoveryenabled no", "ignoreallfailures"))
+         or (FileName in~ ("powershell.exe", "pwsh.exe") and ProcessCommandLine has "Win32_ShadowCopy" and ProcessCommandLine has "Delete")
+    | summarize TamperCmds = make_set(ProcessCommandLine, 10) by DeviceId, DeviceName, Bin = bin(Timestamp, bin_size);
+let renames = DeviceFileEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType == "FileRenamed"
+    | extend NewExt = tostring(split(FileName, ".")[-1]), OldExt = tostring(split(PreviousFileName, ".")[-1])
+    | where NewExt != OldExt
+    | summarize Renames = count(), Exts = make_set(NewExt, 10), Procs = make_set(InitiatingProcessFileName, 10)
+              by DeviceId, DeviceName, Bin = bin(Timestamp, bin_size)
+    | where Renames >= renameThreshold;
+let egress = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where RemoteIPType == "Public"
+    | extend Sent = tolong(todynamic(AdditionalFields).BytesSent)
+    | summarize BytesOut = sum(Sent), Dests = make_set(RemoteIP, 10), EgressProcs = make_set(InitiatingProcessFileName, 10)
+              by DeviceId, DeviceName, Bin = bin(Timestamp, bin_size)
+    | where BytesOut >= bytesThreshold;
+union (tamper | extend Signal = "backup_tamper"), (renames | extend Signal = "mass_rename"), (egress | extend Signal = "large_egress")
+| where not(DeviceName in~ (knownBackup))
+| summarize Signals = make_set(Signal), FirstBin = min(Bin), LastBin = max(Bin),
+            TamperCmds = make_set(TamperCmds), Renames = sum(Renames), Exts = make_set(Exts), BytesOut = sum(BytesOut), Dests = make_set(Dests)
+            by DeviceId, DeviceName
+| extend SignalCount = array_length(Signals)
+| where SignalCount >= 2 or Signals has "backup_tamper"
+| order by SignalCount desc, LastBin desc
