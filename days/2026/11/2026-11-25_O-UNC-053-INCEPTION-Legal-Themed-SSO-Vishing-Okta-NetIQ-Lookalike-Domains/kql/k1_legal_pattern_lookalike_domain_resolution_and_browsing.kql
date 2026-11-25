@@ -1,0 +1,43 @@
+// Title: O-UNC-053 / INCEPTION - resolution of or browsing to legal-themed brand lookalike domains (legal-<brand>.com, <brand>-legal.com, <brand>.legal)
+// Id: 33bf24e1-13ef-4413-ad68-febb74880bf6
+// MITRE: T1566.004 (Spearphishing Voice), T1598.004 (Phishing for Information: Spearphishing Voice), T1583.001 (Acquire Infrastructure: Domains)
+// Reference: The Hacker News 2026-11-24 "Okta Links ShinyHunters-Associated Vishing Group to New INCEPTION Data Leak Site" (https://thehackernews.com/) ;
+//            Help Net Security 2026-11-24 (ReversingLabs analysis) ; https://www.okta.com/blog/threat-intelligence/behind-the-scenes-of-a-vishing-operation/
+// Author: Jarmi
+// Date: 2026-11-25
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceNetworkEvents, DeviceEvents DnsQueryResponse). Not run on real telemetry.
+//            Generic, low-confidence hunting clue: lure domain naming patterns and a handful of sample lure domains are public; no IP, URL path or
+//            user agent was published. Sample domains are illustrative of the pattern, not a complete list (Unit 42 counted 70+ since October 2026).
+// FP notes: Legitimate legal portals, e-discovery vendors and the .legal TLD. Populate <add_known_target_brands> with your own brand strings
+//           (and key suppliers) to turn the generic regex into a high-signal rule; populate <add_known_legal_domains> with sanctioned legal portals.
+let lookback = 14d;
+let sampleLures = dynamic(["legal-duolingo.com", "activisionblizzard-legal.com", "legal-amd.com", "legal-pepsico.com", "legal-cigna.com",
+    "legal-paychex.com", "legal-henryschein.com", "henryschein-legal.com", "law-henryschein.com", "legal-lucidmotors.com",
+    "legal-autozone.com", "legal-vrtx.com", "legal-lucid.com"]);
+let brands = dynamic(["<add_known_target_brands>"]);
+let knownLegal = dynamic(["<add_known_legal_domains>"]);
+let lurePattern = @"(^|\.)(legal|legaldept|law)-[a-z0-9-]+\.com$|-legal\.com$|\.legal$";
+let netHits = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where isnotempty(RemoteUrl)
+    | extend Host = tolower(coalesce(tostring(parse_url(RemoteUrl).Host), RemoteUrl))
+    | project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, Host, RemoteIP, Source = "network",
+              Process = InitiatingProcessFileName;
+let dnsHits = DeviceEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType == "DnsQueryResponse"
+    | extend Host = tolower(tostring(parse_json(AdditionalFields).DnsQueryString))
+    | project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, Host, RemoteIP = "", Source = "dns",
+              Process = InitiatingProcessFileName;
+union netHits, dnsHits
+| where isnotempty(Host)
+| where Host matches regex lurePattern
+| where not(Host in~ (knownLegal))
+| extend SampleLure = Host has_any (sampleLures),
+         OwnBrand = Host has_any (brands)
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Hits = count(), Devices = make_set(DeviceName, 20),
+            Accounts = make_set(AccountName, 20), RemoteIPs = make_set(RemoteIP, 20), Processes = make_set(Process, 10),
+            Sources = make_set(Source, 2)
+          by Host, SampleLure, OwnBrand
+| extend Priority = case(OwnBrand, "high", SampleLure, "high", "review")
+| order by Priority asc, FirstSeen desc

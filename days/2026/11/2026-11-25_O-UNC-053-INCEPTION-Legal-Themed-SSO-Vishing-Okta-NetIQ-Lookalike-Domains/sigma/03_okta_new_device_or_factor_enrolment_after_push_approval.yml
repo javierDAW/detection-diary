@@ -1,0 +1,41 @@
+title: Okta MFA Factor Activation or Reset Event (Review After Vishing-Driven Push Approval - O-UNC-053)
+id: 64861d1d-edcb-49d6-8b0c-e80506c0f36a
+status: experimental
+description: |
+  Surfaces Okta System Log events in which a user activates a new MFA factor or a factor is reset, the persistence step expected after
+  an O-UNC-053 operator obtains a password, a one-time passcode and a socially engineered push approval through a phone call and a
+  lookalike SSO page (Okta Threat Intelligence; The Hacker News 2026-11-24). Okta notes the kit does NOT defeat phishing-resistant
+  authenticators (passkeys, Okta FastPass), so a factor change shortly after a push-approved sign-in from a new device or network is the key signal.
+  Sigma cannot express the time correlation; this rule emits candidate events only. Join in the SIEM with user.authentication.auth_via_mfa
+  success and user.session.start from an unseen IP/ASN for the same actor.alternateId within 30 minutes (see kql/k2).
+  Conservative, low-confidence clue: no attacker IP, ASN or user agent was published.
+references:
+  - https://thehackernews.com/
+  - https://www.helpnetsecurity.com/
+  - https://www.okta.com/blog/threat-intelligence/behind-the-scenes-of-a-vishing-operation/
+  - https://developer.okta.com/docs/reference/api/event-types/
+author: Jarmi
+date: 2026/11/25
+tags:
+  - attack.persistence
+  - attack.t1078.004
+  - attack.credential-access
+  - attack.t1111
+  - attack.t1621
+logsource:
+  product: okta
+  service: okta
+detection:
+  selection_factor:
+    eventtype:
+      - 'user.mfa.factor.activate'
+      - 'user.mfa.factor.reset_all'
+      - 'user.mfa.factor.update'
+  selection_success:
+    outcome.result: 'SUCCESS'
+  condition: selection_factor and selection_success
+falsepositives:
+  - New employee onboarding and planned device refreshes
+  - Users enrolling a replacement phone after loss (validate with a helpdesk ticket and a call-back to a known number)
+
+level: medium

@@ -1,0 +1,44 @@
+// Title: O-UNC-053 / INCEPTION - SaaS bulk download or export within 2 hours of a sign-in from a device or network unseen for the user
+// Id: 5ef90adb-5f73-45ba-8bd2-db630e454927
+// MITRE: T1213 (Data from Information Repositories), T1567 (Exfiltration Over Web Service), T1657 (Financial Theft), T1078.004 (Valid Accounts: Cloud Accounts)
+// Reference: The Hacker News 2026-11-24 "Okta Links ShinyHunters-Associated Vishing Group to New INCEPTION Data Leak Site" (https://thehackernews.com/) ;
+//            Help Net Security 2026-11-24 (ReversingLabs analysis) ; https://www.okta.com/blog/threat-intelligence/behind-the-scenes-of-a-vishing-operation/
+// Author: Jarmi
+// Date: 2026-11-25
+// Tested on: Microsoft Sentinel / Defender XDR (SigninLogs, CloudAppEvents). Not run on real telemetry.
+//            Generic, low-confidence hunting clue: reporting describes SaaS data theft after SSO takeover and extortion through the INCEPTION leak site;
+//            no application list, export tool or exfiltration endpoint was published. Thresholds are starting points.
+// FP notes: Laptop refresh with OneDrive / SharePoint resync, compliance eDiscovery exports, migrations. Populate <add_known_bulk_accounts>
+//           with service and compliance accounts and tune downloadThreshold to the tenant baseline.
+let lookback = 7d;
+let baseline = 30d;
+let downloadThreshold = 200;
+let bulkAccounts = dynamic(["<add_known_bulk_accounts>"]);
+let knownDevices = SigninLogs
+    | where TimeGenerated between (ago(baseline) .. ago(lookback))
+    | where ResultType == 0
+    | summarize KnownDevices = make_set(tostring(DeviceDetail.deviceId), 100), KnownIPs = make_set(IPAddress, 500) by UserPrincipalName;
+let newDeviceSignins = SigninLogs
+    | where TimeGenerated > ago(lookback)
+    | where ResultType == 0
+    | extend DeviceId = tostring(DeviceDetail.deviceId)
+    | join kind=leftouter knownDevices on UserPrincipalName
+    | where isnull(KnownIPs) or not(set_has_element(KnownIPs, IPAddress))
+    | where isempty(DeviceId) or isnull(KnownDevices) or not(set_has_element(KnownDevices, DeviceId))
+    | summarize SigninTime = min(TimeGenerated), SigninIPs = make_set(IPAddress, 10), Apps = make_set(AppDisplayName, 10)
+        by UserPrincipalName = tolower(UserPrincipalName), bin(TimeGenerated, 1h);
+let bulk = CloudAppEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType in ("FileDownloaded", "FileSyncDownloadedFull", "SearchExported", "SearchExportDownloaded")
+    | extend UserPrincipalName = tolower(tostring(RawEventData.UserId))
+    | where not(UserPrincipalName in~ (bulkAccounts))
+    | summarize Downloads = count(), FirstDl = min(Timestamp), LastDl = max(Timestamp), Apps = make_set(Application, 10),
+                DlIPs = make_set(IPAddress, 10), Actions = make_set(ActionType, 5)
+        by UserPrincipalName, bin(Timestamp, 1h)
+    | where Downloads >= downloadThreshold;
+newDeviceSignins
+| join kind=inner bulk on UserPrincipalName
+| where FirstDl between (SigninTime .. (SigninTime + 2h))
+| extend MinutesSigninToBulk = datetime_diff("minute", FirstDl, SigninTime)
+| project SigninTime, FirstDl, LastDl, MinutesSigninToBulk, UserPrincipalName, Downloads, Actions, SigninIPs, DlIPs, Apps, Apps1
+| order by Downloads desc

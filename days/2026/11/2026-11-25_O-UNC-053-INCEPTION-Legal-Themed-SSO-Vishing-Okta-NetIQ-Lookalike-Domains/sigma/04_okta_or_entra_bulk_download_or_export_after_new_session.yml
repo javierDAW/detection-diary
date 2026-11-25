@@ -1,0 +1,38 @@
+title: SaaS Report Export or Bulk Download Event by a User (Data Theft After SSO Takeover - O-UNC-053 / INCEPTION)
+id: 22f2a5c7-2c43-4615-9234-d812a4905882
+status: experimental
+description: |
+  Surfaces Microsoft 365 unified audit events that indicate bulk retrieval of SaaS data (file download, file sync download, eDiscovery or
+  search export) - the collection and exfiltration phase that follows an O-UNC-053 SSO account takeover before extortion through the
+  INCEPTION data leak site (Okta Threat Intelligence; The Hacker News 2026-11-24). Single events are common; the volume threshold
+  (for example more than 200 FileDownloaded / FileSyncDownloadedFull per user per hour) and the correlation with a sign-in from a new
+  device or network in the previous 2 hours must be done in the SIEM aggregation layer (see kql/k3).
+  Generic, low-confidence clue: no SaaS application list, tooling or exfiltration endpoint was published for this cluster.
+references:
+  - https://thehackernews.com/
+  - https://www.helpnetsecurity.com/
+  - https://www.okta.com/blog/threat-intelligence/behind-the-scenes-of-a-vishing-operation/
+author: Jarmi
+date: 2026/11/25
+tags:
+  - attack.collection
+  - attack.t1213
+  - attack.exfiltration
+  - attack.t1567
+  - attack.impact
+  - attack.t1657
+logsource:
+  product: m365
+  service: audit
+detection:
+  selection_download:
+    Operation:
+      - 'FileDownloaded'
+      - 'FileSyncDownloadedFull'
+      - 'SearchExported'
+      - 'SearchExportDownloaded'
+  condition: selection_download
+falsepositives:
+  - Users syncing libraries to a new laptop, legal hold and eDiscovery work by compliance staff, backup tooling using user context
+
+level: low

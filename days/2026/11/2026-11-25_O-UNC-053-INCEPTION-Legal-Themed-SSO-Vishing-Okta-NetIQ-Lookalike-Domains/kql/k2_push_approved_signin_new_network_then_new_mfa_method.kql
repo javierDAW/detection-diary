@@ -1,0 +1,55 @@
+// Title: O-UNC-053 / INCEPTION - MFA-satisfied sign-in from a network unseen for the user, followed within 30 minutes by a new MFA method registration
+// Id: 53081295-02e1-4511-8d37-41eb32444d25
+// MITRE: T1078.004 (Valid Accounts: Cloud Accounts), T1111 (Multi-Factor Authentication Interception), T1621 (MFA Request Generation), T1566.004 (Spearphishing Voice)
+// Reference: The Hacker News 2026-11-24 "Okta Links ShinyHunters-Associated Vishing Group to New INCEPTION Data Leak Site" (https://thehackernews.com/) ;
+//            https://www.okta.com/blog/threat-intelligence/behind-the-scenes-of-a-vishing-operation/
+// Author: Jarmi
+// Date: 2026-11-25
+// Tested on: Microsoft Sentinel (SigninLogs, AuditLogs). Okta variant at the bottom uses the Okta System Log table ingested by the Sentinel Okta
+//            connector (OktaV2_CL / Okta_CL depending on connector version - set <okta_table>). Not run on real telemetry.
+//            Generic, low-confidence hunting clue: the operator relays credentials, OTP and a coached push approval from a lookalike SSO page;
+//            no attacker IP, ASN or user agent was published, so "new network for this user" is the only network anchor.
+// FP notes: Travel, new home ISP, phone replacement. Populate <add_known_corporate_egress_ips>. Corroborate with call records for the user
+//           in the 60 minutes before the sign-in. Phishing-resistant methods (passkeys / FastPass / Windows Hello) are not defeated by this kit.
+let lookback = 7d;
+let baseline = 30d;
+let corpEgress = dynamic(["<add_known_corporate_egress_ips>"]);
+let knownNets = SigninLogs
+    | where TimeGenerated between (ago(baseline) .. ago(lookback))
+    | where ResultType == 0
+    | summarize KnownIPs = make_set(IPAddress, 500), KnownASNs = make_set(AutonomousSystemNumber, 100) by UserPrincipalName;
+let mfaSignins = SigninLogs
+    | where TimeGenerated > ago(lookback)
+    | where ResultType == 0
+    | where AuthenticationRequirement == "multiFactorAuthentication"
+    | where not(IPAddress in (corpEgress))
+    | project SigninTime = TimeGenerated, UserPrincipalName, IPAddress, AutonomousSystemNumber, AppDisplayName,
+              Country = tostring(LocationDetails.countryOrRegion), DeviceId = tostring(DeviceDetail.deviceId),
+              Browser = tostring(DeviceDetail.browser), UserAgent, CorrelationId;
+let newNetSignins = mfaSignins
+    | join kind=leftouter knownNets on UserPrincipalName
+    | where isnull(KnownASNs) or not(set_has_element(KnownASNs, AutonomousSystemNumber))
+    | where isnull(KnownIPs) or not(set_has_element(KnownIPs, IPAddress));
+let mfaReg = AuditLogs
+    | where TimeGenerated > ago(lookback)
+    | where OperationName in ("User registered security info", "User registered all required security info",
+                              "User changed default security info", "Admin registered security info")
+    | where Result == "success"
+    | extend UserPrincipalName = tostring(TargetResources[0].userPrincipalName),
+             RegIP = tostring(InitiatedBy.user.ipAddress)
+    | project RegTime = TimeGenerated, UserPrincipalName, OperationName, ResultReason, RegIP;
+newNetSignins
+| join kind=inner mfaReg on UserPrincipalName
+| where RegTime between (SigninTime .. (SigninTime + 30m))
+| extend MinutesToRegistration = datetime_diff("minute", RegTime, SigninTime)
+| project SigninTime, RegTime, MinutesToRegistration, UserPrincipalName, IPAddress, AutonomousSystemNumber, Country, AppDisplayName,
+          DeviceId, Browser, UserAgent, OperationName, ResultReason, RegIP, CorrelationId
+| order by SigninTime desc
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Okta variant (run separately; replace <okta_table> with OktaV2_CL or Okta_CL and adjust column names to your connector version):
+// <okta_table>
+// | where TimeGenerated > ago(7d)
+// | where eventType_s in ("user.authentication.auth_via_mfa", "user.session.start", "user.mfa.factor.activate", "user.mfa.factor.reset_all")
+// | summarize Events = make_list(pack("t", TimeGenerated, "e", eventType_s, "ip", client_ipAddress_s, "ua", client_userAgent_rawUserAgent_s), 50)
+//     by actor_alternateId_s, bin(TimeGenerated, 30m)
+// | where tostring(Events) has "user.mfa.factor.activate" and tostring(Events) has "user.session.start"

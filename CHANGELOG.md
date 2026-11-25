@@ -1,3 +1,20 @@
+## 2026.11.25 — Day 155 — O-UNC-053 and the INCEPTION leak site: legal-themed SSO vishing
+
+### Added
+- `days/2026/11/2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/` — Okta Threat Intelligence (via The Hacker News and Help Net Security, 2026-11-24): cluster O-UNC-053, previously ShinyHunters-affiliated, very likely rebranded to the INCEPTION leak site (2026-11-16); operators phone staff and steer them to legal-themed lookalike Okta and NetIQ sign-in pages. No IPs, hashes or phone numbers published, so detections are generic and low confidence.
+- Sigma (4): legal-pattern lookalike domain in DNS and proxy logs; Okta factor activation or reset; bulk SaaS download or export.
+- KQL (3): legal-pattern domain regex over network and DNS events; MFA sign-in from a new network then new MFA method; new-device sign-in then bulk download.
+- YARA (1 file, 2 rules): captured Okta and NetIQ pages carrying legal-pattern hostnames.
+- Suricata (1 file, 4 sids 9155001-9155004): legal-pattern DNS leads and sample-domain DNS and SNI.
+- PEAK hunts (3): lookalike domain age; vishing then new factor or device; SaaS bulk export after takeover.
+- `iocs.csv` (33 entries) — 28 sample lure domains (low confidence, one secondary source), naming patterns, registrars, leak-site onion. No CVEs, so no `kev.md`.
+- `kill_chain.svg` — template C, canonical palette, six stages, identity-cloud accent.
+
+### Pedagogy
+- A phone call replaces the exploit; passkeys and FastPass are the control that breaks the kit.
+- Hunt the lure naming pattern with your own brand strings; individual domains decay in days.
+- A new MFA factor minutes after a push-approved sign-in is the durable identity signal.
+
 ## 2026.11.24 — Day 154 — Chaos ransomware affiliates arrested in Ukraine: AI-voice vishing as IT support
 
 ### Added

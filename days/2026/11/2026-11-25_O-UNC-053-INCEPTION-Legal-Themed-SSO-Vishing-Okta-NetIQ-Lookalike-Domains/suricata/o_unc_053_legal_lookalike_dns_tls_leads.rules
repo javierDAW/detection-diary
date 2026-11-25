@@ -1,0 +1,18 @@
+# Title: O-UNC-053 / INCEPTION legal-themed SSO vishing - lookalike domain DNS and TLS SNI leads
+# Author: Jarmi
+# Date: 2026-11-25
+# Reference: The Hacker News 2026-11-24 "Okta Links ShinyHunters-Associated Vishing Group to New INCEPTION Data Leak Site" (https://thehackernews.com/)
+# Reference: https://www.okta.com/blog/threat-intelligence/behind-the-scenes-of-a-vishing-operation/
+# Variables: $HOME_NET internal address space; $EXTERNAL_NET everything else (standard suricata.yaml address-groups). No custom variables.
+# Scope: sid 9155001 DNS query starting with "legal-" and ending in .com (generic pattern, NOISY);
+# sid 9155002 DNS query ending in "-legal.com" (generic pattern, NOISY);
+# sid 9155003 DNS query for sample lure domains quoted in public reporting (legal-henryschein.com, henryschein-legal.com, law-henryschein.com);
+# sid 9155004 TLS SNI for the same sample lure domains.
+# Caveats: no lure IP address, URL path, JA3/JA4 or user agent was published (lures sit behind Cloudflare), so there are no IP rules.
+# Pattern rules 9155001-9155002 are low-confidence hunting leads: legitimate legal portals use these names. Replace the pattern with
+# legal-<your_brand> / <your_brand>-legal for a high-signal local rule. Sample domains are illustrative, not a complete list (70+ reported).
+# Leak site (comment only, not for rules): hxxp://incptbug3ziqym4rhgsj7h7hbpzt3v4ympcf42gsdb5haqq237fziaad[.]onion
+alert dns $HOME_NET any -> any any (msg:"JARMI O-UNC-053 lead - DNS query for legal- prefixed .com domain (legal-themed SSO lookalike pattern, generic, noisy)"; dns.query; content:"legal-"; nocase; startswith; content:".com"; nocase; endswith; classtype:bad-unknown; sid:9155001; rev:1; metadata:created_at 2026_11_25, confidence low;)
+alert dns $HOME_NET any -> any any (msg:"JARMI O-UNC-053 lead - DNS query for -legal.com suffixed domain (legal-themed SSO lookalike pattern, generic, noisy)"; dns.query; content:"-legal.com"; nocase; endswith; classtype:bad-unknown; sid:9155002; rev:1; metadata:created_at 2026_11_25, confidence low;)
+alert dns $HOME_NET any -> any any (msg:"JARMI O-UNC-053 lead - DNS query for sample legal-themed lure domain (henryschein lookalike, public reporting)"; dns.query; content:"henryschein"; nocase; pcre:"/^(legal-henryschein\.com|henryschein-legal\.com|law-henryschein\.com)$/i"; classtype:bad-unknown; sid:9155003; rev:1; metadata:created_at 2026_11_25, confidence medium;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI O-UNC-053 lead - TLS SNI for sample legal-themed lure domain (henryschein lookalike, public reporting)"; flow:established,to_server; tls.sni; content:"henryschein"; nocase; pcre:"/^(legal-henryschein\.com|henryschein-legal\.com|law-henryschein\.com)$/i"; classtype:bad-unknown; sid:9155004; rev:1; metadata:created_at 2026_11_25, confidence medium;)

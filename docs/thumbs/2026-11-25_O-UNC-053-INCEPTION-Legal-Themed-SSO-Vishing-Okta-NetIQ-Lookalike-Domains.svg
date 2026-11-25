@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1080" role="img" aria-labelledby="t d">
+<title id="t">O-UNC-053 INCEPTION legal-themed SSO vishing kill chain</title>
+<desc id="d">Single-lane kill chain: lookalike legal-themed domains registered, SSO lookalike pages hosted, phone vishing, credential and OTP relay with push approval, SaaS data theft, extortion on the INCEPTION leak site. Detection anchors: lookalike domain DNS and proxy, new MFA factor after push approval, bulk SaaS export.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent - header bar / pill only; lanes and stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1080"/>
+<rect class="acc-identity-cloud" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">O-UNC-053 / INCEPTION: legal-themed SSO vishing</text>
+<text class="meta" x="20" y="58">Vendor: Okta TI via The Hacker News (2026-11-24) · Date: 2026-11-25 · Cluster: O-UNC-053 (low-medium) · Day 155</text>
+<rect class="laneL" x="20" y="85" width="840" height="890" rx="6"/>
+<text class="laneLabelL" x="690" y="104">VICTIM AND ATTACKER FLOW</text>
+<rect class="stage" x="30" y="100" width="820" height="130" rx="6"/>
+<circle class="badge" cx="50" cy="120" r="14"/>
+<text class="badgeText" x="50" y="124">1</text>
+<text class="label" x="75" y="124">Lure domain registration  [T1583.001 T1598.004]</text>
+<text class="sub" x="75" y="148">Bulk registration of legal-&lt;brand&gt;.com, legaldept-&lt;brand&gt;.com, &lt;brand&gt;-legal.com, &lt;brand&gt;.legal, law-&lt;brand&gt;.com</text>
+<text class="sub" x="75" y="164">Registrars named by Okta: NiceNIC, Spaceship, Tucows, NameSilo; moved behind Cloudflare within minutes (secondary report)</text>
+<text class="sub" x="75" y="180">Lures registered 3-20 days before the victim appears on the leak site; 70+ such domains since October (Unit 42, relayed)</text>
+<text class="mono" x="75" y="206">Detection anchor: DNS or proxy hit on legal-pattern domain</text>
+<text class="mono" x="75" y="224">Sigma 01-02, KQL k1, Suricata 9155001-9155004</text>
+<line class="arrow" x1="440" y1="230" x2="440" y2="245" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="245" width="820" height="130" rx="6"/>
+<circle class="badge" cx="50" cy="265" r="14"/>
+<text class="badgeText" x="50" y="269">2</text>
+<text class="label" x="75" y="269">Lookalike SSO page and visitor filter  [T1583.001]</text>
+<text class="sub" x="75" y="293">Kit mimics the target Okta sign-in page, or a NetIQ / OpenText Access Manager login when that is the target IdP</text>
+<text class="sub" x="75" y="309">Domains filter visitors and forward unwanted ones to the real authentication infrastructure or a benign corporate site</text>
+<text class="sub" x="75" y="325">Lure domains have no MX, DKIM or DMARC records: voice is the delivery channel, not email (ReversingLabs)</text>
+<text class="mono" x="75" y="351">Detection anchor: captured page with IdP markers on a legal-pattern host</text>
+<text class="mono" x="75" y="369">YARA (2 rules)</text>
+<line class="arrow" x1="440" y1="375" x2="440" y2="390" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="390" width="820" height="130" rx="6"/>
+<circle class="badgeK" cx="50" cy="410" r="14"/>
+<text class="badgeText" x="50" y="414">3</text>
+<text class="label" x="75" y="414">Vishing call  [T1566.004]</text>
+<text class="sub" x="75" y="438">Operators phone employees and steer them to the lookalike page; lure themes: help desk, support, claims, legal (since late October)</text>
+<text class="sub" x="75" y="454">Targets named by ReversingLabs as unverified claims: AMD, Cigna, Henry Schein, Paychex, PepsiCo, AutoZone, Lucid Motors</text>
+<text class="sub" x="75" y="470">Call scripts, numbers and caller infrastructure are not published</text>
+<text class="mono" x="75" y="496">Detection anchor: helpdesk or user report of an unsolicited call about a legal matter</text>
+<text class="mono" x="75" y="514">Hunt H1, H2</text>
+<line class="arrow" x1="440" y1="520" x2="440" y2="535" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="535" width="820" height="130" rx="6"/>
+<circle class="badgeK" cx="50" cy="555" r="14"/>
+<text class="badgeText" x="50" y="559">4</text>
+<text class="label" x="75" y="559">Credential, OTP and push relay  [T1111 T1621 T1078.004]</text>
+<text class="sub" x="75" y="583">Victim types credentials and one-time passcodes on the kit and approves a push under caller coaching</text>
+<text class="sub" x="75" y="599">Kit does not defeat phishing-resistant factors such as passkeys or Okta FastPass (Okta)</text>
+<text class="sub" x="75" y="615">Attacker IP, ASN and user agent are not published: baseline per user instead</text>
+<text class="mono" x="75" y="641">Detection anchor: MFA-satisfied sign-in from a network new for the user</text>
+<text class="mono" x="75" y="659">KQL k2, Hunt H2</text>
+<line class="arrow" x1="440" y1="665" x2="440" y2="680" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="680" width="820" height="130" rx="6"/>
+<circle class="badge" cx="50" cy="700" r="14"/>
+<text class="badgeText" x="50" y="704">5</text>
+<text class="label" x="75" y="704">Persistence and SaaS data theft  [T1078.004 T1213]</text>
+<text class="sub" x="75" y="728">After takeover the operator uses SaaS applications reached through SSO to collect data</text>
+<text class="sub" x="75" y="744">Persistence step expected: new MFA factor or device enrolled minutes after the sign-in (generic hunting clue, not in the report)</text>
+<text class="sub" x="75" y="760">Which applications were drained is not published</text>
+<text class="mono" x="75" y="786">Detection anchor: new factor or device, then bulk download or export</text>
+<text class="mono" x="75" y="804">Sigma 03-04, KQL k2-k3, Hunt H3</text>
+<line class="arrow" x1="440" y1="810" x2="440" y2="825" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="825" width="820" height="130" rx="6"/>
+<circle class="badgeK" cx="50" cy="845" r="14"/>
+<text class="badgeText" x="50" y="849">6</text>
+<text class="label" x="75" y="849">Extortion on the INCEPTION leak site  [T1657]</text>
+<text class="sub" x="75" y="873">Okta: a new leak site named INCEPTION listed O-UNC-053 victim data as of 2026-11-16; Okta says a rebrand from ShinyHunters is very likely</text>
+<text class="sub" x="75" y="889">Seven claimed victims by 2026-11-21 (unverified claims); the ShinyHunters site went offline in late September after arrests</text>
+<text class="sub" x="75" y="905">Whether O-UNC-053 itself runs INCEPTION or a partner does is unknown</text>
+<text class="mono" x="75" y="931">Detection anchor: none on host; use takedown and brand monitoring</text>
+<text class="mono" x="75" y="949">Treat leak-site claims as unverified until confirmed by the victim</text>
+<rect class="footer" x="20" y="985" width="840" height="85" rx="6"/>
+<text class="footerH" x="35" y="1008">Detection anchors</text>
+<text class="footerT" x="35" y="1027">Sigma 01-04, KQL k1-k3, YARA (2 rules), Suricata sids 9155001-9155004, PEAK H1-H3. Generic: no IPs, hashes or phone numbers were published.</text>
+<text class="footerT" x="35" y="1046">Break points: lookalike domain lookups, new MFA factor after push approval, bulk SaaS export. Passkeys and FastPass resist this kit.</text>
+</svg>

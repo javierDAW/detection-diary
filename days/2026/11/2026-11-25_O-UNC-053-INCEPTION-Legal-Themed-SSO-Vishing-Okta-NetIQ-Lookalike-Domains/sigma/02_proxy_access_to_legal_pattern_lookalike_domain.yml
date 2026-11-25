@@ -1,0 +1,54 @@
+title: Web Proxy Access to Legal-Pattern Lookalike Domain Hosting an SSO Sign-In Page (O-UNC-053 / INCEPTION)
+id: b0256f2b-aace-44b5-b8b2-ba8ee7c04c1b
+status: experimental
+description: |
+  Detects HTTP(S) proxy requests to hostnames matching the legal-themed lookalike patterns used by cluster O-UNC-053
+  (Okta Threat Intelligence; very likely rebranded to the INCEPTION data leak site, first seen 2026-11-16). Callers keep the employee
+  on the phone and direct them to a lookalike sign-in page tailored to the target identity provider (Okta widget or NetIQ / OpenText
+  Access Manager), then harvest credentials and one-time passcodes and coach the victim into approving push MFA.
+  Selection 1 matches a handful of sample lure domains quoted in public reporting (sample only). Selection 2 is a generic pattern
+  that combines a legal prefix or suffix with a .com or .legal host and is noisy on its own; tune it with <add_own_brand>.
+  Low confidence: no URL path, IP or user agent was published. A browser visit during an inbound external call is the strongest corroboration.
+references:
+  - https://thehackernews.com/
+  - https://www.helpnetsecurity.com/
+  - https://www.okta.com/blog/threat-intelligence/behind-the-scenes-of-a-vishing-operation/
+author: Jarmi
+date: 2026/11/25
+tags:
+  - attack.initial-access
+  - attack.t1566.004
+  - attack.reconnaissance
+  - attack.t1598.004
+  - attack.credential-access
+logsource:
+  category: proxy
+detection:
+  selection_sample:
+    cs-host|endswith:
+      - 'legal-duolingo.com'
+      - 'activisionblizzard-legal.com'
+      - 'legal-amd.com'
+      - 'legal-pepsico.com'
+      - 'legal-cigna.com'
+      - 'legal-paychex.com'
+      - 'legal-henryschein.com'
+      - 'henryschein-legal.com'
+      - 'law-henryschein.com'
+      - 'legal-lucidmotors.com'
+      - 'legal-autozone.com'
+      - 'legal-vrtx.com'
+      - 'legal-lucid.com'
+  selection_brand:
+    cs-host|contains:
+      - 'legal-<add_own_brand>'
+      - 'legaldept-<add_own_brand>'
+      - 'law-<add_own_brand>'
+      - '<add_own_brand>-legal'
+      - '<add_own_brand>.legal'
+  condition: selection_sample or selection_brand
+falsepositives:
+  - Legitimate external counsel, e-discovery or legal-hold portals using legal- names or the .legal TLD
+  - Brand protection and takedown teams browsing the lookalike domains
+
+level: high

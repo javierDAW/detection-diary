@@ -1,0 +1,56 @@
+title: DNS Query for Legal-Themed Brand Lookalike Domain (O-UNC-053 / INCEPTION SSO Vishing Pattern)
+id: f5264081-5cb0-4715-8d76-efb505482471
+status: experimental
+description: |
+  Detects DNS queries for domains that follow the legal-themed lookalike naming patterns reported for cluster O-UNC-053
+  (Okta Threat Intelligence, tracked since 2026-03; assessed as very likely rebranded to the INCEPTION data leak site first seen 2026-11-16).
+  Operators phone employees and steer them to lookalike SSO sign-in pages hosted on names such as legal-<target>.com, legaldept-<target>.com,
+  law-<target>.com, <target>-legal.com or <target>.legal (The Hacker News 2026-11-24; Help Net Security 2026-11-24).
+  The selection includes a handful of sample lure domains quoted in public reporting (sample only, not a complete list) plus generic
+  prefix/suffix patterns. Replace <add_own_brand> with your organisation brand strings to turn the pattern selection into a high-signal rule.
+  Generic, low-confidence hunting clue: no IP, URL path or user agent was published. Enrich hits with domain registration age
+  (reported lures were registered 3-20 days before victims appeared on the leak site).
+references:
+  - https://thehackernews.com/
+  - https://www.helpnetsecurity.com/
+  - https://www.okta.com/blog/threat-intelligence/behind-the-scenes-of-a-vishing-operation/
+author: Jarmi
+date: 2026/11/25
+tags:
+  - attack.initial-access
+  - attack.t1566.004
+  - attack.reconnaissance
+  - attack.t1598.004
+  - attack.resource-development
+  - attack.t1583.001
+logsource:
+  category: dns
+detection:
+  selection_sample:
+    query|endswith:
+      - 'legal-duolingo.com'
+      - 'activisionblizzard-legal.com'
+      - 'legal-amd.com'
+      - 'legal-pepsico.com'
+      - 'legal-cigna.com'
+      - 'legal-paychex.com'
+      - 'legal-henryschein.com'
+      - 'henryschein-legal.com'
+      - 'law-henryschein.com'
+      - 'legal-lucidmotors.com'
+      - 'legal-autozone.com'
+      - 'legal-vrtx.com'
+      - 'legal-lucid.com'
+  selection_pattern_brand:
+    query|contains:
+      - 'legal-<add_own_brand>'
+      - 'legaldept-<add_own_brand>'
+      - 'law-<add_own_brand>'
+      - '<add_own_brand>-legal'
+      - '<add_own_brand>.legal'
+  condition: selection_sample or selection_pattern_brand
+falsepositives:
+  - Legitimate legal-department or law-firm portals that use a legal- prefix or the .legal TLD (validate registration age, registrar and owner)
+  - Security research, brand protection or threat intelligence tooling resolving the sample domains
+
+level: high
