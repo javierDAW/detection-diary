@@ -1,5 +1,46 @@
 [
  {
+  "date": "2026-11-26",
+  "year": "2026",
+  "month": "2026-11",
+  "slug": "2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team",
+  "title": "Hex.pm CVE-2026-129514: unauthenticated Erlang-term struct deserialization RCE on the Elixir/Erlang package registry (6 servers hit)",
+  "clusters": [
+   "Unattributed (Hex.pm intrusion)"
+  ],
+  "country": "Unknown",
+  "platforms": [
+   "linux",
+   "windows",
+   "supply-chain"
+  ],
+  "sectors": [
+   "technology",
+   "software-development"
+  ],
+  "techniques": [
+   "T1190",
+   "T1059.004",
+   "T1195.002",
+   "T1195.001",
+   "T1505.003",
+   "T1574.002",
+   "T1204.002"
+  ],
+  "tech_count": 7,
+  "tldr": "On 2026-11-23 an unknown attacker sent 69 exploit requests (18:16-18:29 UTC) to hex.pm, the package registry of the Elixir and Erlang ecosystems, abusing an unauthenticated deserialization flaw (CVE-2026-129514, CVSS v4.0 10.0) that had existed in the server code since 2016-02-23. Commands ran on six web servers; three of them were fresh servers brought up by a restart at 18:28 that still ran the ",
+  "thumb": "thumbs/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team.svg",
+  "case_rel": "../days/2026/11/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/",
+  "category": "supply-chain",
+  "cat_label": "Supply chain",
+  "cat_color": "#b07a3a",
+  "actor": "Unattributed (Hex.pm intrusion)",
+  "cve_count": 6,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "hex.pm cve-2026-129514: unauthenticated erlang-term struct deserialization rce on the elixir/erlang package registry (6 servers hit) unattributed (hex.pm intrusion) unknown linux windows supply-chain technology software-development t1190 t1059.004 t1195.002 t1195.001 t1505.003 t1574.002 t1204.002 supply chain "
+ },
+ {
   "date": "2026-11-25",
   "year": "2026",
   "month": "2026-11",

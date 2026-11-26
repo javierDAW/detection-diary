@@ -1,3 +1,21 @@
+## 2026.11.26 — Day 156 — Hex.pm CVE-2026-129514: unauthenticated Erlang-term struct deserialization RCE on the Elixir/Erlang registry
+
+### Added
+- `days/2026/11/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/` — Hex team incident report (2026-11-24) and The Hacker News (2026-11-25): an unknown attacker exploited a CVSS 10.0 pre-auth deserialization flaw in hex.pm on 2026-11-23 (69 requests, six web servers, patched by 18:31 UTC, no package tampering found, signing key not rotated). Secondaries: WP Connect plugin backdoors (CVE-2026-135202) and 13 NuGet packages in fake .NET job assessments. No attacker IOCs published for Hex.pm, so its rules are shape-based and generic.
+- Sigma (5): Hex Erlang content-type POST; shell child of `beam.smp`; WP Connect `airwp-online.php`; C2 DNS for tascredit-pay.com and cloudservicebase.ddns.net; osk.exe side-load.
+- KQL (3): `beam.smp` child shells; published C2 domains, IP and URL path; osk side-load, `Launcher.exe` and `airwp-online.php`.
+- YARA (1 file, 2 rules): Erlang term struct gadget body (low-medium); WP Connect backdoor PHP.
+- Suricata (1 file, 8 sids 9156001-9156008): request shape, C2 DNS/SNI/IP/URL.
+- PEAK hunts (3): self-hosted hexpm and struct errors; BEAM shell children, secret rotation and dependency inventory; WP Connect plugins and NuGet lures.
+- `iocs.csv` (36 entries) — CVEs, request shape, fix commit, secondary-case C2 and package names. `kev.md` — 0/6 CVEs on CISA KEV in a stale cache (live catalog unreachable; analyst note added).
+- `kill_chain.svg` — template C, canonical palette, six stages, supply-chain accent.
+
+### Pedagogy
+- A `[:safe]` deserializer still accepts attacker-chosen struct names: allow-list, do not deny-list.
+- Error reporting that inspects attacker terms is code execution.
+- Restarts and autoscaling can resurrect a vulnerable build mid-incident.
+- Unlogged reads turn "no tampering found" into "disclosure cannot be ruled out".
+
 ## 2026.11.25 — Day 155 — O-UNC-053 and the INCEPTION leak site: legal-themed SSO vishing
 
 ### Added
