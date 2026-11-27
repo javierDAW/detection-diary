@@ -1,0 +1,48 @@
+title: PavinLoader C2 URI Pattern or Spoofed Windows Update / BITS User-Agent to Non-Microsoft Host
+id: e2400f6c-3ae3-4c93-b105-08b538240d42
+status: experimental
+description: |
+  Detects PavinLoader HTTP(S) C2 traffic seen by a TLS-inspecting web proxy, as reported by Netskope Threat Labs (2026-11-19).
+  Stage fetch is GET /<5-char prefix>/get/<name>.js answered by a 302 to GET /<prefix>/file/<16-char token>/<name>.js (200, gzip
+  body served as application/octet-stream); the beacon is POST /<prefix>/event. Observed prefixes: 5C4NX, fHJMp, 8r0rb, 7uVk3, eu7LA.
+  Requests carry spoofed user agents "Windows-Update-Agent/10.0.19041.4522 Client-Protocol/2.47" (pool 2.31/2.47) and
+  "Microsoft BITS/7.8" towards non-Microsoft hosts. Every request also carries X-Timestamp, X-Nonce, X-Signature and
+  X-Request-Context headers; most proxies do not log arbitrary request headers, so header matching lives in Suricata and KQL.
+references:
+  - https://threatlabs.netskope.com/blog/2026/11/inside-pavinloader
+author: Jarmi
+date: 2026/11/27
+tags:
+  - attack.command-and-control
+  - attack.t1105
+  - attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  selection_uri_known_prefix:
+    c-uri|startswith:
+      - '/5C4NX/'
+      - '/fHJMp/'
+      - '/8r0rb/'
+      - '/7uVk3/'
+      - '/eu7LA/'
+  selection_uri_shape:
+    c-uri|re: '^/[A-Za-z0-9]{5}/(get/[^/]+\.js|file/[A-Za-z0-9]{16}/[^/]+\.js|event)$'
+  selection_ua:
+    c-useragent|startswith:
+      - 'Windows-Update-Agent/10.0.19041.4522 Client-Protocol/'
+      - 'Microsoft BITS/7.8'
+  filter_microsoft:
+    cs-host|endswith:
+      - '.microsoft.com'
+      - '.windowsupdate.com'
+      - '.update.microsoft.com'
+      - '.delivery.mp.microsoft.com'
+  selection_blog:
+    cs-host|endswith: '.blog'
+  condition: selection_uri_known_prefix or (selection_uri_shape and selection_blog) or (selection_ua and not filter_microsoft)
+falsepositives:
+  - Third-party patch management products that reuse the Windows Update Agent or BITS user agent against their own update servers (allowlist them by host)
+  - Websites that legitimately use five-character path prefixes with /event endpoints (requires .blog host to fire on the shape selection)
+
+level: high

@@ -1,0 +1,37 @@
+title: DNS Query for PavinLoader .blog C2 Domains or .blog Lookup by MSBuild
+id: e68c36c9-a440-4b4d-b751-c76bacc109df
+status: experimental
+description: |
+  Detects DNS resolution of the PavinLoader C2 domains published by Netskope Threat Labs (2026-11-19) and, generically, any .blog
+  lookup issued by MSBuild or its renamed copy NovosUpdater.exe. Note that the loader resolves C2 through DNS-over-HTTPS
+  (1.1.1.1, 1.0.0.2, 45.11.45.11), so host DNS telemetry may stay silent; this rule catches builds or fallbacks that use the
+  system resolver and resolver logs fed by TLS-inspecting proxies. Domain list is IOC-grade, medium confidence (domains rotate).
+references:
+  - https://threatlabs.netskope.com/blog/2026/11/inside-pavinloader
+author: Jarmi
+date: 2026/11/27
+tags:
+  - attack.command-and-control
+  - attack.t1071.004
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_ioc:
+    QueryName|endswith:
+      - 'tewiascomp.blog'
+      - 'lourohamiv.blog'
+      - 'dafoogrupa.blog'
+      - 'docardebiary.blog'
+      - 'skeegulduz.blog'
+  selection_image:
+    Image|endswith:
+      - '\MSBuild.exe'
+      - '\NovosUpdater.exe'
+  selection_blog:
+    QueryName|endswith: '.blog'
+  condition: selection_ioc or (selection_image and selection_blog)
+falsepositives:
+  - None expected for the IOC selection; the generic selection may hit build steps fetching resources from a legitimate .blog site
+
+level: high

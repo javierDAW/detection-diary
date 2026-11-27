@@ -1,0 +1,50 @@
+title: MSBuild Project and Side DLL Dropped Into a LocalAppData Folder (PavinLoader Inno Setup Drop)
+id: 9b62d88e-9176-459a-bc58-1f96ed2712ed
+status: experimental
+description: |
+  Detects the file drop of the PavinLoader chain described by Netskope Threat Labs (2026-11-19). A fake Samsung-branded Inno Setup
+  installer ("NVMe Driver Helper Setup") writes a renamed MSBuild (NovosUpdater.exe), a project file (NovosUpdater.csproj) and a
+  trojanized libphonenumber-csharp library (PhoneNumbers.dll) into a build-derived folder under %LocalAppData% (example 9zvs7vuz),
+  which later deletes itself. A Dropbox-delivered variant used FileController.csproj together with Rebus.dll.
+  File names are IOC-grade (medium confidence, they rotate between builds); the generic selection flags any .csproj written by a
+  non-developer process into a folder directly under AppData\Local, which is the durable structural signal.
+references:
+  - https://threatlabs.netskope.com/blog/2026/11/inside-pavinloader
+author: Jarmi
+date: 2026/11/27
+tags:
+  - attack.execution
+  - attack.t1204.004
+  - attack.defense-evasion
+  - attack.t1127.001
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_path:
+    TargetFilename|contains: '\AppData\Local\'
+  selection_ioc_names:
+    TargetFilename|endswith:
+      - '\NovosUpdater.exe'
+      - '\NovosUpdater.csproj'
+      - '\PhoneNumbers.dll'
+      - '\FileController.csproj'
+      - '\Rebus.dll'
+  selection_generic_csproj:
+    TargetFilename|endswith: '.csproj'
+  filter_dev_tools:
+    Image|endswith:
+      - '\devenv.exe'
+      - '\Code.exe'
+      - '\dotnet.exe'
+      - '\MSBuild.exe'
+      - '\git.exe'
+      - '\rider64.exe'
+  condition: selection_path and (selection_ioc_names or (selection_generic_csproj and not filter_dev_tools))
+falsepositives:
+  - Legitimate applications that bundle the genuine PhoneNumbers.dll (libphonenumber-csharp) or Rebus.dll under AppData\Local; verify hash and the sibling .csproj
+  - Developers extracting sample projects with archive tools into AppData\Local
+
+level: medium

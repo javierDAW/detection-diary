@@ -1,0 +1,45 @@
+title: MSBuild or Renamed MSBuild Connecting to Public DoH Resolver or .blog Domain (PavinLoader C2 Resolution)
+id: 774a6a40-6257-4094-b037-c1e48e986d3e
+status: experimental
+description: |
+  Detects outbound connections from MSBuild (or the renamed copy NovosUpdater.exe used by PavinLoader) to the public DNS-over-HTTPS
+  resolvers abused for C2 resolution (1.1.1.1, 1.0.0.2, 45.11.45.11, query name=<domain>&type=A) or to .blog domains, as reported by
+  Netskope Threat Labs (2026-11-19). MSBuild has no business talking to DoH endpoints or to newly seen .blog hosts on an endpoint.
+  Also covers the published C2 IP addresses (medium confidence; 188.114.96.3 and 188.114.97.3 are shared Cloudflare edge addresses,
+  so they only matter in combination with the MSBuild image selection).
+references:
+  - https://threatlabs.netskope.com/blog/2026/11/inside-pavinloader
+author: Jarmi
+date: 2026/11/27
+tags:
+  - attack.command-and-control
+  - attack.t1071.004
+  - attack.t1105
+  - attack.defense-evasion
+  - attack.t1127.001
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\MSBuild.exe'
+      - '\NovosUpdater.exe'
+  selection_doh:
+    DestinationIp:
+      - '1.1.1.1'
+      - '1.0.0.2'
+      - '45.11.45.11'
+    DestinationPort: 443
+  selection_blog:
+    DestinationHostname|endswith: '.blog'
+  selection_c2_ip:
+    DestinationIp:
+      - '185.53.179.136'
+      - '188.114.96.3'
+      - '188.114.97.3'
+  condition: selection_image and (selection_doh or selection_blog or selection_c2_ip)
+falsepositives:
+  - Build pipelines on developer workstations where MSBuild restores packages through a proxy that resolves via a public DoH resolver (unusual)
+
+level: high

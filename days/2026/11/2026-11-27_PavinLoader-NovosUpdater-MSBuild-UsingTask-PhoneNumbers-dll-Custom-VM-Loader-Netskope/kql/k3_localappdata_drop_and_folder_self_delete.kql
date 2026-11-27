@@ -1,0 +1,40 @@
+// Title: PavinLoader - exe + .csproj + .dll dropped together in a folder under LocalAppData, then deleted (self-cleaning drop folder)
+// Id: 484d0210-b149-4b2c-914f-849998399ebf
+// MITRE: T1204.004 (User Execution), T1127.001 (MSBuild), T1027 (Obfuscated Files or Information), T1140 (Deobfuscate/Decode Files or Information)
+// Reference: Netskope Threat Labs 2026-11-19 "Inside PavinLoader's New Chain" (https://threatlabs.netskope.com/blog/2026/11/inside-pavinloader)
+// Author: Jarmi
+// Date: 2026-11-27
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceFileEvents). Not run on real telemetry.
+//            The Inno Setup installer "NVMe Driver Helper Setup" (fake Samsung branding) drops NovosUpdater.exe, NovosUpdater.csproj and
+//            PhoneNumbers.dll into %LocalAppData%\<build-derived folder>\ (example 9zvs7vuz) and the folder deletes itself after execution.
+//            Generic logic keys on the trio (.exe + .csproj + .dll) in one folder directly under AppData\Local, plus deletion within the window.
+// FP notes: Self-extracting developer samples. Populate <add_known_build_hosts>. Known hashes: installer 1c085b02..., PhoneNumbers.dll a5331107...
+let lookback = 14d;
+let deleteWindow = 2h;
+let devHosts = dynamic(["<add_known_build_hosts>"]);
+let knownHashes = dynamic(["1c085b021de27fa330804e5add96e38db0dbe8c6c0f40cebc53f9cb196bddaa5",
+    "a53311077a63b1799c8741a490f3dcc5590ea44aea2afd52a7d5c4e0f60c853b",
+    "5b8ade10e284d1f0da7dab2b77059c9ef1bc2b0d8608566e9b21e52f4ea3fe1a"]);
+let files = DeviceFileEvents
+    | where Timestamp > ago(lookback)
+    | where not(DeviceName in~ (devHosts))
+    | where FolderPath matches regex @"(?i)\\AppData\\Local\\[^\\]+\\[^\\]+$"
+    | extend Dir = tolower(tostring(extract(@"(?i)^(.*\\AppData\\Local\\[^\\]+)\\", 1, FolderPath))),
+             Ext = tolower(tostring(extract(@"\.([A-Za-z0-9]+)$", 1, FileName)));
+let created = files
+    | where ActionType == "FileCreated" and Ext in ("exe", "csproj", "dll")
+    | summarize CreatedAt = min(Timestamp), Exts = make_set(Ext, 5), Names = make_set(FileName, 20),
+                Hashes = make_set(SHA256, 20), Writer = any(InitiatingProcessFileName), WriterCmd = any(InitiatingProcessCommandLine)
+              by DeviceId, DeviceName, Dir
+    | where set_has_element(Exts, "csproj") and set_has_element(Exts, "dll") and set_has_element(Exts, "exe");
+let deleted = files
+    | where ActionType == "FileDeleted"
+    | summarize DeletedAt = max(Timestamp), DeletedNames = make_set(FileName, 20) by DeviceId, Dir;
+created
+| join kind=leftouter deleted on DeviceId, Dir
+| extend SelfDeleted = isnotempty(DeletedAt) and DeletedAt between (CreatedAt .. (CreatedAt + deleteWindow)),
+         KnownHash = array_length(set_intersect(Hashes, knownHashes)) > 0,
+         IocNames = Names has_any ("NovosUpdater.exe", "NovosUpdater.csproj", "PhoneNumbers.dll", "FileController.csproj", "Rebus.dll")
+| project CreatedAt, DeletedAt, DeviceName, Dir, Names, Hashes, Writer, WriterCmd, DeletedNames, SelfDeleted, KnownHash, IocNames
+| extend Priority = case(KnownHash or IocNames, "critical", SelfDeleted, "high", "review")
+| order by Priority asc, CreatedAt desc

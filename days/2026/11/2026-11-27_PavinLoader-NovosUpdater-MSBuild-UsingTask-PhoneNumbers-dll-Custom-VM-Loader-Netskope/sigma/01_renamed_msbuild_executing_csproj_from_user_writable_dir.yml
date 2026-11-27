@@ -1,0 +1,46 @@
+title: Renamed MSBuild Executing a Project File From a User-Writable Directory (PavinLoader NovosUpdater Pattern)
+id: 6036630c-19a4-4778-8591-fdbcef04ca2a
+status: experimental
+description: |
+  Detects the PavinLoader execution pattern reported by Netskope Threat Labs (2026-11-19): a Microsoft-signed MSBuild 4.8 binary
+  renamed (NovosUpdater.exe in the analysed build) runs a .csproj from a build-derived folder under %LocalAppData%, using the
+  command line "<renamed>.exe /nologo <file>.csproj /nodereuse:false". The project declares an inline UsingTask that loads a
+  trojanized local DLL (PhoneNumbers.dll) into the MSBuild process.
+  Selection 1 is behavioral (OriginalFileName MSBuild.exe but image name is not MSBuild.exe) and survives renaming;
+  selection 2 is the msbuild-style command line from a user-writable path; selection 3 is the analysed build file name (IOC, rotates).
+references:
+  - https://threatlabs.netskope.com/blog/2026/11/inside-pavinloader
+author: Jarmi
+date: 2026/11/27
+tags:
+  - attack.defense-evasion
+  - attack.t1127.001
+  - attack.execution
+  - attack.t1204.004
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_renamed:
+    OriginalFileName: 'MSBuild.exe'
+  filter_real_name:
+    Image|endswith: '\MSBuild.exe'
+  selection_cmdline:
+    CommandLine|contains|all:
+      - '/nologo'
+      - '.csproj'
+      - '/nodereuse:false'
+  selection_userdir:
+    Image|contains:
+      - '\AppData\Local\'
+      - '\AppData\Roaming\'
+      - '\Users\Public\'
+      - '\Temp\'
+  selection_ioc_name:
+    Image|endswith: '\NovosUpdater.exe'
+  condition: (selection_renamed and not filter_real_name) or (selection_cmdline and selection_userdir) or selection_ioc_name
+falsepositives:
+  - Developer tooling or portable build environments that ship a renamed MSBuild copy inside a user profile (rare; validate signer and parent)
+  - Software installers that invoke MSBuild with /nodereuse:false from a temporary extraction folder
+
+level: high

@@ -1,0 +1,39 @@
+// Title: PavinLoader - MSBuild (or renamed copy) reaching a public DoH resolver, then HTTPS to a .blog domain within minutes
+// Id: 9d859c9b-f3dd-482e-98cf-dc3ce3e54334
+// MITRE: T1071.004 (Application Layer Protocol: DNS), T1105 (Ingress Tool Transfer), T1127.001 (MSBuild)
+// Reference: Netskope Threat Labs 2026-11-19 "Inside PavinLoader's New Chain" (https://threatlabs.netskope.com/blog/2026/11/inside-pavinloader)
+// Author: Jarmi
+// Date: 2026-11-27
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceNetworkEvents). Not run on real telemetry.
+//            DoH resolvers abused: 1.1.1.1, 1.0.0.2, 45.11.45.11 (GET name=<domain>&type=A). C2 on .blog domains.
+//            IOC domains / IPs below are medium confidence (rotate); 188.114.96.3 / 188.114.97.3 are shared Cloudflare edge addresses.
+// FP notes: Browsers with DoH enabled are excluded by requiring an MSBuild-origin process. Populate <add_known_build_hosts> to suppress CI agents.
+let lookback = 14d;
+let pairWindow = 10m;
+let devHosts = dynamic(["<add_known_build_hosts>"]);
+let dohIps = dynamic(["1.1.1.1", "1.0.0.2", "45.11.45.11"]);
+let iocDomains = dynamic(["tewiascomp.blog", "lourohamiv.blog", "dafoogrupa.blog", "docardebiary.blog", "skeegulduz.blog"]);
+let iocIps = dynamic(["185.53.179.136", "188.114.96.3", "188.114.97.3"]);
+let msbuildNet = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where not(DeviceName in~ (devHosts))
+    | where InitiatingProcessVersionInfoOriginalFileName =~ "MSBuild.exe" or InitiatingProcessFileName in~ ("MSBuild.exe", "NovosUpdater.exe")
+    | extend Host = tolower(coalesce(tostring(parse_url(RemoteUrl).Host), RemoteUrl));
+let doh = msbuildNet
+    | where RemoteIP in (dohIps) and RemotePort == 443
+    | project DeviceId, ProcId = InitiatingProcessId, DohTime = Timestamp, DohIP = RemoteIP;
+let blog = msbuildNet
+    | where Host endswith ".blog" or Host in (iocDomains) or RemoteIP in (iocIps)
+    | project DeviceId, DeviceName, ProcId = InitiatingProcessId, C2Time = Timestamp, Host, RemoteIP, RemotePort,
+              ProcessName = InitiatingProcessFileName, ProcessPath = InitiatingProcessFolderPath,
+              ProcessCmd = InitiatingProcessCommandLine, Account = InitiatingProcessAccountName;
+blog
+| join kind=leftouter doh on DeviceId, ProcId
+| extend DohBeforeC2 = isnotempty(DohTime) and C2Time between (DohTime .. (DohTime + pairWindow))
+| extend IocHit = Host in (iocDomains) or RemoteIP in (iocIps)
+| summarize FirstC2 = min(C2Time), LastC2 = max(C2Time), Connections = count(), Hosts = make_set(Host, 20),
+            RemoteIPs = make_set(RemoteIP, 20), DohResolvers = make_set(DohIP, 5), AnyDohBeforeC2 = max(toint(DohBeforeC2)),
+            AnyIoc = max(toint(IocHit))
+          by DeviceName, ProcessName, ProcessPath, ProcessCmd, Account
+| extend Priority = case(AnyIoc == 1, "critical", AnyDohBeforeC2 == 1, "high", "review")
+| order by Priority asc, FirstC2 desc

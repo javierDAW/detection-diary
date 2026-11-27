@@ -1,3 +1,20 @@
+## 2026.11.27 — Day 157 — PavinLoader: MSBuild UsingTask loader with a trojanized phone-number library and a custom VM
+
+### Added
+- `days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/` — Netskope Threat Labs (2026-11-19): November generation of the PavinLoader .NET loader; renamed Microsoft-signed MSBuild runs a csproj that loads a trojanized libphonenumber-csharp DLL with a 256-opcode VM, resolves C2 over DoH and gates payload delivery behind a sandbox check. Unattributed; final payload not published.
+- Sigma (5): renamed MSBuild from user-writable path; csproj/DLL trio drop; MSBuild DoH or `.blog` connection; C2 DNS; C2 URI and spoofed update User-Agent.
+- KQL (3): renamed MSBuild project run; DoH then HTTPS to `.blog`; drop and folder self-delete.
+- YARA (1 file, 2 rules): UsingTask project file; trojanized PhoneNumbers.dll.
+- Suricata (1 file, 6 sids 9195001-9195006): URI staging shape, four X-* headers, spoofed UA, `.blog` SNI.
+- PEAK hunts (3): renamed MSBuild project; DoH then HTTPS; sandbox probing and self-delete.
+- `iocs.csv` (29 entries) — hashes, domains, IPs, URLs, host artefacts. No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, malware-RE accent, three detection anchors.
+
+### Pedagogy
+- A signed LOLBin proves nothing once renamed and pointed at an attacker project file.
+- Hunt protocol structure (DoH then HTTPS, signing headers); domains rotate per build.
+- A clean sandbox verdict can mean a gatekeeper, not a benign sample.
+
 ## 2026.11.26 — Day 156 — Hex.pm CVE-2026-129514: unauthenticated Erlang-term struct deserialization RCE on the Elixir/Erlang registry
 
 ### Added

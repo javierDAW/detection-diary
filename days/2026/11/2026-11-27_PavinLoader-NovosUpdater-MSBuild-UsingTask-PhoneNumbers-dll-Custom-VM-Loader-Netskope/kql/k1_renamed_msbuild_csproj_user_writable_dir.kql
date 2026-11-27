@@ -1,0 +1,40 @@
+// Title: PavinLoader - renamed MSBuild executing a .csproj from a user-writable directory, with the side DLL loaded in-process
+// Id: 6b4fc5ab-9adc-4ba6-bd25-9663dc3c9916
+// MITRE: T1127.001 (Trusted Developer Utilities Proxy Execution: MSBuild), T1204.004 (User Execution),
+//        T1620 (Reflective Code Loading)
+// Reference: Netskope Threat Labs 2026-11-19 "Inside PavinLoader's New Chain" (https://threatlabs.netskope.com/blog/2026/11/inside-pavinloader)
+// Author: Jarmi
+// Date: 2026-11-27
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceProcessEvents, DeviceImageLoadEvents). Not run on real telemetry.
+//            Behavioral core: OriginalFileName MSBuild.exe with a different file name, or msbuild-style command line
+//            (/nologo <x>.csproj /nodereuse:false) from AppData / Temp / Public. Analysed build: NovosUpdater.exe + NovosUpdater.csproj +
+//            PhoneNumbers.dll in %LocalAppData%\<build-derived folder>\ (names rotate, medium confidence).
+// FP notes: Portable build toolchains inside a user profile. Populate <add_known_build_hosts> with developer / CI hosts to suppress them.
+let lookback = 14d;
+let devHosts = dynamic(["<add_known_build_hosts>"]);
+let userDirs = dynamic([@"\appdata\local\", @"\appdata\roaming\", @"\users\public\", @"\temp\"]);
+let procs = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where not(DeviceName in~ (devHosts))
+    | extend LowerPath = tolower(FolderPath)
+    | extend Renamed = ProcessVersionInfoOriginalFileName =~ "MSBuild.exe" and FileName !~ "MSBuild.exe",
+             MsbuildCmd = ProcessCommandLine has "/nologo" and ProcessCommandLine has ".csproj" and ProcessCommandLine has "/nodereuse:false",
+             UserDir = LowerPath has_any (userDirs),
+             IocName = FileName in~ ("NovosUpdater.exe")
+    | where Renamed or (MsbuildCmd and UserDir) or IocName
+    | project Timestamp, DeviceId, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, SHA256,
+              ProcessVersionInfoOriginalFileName, ProcessVersionInfoCompanyName, InitiatingProcessFileName,
+              InitiatingProcessCommandLine, ProcessId, Renamed, MsbuildCmd, UserDir;
+let sideLoads = DeviceImageLoadEvents
+    | where Timestamp > ago(lookback)
+    | where InitiatingProcessVersionInfoOriginalFileName =~ "MSBuild.exe"
+    | where tolower(FolderPath) has_any (userDirs)
+    | project DeviceId, ProcessId = InitiatingProcessId, LoadedDll = FileName, LoadedDllPath = FolderPath, LoadedDllSHA256 = SHA256;
+procs
+| join kind=leftouter sideLoads on DeviceId, ProcessId
+| summarize LoadedDlls = make_set(LoadedDll, 20), LoadedDllHashes = make_set(LoadedDllSHA256, 20)
+          by Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, SHA256,
+             InitiatingProcessFileName, InitiatingProcessCommandLine, Renamed, MsbuildCmd, UserDir
+| extend KnownPhoneNumbersDll = set_has_element(LoadedDllHashes, "a53311077a63b1799c8741a490f3dcc5590ea44aea2afd52a7d5c4e0f60c853b")
+| extend Priority = case(KnownPhoneNumbersDll, "critical", Renamed and UserDir, "high", "review")
+| order by Priority asc, Timestamp desc

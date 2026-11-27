@@ -1,0 +1,19 @@
+# Title: PavinLoader C2 - URI staging pattern, X-* signing headers, spoofed Windows Update / BITS user agents, .blog C2 SNI
+# Author: Jarmi
+# Date: 2026-11-27
+# Reference: Netskope Threat Labs 2026-11-19 "Inside PavinLoader's New Chain" (https://threatlabs.netskope.com/blog/2026/11/inside-pavinloader)
+# Variables: $HOME_NET internal address space; $EXTERNAL_NET everything else (standard suricata.yaml address-groups). No custom variables.
+# Scope: C2 runs over HTTPS; sids 9195001-9195005 only fire on decrypted traffic (TLS-inspecting proxy mirror or sandbox).
+# sid 9195001 GET /<5-char prefix>/get/<name>.js stage request (answered by 302);
+# sid 9195002 GET /<prefix>/file/<16-char token>/<name>.js stage download (200, gzip body as application/octet-stream);
+# sid 9195003 POST /<prefix>/event JSON beacon;
+# sid 9195004 any HTTP request carrying all four signing headers X-Timestamp, X-Nonce, X-Signature, X-Request-Context;
+# sid 9195005 Windows-Update-Agent/10.0.19041.4522 Client-Protocol/2.31|2.47 or Microsoft BITS/7.8 user agent to a non-Microsoft host;
+# sid 9195006 TLS SNI for the published .blog C2 domains (IOC-grade, medium confidence, domains rotate).
+# Observed prefixes: 5C4NX, fHJMp, 8r0rb, 7uVk3, eu7LA. Overlap: ET sid 2071865 (GrizzlyLoader) matches the same response envelope.
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI PavinLoader - stage request GET /<prefix>/get/<name>.js with signing header"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"/get/"; pcre:"/^\/[A-Za-z0-9]{5}\/get\/[^\/]+\.js$/"; http.header; content:"X-Signature|3a|"; nocase; classtype:trojan-activity; sid:9195001; rev:1; metadata:created_at 2026_11_27, confidence medium;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI PavinLoader - stage download GET /<prefix>/file/<token16>/<name>.js"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"/file/"; pcre:"/^\/[A-Za-z0-9]{5}\/file\/[A-Za-z0-9]{16}\/[^\/]+\.js$/"; http.header; content:"X-Nonce|3a|"; nocase; classtype:trojan-activity; sid:9195002; rev:1; metadata:created_at 2026_11_27, confidence medium;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI PavinLoader - beacon POST /<prefix>/event with signing headers"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/event"; endswith; pcre:"/^\/[A-Za-z0-9]{5}\/event$/"; http.header; content:"X-Timestamp|3a|"; nocase; content:"X-Signature|3a|"; nocase; classtype:trojan-activity; sid:9195003; rev:1; metadata:created_at 2026_11_27, confidence medium;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI PavinLoader - HTTP request carrying X-Timestamp X-Nonce X-Signature X-Request-Context headers together"; flow:established,to_server; http.header; content:"X-Timestamp|3a|"; nocase; content:"X-Nonce|3a|"; nocase; content:"X-Signature|3a|"; nocase; content:"X-Request-Context|3a|"; nocase; classtype:trojan-activity; sid:9195004; rev:1; metadata:created_at 2026_11_27, confidence medium;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI PavinLoader - spoofed Windows Update Agent or BITS user agent to non-Microsoft host"; flow:established,to_server; http.user_agent; pcre:"/^(Windows-Update-Agent\/10\.0\.19041\.4522 Client-Protocol\/2\.(31|47)|Microsoft BITS\/7\.8)$/"; http.host; content:!"microsoft.com"; nocase; content:!"windowsupdate.com"; nocase; classtype:trojan-activity; sid:9195005; rev:1; metadata:created_at 2026_11_27, confidence medium;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI PavinLoader - TLS SNI for published .blog C2 domain"; flow:established,to_server; tls.sni; content:".blog"; nocase; endswith; pcre:"/(^|\.)(tewiascomp|lourohamiv|dafoogrupa|docardebiary|skeegulduz)\.blog$/i"; classtype:trojan-activity; sid:9195006; rev:1; metadata:created_at 2026_11_27, confidence medium;)

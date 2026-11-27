@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">PavinLoader kill chain - MSBuild UsingTask loader with custom VM</title>
+<desc id="d">Two lanes. Left, victim host: installer drops a renamed MSBuild, a csproj and a trojanized PhoneNumbers.dll; MSBuild loads the DLL, whose 256-opcode VM resolves C2 over DNS-over-HTTPS, downloads a gzip stage, loads Pegasus.Common reflectively and runs a sandbox gatekeeper before beaconing. Right, infrastructure: lures, .blog C2 domains, DoH resolvers, staged URI paths, signed beacon and an operator task whose payload was not published. Critical stages are the renamed MSBuild execution, the VM-carrying DLL and the gatekeeper. Detection anchors: renamed MSBuild from LocalAppData, DoH then HTTPS to .blog, four X-* headers together.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent - header bar / pill only; lanes and stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-malware-re" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">PavinLoader: MSBuild UsingTask loader with a custom VM</text>
+<text class="meta" x="20" y="58">Vendor: Netskope Threat Labs · Date: 2026-11-19 · Cluster: unattributed (Loader-as-a-Service hypothesis) · Day 157</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080" rx="6"/>
+<rect class="laneR" x="450" y="85" width="410" height="1080" rx="6"/>
+<text class="laneLabelL" x="30" y="104">VICTIM HOST (Windows)</text>
+<text class="laneLabelR" x="460" y="108">ATTACKER INFRASTRUCTURE</text>
+<rect class="stage" x="30" y="120" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="140" r="14"/>
+<text class="badgeText" x="50" y="145">1</text>
+<text class="label" x="72" y="144">Lure and delivery</text>
+<text class="sub" x="44" y="168">Nov build: Inno Setup 'NVMe Driver Helper Setup' (fake Samsung)</text>
+<text class="sub" x="44" y="184">Earlier builds shipped as MSI; Dropbox ZIP variant also seen</text>
+<text class="sub" x="44" y="200">Delivery chain: user runs the installer or ClickFix command</text>
+<text class="mono" x="44" y="226">installer sha256 1c085b02...bddaa5</text>
+<text class="mono" x="44" y="244">FileController.zip sha256 17904819...cb481</text>
+<rect class="stage" x="30" y="270" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="290" r="14"/>
+<text class="badgeText" x="50" y="295">2</text>
+<text class="label" x="72" y="294">Installer drops a file trio in %LocalAppData%</text>
+<text class="sub" x="44" y="318">Build-derived folder, e.g. %LocalAppData%\9zvs7vuz\ (self-deletes)</text>
+<text class="sub" x="44" y="334">NovosUpdater.exe = renamed Microsoft-signed MSBuild 4.8.9032.0</text>
+<text class="sub" x="44" y="350">NovosUpdater.csproj + trojanized PhoneNumbers.dll</text>
+<text class="mono" x="44" y="376">PhoneNumbers.dll a53311077a63...c853b</text>
+<text class="mono" x="44" y="394">NovosUpdater.csproj 68bbd95b...d529</text>
+<rect class="stageK" x="30" y="420" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="440" r="14"/>
+<text class="badgeText" x="50" y="445">3</text>
+<text class="label" x="72" y="444">Renamed MSBuild runs the project (LOLBin)</text>
+<text class="sub" x="44" y="468">NovosUpdater.exe /nologo &lt;project&gt;.csproj /nodereuse:false</text>
+<text class="sub" x="44" y="484">csproj UsingTask: PhoneNumbers.Internal.DelegatingHandler</text>
+<text class="sub" x="44" y="500">Older builds: .wsf, conhost.exe, MSBUILDENABLEALLPROPERTYFUNCTIONS=1</text>
+<text class="mono" x="44" y="526">AssemblyFile=PhoneNumbers.dll  Target=Default</text>
+<text class="mono" x="44" y="544">OriginalFileName=MSBuild.exe but Image != MSBuild.exe</text>
+<rect class="stageK" x="30" y="570" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="590" r="14"/>
+<text class="badgeText" x="50" y="595">4</text>
+<text class="label" x="72" y="594">Trojanized libphonenumber-csharp 8.12.38 + custom VM</text>
+<text class="sub" x="44" y="618">Added types inside the library; original types unchanged</text>
+<text class="sub" x="44" y="634">256-opcode VM, bytecode in a 21.6 MB embedded resource</text>
+<text class="sub" x="44" y="650">VM does HTTP, gzip, base64, stream cipher, LZMA, Assembly.Load</text>
+<text class="mono" x="44" y="676">strings decrypted only at the moment of use</text>
+<text class="mono" x="44" y="694">no persistence: drop, run, wait for operator task</text>
+<rect class="stage" x="30" y="720" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="740" r="14"/>
+<text class="badgeText" x="50" y="745">5</text>
+<text class="label" x="72" y="744">Stage 2 retrieval over DoH then HTTPS</text>
+<text class="sub" x="44" y="768">Resolve C2 via DoH: 1.1.1.1, 1.0.0.2, 45.11.45.11</text>
+<text class="sub" x="44" y="784">GET /5C4NX/get/&lt;name&gt;.js -&gt; 302 -&gt; /file/&lt;token16&gt;/&lt;name&gt;.js</text>
+<text class="sub" x="44" y="800">198,503 bytes gzip served as octet-stream with fake .js name</text>
+<text class="mono" x="44" y="826">X-Timestamp X-Nonce X-Signature X-Request-Context</text>
+<text class="mono" x="44" y="844">UA Windows-Update-Agent/10.0.19041.4522 Client-Protocol/2.47</text>
+<rect class="stage" x="30" y="870" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="890" r="14"/>
+<text class="badgeText" x="50" y="895">6</text>
+<text class="label" x="72" y="894">Stage 2 loaded reflectively inside MSBuild</text>
+<text class="sub" x="44" y="918">915 KB .NET DLL, assembly Pegasus.Common 4.1.0.0</text>
+<text class="sub" x="44" y="934">Decoy metadata: Apex Data Solutions Inc.</text>
+<text class="sub" x="44" y="950">Decrypted in process and loaded by stage 1 with Assembly.Load</text>
+<text class="mono" x="44" y="976">stage2 sha256 5b8ade10...3fe1a</text>
+<text class="mono" x="44" y="994">chain: gzip &gt; base64 &gt; stream cipher &gt; LZMA</text>
+<rect class="stageK" x="30" y="1020" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="1040" r="14"/>
+<text class="badgeText" x="50" y="1045">7</text>
+<text class="label" x="72" y="1044">Gatekeeper: sandbox and VM scoring, then beacon</text>
+<text class="sub" x="44" y="1068">PrincipalScope: SMBIOS+ACPI scoring; PropertyNode: ACPI device tree</text>
+<text class="sub" x="44" y="1084">Cloud IDs AMZN0000 AMZN0030 AMZNC10C; HID services; monitor EDID</text>
+<text class="sub" x="44" y="1100">Always beacons a JSON fingerprint; payload only on operator task</text>
+<text class="mono" x="44" y="1126">sandbox run scored smbios 8 + acpi 8 = 16</text>
+<text class="mono" x="44" y="1144">final payload NOT identified in this sample</text>
+<rect class="op" x="460" y="125" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="145" r="14"/>
+<text class="badgeText" x="480" y="150">A</text>
+<text class="label" x="502" y="149">Lure infrastructure</text>
+<text class="sub" x="474" y="173">ClickFix pages and fake software download sites</text>
+<text class="sub" x="474" y="189">Public Dropbox share hosting FileController.zip</text>
+<text class="sub" x="474" y="205">Loader-as-a-Service model is a hypothesis, no actor named</text>
+<text class="sub" x="474" y="221">Per-brand build workspaces share one MSBuild skeleton</text>
+<text class="mono" x="474" y="251">dropbox.com/scl/fi/5yrckywm.../FileController.zip</text>
+<text class="mono" x="474" y="269">variants: Rebus.dll / FileController.csproj</text>
+<rect class="op" x="460" y="295" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="315" r="14"/>
+<text class="badgeText" x="480" y="320">B</text>
+<text class="label" x="502" y="319">Published .blog C2 domains</text>
+<text class="sub" x="474" y="343">tewiascomp.blog and lourohamiv.blog -&gt; 185.53.179.136</text>
+<text class="sub" x="474" y="359">dafoogrupa.blog and docardebiary.blog</text>
+<text class="sub" x="474" y="375">skeegulduz.blog tier-2 beacon -&gt; 188.114.96.3 / 188.114.97.3</text>
+<text class="sub" x="474" y="391">Domains rotate: hunt the structure, not the values</text>
+<text class="mono" x="474" y="421">tewiascomp[.]blog  lourohamiv[.]blog</text>
+<text class="mono" x="474" y="439">defanged here; refang only in controlled tooling</text>
+<rect class="op" x="460" y="465" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="485" r="14"/>
+<text class="badgeText" x="480" y="490">C</text>
+<text class="label" x="502" y="489">Public DoH resolvers</text>
+<text class="sub" x="474" y="513">1.1.1.1, 1.0.0.2, 45.11.45.11 used for resolution</text>
+<text class="sub" x="474" y="529">Query: /dns-query?name=&lt;domain&gt;&amp;type=A</text>
+<text class="sub" x="474" y="545">Resolvers and User-Agents rotate per build</text>
+<text class="sub" x="474" y="561">Legitimate public services: not IOCs by themselves</text>
+<text class="mono" x="474" y="591">DoH to resolver, then HTTPS to a new .blog host</text>
+<text class="mono" x="474" y="609">detection anchor: MSBuild as initiating process</text>
+<rect class="op" x="460" y="635" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="655" r="14"/>
+<text class="badgeText" x="480" y="660">D</text>
+<text class="label" x="502" y="659">Stage delivery paths</text>
+<text class="sub" x="474" y="683">Prefix per build: 5C4NX, fHJMp, 8r0rb, 7uVk3, eu7LA</text>
+<text class="sub" x="474" y="699">302 from /get/ to tokenised /file/&lt;token16&gt;/</text>
+<text class="sub" x="474" y="715">Token is per session and expires</text>
+<text class="sub" x="474" y="731">Fresh nonce and timestamp defeat replay and URL blocking</text>
+<text class="mono" x="474" y="761">GET /5C4NX/get/FiastZunpaest_bbecf478.js</text>
+<text class="mono" x="474" y="779">-&gt; 200 /5C4NX/file/&lt;token16&gt;/&lt;same name&gt;</text>
+<rect class="opK" x="460" y="805" width="395" height="155" rx="6"/>
+<circle class="badgeK" cx="480" cy="825" r="14"/>
+<text class="badgeText" x="480" y="830">E</text>
+<text class="label" x="502" y="829">Signed beacon</text>
+<text class="sub" x="474" y="853">POST /5C4NX/event carries a JSON fingerprint</text>
+<text class="sub" x="474" y="869">32-byte MAC in X-Signature (BLAKE3-derived, assessed)</text>
+<text class="sub" x="474" y="885">Rewriting probe results did not yield a payload</text>
+<text class="sub" x="474" y="901">Server-side state or signature check also gates delivery</text>
+<text class="mono" x="474" y="931">POST /5C4NX/event -&gt; 200</text>
+<text class="mono" x="474" y="949">ET sid 2071865 (GrizzlyLoader) fires on the envelope</text>
+<rect class="op" x="460" y="975" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="995" r="14"/>
+<text class="badgeText" x="480" y="1000">F</text>
+<text class="label" x="502" y="999">Operator task (payload not published)</text>
+<text class="sub" x="474" y="1023">Payload fetched only if the operator sends a task</text>
+<text class="sub" x="474" y="1039">Other reporting: Amatera Stealer, HijackLoader, HellsUchecker</text>
+<text class="sub" x="474" y="1055">Not confirmed for this November build</text>
+<text class="sub" x="474" y="1071">Netskope IOC repo folder: PavinLoaderNov26</text>
+<text class="mono" x="474" y="1101">netskopeoss/NetskopeThreatLabsIOCs</text>
+<text class="mono" x="474" y="1119">Malware/PavinLoaderNov26 (not fetched here)</text>
+<line class="arrow" x1="227" y1="255" x2="227" y2="270" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="405" x2="227" y2="420" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="555" x2="227" y2="570" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="705" x2="227" y2="720" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="855" x2="227" y2="870" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="1005" x2="227" y2="1020" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="280" x2="657" y2="295" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="450" x2="657" y2="465" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="620" x2="657" y2="635" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="790" x2="657" y2="805" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="960" x2="657" y2="975" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="200" x2="425" y2="185" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="610" x2="460" y2="590" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="760" x2="460" y2="740" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="1040" x2="460" y2="950" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="1100" x2="460" y2="1080" marker-end="url(#ah)"/>
+<rect class="footer" x="20" y="1175" width="840" height="95" rx="6"/>
+<text class="footerH" x="34" y="1197">Detection anchors</text>
+<text class="footerT" x="34" y="1217">1. Renamed MSBuild (OriginalFileName MSBuild.exe) running a .csproj from %LocalAppData% with /nodereuse:false.</text>
+<text class="footerT" x="34" y="1235">2. MSBuild as initiating process: DoH to a public resolver, then HTTPS to a new .blog domain.</text>
+<text class="footerT" x="34" y="1253">3. X-Timestamp, X-Nonce, X-Signature, X-Request-Context together; Windows-Update-Agent or BITS UA on non-Microsoft hosts.</text>
+</svg>

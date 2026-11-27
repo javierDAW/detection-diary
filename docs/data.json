@@ -1,5 +1,46 @@
 [
  {
+  "date": "2026-11-27",
+  "year": "2026",
+  "month": "2026-11",
+  "slug": "2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope",
+  "title": "PavinLoader: MSBuild UsingTask loader with a trojanized phone-number library and a custom virtual machine",
+  "clusters": [
+   "PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis)"
+  ],
+  "country": "Unknown",
+  "platforms": [
+   "windows"
+  ],
+  "sectors": [
+   "cross-sector",
+   "consumer",
+   "enterprise-endpoints"
+  ],
+  "techniques": [
+   "T1204.004",
+   "T1127.001",
+   "T1027",
+   "T1620",
+   "T1071.004",
+   "T1105",
+   "T1497.001",
+   "T1140"
+  ],
+  "tech_count": 8,
+  "tldr": "Netskope Threat Labs (Vini Egerland, 2026-11-19) dissected the November generation of PavinLoader, a multi-stage .NET loader tracked since early 2026 that fronts infostealers and backdoors. An Inno Setup installer drops a renamed, Microsoft-signed MSBuild, a tiny `.csproj` and a trojanized `PhoneNumbers.dll` (libphonenumber-csharp 8.12.38) into `%LocalAppData%`; MSBuild then runs the DLL through a",
+  "thumb": "thumbs/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope.svg",
+  "case_rel": "../days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/",
+  "category": "malware-re",
+  "cat_label": "Malware / RE",
+  "cat_color": "#556070",
+  "actor": "PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis)",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "pavinloader: msbuild usingtask loader with a trojanized phone-number library and a custom virtual machine pavinloader (unattributed loader family; loader-as-a-service hypothesis) unknown windows cross-sector consumer enterprise-endpoints t1204.004 t1127.001 t1027 t1620 t1071.004 t1105 t1497.001 t1140 malware / re "
+ },
+ {
   "date": "2026-11-26",
   "year": "2026",
   "month": "2026-11",
