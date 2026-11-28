@@ -4,11 +4,12 @@
 
 # Techniques: T1111
 
-9 day(s) covering this technique.
+10 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-11-28 | SilentAir and LIMINAL PANDA: SS7/Diameter hijacking from inside Asian mobile operators, with GTPDoor v3 and SCTPE | SilentAir · LIMINAL PANDA | [`2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/`](../../days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/) |
 | 2026-11-25 | O-UNC-053 and the INCEPTION leak site: legal-themed SSO vishing against Okta and NetIQ sign-in pages | O-UNC-053 (Okta); possible ShinyHunters rebrand to INCEPTION | [`2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/`](../../days/2026/11/2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/) |
 | 2026-11-24 | Chaos ransomware affiliates arrested in Ukraine: AI-voice vishing as IT support, VPN-lookalike phishing and 40.5M USD in ransoms | Chaos ransomware affiliates (ex-Conti network, lineage Royal and BlackSuit per press) | [`2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/`](../../days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/) |
 | 2026-10-05 | TA419 impersonates AI policy experts: a reply-first lure and a Frameless BitB adversary-in-the-middle page that steals Microsoft sessions | TA419 | [`2026-10-05_TA419-AI-Policy-Experts-Frameless-BitB-AitM-Microsoft-Phishing/`](../../days/2026/10/2026-10-05_TA419-AI-Policy-Experts-Frameless-BitB-AitM-Microsoft-Phishing/) |

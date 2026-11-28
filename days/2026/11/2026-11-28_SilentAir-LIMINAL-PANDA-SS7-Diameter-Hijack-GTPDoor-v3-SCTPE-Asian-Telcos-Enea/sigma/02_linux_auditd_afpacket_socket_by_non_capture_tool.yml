@@ -1,0 +1,43 @@
+title: AF_PACKET Socket Opened by a Process That Is Not a Known Capture Tool (GTPDoor v3 libpcap Pattern)
+id: 7d746d76-597e-4086-9ba4-121309310b1c
+status: experimental
+description: |
+  Hunting-grade rule, confidence low. Enea (2026-11-11) reports that GTPDoor v3 replaced the raw-socket receive path of v1/v2
+  with libpcap capture, which keeps it out of netstat/lsof listening-socket views while it reads GTP-U packets carrying its C2.
+  On Linux, libpcap opens an AF_PACKET socket (address family 17, a0=11 in hex in auditd SYSCALL records). This rule flags
+  socket() calls with family AF_PACKET from executables that are not common capture or IDS tools.
+  It is not a signature of the actor: no file name, path or string of GTPDoor v3 was published. Requires an auditd rule such as
+  "-a always,exit -F arch=b64 -S socket -F a0=0x11 -k afpacket". Tune the filter with the site's legitimate capture tooling
+  (probes, DPI, lawful-intercept agents, DHCP clients).
+references:
+  - https://www.enea.com/insights/the-enemy-within-tracking-liminal-panda-and-silentair-through-mobile-networks/
+author: Jarmi
+date: 2026/11/28
+tags:
+  - attack.credential-access
+  - attack.discovery
+  - attack.t1040
+  - attack.command-and-control
+  - attack.t1095
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    type: 'SYSCALL'
+    SYSCALL: 'socket'
+    a0: '11'
+  filter_capture_tools:
+    exe|endswith:
+      - '/tcpdump'
+      - '/tshark'
+      - '/dumpcap'
+      - '/suricata'
+      - '/zeek'
+      - '/snort'
+  condition: selection and not filter_capture_tools
+falsepositives:
+  - DHCP clients (dhclient, dhcpcd), NetworkManager, lldpd, keepalived and other daemons that legitimately use AF_PACKET
+  - Vendor packet probes, DPI engines and monitoring agents on core and signalling nodes
+
+level: low

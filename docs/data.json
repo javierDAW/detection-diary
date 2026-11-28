@@ -1,5 +1,47 @@
 [
  {
+  "date": "2026-11-28",
+  "year": "2026",
+  "month": "2026-11",
+  "slug": "2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea",
+  "title": "SilentAir and LIMINAL PANDA: SS7/Diameter hijacking from inside Asian mobile operators, with GTPDoor v3 and SCTPE",
+  "clusters": [
+   "SilentAir",
+   "LIMINAL PANDA"
+  ],
+  "country": "China-nexus (low confidence for SilentAir; LIMINAL PANDA China-nexus per CrowdStrike)",
+  "platforms": [
+   "linux",
+   "network-edge"
+  ],
+  "sectors": [
+   "telecommunications",
+   "government"
+  ],
+  "techniques": [
+   "T1095",
+   "T1573.001",
+   "T1040",
+   "T1070.004",
+   "T1070.006",
+   "T1021.004",
+   "T1111",
+   "T1090"
+  ],
+  "tech_count": 8,
+  "tldr": "On 2026-11-11 the Enea Threat Intelligence Unit published \"The Enemy Within\", describing **SilentAir**, a newly named state-level actor that sends malicious SS7 and Diameter messages from inside compromised mobile operator networks to divert calls and SMS (including 2FA codes) of selected subscribers, mainly in Taiwan, with sources in at least six Asian countries and a dozen more countries and ter",
+  "thumb": "thumbs/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea.svg",
+  "case_rel": "../days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/",
+  "category": "espionage",
+  "cat_label": "Espionage / APT",
+  "cat_color": "#2a4a6a",
+  "actor": "SilentAir",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "silentair and liminal panda: ss7/diameter hijacking from inside asian mobile operators, with gtpdoor v3 and sctpe silentair liminal panda china-nexus (low confidence for silentair; liminal panda china-nexus per crowdstrike) linux network-edge telecommunications government t1095 t1573.001 t1040 t1070.004 t1070.006 t1021.004 t1111 t1090 espionage / apt "
+ },
+ {
   "date": "2026-11-27",
   "year": "2026",
   "month": "2026-11",

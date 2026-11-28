@@ -1,0 +1,42 @@
+title: Timestomping or Log Deletion Command on a Linux Signalling or Core Node
+id: beae1b9b-caa6-48ef-8894-b4fb93464ddd
+status: experimental
+description: |
+  Generic rule, confidence low. Enea (2026-11-11) lists hiding activity through file and directory deletion and timestomping
+  among the GTPDoor v3 operator commands. The exact command lines were not published, so this rule covers the common Linux
+  primitives: touch with a reference file or explicit timestamp (-r, -d, -t), shred, and rm against /var/log.
+  Scope it to signalling (STP, DRA, HLR/HSS) and packet core (SGSN, GGSN, PGW, UPF) hosts, where interactive use of these
+  commands should be rare and change-controlled.
+references:
+  - https://www.enea.com/insights/the-enemy-within-tracking-liminal-panda-and-silentair-through-mobile-networks/
+author: Jarmi
+date: 2026/11/28
+tags:
+  - attack.defense-evasion
+  - attack.t1070.004
+  - attack.t1070.006
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_touch_img:
+    Image|endswith: '/touch'
+  selection_touch_args:
+    CommandLine|contains:
+      - ' -r '
+      - ' -d '
+      - ' -t '
+      - '--reference'
+      - '--date'
+  selection_shred:
+    Image|endswith: '/shred'
+  selection_rm_img:
+    Image|endswith: '/rm'
+  selection_rm_logs:
+    CommandLine|contains: '/var/log'
+  condition: (selection_touch_img and selection_touch_args) or selection_shred or (selection_rm_img and selection_rm_logs)
+falsepositives:
+  - Package managers, build scripts and backup tools that preserve timestamps with touch -r
+  - logrotate post-rotate scripts and housekeeping cron jobs that remove old logs under /var/log
+
+level: medium

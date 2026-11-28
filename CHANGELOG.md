@@ -1,3 +1,20 @@
+## 2026.11.28 — Day 158 — SilentAir and LIMINAL PANDA: SS7/Diameter hijacking from inside Asian mobile operators
+
+### Added
+- `days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/` — Enea Threat Intelligence Unit (2026-11-11): SilentAir, a new state-level actor (China-nexus alignment low confidence), sends malicious SS7/Diameter UpdateLocation and harvesting queries from inside compromised operators, mainly against Taiwan; LIMINAL PANDA tooling GTPDoor v3 (C2 in GTP-U) and SCTPE documented. No network IOCs published; weekend rescue of slot #23 (telecom, 103 days without a primary).
+- Sigma (4): known GTPDoor/SCTPE MD5; AF_PACKET socket by non-capture tool (auditd); timestomping and log deletion; ssh from temp-path parent.
+- KQL (3): foreign-origin UL/ULR for home subscribers; silent SMS bursts by hour UTC+8; GTP-U flows to non-UPF hosts and short tunnels.
+- YARA (1 file, 2 rules): libpcap/GTP-U ELF hunting; SGSNemu build outside the packet core.
+- Suricata (1 file, 4 sids 9196001-9196004): GTP-U and Diameter ULR/AIR/IDR policy rules.
+- PEAK hunts (3): interception with 2FA follow-up; silent SMS midnight pattern; GTP-U C2 tunnels.
+- `iocs.csv` (12 entries) — two MD5 (low confidence, via report summary), tool names, behavioural notes. No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, espionage accent, three detection anchors.
+
+### Pedagogy
+- An actor inside the core sends signalling that looks domestic; roaming firewalls at the edge do not see it.
+- A libpcap implant hides from netstat but not from AF_PACKET enumeration and auditd.
+- No published IOCs means behavioural baselines (tunnel duration, silent SMS profile, peer inventory) are the detection.
+
 ## 2026.11.27 — Day 157 — PavinLoader: MSBuild UsingTask loader with a trojanized phone-number library and a custom VM
 
 ### Added

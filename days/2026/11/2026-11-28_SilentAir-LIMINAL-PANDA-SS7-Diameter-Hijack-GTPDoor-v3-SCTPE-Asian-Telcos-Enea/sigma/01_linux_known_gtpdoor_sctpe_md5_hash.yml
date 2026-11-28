@@ -1,0 +1,33 @@
+title: Known GTPDoor v3 or SCTPE (SIGweaver) Binary Hash on a Linux Telco Node
+id: a7655602-5852-4daf-beb6-22dcc339e7a7
+status: experimental
+description: |
+  Matches the two MD5 hashes associated with the LIMINAL PANDA toolset in the Enea Threat Intelligence Unit report
+  "The Enemy Within. Tracking LIMINAL PANDA and SilentAir through Mobile Networks" (2026-11-11): GTPDoor v3 (Unix implant
+  that tunnels C2 inside GTP-U after the TEID) and SCTPE (CrowdStrike alias SIGweaver, user-level Linux trojan that injects
+  SS7/Diameter messages into an existing SCTP association).
+  Confidence medium/low: the readable text of the primary report did not carry the hashes verbatim; they were extracted via a
+  summary of the report and must be re-validated against the original before blocking. Hash IOCs rotate trivially.
+  Requires an EDR or auditing agent that populates a Hashes field with MD5 on Linux file or process events.
+references:
+  - https://www.enea.com/insights/the-enemy-within-tracking-liminal-panda-and-silentair-through-mobile-networks/
+  - https://news.risky.biz/risky-bulletin-chinese-apt-uses-ss7-diameter-attacks-to-spy-on-targets/
+author: Jarmi
+date: 2026/11/28
+tags:
+  - attack.command-and-control
+  - attack.t1095
+  - attack.t1573.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Hashes|contains:
+      - '35f0d4d0c5519a2957338e448fce53bc'
+      - 'da35d98c9a22e8ede93595d21fe7e63e'
+  condition: selection
+falsepositives:
+  - None expected for an exact hash match; the risk is the opposite (hash may be wrong or rebuilt), so a non-match proves nothing
+
+level: high

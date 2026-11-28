@@ -81,6 +81,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Joyfill npm compromise (StepSecurity-tracked, unattributed)](./joyfill-npm-compromise-stepsecurity-tracked-unattributed/) | 1 |
 | [Kali365](./kali365/) | 1 |
 | [Kyber](./kyber/) | 1 |
+| [LIMINAL PANDA](./liminal-panda/) | 1 |
 | [Lazarus Group](./lazarus-group/) | 1 |
 | [LinkPro (unattributed; vShell/vnt toolchain, UNC5174 overlap)](./linkpro-unattributed-vshell-vnt-toolchain-unc5174-overlap/) | 1 |
 | [LongNosedGoblin](./longnosedgoblin/) | 1 |
@@ -133,6 +134,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Shai-Hulud](./shai-hulud/) | 1 |
 | [Shai-Hulud (keyv/cacheable wave, unattributed operator)](./shai-hulud-keyv-cacheable-wave-unattributed-operator/) | 1 |
 | [Silent Ransom Group (SRG)](./silent-ransom-group-srg/) | 2 |
+| [SilentAir](./silentair/) | 1 |
 | [Silver Fox](./silver-fox/) | 1 |
 | [Sleepless Threat](./sleepless-threat/) | 1 |
 | [SourTrade](./sourtrade/) | 1 |

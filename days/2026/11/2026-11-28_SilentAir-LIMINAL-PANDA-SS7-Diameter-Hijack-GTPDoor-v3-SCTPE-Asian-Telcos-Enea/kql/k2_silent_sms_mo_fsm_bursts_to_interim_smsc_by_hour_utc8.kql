@@ -1,0 +1,39 @@
+// Title: SilentAir - silent SMS (MO-FSM) bursts to an interim SMSC, bucketed by hour in UTC+8, with midnight and single-sender spikes
+// Id: 8a2e4d61-0b7f-4f3a-b5c9-71d6e3a9f2b0
+// MITRE: T1111 (Multi-Factor Authentication Interception) - supporting reconnaissance; silent SMS is a location / liveness probe
+// Reference: Enea Threat Intelligence Unit 2026-11-11 "The Enemy Within. Tracking LIMINAL PANDA and SilentAir through Mobile Networks"
+//            (https://www.enea.com/insights/the-enemy-within-tracking-liminal-panda-and-silentair-through-mobile-networks/)
+//            Maps to the silent SMS pattern: MO-FSM sent to an interim SMSC (usually South-East Asian, sometimes Taiwanese) in bursts;
+//            daytime for SE Asian targets, night-time / around midnight UTC+8 for Taiwanese targets; generic English
+//            motivational or promotional text. Non-silent activity follows a UTC+8 working day from about 09:00.
+// Author: Jarmi
+// Date: 2026-11-28
+// Tested on: Not run on real telemetry. Assumes a custom table (<add_signalling_log_table>) with TimeGenerated, Protocol, Operation,
+//            CallingGT, SmscGT, OriginatorMSISDN, DestinationMSISDN, TpPid, TpDcs. Silent (type-0) SMS is TP-PID 0x40; Enea does not
+//            state the PID, so the query also accepts all MO-FSM to non-home SMSCs (confidence low-medium).
+// FP notes: Network-initiated type-0 pings by the home operator, OTA/SIM provisioning, device-management SMS, A2P aggregators.
+//           Populate <add_known_home_smsc_gt> and <add_known_a2p_gt> to suppress them. Thresholds are site-tunable starting points.
+let lookback = 14d;
+let homeSmsc = dynamic(["<add_known_home_smsc_gt>"]);
+let homeGtPrefixes = dynamic(["<add_known_home_plmn_gt>"]);
+let a2p = dynamic(["<add_known_a2p_gt>"]);
+let burstThreshold = 5;
+<add_signalling_log_table>
+| where TimeGenerated > ago(lookback)
+| where Protocol =~ "SS7" and Operation in~ ("MO-ForwardSM", "MO-FSM", "ForwardSM")
+| where not(SmscGT has_any (homeSmsc)) and not(CallingGT has_any (a2p))
+| extend Silent = TpPid == 64
+| extend LocalUtc8 = TimeGenerated + 8h
+| extend HourUtc8 = datetime_part("hour", LocalUtc8), DayUtc8 = startofday(LocalUtc8), Weekday = dayofweek(LocalUtc8) / 1d
+| extend MidnightBand = HourUtc8 >= 22 or HourUtc8 <= 2
+| summarize Msgs = count(), SilentMsgs = countif(Silent), Targets = dcount(DestinationMSISDN),
+            TargetSample = make_set(DestinationMSISDN, 20), Senders = make_set(OriginatorMSISDN, 10),
+            CallingGTs = make_set(CallingGT, 10)
+          by SmscGT, DayUtc8, HourUtc8, MidnightBand
+| where Msgs >= burstThreshold
+| extend SingleSender = array_length(Senders) == 1
+| extend ExternalOrigin = not(tostring(CallingGTs) has_any (homeGtPrefixes))
+| extend Priority = case(MidnightBand and SilentMsgs > 0 and ExternalOrigin, "high",
+                         SingleSender and SilentMsgs > 0, "high",
+                         SilentMsgs > 0, "medium", "review")
+| order by Priority asc, DayUtc8 desc, HourUtc8 asc

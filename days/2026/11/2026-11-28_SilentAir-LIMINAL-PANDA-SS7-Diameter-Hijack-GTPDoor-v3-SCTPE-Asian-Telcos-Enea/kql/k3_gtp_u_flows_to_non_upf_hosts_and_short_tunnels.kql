@@ -1,0 +1,41 @@
+// Title: GTPDoor v3 - GTP-U (UDP/2152) flows on Linux hosts that are not known UPF/GGSN/SGSN nodes, and repeating tunnels shorter than 21 minutes
+// Id: c5d9e7a2-41b8-4e06-8f3d-9b2a6c0e5d17
+// MITRE: T1095 (Non-Application Layer Protocol), T1573.001 (Encrypted Channel: Symmetric Cryptography - XOR), T1040 (Network Sniffing)
+// Reference: Enea Threat Intelligence Unit 2026-11-11 "The Enemy Within. Tracking LIMINAL PANDA and SilentAir through Mobile Networks"
+//            (https://www.enea.com/insights/the-enemy-within-tracking-liminal-panda-and-silentair-through-mobile-networks/)
+//            Maps to the GTPDoor v3 section: C2 over GTP-U (payload after the TEID, default XOR key shared with v1/v2), libpcap capture,
+//            exfiltration tunnels via a modified SGSNemu; exactly half of observed tunnels lasted under 21 minutes, very few over 24 h.
+// Author: Jarmi
+// Date: 2026-11-28
+// Tested on: Not run on real telemetry. Part A: Defender for Endpoint DeviceNetworkEvents on Linux servers (UDP flow coverage varies
+//            by sensor version). The same logic ports to Sentinel Syslog / CommonSecurityLog if core firewall flows are exported there
+//            (swap the table and map SourceIP / DestinationIP / DestinationPort). KnownHash compares MD5 (medium/low confidence hash).
+//            Confidence low-medium: port 2152 is the GTP-U standard, not a published GTPDoor v3 port; this is a placement anomaly hunt.
+// FP notes: Lab and test GTP emulators, packet brokers, DPI probes, new UPF/GGSN deployments not yet in the inventory.
+//           Keep <add_known_upf_ggsn_ips> and <add_known_upf_ggsn_hostnames> in sync with the core inventory.
+let lookback = 14d;
+let knownGtpNodes = dynamic(["<add_known_upf_ggsn_ips>"]);
+let knownGtpHosts = dynamic(["<add_known_upf_ggsn_hostnames>"]);
+let shortTunnel = 21m;
+let flows = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where Protocol =~ "Udp" and (RemotePort == 2152 or LocalPort == 2152)
+    | where not(DeviceName in~ (knownGtpHosts))
+    | where not(RemoteIP in (knownGtpNodes))
+    | project Timestamp, DeviceId, DeviceName, LocalIP, LocalPort, RemoteIP, RemotePort,
+              InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessCommandLine, InitiatingProcessMD5;
+flows
+| extend Session = bin(Timestamp, 1h)
+| summarize Start = min(Timestamp), End = max(Timestamp), Events = count(),
+            Processes = make_set(InitiatingProcessFileName, 10), ProcPaths = make_set(InitiatingProcessFolderPath, 10),
+            Hashes = make_set(InitiatingProcessMD5, 10)
+          by DeviceName, LocalIP, RemoteIP, Session
+| extend Duration = End - Start
+| summarize Tunnels = count(), ShortTunnels = countif(Duration < shortTunnel), LongTunnels = countif(Duration > 24h),
+            FirstSeen = min(Start), LastSeen = max(End), Processes = make_set(Processes, 10), ProcPaths = make_set(ProcPaths, 10),
+            Hashes = make_set(Hashes, 10)
+          by DeviceName, LocalIP, RemoteIP
+| extend ShortRatio = round(todouble(ShortTunnels) / Tunnels, 2)
+| extend KnownHash = tostring(Hashes) has "35f0d4d0c5519a2957338e448fce53bc"
+| extend Priority = case(KnownHash, "critical", ShortTunnels >= 3 and ShortRatio >= 0.4, "high", "review")
+| order by Priority asc, ShortTunnels desc

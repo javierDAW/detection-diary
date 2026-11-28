@@ -1,0 +1,25 @@
+# Title: SilentAir / LIMINAL PANDA - policy and anomaly rules for GTP-U and Diameter (TCP) on mobile core and signalling segments
+# Author: Jarmi
+# Date: 2026-11-28
+# Reference: Enea Threat Intelligence Unit 2026-11-11 "The Enemy Within. Tracking LIMINAL PANDA and SilentAir through Mobile Networks"
+#            (https://www.enea.com/insights/the-enemy-within-tracking-liminal-panda-and-silentair-through-mobile-networks/)
+# Variables (custom, define in suricata.yaml address-groups):
+#   $GTP_U_NODES    - every legitimate GTP-U endpoint (eNodeB/gNodeB, SGW-U, PGW-U, UPF, GGSN, SGSN, roaming partner GTP peers)
+#   $DIAMETER_PEERS - every legitimate Diameter peer (local DRA/DEA, HSS, MME, PCRF, IPX/roaming partner DEAs)
+#   $HOME_NET       - standard; scope it to the core / signalling segments the sensor sees.
+# Scope and limits:
+#   These are POLICY / ANOMALY rules, not signatures of SilentAir, LIMINAL PANDA or GTPDoor v3: Enea published no IP, port,
+#   realm, global title or payload pattern. Confidence low (sid 9196001) to medium (9196002-9196004, documented attack primitives).
+#   Diameter normally rides SCTP/3868; Suricata does not inspect SCTP payloads, so sids 9196002-9196004 only cover the TCP flavour.
+#   SS7 (SIGTRAN M3UA/SCCP/TCAP over SCTP) is not covered here at all; use the signalling firewall and kql/k1, kql/k2.
+#   Diameter header: version 0x01 (byte 0), flags byte 4 (0x80 = Request), command code bytes 5-7
+#   (316 = 00 01 3c Update-Location, 318 = 00 01 3e Authentication-Information, 319 = 00 01 3f Insert-Subscriber-Data).
+#   GTP-U: UDP/2152, version 1 flags (0x30 mask) in byte 0, message type 0xff (G-PDU) in byte 1.
+# sid 9196001 G-PDU to $HOME_NET from a source outside $GTP_U_NODES (maps to GTPDoor v3 C2 inside GTP-U after the TEID);
+# sid 9196002 Diameter ULR from a non-peer (maps to SilentAir interception via Update-Location-Request);
+# sid 9196003 Diameter AIR from a non-peer (maps to SilentAir harvesting via Authentication-Information-Request);
+# sid 9196004 Diameter IDR from a non-peer (maps to SilentAir location tracking via Insert-Subscriber-Data-Request).
+alert udp !$GTP_U_NODES any -> $HOME_NET 2152 (msg:"JARMI SilentAir/GTPDoor v3 - GTP-U G-PDU to home network from a source outside GTP_U_NODES"; content:"|ff|"; offset:1; depth:1; byte_test:1,&,0x30,0; threshold:type limit, track by_src, count 1, seconds 600; classtype:policy-violation; sid:9196001; rev:1; metadata:created_at 2026_11_28, confidence low;)
+alert tcp !$DIAMETER_PEERS any -> $HOME_NET 3868 (msg:"JARMI SilentAir - Diameter Update-Location-Request (316) from a source outside DIAMETER_PEERS"; flow:established,to_server; content:"|01|"; offset:0; depth:1; byte_test:1,&,0x80,4; content:"|00 01 3c|"; offset:5; depth:3; classtype:policy-violation; sid:9196002; rev:1; metadata:created_at 2026_11_28, confidence medium;)
+alert tcp !$DIAMETER_PEERS any -> $HOME_NET 3868 (msg:"JARMI SilentAir - Diameter Authentication-Information-Request (318) from a source outside DIAMETER_PEERS"; flow:established,to_server; content:"|01|"; offset:0; depth:1; byte_test:1,&,0x80,4; content:"|00 01 3e|"; offset:5; depth:3; classtype:policy-violation; sid:9196003; rev:1; metadata:created_at 2026_11_28, confidence medium;)
+alert tcp !$DIAMETER_PEERS any -> $HOME_NET 3868 (msg:"JARMI SilentAir - Diameter Insert-Subscriber-Data-Request (319) from a source outside DIAMETER_PEERS"; flow:established,to_server; content:"|01|"; offset:0; depth:1; byte_test:1,&,0x80,4; content:"|00 01 3f|"; offset:5; depth:3; classtype:policy-violation; sid:9196004; rev:1; metadata:created_at 2026_11_28, confidence medium;)

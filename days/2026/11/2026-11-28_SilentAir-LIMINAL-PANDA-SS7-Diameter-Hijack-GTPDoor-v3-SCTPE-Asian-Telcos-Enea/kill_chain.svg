@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">SilentAir and LIMINAL PANDA telecom signalling kill chain</title>
+<desc id="d">Two-lane kill chain. Left lane: implants and signalling abuse inside a mobile operator network (GTPDoor v3 C2 over GTP-U, SCTPE injection, malicious UpdateLocation, harvesting queries, silent SMS). Right lane: actor attribution, victimology, attack mix and disruption context from the Enea report. Critical stages: GTP-U tunnel, malicious UpdateLocation or Update-Location-Request, harvesting and silent SMS. Detection anchors: GTP-U flows to non-UPF hosts, foreign-origin UpdateLocation for home subscribers, silent SMS bursts at midnight UTC+8.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent - header bar / pill only; lanes and stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-espionage" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">SilentAir and LIMINAL PANDA: telecom signalling hijack</text>
+<text class="meta" x="20" y="58">Vendor: Enea Threat Intelligence Unit · Date: 2026-11-11 · Cluster: SilentAir (unattributed state-level) · Day 158</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080" rx="6"/>
+<rect class="laneR" x="450" y="85" width="410" height="1080" rx="6"/>
+<text class="laneLabelL" x="30" y="104">MOBILE OPERATOR NETWORK (Linux nodes, SS7/Diameter)</text>
+<text class="laneLabelR" x="460" y="108">ACTOR, TARGETS AND CONTEXT</text>
+<rect class="stageK" x="30" y="120" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="140" r="14"/>
+<text class="badgeText" x="50" y="145">1</text>
+<text class="label" x="72" y="144">Foothold inside the operator network</text>
+<text class="sub" x="44" y="168">Initial access vector NOT published by Enea</text>
+<text class="sub" x="44" y="184">LIMINAL PANDA: at least 5-10 operators infected, maybe dozens</text>
+<text class="sub" x="44" y="200">Emphasis Asia, Africa, Latin America; hits since 2025 or earlier</text>
+<text class="mono" x="44" y="226">linux hosts on signalling / core segments</text>
+<text class="mono" x="44" y="244">several hundred covert C2 attempts seen</text>
+<rect class="stage" x="30" y="270" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="290" r="14"/>
+<text class="badgeText" x="50" y="295">2</text>
+<text class="label" x="72" y="294">GTPDoor v3 implant (Unix, libpcap)</text>
+<text class="sub" x="44" y="318">C2 carried in GTP-U after the TEID; v1/v2 used GTP-C</text>
+<text class="sub" x="44" y="334">libpcap capture replaces the raw socket (hides from netstat/lsof)</text>
+<text class="sub" x="44" y="350">Default XOR key as v1/v2, changeable; used as backup control</text>
+<text class="mono" x="44" y="376">MD5 35f0d4d0c5519a2957338e448fce53bc</text>
+<text class="mono" x="44" y="394">hash medium/low: taken via report summary</text>
+<rect class="stageK" x="30" y="420" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="440" r="14"/>
+<text class="badgeText" x="50" y="445">3</text>
+<text class="label" x="72" y="444">Covert C2 tunnel over GTP-U (UDP/2152)</text>
+<text class="sub" x="44" y="468">Half of tunnels last under 21 minutes; very few exceed 24 h</text>
+<text class="sub" x="44" y="484">Early infection: frequent attempts; later long gaps</text>
+<text class="sub" x="44" y="500">GTP-U volume is orders above GTP-C: easy to hide in</text>
+<text class="mono" x="44" y="526">flow: operator B -&gt; operator A, UDP 2152</text>
+<text class="mono" x="44" y="544">anchor: GTP-U to hosts not in the UPF inventory</text>
+<rect class="stage" x="30" y="570" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="590" r="14"/>
+<text class="badgeText" x="50" y="595">4</text>
+<text class="label" x="72" y="594">Operator commands on the implant</text>
+<text class="sub" x="44" y="618">Start/stop exfiltration tunnels with a modified SGSNemu</text>
+<text class="sub" x="44" y="634">Lateral movement via EchoBackdoor encapsulation</text>
+<text class="sub" x="44" y="650">Launch processes incl. SSH; health checks</text>
+<text class="mono" x="44" y="676">hide: file and directory deletion, timestomping</text>
+<text class="mono" x="44" y="694">ports and file paths NOT published</text>
+<rect class="stage" x="30" y="720" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="740" r="14"/>
+<text class="badgeText" x="50" y="745">5</text>
+<text class="label" x="72" y="744">SCTPE (CrowdStrike: SIGweaver) injects signalling</text>
+<text class="sub" x="44" y="768">User-level Linux trojan injecting SS7/Diameter into SCTP</text>
+<text class="sub" x="44" y="784">Reuses an existing SCTP association; 5 second response window</text>
+<text class="sub" x="44" y="800">Caches TCAP TID / Diameter End2EndID</text>
+<text class="mono" x="44" y="826">MD5 da35d98c9a22e8ede93595d21fe7e63e</text>
+<text class="mono" x="44" y="844">link SCTPE to LIMINAL PANDA: moderate (CrowdStrike)</text>
+<rect class="stageK" x="30" y="870" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="890" r="14"/>
+<text class="badgeText" x="50" y="895">6</text>
+<text class="label" x="72" y="894">Malicious UpdateLocation / Update-Location-Request</text>
+<text class="sub" x="44" y="918">Diverts calls and SMS of selected subscribers</text>
+<text class="sub" x="44" y="934">2FA codes seen right after the diversion</text>
+<text class="sub" x="44" y="950">SilentAir inserts itself in later externally initiated flows</text>
+<text class="mono" x="44" y="976">SS7 UpdateLocation, Diameter ULR (cmd 316)</text>
+<text class="mono" x="44" y="994">anchor: foreign-origin ULR for home subscribers</text>
+<rect class="stageK" x="30" y="1020" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="1040" r="14"/>
+<text class="badgeText" x="50" y="1045">7</text>
+<text class="label" x="72" y="1044">Harvesting, location and silent SMS</text>
+<text class="sub" x="44" y="1068">SRI-SM, RestoreData, SendAuthenticationInfo, Diameter AIR</text>
+<text class="sub" x="44" y="1084">AnyTimeInterrogation and Insert-Subscriber-Data: location</text>
+<text class="sub" x="44" y="1100">Silent SMS (MO-FSM) bursts to an interim SMSC</text>
+<text class="mono" x="44" y="1126">anchor: silent SMS peaks around midnight UTC+8</text>
+<text class="mono" x="44" y="1144">mostly Taiwanese subscribers, VIPs targeted</text>
+<rect class="op" x="460" y="125" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="145" r="14"/>
+<text class="badgeText" x="480" y="150">A</text>
+<text class="label" x="502" y="149">SilentAir (Enea name)</text>
+<text class="sub" x="474" y="173">New state-level actor: high confidence (Enea)</text>
+<text class="sub" x="474" y="189">Alignment with China-nexus operations: LOW confidence</text>
+<text class="sub" x="474" y="205">Active since early 2025; non-silent ops follow UTC+8 workday</text>
+<text class="mono" x="474" y="251">workday starts about 09:00 UTC+8</text>
+<text class="mono" x="474" y="269">almost no weekends or China holidays</text>
+<rect class="op" x="460" y="295" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="315" r="14"/>
+<text class="badgeText" x="480" y="320">B</text>
+<text class="label" x="502" y="319">Overlap with LIMINAL PANDA</text>
+<text class="sub" x="474" y="343">SilentAir vs LIMINAL PANDA link: possible but unconfirmed</text>
+<text class="sub" x="474" y="359">LIMINAL PANDA: China-nexus (CrowdStrike Nov 2024, low)</text>
+<text class="sub" x="474" y="375">Unit 42 CL-STA-0969; Brandefense: MSS bureau, moderate</text>
+<text class="mono" x="474" y="421">same networks seen, cooperation not confirmed</text>
+<text class="mono" x="474" y="439">SCTPE and GTPDoor are LIMINAL PANDA tooling</text>
+<rect class="op" x="460" y="465" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="485" r="14"/>
+<text class="badgeText" x="480" y="490">C</text>
+<text class="label" x="502" y="489">Victimology</text>
+<text class="sub" x="474" y="513">Primary target: Taiwan; sources in 6+ Asian countries</text>
+<text class="sub" x="474" y="529">A dozen more countries and territories targeted</text>
+<text class="sub" x="474" y="545">Political and government VIPs among subscribers</text>
+<text class="mono" x="474" y="591">operator names and countries NOT published</text>
+<text class="mono" x="474" y="609">subscriber bursts from one to several thousand a month</text>
+<rect class="op" x="460" y="635" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="655" r="14"/>
+<text class="badgeText" x="480" y="660">D</text>
+<text class="label" x="502" y="659">Attack mix (Enea statistics)</text>
+<text class="sub" x="474" y="683">SilentAir: 7.21% harvest, 18.30% intercept, 0.22% location</text>
+<text class="sub" x="474" y="699">Typical surveillance vendor: 61.89% / 2.07% / 30.90%</text>
+<text class="sub" x="474" y="715">74.27% of SilentAir traffic is other, 5.13% for vendors</text>
+<text class="mono" x="474" y="761">interception-heavy profile = hijack, not tracking</text>
+<text class="mono" x="474" y="779">figures taken from the report summary</text>
+<rect class="opK" x="460" y="805" width="395" height="155" rx="6"/>
+<circle class="badgeK" cx="480" cy="825" r="14"/>
+<text class="badgeText" x="480" y="830">E</text>
+<text class="label" x="502" y="829">Silent SMS behaviour</text>
+<text class="sub" x="474" y="853">MO-FSM to an interim SMSC, usually SE Asian, some Taiwanese</text>
+<text class="sub" x="474" y="869">Day bursts for SE Asian targets, nights for Taiwanese</text>
+<text class="sub" x="474" y="885">Generic English motivational or promotional text</text>
+<text class="mono" x="474" y="931">spike around midnight except Sat night to Sun</text>
+<text class="mono" x="474" y="949">night confirmation of redirection not proven</text>
+<rect class="op" x="460" y="975" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="995" r="14"/>
+<text class="badgeText" x="480" y="1000">F</text>
+<text class="label" x="502" y="999">Disruption and visibility</text>
+<text class="sub" x="474" y="1023">Operators notified; groups disrupted for now (Helix)</text>
+<text class="sub" x="474" y="1039">Enea GTP firewall blocked GTPDoor on GTP-C from Q1 2026</text>
+<text class="sub" x="474" y="1055">POST Luxembourg public GTP-C report July 2026</text>
+<text class="mono" x="474" y="1101">Enea report 2026-11-11, update 2026-11-12</text>
+<text class="mono" x="474" y="1119">risk: infection persists inside unmonitored nodes</text>
+<rect class="footer" x="20" y="1175" width="840" height="95" rx="6"/>
+<text class="footerH" x="34" y="1196">Detection anchors (hunting-grade, inferred from the Enea description)</text>
+<text class="footerT" x="34" y="1214">1. GTP-U (UDP/2152) flows to hosts outside the UPF inventory; tunnels shorter than 21 min repeating.</text>
+<text class="footerT" x="34" y="1231">2. UpdateLocation / ULR from a non-partner origin for home subscribers, then OTP SMS delivery within minutes.</text>
+<text class="footerT" x="34" y="1248">3. MO-FSM silent SMS bursts to an interim SMSC around midnight UTC+8. No IP, domain, GT or path IOCs were published.</text>
+<line class="arrow" x1="227" y1="255" x2="227" y2="270" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="405" x2="227" y2="420" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="555" x2="227" y2="570" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="705" x2="227" y2="720" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="855" x2="227" y2="870" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="1005" x2="227" y2="1020" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="280" x2="657" y2="295" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="450" x2="657" y2="465" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="620" x2="657" y2="635" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="790" x2="657" y2="805" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="960" x2="657" y2="975" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="200" x2="425" y2="185" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="740" x2="460" y2="760" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="1050" x2="460" y2="1040" marker-end="url(#ah)"/>
+</svg>

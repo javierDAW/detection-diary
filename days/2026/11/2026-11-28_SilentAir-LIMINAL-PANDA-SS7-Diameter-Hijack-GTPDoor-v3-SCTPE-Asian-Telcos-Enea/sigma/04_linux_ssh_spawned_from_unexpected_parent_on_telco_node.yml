@@ -1,0 +1,34 @@
+title: SSH Client or Daemon Spawned by a Parent Running From a Temporary Directory (GTPDoor Process Launch Pattern)
+id: c364b613-d617-4509-9d2e-e38eb1b28773
+status: experimental
+description: |
+  Hunting-grade rule, confidence low. Enea (2026-11-11) reports that GTPDoor v3 can launch processes including SSH, is used
+  mainly as a backup channel when SSH or other control is unavailable, and supports lateral movement. The implant file name and
+  path were not published; this rule keys on a behavioural proxy: ssh or sshd executed by a parent image located in /tmp,
+  /dev/shm or /var/tmp, where no legitimate service binary should live on a telco node.
+references:
+  - https://www.enea.com/insights/the-enemy-within-tracking-liminal-panda-and-silentair-through-mobile-networks/
+author: Jarmi
+date: 2026/11/28
+tags:
+  - attack.lateral-movement
+  - attack.t1021.004
+  - attack.execution
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_ssh:
+    Image|endswith:
+      - '/ssh'
+      - '/sshd'
+  selection_parent:
+    ParentImage|startswith:
+      - '/tmp/'
+      - '/dev/shm/'
+      - '/var/tmp/'
+  condition: selection_ssh and selection_parent
+falsepositives:
+  - Installers or vendor upgrade bundles extracted to /tmp that open SSH sessions to peer nodes during maintenance windows
+
+level: medium

@@ -1,0 +1,13 @@
+type,value,context,confidence,source
+md5,35f0d4d0c5519a2957338e448fce53bc,GTPDoor v3 Unix implant (C2 over GTP-U after the TEID); extracted from a summary of the report because the readable text did not show it verbatim - re-validate against the original before blocking,low,Enea Threat Intelligence Unit 2026-11-11
+md5,da35d98c9a22e8ede93595d21fe7e63e,SCTPE trojan (CrowdStrike alias SIGweaver) that injects SS7/Diameter into an SCTP association; same caveat on verification as the GTPDoor v3 hash,low,Enea Threat Intelligence Unit 2026-11-11
+string,GTPDoor,Implant family name (v1/v2 over GTP-C first reported by HaxRob in February 2024; v3 over GTP-U),high,Enea Threat Intelligence Unit 2026-11-11
+string,SCTPE,Trojan name used by Enea; CrowdStrike alias SIGweaver,high,Enea Threat Intelligence Unit 2026-11-11
+string,SGSNemu,GTP tunnel emulator from the OpenGGSN code base; Enea reports a modified build used for exfiltration tunnels - legitimate tool by default so presence outside a lab is the signal,medium,Enea Threat Intelligence Unit 2026-11-11
+string,EchoBackdoor,Encapsulation used by GTPDoor operators for lateral movement,medium,Enea Threat Intelligence Unit 2026-11-11
+string,SIGTRANslator,LIMINAL PANDA lateral movement tool listed in the report summary,low,Enea Threat Intelligence Unit 2026-11-11
+string,Cordscan,LIMINAL PANDA discovery tool listed in the report summary,low,Enea Threat Intelligence Unit 2026-11-11
+note,UDP/2152 is the standard GTP-U port; GTPDoor v3 payload sits deep inside the GTP-U packet after the TEID and uses an XOR key; the specific ports used by the implant were not published,medium,Enea Threat Intelligence Unit 2026-11-11
+note,No IP addresses domains global titles point codes file names or paths were published for SilentAir or LIMINAL PANDA in the material reviewed; absence of network IOCs is a finding not an oversight,high,Enea Threat Intelligence Unit 2026-11-11; Risky Bulletin 2026-11-13
+note,Behaviour-based anchors: malicious UpdateLocation and Update-Location-Request for home subscribers from non-partner origins; SRI-SM RestoreData SendAuthenticationInfo and Diameter AIR harvesting; silent SMS (MO-FSM) bursts around midnight UTC+8,medium,Enea Threat Intelligence Unit 2026-11-11
+note,Attribution: SilentAir is a state-level actor (high confidence) with LOW confidence China-nexus alignment; link to LIMINAL PANDA is possible but unconfirmed,high,Enea Threat Intelligence Unit 2026-11-11

@@ -1,0 +1,43 @@
+// Title: SilentAir - SS7 UpdateLocation / Diameter ULR for home subscribers from an origin outside the roaming partner list, followed by SMS/OTP delivery
+// Id: 3f1c2b8e-6d4a-4c1e-9a7b-2e5d8f0a1c34
+// MITRE: T1111 (Multi-Factor Authentication Interception)
+// Reference: Enea Threat Intelligence Unit 2026-11-11 "The Enemy Within. Tracking LIMINAL PANDA and SilentAir through Mobile Networks"
+//            (https://www.enea.com/insights/the-enemy-within-tracking-liminal-panda-and-silentair-through-mobile-networks/)
+//            Maps to the "interception" category (18.30% of SilentAir traffic): malicious SS7 UpdateLocation / Diameter
+//            Update-Location-Request diverting calls and SMS of selected subscribers, with 2FA codes seen right after interception.
+// Author: Jarmi
+// Date: 2026-11-28
+// Tested on: Not run on real telemetry. Assumes a custom Sentinel / ADX table fed by the signalling firewall or STP/DRA probe
+//            (<add_signalling_log_table>) with columns TimeGenerated, Protocol (SS7|Diameter), Operation, CallingGT, OriginHost,
+//            OriginRealm, IMSI, MSISDN. SMS delivery table (<add_sms_delivery_table>) is optional.
+//            Confidence medium for the logic (it is the documented interception primitive); no SilentAir GT, point code or realm was published.
+// FP notes: Genuine roaming from new or unlisted partners, hubbing providers and IPX carriers relaying on behalf of partners.
+//           Keep <add_roaming_partner_gt_prefixes> and <add_roaming_partner_realms> current from the IR.21 / roaming agreements.
+let lookback = 7d;
+let followWindow = 10m;
+let homeGtPrefixes = dynamic(["<add_known_home_plmn_gt>"]);
+let partnerGtPrefixes = dynamic(["<add_roaming_partner_gt_prefixes>"]);
+let partnerRealms = dynamic(["<add_roaming_partner_realms>"]);
+let homeImsiPrefix = "<add_home_mcc_mnc>";
+let ul = <add_signalling_log_table>
+    | where TimeGenerated > ago(lookback)
+    | where (Protocol =~ "SS7" and Operation in~ ("UpdateLocation", "UpdateGprsLocation"))
+         or (Protocol =~ "Diameter" and Operation in~ ("Update-Location-Request", "ULR"))
+    | where IMSI startswith homeImsiPrefix
+    | extend FromHome = CallingGT has_any (homeGtPrefixes),
+             FromPartnerGt = CallingGT has_any (partnerGtPrefixes),
+             FromPartnerRealm = OriginRealm in~ (partnerRealms)
+    | where not(FromHome) and not(FromPartnerGt) and not(FromPartnerRealm)
+    | project UlTime = TimeGenerated, Protocol, Operation, CallingGT, OriginHost, OriginRealm, IMSI, MSISDN;
+let sms = <add_sms_delivery_table>
+    | where TimeGenerated > ago(lookback)
+    | project SmsTime = TimeGenerated, MSISDN, SmsOriginator = OriginatorAddress, DeliveredToGT = DestinationMscGT;
+ul
+| join kind=leftouter sms on MSISDN
+| where isempty(SmsTime) or (SmsTime between (UlTime .. (UlTime + followWindow)))
+| summarize FirstUL = min(UlTime), LastUL = max(UlTime), ULCount = count(),
+            SmsAfterUL = countif(isnotempty(SmsTime)), SmsOriginators = make_set(SmsOriginator, 20),
+            DeliveredTo = make_set(DeliveredToGT, 10)
+          by IMSI, MSISDN, Protocol, CallingGT, OriginHost, OriginRealm
+| extend Priority = case(SmsAfterUL > 0, "high", "review")
+| order by Priority asc, FirstUL desc
