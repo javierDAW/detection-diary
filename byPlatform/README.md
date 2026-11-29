@@ -16,7 +16,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [cloud-multi](./cloud-multi/) | 51 |
 | [cryptocurrency](./cryptocurrency/) | 1 |
 | [iot](./iot/) | 11 |
-| [linux](./linux/) | 68 |
+| [linux](./linux/) | 69 |
 | [macos](./macos/) | 19 |
 | [microsoft-365](./microsoft-365/) | 1 |
 | [mobile](./mobile/) | 1 |
@@ -26,4 +26,4 @@ Source of truth: each day's `README.md` frontmatter.
 | [saas](./saas/) | 1 |
 | [supply-chain](./supply-chain/) | 30 |
 | [vmware-esxi](./vmware-esxi/) | 2 |
-| [windows](./windows/) | 90 |
+| [windows](./windows/) | 91 |

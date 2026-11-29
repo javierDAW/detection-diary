@@ -1,3 +1,20 @@
+## 2026.11.29 — Day 159 — GeoServer unauthenticated RCE chain (x/WFS bypass, XInclude file read, forged remember-me admin session)
+
+### Added
+- `days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/` — GeoServer advisories of 2026-11-23, Eye Security (2026-11-24) and CryptoCat (2026-11-27) describe a chain from anonymous WFS access to admin and code execution; watchTowr saw exploitation on 2026-11-25 and press reports KEV listing on 2026-11-27 (not verified against the live catalog). No actor attributed; no network IOCs published.
+- Sigma (4): `01_web_geoserver_service_param_prefix_bypass.yml`; `02_web_geoserver_getfeaturebyid_fes_injection.yml`; `03_web_geoserver_create_drop_stored_query.yml`; `04_proc_geoserver_java_spawns_shell.yml`.
+- KQL (3): prefix bypass and stored-query probing per source; JVM shell spawn plus native library writes; data directory stored queries and config changes.
+- YARA (1 file, 2 rules): stored-query XML with XInclude; default remember-me key exposure (confidence low).
+- Suricata (1 file, 4 sids): 9197001-9197004, slash in service parameter, FES injection, stored-query ops, error echo.
+- PEAK hunts (3): stored-query probing and prefix abuse; XInclude file read and forged admin sessions; JDBC store and JVM shell.
+- `iocs.csv` (18 entries) — CVEs, request markers and data directory paths. `kev.md` — 0/6 on KEV per stale cache, with analyst note on the reported 2026-11-27 listing.
+- `kill_chain.svg` — template A, canonical palette, victim chain and disclosure timeline.
+
+### Pedagogy
+- Authorize on the resolved target, not on the raw input string (x/WFS canonicalization mismatch).
+- String-substituted XML templates are injection; XInclude turns them into file read and SSRF.
+- A hard-coded signing key plus a leaked digest equals a password.
+
 ## 2026.11.28 — Day 158 — SilentAir and LIMINAL PANDA: SS7/Diameter hijacking from inside Asian mobile operators
 
 ### Added

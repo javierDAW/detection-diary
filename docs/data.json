@@ -1,5 +1,45 @@
 [
  {
+  "date": "2026-11-29",
+  "year": "2026",
+  "month": "2026-11",
+  "slug": "2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr",
+  "title": "GeoServer unauthenticated RCE chain: x/WFS service bypass, XInclude file read and forged remember-me admin sessions",
+  "clusters": [
+   "Unattributed (opportunistic exploitation)"
+  ],
+  "country": "Unattributed",
+  "platforms": [
+   "linux",
+   "windows"
+  ],
+  "sectors": [
+   "government",
+   "energy",
+   "technology",
+   "utilities"
+  ],
+  "techniques": [
+   "T1190",
+   "T1552.001",
+   "T1550.004",
+   "T1059",
+   "T1595.002"
+  ],
+  "tech_count": 5,
+  "tldr": "On 2026-11-23 the GeoServer project published advisories for a chain that turns anonymous access to the public WFS service into administrator access and, from there, code execution: a service-security bypass with a prefixed service name (CVE-2026-129243), an XInclude file read in the GetFeatureById stored query (CVE-2026-120705) and a predictable remember-me signing key (CVE-2026-129245). Eye Secu",
+  "thumb": "thumbs/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr.svg",
+  "case_rel": "../days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/",
+  "category": "other",
+  "cat_label": "Other",
+  "cat_color": "#6a6a6a",
+  "actor": "Unattributed (opportunistic exploitation)",
+  "cve_count": 6,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "geoserver unauthenticated rce chain: x/wfs service bypass, xinclude file read and forged remember-me admin sessions unattributed (opportunistic exploitation) unattributed linux windows government energy technology utilities t1190 t1552.001 t1550.004 t1059 t1595.002 other "
+ },
+ {
   "date": "2026-11-28",
   "year": "2026",
   "month": "2026-11",
