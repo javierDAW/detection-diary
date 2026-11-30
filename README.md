@@ -13,20 +13,20 @@
 ## Gallery
 
 <!-- AUTOGEN:GALLERY:START -->
-**159 cases** · **225 actors/clusters** · **419 ATT&CK techniques** · **16 platforms** · **104 sectors** · 2026-04-28 -> 2026-11-29
+**160 cases** · **226 actors/clusters** · **419 ATT&CK techniques** · **16 platforms** · **105 sectors** · 2026-04-28 -> 2026-11-30
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/"><img src="days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/kill_chain.svg" alt="2026-11-30 kill chain" width="240"></a><br><sub><b>2026-11-30</b><br>PolinRider (North Korea-linked, Contagious Interview sub-cluster)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/"><img src="days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/kill_chain.svg" alt="2026-11-29 kill chain" width="240"></a><br><sub><b>2026-11-29</b><br>Unattributed (opportunistic exploitation)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/"><img src="days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/kill_chain.svg" alt="2026-11-28 kill chain" width="240"></a><br><sub><b>2026-11-28</b><br>SilentAir · LIMINAL PANDA</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/"><img src="days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/kill_chain.svg" alt="2026-11-27 kill chain" width="240"></a><br><sub><b>2026-11-27</b><br>PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis)</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/"><img src="days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/kill_chain.svg" alt="2026-11-27 kill chain" width="240"></a><br><sub><b>2026-11-27</b><br>PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/"><img src="days/2026/11/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/kill_chain.svg" alt="2026-11-26 kill chain" width="240"></a><br><sub><b>2026-11-26</b><br>Unattributed (Hex.pm intrusion)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/"><img src="days/2026/11/2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/kill_chain.svg" alt="2026-11-25 kill chain" width="240"></a><br><sub><b>2026-11-25</b><br>O-UNC-053 (Okta); possible ShinyHunters rebrand to INCEPTION</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/"><img src="days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/kill_chain.svg" alt="2026-11-24 kill chain" width="240"></a><br><sub><b>2026-11-24</b><br>Chaos ransomware affiliates (ex-Conti network, lineage Royal and BlackSuit per press)</sub></td>
 </tr>
 </table>
 <!-- AUTOGEN:GALLERY:END -->

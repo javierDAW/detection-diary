@@ -115,6 +115,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis)](./pavinloader-unattributed-loader-family-loader-as-a-service-hypothesis/) | 1 |
 | [Payroll Pirates](./payroll-pirates/) | 1 |
 | [Pheno](./pheno/) | 1 |
+| [PolinRider (North Korea-linked, Contagious Interview sub-cluster)](./polinrider-north-korea-linked-contagious-interview-sub-cluster/) | 1 |
 | [Punk Spider](./punk-spider/) | 1 |
 | [QLNX](./qlnx/) | 1 |
 | [QTFY](./qtfy/) | 1 |

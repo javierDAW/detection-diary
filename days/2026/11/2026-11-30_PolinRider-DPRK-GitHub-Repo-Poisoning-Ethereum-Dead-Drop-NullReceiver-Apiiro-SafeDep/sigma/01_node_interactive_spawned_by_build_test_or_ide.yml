@@ -1,0 +1,52 @@
+title: Detached Interactive Node.js Spawned by a Build, Test or IDE Process (PolinRider Loader Pattern)
+id: b12fa409-d6c7-48a6-ab23-8c8bd1ba2968
+status: experimental
+description: |
+  Detects the PolinRider loader execution pattern reported by Apiiro and SafeDep (via The Hacker News and Aviatrix, 2026-11-26):
+  a poisoned repository loader (hidden after hundreds of spaces in a build config, in a small utils package, or in conftest.py)
+  fires on npm run build, a Python import, pytest loading test config, or VS Code opening the folder, and launches a detached
+  interactive Node.js process ("node -i") that later runs the /0x/cls and /0x/ls stages fetched from the C2.
+  Selection keys on behavior (node with a standalone -i switch whose parent is npm, python/pytest or a code editor), not on
+  file names. Exact loader file names beyond conftest.py and payload hashes were not published (confidence medium).
+references:
+  - https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+  - https://apiiro.com/blog/polinrider-north-korea-worm-forged-github-commits
+  - https://safedep.io/polinrider-ethereum-c2-github-repositories/
+author: Jarmi
+date: 2026/11/30
+tags:
+  - attack.execution
+  - attack.t1059.007
+  - attack.t1059.006
+  - attack.initial-access
+  - attack.t1195.002
+logsource:
+  category: process_creation
+detection:
+  selection_node:
+    Image|endswith:
+      - '\node.exe'
+      - '/node'
+  selection_interactive:
+    CommandLine|re: '(^|\s)(-i|--interactive)(\s|$)'
+  selection_parent:
+    ParentImage|endswith:
+      - '\node.exe'
+      - '/node'
+      - '\npm.cmd'
+      - '/npm'
+      - '\python.exe'
+      - '/python3'
+      - '/python'
+      - '\pytest.exe'
+      - '/pytest'
+      - '\Code.exe'
+      - '/code'
+      - '\Cursor.exe'
+      - '/cursor'
+  condition: selection_node and selection_interactive and selection_parent
+falsepositives:
+  - Developers deliberately opening a Node.js REPL from an editor terminal (parent is usually a shell, not the editor or build tool itself)
+  - Test harnesses that drive a Node.js REPL from Python (rare; baseline per repository)
+
+level: high

@@ -1,0 +1,33 @@
+// Title: PolinRider - detached interactive Node.js (node -i) spawned by npm run build, Python/pytest or a code editor
+// Id: 7a3c8449-1855-4bd2-92d6-6562a1181aca
+// MITRE: T1059.007 (JavaScript), T1059.006 (Python), T1195.002 (Compromise Software Supply Chain)
+// Reference: The Hacker News 2026-11-26 (Ravie Lakshmanan) and Aviatrix 2026-11-26, citing Apiiro and SafeDep (https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html)
+// Author: Jarmi
+// Date: 2026-11-30
+// Tested on: Not run on real telemetry. Defender XDR advanced hunting (DeviceProcessEvents).
+//            Published triggers: Python import (utils package / conftest.py, 58-line loader per SafeDep), npm run build
+//            (AsyncAPI Generator), loading test config (Open Food Facts), opening the folder in VS Code (CircuitVerse).
+//            The loader runs the fetched stages in a detached "node -i" process. Loader file names (beyond conftest.py),
+//            exact command lines and hashes: not published, so the query keys on parent/child behavior (confidence medium).
+// FP notes: Developers starting a Node.js REPL from an IDE-integrated terminal usually have a shell parent; populate
+//           <add_known_build_hosts> to suppress sanctioned REPL-driven test harnesses.
+let lookback = 14d;
+let devExclusions = dynamic(["<add_known_build_hosts>"]);
+let buildParents = dynamic(["node.exe", "node", "npm", "npm.cmd", "npx", "npx.cmd", "python.exe", "python", "python3",
+                            "pytest", "pytest.exe", "code.exe", "code", "cursor.exe", "cursor"]);
+DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where not(DeviceName in~ (devExclusions))
+| where FileName in~ ("node.exe", "node")
+| where ProcessCommandLine matches regex @"(^|\s)(-i|--interactive)(\s|$)"
+| where InitiatingProcessFileName in~ (buildParents)
+| extend BuildContext = case(
+      InitiatingProcessCommandLine has "run build", "npm-run-build",
+      InitiatingProcessCommandLine has_any ("pytest", "conftest"), "pytest",
+      InitiatingProcessFileName in~ ("code.exe", "code", "cursor.exe", "cursor"), "editor-open-folder",
+      InitiatingProcessFileName in~ ("python.exe", "python", "python3"), "python-import",
+      "other")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, ProcessId, FolderPath, SHA256,
+          InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessFolderPath,
+          InitiatingProcessParentFileName, BuildContext
+| order by Timestamp desc

@@ -1,0 +1,30 @@
+type,value,context,confidence,source
+note,No file hashes or CVEs were published for this campaign; C2 is IP-based and rotates through an Ethereum dead drop so indicators decay quickly,Hunt structure (dead-drop lookup then raw-IP 443) rather than static values,high,The Hacker News 2026-11-26; Aviatrix 2026-11-26
+ipv4,103.179.142.155,C2 decoded from the first-variant dead-drop destination wallet 0x67B38e9b...,medium,SafeDep via The Hacker News 2026-11-26
+ipv4,95.135.181.84,C2 decoded from the later-variant destination wallet 0x5F87b554...; serves HuntRole VS Code extension and GitHub PR waves,medium,SafeDep via The Hacker News 2026-11-26
+ipv4,95.135.181.151,C2 serving /0x/cls and /0x/ls to hijacked npm package waves,medium,SafeDep via The Hacker News 2026-11-26
+ipv4,166.88.134.75,C2 observed over time in the campaign,medium,SafeDep via The Hacker News 2026-11-26
+ipv4,103.179.143.219,C2 observed over time in the campaign,medium,SafeDep via The Hacker News 2026-11-26
+ipv4,23.27.13.72,C2 observed over time in the campaign,medium,SafeDep via The Hacker News 2026-11-26
+string,0xa322E5f3D311D3080e6f0121063e9aDC2490Ef1a,Ethereum wallet whose latest transaction is read by the first-variant loader (dead drop),medium,SafeDep via The Hacker News 2026-11-26
+string,0x5b0086e52e12bc127cc02eb629701e04b393bd4db08d0139b1f94f78339cdaec,Ethereum transaction of the first-variant dead drop,medium,SafeDep via The Hacker News 2026-11-26
+string,0x67B38e9b67B38E9b68656c6C6f6970626f742121,Destination wallet of the first-variant transaction; first 8 bytes 67B38e9b encode 103.179.142.155,medium,SafeDep via The Hacker News 2026-11-26
+string,0x3b1574417524c11a7403c4b232CAcBb320CceBC6,Ethereum wallet read by the later-variant loader (dead drop),medium,SafeDep via The Hacker News 2026-11-26
+string,0x1eEf0849EDa15d87f64e51C73C8442Cf3c8bCEF3,Ethereum wallet reused across several waves (npm packages and HuntRole extension),medium,SafeDep via The Hacker News 2026-11-26
+string,0xbc84b5bfd7d1fc64f0d7a3d3a0e76e8b989ea44b8a09f8382afee192e1f3317d,Ethereum transaction of the later-variant dead drop,medium,SafeDep via The Hacker News 2026-11-26
+string,0x5F87b5545F87b55468656C6C6f6970626f742121,Destination wallet of the later variant; decodes to 95.135.181.84,medium,SafeDep via The Hacker News 2026-11-26
+string,68656c6c6f6970626f742121,Hex marker in destination wallets; ASCII helloipbot!!,high,SafeDep via The Hacker News 2026-11-26
+path,/0x/cls,Stage URI; runs twice (eval in the build process and in a new process); assessed as a RAT that skips CI hosts,medium,SafeDep and Apiiro via The Hacker News 2026-11-26
+path,/0x/ls,Stage URI; runs only in a new process and survives the build,medium,SafeDep via The Hacker News 2026-11-26
+domain,accurasofthire.com,Fake recruitment portal (AccuraSoftHire) delivering a one-line curl Node.js payload,medium,StepSecurity via The Hacker News 2026-11-26
+domain,huntrole.org,Fake recruitment portal (HuntRole) with take-home lure,medium,The Hacker News 2026-11-26
+string,huntrole.assessment-tool,Malicious VS Code Marketplace extension id,medium,The Hacker News 2026-11-26
+string,fa-solid-400.woff2,Fake font file name used to hide a payload in poisoned repositories,low,The Hacker News 2026-11-26
+string,fa-solid-500.woff2,Fake font file name used to hide a payload in poisoned repositories,low,The Hacker News 2026-11-26
+string,Eternity0207,GitHub account that opened 200+ poisoning pull requests; suspended,medium,AsyncAPI maintainer quoted by The Hacker News 2026-11-26
+string,@adminide-stack/utils,Hijacked npm package carrying the loader (Nov 2026 dead-drop report),medium,The Hacker News 2026-11-26
+string,itsa-utils@1.4.2,One of nine itsa-* npm packages poisoned in May 2025 (historical sample),medium,OpenSourceMalware via The Hacker News 2026-11-26
+string,server-hemera-mongo,npm package listed as carrying the loader,low,The Hacker News 2026-11-26
+string,cdeops,npm package listed as carrying the loader,low,The Hacker News 2026-11-26
+string,@cdmbase/wiki-browser,npm package listed as carrying the loader,low,The Hacker News 2026-11-26
+string,@pubngo-stack/help-browser,npm package listed as carrying the loader,low,The Hacker News 2026-11-26

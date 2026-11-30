@@ -1,0 +1,30 @@
+title: DNS Query for PolinRider Fake Recruitment Portals (AccuraSoftHire, HuntRole)
+id: b891d69b-6e4e-4686-8175-17f64c519ceb
+status: experimental
+description: |
+  Detects DNS resolution of the fake recruitment portals tied to the PolinRider / Contagious Interview delivery track
+  (The Hacker News and Aviatrix, 2026-11-26). AccuraSoftHire served a fake camera check that hands the candidate a one-line
+  curl command; the installer adds Node.js if missing, downloads a JavaScript payload, runs it in the background and
+  self-deletes. HuntRole is paired with the VS Code extension huntrole.assessment-tool. BlockNovas is also named, but no
+  domain was published for it in the sources used here. IOC-grade, confidence medium; portals rotate.
+references:
+  - https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+author: Jarmi
+date: 2026/11/30
+tags:
+  - attack.initial-access
+  - attack.t1566.002
+  - attack.execution
+  - attack.t1204.002
+logsource:
+  category: dns_query
+detection:
+  selection:
+    QueryName|endswith:
+      - 'accurasofthire.com'
+      - 'huntrole.org'
+  condition: selection
+falsepositives:
+  - Security researchers or threat-intel tooling resolving the domains
+
+level: high

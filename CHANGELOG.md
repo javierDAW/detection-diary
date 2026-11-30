@@ -1,3 +1,20 @@
+## 2026.11.30 — Day 160 — PolinRider: DPRK-linked GitHub repository poisoning with an Ethereum dead drop
+
+### Added
+- `days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/` — The Hacker News and Aviatrix (2026-11-26), citing Apiiro, SafeDep, StepSecurity and OpenSourceMalware, describe a North Korea-linked worm that rewrites developer commits with stolen GitHub access (7,609 repositories, 2,330 accounts) and resolves its C2 IP from an Ethereum transaction. No hashes or CVEs were published; the payload was not captured.
+- Sigma (4): `01_node_interactive_spawned_by_build_test_or_ide.yml`; `02_network_connection_polinrider_c2_ips.yml`; `03_proxy_polinrider_stage_uri.yml`; `04_dns_query_polinrider_fake_recruiter_domains.yml`.
+- KQL (3): `node -i` by trigger; RPC lookup then raw-IP 443; app-folder persistence and lure artifacts.
+- YARA (1 file, 2 rules): dead-drop loader with published wallets and marker; padded build-config injection (confidence low).
+- Suricata (1 file, 4 sids): 9300001-9300004, C2 IPs, stage URIs, RPC lookup, helloipbot!! marker.
+- PEAK hunts (3): history rewrite and padded configs; RPC dead drop then detached node; app-restart persistence and fake-recruiter lures.
+- `iocs.csv` (29 entries) — six C2 IPs, dead-drop wallets and transactions, stage paths, lure domains and packages. No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, developer lane and operator lane.
+
+### Pedagogy
+- A clean final diff does not prove a clean history; log and restrict force-pushes.
+- Hunt the lookup-then-connect behaviour of a blockchain dead drop, not each rotating IP.
+- Build, test and open-folder triggers are execution events on the developer workstation.
+
 ## 2026.11.29 — Day 159 — GeoServer unauthenticated RCE chain (x/WFS bypass, XInclude file read, forged remember-me admin session)
 
 ### Added

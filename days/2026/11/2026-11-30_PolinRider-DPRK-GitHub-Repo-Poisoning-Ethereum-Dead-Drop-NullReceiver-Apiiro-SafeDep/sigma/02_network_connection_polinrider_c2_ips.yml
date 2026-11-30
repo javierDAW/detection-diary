@@ -1,0 +1,35 @@
+title: Outbound Connection to Published PolinRider C2 IP Addresses on Port 443
+id: c55201c6-175a-4b8a-8a4f-6c07eb14e7d0
+status: experimental
+description: |
+  Detects connections to the six C2 IP addresses published for the PolinRider GitHub repository-poisoning campaign
+  (Apiiro / SafeDep via The Hacker News and Aviatrix, 2026-11-26). The loader resolves the C2 from an Ethereum dead drop
+  (EtherHiding): the destination wallet of the latest transaction encodes the IP in its first bytes, so the address rotates
+  whenever the operator sends a new transaction. IOC-grade rule, confidence medium, decays quickly: re-validate before
+  treating a hit as current activity. No domain or TLS SNI C2 was published (C2 is IP-based).
+references:
+  - https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html
+  - https://apiiro.com/blog/polinrider-north-korea-worm-forged-github-commits
+author: Jarmi
+date: 2026/11/30
+tags:
+  - attack.command-and-control
+  - attack.t1102.001
+logsource:
+  category: network_connection
+detection:
+  selection_ip:
+    DestinationIp:
+      - '166.88.134.75'
+      - '103.179.142.155'
+      - '103.179.143.219'
+      - '23.27.13.72'
+      - '95.135.181.151'
+      - '95.135.181.84'
+  selection_port:
+    DestinationPort: 443
+  condition: selection_ip and selection_port
+falsepositives:
+  - Reassigned hosting addresses after the campaign infrastructure is abandoned
+
+level: high

@@ -1,0 +1,33 @@
+// Title: PolinRider - file writes into VS Code, Cursor, Discord and GitHub Desktop by script interpreters, plus lure artifacts
+// Id: b78555a4-857d-45f9-a9da-7cdcf00c4bd0
+// MITRE: T1546 (Event Triggered Execution - app-restart hooks), T1204.002 (Malicious File), T1195.001 (Compromise Software Dependencies and Development Tools)
+// Reference: The Hacker News 2026-11-26 and Aviatrix 2026-11-26, citing Apiiro, OpenSourceMalware and SafeDep (https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html)
+// Author: Jarmi
+// Date: 2026-11-30
+// Tested on: Not run on real telemetry. Defender XDR advanced hunting (DeviceFileEvents).
+//            Apiiro: /0x/cls plants itself in VS Code, Cursor, Discord and GitHub Desktop so it restarts with them; the
+//            exact files modified were NOT published, so the query flags node/python writing inside those application
+//            directories (confidence low). Lure artifacts (published): fake font files fa-solid-400.woff2 / fa-solid-500.woff2
+//            and the VS Code extension huntrole.assessment-tool (confidence medium).
+// FP notes: Editor extension updates are written by the editor process itself, not by a standalone node/python; npm
+//           global installs of editor tooling can write under the user profile - suppress with <add_known_build_hosts>.
+//           Genuine Font Awesome solid webfonts ship as fa-solid-900.woff2; a 400/500 solid file outside a web project is the anomaly.
+let lookback = 30d;
+let devExclusions = dynamic(["<add_known_build_hosts>"]);
+let appDirs = dynamic([@"\microsoft vs code\", @"\code\user\", @"\.vscode\extensions\", @"\cursor\", @"\.cursor\",
+                       @"\discord\", @"\githubdesktop\", @"\github desktop\",
+                       "/.vscode/extensions/", "/code/user/", "/.cursor/", "/discord/", "/github desktop/"]);
+let scriptProcs = dynamic(["node.exe", "node", "python.exe", "python", "python3"]);
+DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where not(DeviceName in~ (devExclusions))
+| where ActionType in ("FileCreated", "FileModified", "FileRenamed")
+| extend LowerPath = tolower(FolderPath)
+| extend AppHook = InitiatingProcessFileName in~ (scriptProcs) and LowerPath has_any (appDirs)
+| extend FakeFont = FileName in~ ("fa-solid-400.woff2", "fa-solid-500.woff2")
+| extend LureExt = LowerPath has "huntrole.assessment-tool"
+| where AppHook or FakeFont or LureExt
+| extend Signal = case(LureExt, "huntrole-extension", FakeFont, "fake-font-file", "app-restart-hook-write")
+| project Timestamp, DeviceName, Signal, ActionType, FileName, FolderPath, SHA256,
+          InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessParentFileName, InitiatingProcessAccountName
+| order by Timestamp desc

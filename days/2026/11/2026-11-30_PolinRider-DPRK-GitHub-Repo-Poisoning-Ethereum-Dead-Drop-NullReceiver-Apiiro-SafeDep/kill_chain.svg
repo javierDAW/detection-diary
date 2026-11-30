@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">PolinRider kill chain - GitHub repo poisoning with Ethereum dead drop</title>
+<desc id="d">Left lane: developer side from fake recruiter lure through poisoned repository, build or open trigger, Ethereum dead-drop lookup, stage download and persistence. Right lane: DPRK-linked operator, propagation tooling, Ethereum dead drop, IP-only C2, related families and source gaps. Red boxes are the loader trigger and the dead-drop lookup; detection anchors are node -i spawned by builds or editors and the RPC lookup followed by a raw-IP 443 connection.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent - header bar / pill only; lanes and stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-supply-chain" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">PolinRider: GitHub repo poisoning + Ethereum dead drop</text>
+<text class="meta" x="20" y="58">Vendor: Apiiro / SafeDep / THN | Date: 2026-11-26 | Cluster: PolinRider (DPRK-linked) | Day 160</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080"/><rect class="laneR" x="450" y="85" width="410" height="1080"/>
+<text class="laneLabelL" x="30" y="105">DEVELOPER SIDE</text><text class="laneLabelR" x="460" y="105">OPERATOR AND INFRASTRUCTURE</text>
+<rect class="stage" x="30" y="120" width="395" height="135"/><circle class="badge" cx="50" cy="140" r="14"/><text class="badgeText" x="50" y="144">1</text>
+<text class="label" x="72" y="144">Lure: fake recruiter or ClickFix</text>
+<text class="sub" x="42" y="168">BlockNovas / AccuraSoftHire / HuntRole take-home test</text>
+<text class="sub" x="42" y="184">Camera-check 'driver' = one-line curl, Node.js payload</text>
+<text class="sub" x="42" y="200">Sideloaded VS Code / Chrome extension, ClickFix</text>
+<text class="mono" x="42" y="226">accurasofthire[.]com  huntrole[.]org</text><text class="mono" x="42" y="244">huntrole.assessment-tool</text>
+<rect class="stageK" x="30" y="270" width="395" height="135"/><circle class="badgeK" cx="50" cy="290" r="14"/><text class="badgeText" x="50" y="294">2</text>
+<text class="label" x="72" y="294">Developer repo poisoned</text>
+<text class="sub" x="42" y="318">Stolen GitHub access rewrites pushed commits</text>
+<text class="sub" x="42" y="334">Original author, message, date kept; force-push</text>
+<text class="sub" x="42" y="350">Payload in tip commit; PR variant removed in 30-40 min</text>
+<text class="mono" x="42" y="376">padded build config, conftest.py / utils</text><text class="mono" x="42" y="394">Eternity0207 (200+ PRs, suspended)</text>
+<rect class="stageK" x="30" y="420" width="395" height="135"/><circle class="badgeK" cx="50" cy="440" r="14"/><text class="badgeText" x="50" y="444">3</text>
+<text class="label" x="72" y="444">Trigger on build, test or open</text>
+<text class="sub" x="42" y="468">Python import, npm run build, test config load</text>
+<text class="sub" x="42" y="484">Or just open the folder in VS Code</text>
+<text class="sub" x="42" y="500">Loader is 58 lines; code after 200+ spaces</text>
+<text class="mono" x="42" y="526">node -i detached from build / pytest / Code</text><text class="mono" x="42" y="544">parent: npm | python | Code | Cursor</text>
+<rect class="stageK" x="30" y="570" width="395" height="135"/><circle class="badgeK" cx="50" cy="590" r="14"/><text class="badgeText" x="50" y="594">4</text>
+<text class="label" x="72" y="594">Dead-drop lookup (EtherHiding)</text>
+<text class="sub" x="42" y="618">Loader reads latest tx of a published wallet</text>
+<text class="sub" x="42" y="634">Destination wallet bytes encode the C2 IPv4</text>
+<text class="sub" x="42" y="650">Marker helloipbot!! in the last 12 bytes</text>
+<text class="mono" x="42" y="676">0xa322E5f3...Ef1a -&gt; 0x67B38e9b...2121</text><text class="mono" x="42" y="694">67B38e9b = 103.179.142.155</text>
+<rect class="stage" x="30" y="720" width="395" height="135"/><circle class="badge" cx="50" cy="740" r="14"/><text class="badgeText" x="50" y="744">5</text>
+<text class="label" x="72" y="744">Stages /0x/cls and /0x/ls</text>
+<text class="sub" x="42" y="768">cls runs twice (eval + new process); ls new process only</text>
+<text class="sub" x="42" y="784">Assessed RAT: skips CI hosts, shell, clipboard, upload</text>
+<text class="sub" x="42" y="800">Payload not captured live; contents undetermined</text>
+<text class="mono" x="42" y="826">GET https://&lt;ip&gt;/0x/cls  /0x/ls  (443)</text><text class="mono" x="42" y="844">six C2 IPs, rotate per transaction</text>
+<rect class="stage" x="30" y="870" width="395" height="135"/><circle class="badge" cx="50" cy="890" r="14"/><text class="badgeText" x="50" y="894">6</text>
+<text class="label" x="72" y="894">Persistence and re-spread</text>
+<text class="sub" x="42" y="918">Restart hooks in VS Code, Cursor, Discord, GitHub Desktop</text>
+<text class="sub" x="42" y="934">Stolen tokens re-poison the victim's other repos</text>
+<text class="sub" x="42" y="950">7,609 repos, 2,330 accounts (Apiiro)</text>
+<text class="mono" x="42" y="976">files not published; hunt app-folder writes</text><text class="mono" x="42" y="994">2,040 pushes 2026-10-27 to 11-06</text>
+<line class="arrow" x1="227" y1="255" x2="227" y2="270" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="405" x2="227" y2="420" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="555" x2="227" y2="570" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="705" x2="227" y2="720" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="855" x2="227" y2="870" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="125" width="395" height="155"/><circle class="badgeR" cx="480" cy="145" r="14"/><text class="badgeText" x="480" y="149">A</text>
+<text class="label" x="502" y="149">Operator: DPRK-linked cluster</text>
+<text class="sub" x="472" y="173">Contagious Interview supplies access</text>
+<text class="sub" x="472" y="189">PolinRider sub-cluster modifies repositories</text>
+<text class="sub" x="472" y="205">OpenSourceMalware: parallel sub-clusters</text>
+<text class="mono" x="472" y="251">Unit 42: registries = primary access vector</text><text class="mono" x="472" y="269">attribution: medium</text>
+<rect class="opK" x="460" y="295" width="395" height="155"/><circle class="badgeK" cx="480" cy="315" r="14"/><text class="badgeText" x="480" y="319">B</text>
+<text class="label" x="502" y="319">Access and spread tooling</text>
+<text class="sub" x="472" y="343">Propagation script rolls the clock back</text>
+<text class="sub" x="472" y="359">Folds payload into tip commit, force-pushes</text>
+<text class="sub" x="472" y="375">Uses the developer's own credentials</text>
+<text class="mono" x="472" y="421">git push --force with stolen tokens</text><text class="mono" x="472" y="439">token rotation breaks the loop</text>
+<rect class="opK" x="460" y="465" width="395" height="155"/><circle class="badgeK" cx="480" cy="485" r="14"/><text class="badgeText" x="480" y="489">C</text>
+<text class="label" x="502" y="489">Ethereum as dead drop</text>
+<text class="sub" x="472" y="513">Operator sends a new tx to rotate the C2</text>
+<text class="sub" x="472" y="529">No takedown path: chain data is permanent</text>
+<text class="sub" x="472" y="545">Public RPC lookups from developer hosts</text>
+<text class="mono" x="472" y="591">wallets 0xa322... 0x3b15... 0x1eEf...</text><text class="mono" x="472" y="609">eth_getTransaction* over 443</text>
+<rect class="op" x="460" y="635" width="395" height="155"/><circle class="badgeR" cx="480" cy="655" r="14"/><text class="badgeText" x="480" y="659">D</text>
+<text class="label" x="502" y="659">C2 stage server (IP only)</text>
+<text class="sub" x="472" y="683">No domain or SNI published; bare IPv4 on 443</text>
+<text class="sub" x="472" y="699">103.179.142.155  95.135.181.84  95.135.181.151</text>
+<text class="sub" x="472" y="715">166.88.134.75  103.179.143.219  23.27.13.72</text>
+<text class="mono" x="472" y="761">/0x/cls  /0x/ls  (decrypted traffic only)</text><text class="mono" x="472" y="779">IP blocks decay fast</text>
+<rect class="op" x="460" y="805" width="395" height="155"/><circle class="badgeR" cx="480" cy="825" r="14"/><text class="badgeText" x="480" y="829">E</text>
+<text class="label" x="502" y="829">Related families</text>
+<text class="sub" x="472" y="853">JADESNOW JavaScript downloader</text>
+<text class="sub" x="472" y="869">InvisibleFerret Python backdoor</text>
+<text class="sub" x="472" y="885">Socket.IO RAT (2025 npm sample)</text>
+<text class="mono" x="472" y="931">itsa-* npm, May 2025 (9 packages)</text><text class="mono" x="472" y="949">@adminide-stack/* Nov 2026</text>
+<rect class="op" x="460" y="975" width="395" height="155"/><circle class="badgeR" cx="480" cy="995" r="14"/><text class="badgeText" x="480" y="999">F</text>
+<text class="label" x="502" y="999">Source gaps</text>
+<text class="sub" x="472" y="1023">No hashes, no CVEs published</text>
+<text class="sub" x="472" y="1039">Payload contents undetermined (THN)</text>
+<text class="sub" x="472" y="1055">Aviatrix claims stealer; unproven</text>
+<text class="mono" x="472" y="1101">Treat stealer claim as unverified</text><text class="mono" x="472" y="1119">14-day downtime figure unsourced</text>
+<line class="arrowR" x1="657" y1="280" x2="657" y2="295" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="450" x2="657" y2="465" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="620" x2="657" y2="635" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="790" x2="657" y2="805" marker-end="url(#ah)"/>
+<line class="arrowR" x1="657" y1="960" x2="657" y2="975" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="487" x2="460" y2="205" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="700" x2="425" y2="640" marker-end="url(#ah)"/>
+<rect class="footer" x="20" y="1175" width="840" height="95"/><text class="footerH" x="32" y="1197">Detection anchors</text>
+<text class="footerT" x="32" y="1217">node -i or --interactive spawned by npm, python/pytest, Code or Cursor (sigma 01, kql k1)</text>
+<text class="footerT" x="32" y="1233">Ethereum RPC lookup then new raw-IP 443 connection from a developer or CI host (kql k2, suricata 9300001-9300004)</text>
+<text class="footerT" x="32" y="1249">Rewritten commits and force-pushes; 200+ spaces before code in build configs (hunt H1, yara rule 2)</text>
+</svg>
