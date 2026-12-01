@@ -4,11 +4,12 @@
 
 # Techniques: T1190
 
-60 day(s) covering this technique.
+61 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-01 | Rhysida-branded affiliate and the OpenCode AI assistant: Metabase CVE-2026-72898 to Veeam wipe and encryption | Rhysida-branded affiliate | [`2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/`](../../days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/) |
 | 2026-11-29 | GeoServer unauthenticated RCE chain: x/WFS service bypass, XInclude file read and forged remember-me admin sessions | Unattributed (opportunistic exploitation) | [`2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/`](../../days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/) |
 | 2026-11-26 | Hex.pm CVE-2026-129514: unauthenticated Erlang-term struct deserialization RCE on the Elixir/Erlang package registry (6 servers hit) | Unattributed (Hex.pm intrusion) | [`2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/`](../../days/2026/11/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/) |
 | 2026-11-22 | Cairn: Chinese-nexus operator uses autonomous AI agents to find and exploit a MONAI Label zero-day (path traversal to sitecustomize.py root shell) | Unnamed China-nexus operator (Cairn framework) | [`2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/`](../../days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/) |

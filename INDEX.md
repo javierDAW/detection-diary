@@ -4,7 +4,7 @@
 
 # INDEX
 
-**160 cases** · **226 actors/clusters** · **419 ATT&CK techniques** · **16 platforms** · **105 sectors** · 2026-04-28 -> 2026-11-30
+**161 cases** · **227 actors/clusters** · **419 ATT&CK techniques** · **16 platforms** · **106 sectors** · 2026-04-28 -> 2026-12-01
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)**. Browse facets: [by actor](byActor/) · [by technique](byTechnique/) · [by platform](byPlatform/).
 
@@ -17,30 +17,38 @@
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/"><img src="days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/kill_chain.svg" alt="2026-12-01 kill chain" width="240"></a><br><sub><b>2026-12-01</b><br>Rhysida-branded affiliate</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/"><img src="days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/kill_chain.svg" alt="2026-11-30 kill chain" width="240"></a><br><sub><b>2026-11-30</b><br>PolinRider (North Korea-linked, Contagious Interview sub-cluster)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/"><img src="days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/kill_chain.svg" alt="2026-11-29 kill chain" width="240"></a><br><sub><b>2026-11-29</b><br>Unattributed (opportunistic exploitation)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/"><img src="days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/kill_chain.svg" alt="2026-11-28 kill chain" width="240"></a><br><sub><b>2026-11-28</b><br>SilentAir · LIMINAL PANDA</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/"><img src="days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/kill_chain.svg" alt="2026-11-28 kill chain" width="240"></a><br><sub><b>2026-11-28</b><br>SilentAir · LIMINAL PANDA</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/"><img src="days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/kill_chain.svg" alt="2026-11-27 kill chain" width="240"></a><br><sub><b>2026-11-27</b><br>PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/"><img src="days/2026/11/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/kill_chain.svg" alt="2026-11-26 kill chain" width="240"></a><br><sub><b>2026-11-26</b><br>Unattributed (Hex.pm intrusion)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/"><img src="days/2026/11/2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/kill_chain.svg" alt="2026-11-25 kill chain" width="240"></a><br><sub><b>2026-11-25</b><br>O-UNC-053 (Okta); possible ShinyHunters rebrand to INCEPTION</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/"><img src="days/2026/11/2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/kill_chain.svg" alt="2026-11-25 kill chain" width="240"></a><br><sub><b>2026-11-25</b><br>O-UNC-053 (Okta); possible ShinyHunters rebrand to INCEPTION</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/"><img src="days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/kill_chain.svg" alt="2026-11-24 kill chain" width="240"></a><br><sub><b>2026-11-24</b><br>Chaos ransomware affiliates (ex-Conti network, lineage Royal and BlackSuit per press)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/"><img src="days/2026/11/2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/kill_chain.svg" alt="2026-11-23 kill chain" width="240"></a><br><sub><b>2026-11-23</b><br>Unattributed (Chinese-speaking, tool overlap with FamousSparrow and CopperTurtle)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/"><img src="days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/kill_chain.svg" alt="2026-11-22 kill chain" width="240"></a><br><sub><b>2026-11-22</b><br>Unnamed China-nexus operator (Cairn framework)</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/"><img src="days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/kill_chain.svg" alt="2026-11-22 kill chain" width="240"></a><br><sub><b>2026-11-22</b><br>Unnamed China-nexus operator (Cairn framework)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/"><img src="days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/kill_chain.svg" alt="2026-11-21 kill chain" width="240"></a><br><sub><b>2026-11-21</b><br>ARMORY CASTLE (formerly UNC5221)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-20_Java4Shell-CVE-2026-114938-HotSpot-AVX512-Base64-Intrinsic-Heap-Overflow-Calif/"><img src="days/2026/11/2026-11-20_Java4Shell-CVE-2026-114938-HotSpot-AVX512-Base64-Intrinsic-Heap-Overflow-Calif/kill_chain.svg" alt="2026-11-20 kill chain" width="240"></a><br><sub><b>2026-11-20</b><br>Unattributed (no confirmed exploitation)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-19_Microsoft-agent-framework-1.26.1-1.26.2-PyPI-af_runtime_diag-pth-Azure-Identity-Stealer/"><img src="days/2026/11/2026-11-19_Microsoft-agent-framework-1.26.1-1.26.2-PyPI-af_runtime_diag-pth-Azure-Identity-Stealer/kill_chain.svg" alt="2026-11-19 kill chain" width="240"></a><br><sub><b>2026-11-19</b><br>Unattributed (agent-framework PyPI compromise)</sub></td>
 </tr>
 </table>
 
 ---
 
 ## All cases by month
+
+<details><summary><b>2026-12</b> — 1 case(s)</summary>
+
+| Date | Case | Clusters | Platforms |
+|---|---|---|---|
+| 2026-12-01 | [Rhysida-branded affiliate and the OpenCode AI assistant: Metabase CVE-2026-72898 to Veeam wipe and encryption](days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/) | Rhysida-branded affiliate | windows, cloud-multi |
+
+</details>
 
 <details><summary><b>2026-11</b> — 30 case(s)</summary>
 

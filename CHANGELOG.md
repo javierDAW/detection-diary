@@ -1,3 +1,21 @@
+## 2026.12.01 — Day 161 — Rhysida-branded affiliate and the OpenCode AI assistant: Metabase CVE-2026-72898 to Veeam wipe
+
+### Added
+- `days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/` — CloudSEK TRIAD (2026-11-29), from an exposed staging server, shows an affiliate deploying Rhysida-branded ransomware with the OpenCode AI coding assistant in its workflow: Metabase SQL injection to forged admin sessions, a Defender-off GPO, Veeam file deletion before encryption, and AzCopy exfiltration to attacker Azure Blob. Attribution medium; no sample bytes beyond two valid SHA-256 hashes.
+- Sigma (4): `01_powershell_deleting_veeam_backup_files_before_encryption.yml`; `02_schtasks_system_task_running_payload_from_admin_share.yml`; `03_rhysida_affiliate_masquerading_payload_filename_written.yml`; `04_azcopy_upload_to_blob_storage_with_sas_token_on_server.yml`.
+- KQL (3): Metabase JVM children and published infrastructure; Defender policy and GPO version bump; Veeam deletion, AzCopy, impact markers and AI-agent artifacts.
+- YARA (1 file, 2 rules): `.rhysida` plus note-name markers; REENTRY PROMPT operator notes (low confidence).
+- Suricata (1 file, 4 sids): 902670001-902670004, stager DNS, C2 and exfil IPs, `/assets/` check-in clue (low confidence).
+- PEAK hunts (3): forged Metabase sessions; GPO Defender tamper and SYSTEM task deployment; Veeam destruction ordering and AzCopy exfil.
+- `iocs.csv` (23 entries) — five IPs, one domain, two SHA-256, note and extension, masquerading names, three CVEs; one invalid vendor hash and two overlap IPs excluded. `kev.md` — 2/3 CVEs on CISA KEV (cached catalog 2026.10.16, not verified live).
+- `kill_chain.svg` — template A, canonical palette, victim and operator lanes.
+
+### Pedagogy
+- Backup deletion that precedes encryption is a detection window: alert on the deletion.
+- A GPO version bump is a fleet-wide change event.
+- Forged sessions outlive the exploit: restart and revoke, then rotate connected credentials.
+- Validate vendor IOC tables before ingesting: one hash had the wrong length.
+
 ## 2026.11.30 — Day 160 — PolinRider: DPRK-linked GitHub repository poisoning with an Ethereum dead drop
 
 ### Added

@@ -1,5 +1,74 @@
 [
  {
+  "date": "2026-12-01",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK",
+  "title": "Rhysida-branded affiliate and the OpenCode AI assistant: Metabase CVE-2026-72898 to Veeam wipe and encryption",
+  "clusters": [
+   "Rhysida-branded affiliate"
+  ],
+  "country": "Russian-speaking (operator notes); Hunt.io assesses a Chinese-speaking crew using a Russian-authored toolkit",
+  "platforms": [
+   "windows",
+   "cloud-multi"
+  ],
+  "sectors": [
+   "education",
+   "healthcare",
+   "logistics",
+   "e-commerce",
+   "telecom",
+   "manufacturing",
+   "government"
+  ],
+  "techniques": [
+   "T1190",
+   "T1078",
+   "T1090",
+   "T1003.002",
+   "T1003.003",
+   "T1003.006",
+   "T1555",
+   "T1562.001",
+   "T1484.001",
+   "T1021.002",
+   "T1053.005",
+   "T1036.005",
+   "T1567.002",
+   "T1048",
+   "T1490",
+   "T1485",
+   "T1486",
+   "T1071.001",
+   "T1573.001",
+   "T1572"
+  ],
+  "tech_count": 20,
+  "tldr": "On 2026-11-29 CloudSEK TRIAD published \"Caught in 4K: The Rhysida Files\", built from an open directory the affiliate left exposed on a staging server. The affiliate deploys Rhysida-branded ransomware (`.rhysida`, `CriticalBreachDetected.pdf`) and used the OpenCode AI coding assistant as a work aid: per-engagement notes, a re-entry prompt to restore context, and helper scripts. Entry came from Meta",
+  "thumb": "thumbs/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK.svg",
+  "case_rel": "../days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/",
+  "category": "ransomware",
+  "cat_label": "Ransomware / e-crime",
+  "cat_color": "#b03030",
+  "actor": "Rhysida-branded affiliate",
+  "cve_count": 3,
+  "kev_count": 2,
+  "kev_cves": [
+   {
+    "cve": "CVE-2024-40711",
+    "due": "2024-11-07",
+    "ransom": true
+   },
+   {
+    "cve": "CVE-2026-72898",
+    "due": "2026-08-14",
+    "ransom": false
+   }
+  ],
+  "q": "rhysida-branded affiliate and the opencode ai assistant: metabase cve-2026-72898 to veeam wipe and encryption rhysida-branded affiliate russian-speaking (operator notes); hunt.io assesses a chinese-speaking crew using a russian-authored toolkit windows cloud-multi education healthcare logistics e-commerce telecom manufacturing government t1190 t1078 t1090 t1003.002 t1003.003 t1003.006 t1555 t1562.001 t1484.001 t1021.002 t1053.005 t1036.005 t1567.002 t1048 t1490 t1485 t1486 t1071.001 t1573.001 t1572 ransomware / e-crime cve-2024-40711 cve-2026-72898"
+ },
+ {
   "date": "2026-11-30",
   "year": "2026",
   "month": "2026-11",
