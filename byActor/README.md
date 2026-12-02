@@ -96,6 +96,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [NFCMultiPay](./nfcmultipay/) | 1 |
 | [Nexcorium](./nexcorium/) | 1 |
 | [Nexus Team](./nexus-team/) | 1 |
+| [No threat actor (vulnerability research, Endor Labs)](./no-threat-actor-vulnerability-research-endor-labs/) | 1 |
 | [NoName057(16)](./noname057-16/) | 1 |
 | [O-UNC-045 (Okta Defensive Cyber Operations)](./o-unc-045-okta-defensive-cyber-operations/) | 1 |
 | [O-UNC-053 (Okta); possible ShinyHunters rebrand to INCEPTION](./o-unc-053-okta-possible-shinyhunters-rebrand-to-inception/) | 1 |

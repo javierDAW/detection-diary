@@ -1,3 +1,20 @@
+## 2026.12.02 — Day 162 — Docker Sandboxes CVE-2026-136998: an approved credential binding reused by a swapped kit version
+
+### Added
+- `days/2026/12/2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/` — Endor Labs (2026-11-30) shows that the Docker Sandboxes consent prompt (v0.43.0 to v0.54.x) records approval by service name only, so a third-party kit that changes its inject domain at the same reference gets the real provider key or GitHub token with no new prompt. Fixed in v0.55.0; no exploitation in the wild and no network IOCs published.
+- Sigma (4): `01_sbx_create_with_third_party_kit_reference.yml`; `02_sbx_credentials_yaml_modified_by_non_sbx_process.yml`; `03_sbx_secret_set_from_script_ci_or_agent_parent.yml`; `04_sbx_config_directory_kit_or_config_file_written.yml`.
+- KQL (3): sbx activity inventory; non-sbx writes to `credentials.yaml`; `sbx create` followed by rare outbound destinations.
+- YARA (1 file, 2 rules): `MissingDomainsForService` build marker; binding-file heuristic (low confidence).
+- Suricata (1 file, 3 sids): 902680001-902680003, provider keys and GitHub tokens in cleartext HTTP (low confidence).
+- PEAK hunts (3): stale bindings and versions; kit version swap and allowlist drift; provider-side key abuse review.
+- `iocs.csv` (11 entries) — CVE, path, command and symbol strings, no network indicators. `kev.md` — 0/1 CVEs on CISA KEV (cached catalog, not verified live).
+- `kill_chain.svg` — template A, canonical palette, supply-chain accent, developer host vs kit publisher lanes.
+
+### Pedagogy
+- A consent prompt is only as strong as what its answer is bound to: bind approval to a digest, not a name.
+- Mutable kit references turn a one-time review into a standing grant; pin to a full commit.
+- Log the security-relevant action (credential injection), not only the allowed connection.
+
 ## 2026.12.01 — Day 161 — Rhysida-branded affiliate and the OpenCode AI assistant: Metabase CVE-2026-72898 to Veeam wipe
 
 ### Added
