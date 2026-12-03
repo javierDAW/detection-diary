@@ -4,11 +4,12 @@
 
 # Techniques: T1078
 
-40 day(s) covering this technique.
+41 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-03 | GT13 inside Check Point management servers: CVE-2026-16232 driven through a hijacked Rejetto HFS relay | GT13 (GreyNoise Threat 13, unattributed) | [`2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/`](../../days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/) |
 | 2026-12-01 | Rhysida-branded affiliate and the OpenCode AI assistant: Metabase CVE-2026-72898 to Veeam wipe and encryption | Rhysida-branded affiliate | [`2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/`](../../days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/) |
 | 2026-11-24 | Chaos ransomware affiliates arrested in Ukraine: AI-voice vishing as IT support, VPN-lookalike phishing and 40.5M USD in ransoms | Chaos ransomware affiliates (ex-Conti network, lineage Royal and BlackSuit per press) | [`2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/`](../../days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/) |
 | 2026-11-22 | Cairn: Chinese-nexus operator uses autonomous AI agents to find and exploit a MONAI Label zero-day (path traversal to sitecustomize.py root shell) | Unnamed China-nexus operator (Cairn framework) | [`2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/`](../../days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/) |

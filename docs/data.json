@@ -1,5 +1,104 @@
 [
  {
+  "date": "2026-12-03",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise",
+  "title": "GT13 inside Check Point management servers: CVE-2026-16232 driven through a hijacked Rejetto HFS relay",
+  "clusters": [
+   "GT13 (GreyNoise Threat 13, unattributed)"
+  ],
+  "country": "Unattributed",
+  "platforms": [
+   "network-edge",
+   "linux"
+  ],
+  "sectors": [
+   "finance",
+   "energy",
+   "government",
+   "transportation",
+   "mining",
+   "engineering",
+   "manufacturing"
+  ],
+  "techniques": [
+   "T1190",
+   "T1606.001",
+   "T1098.004",
+   "T1082",
+   "T1090.002",
+   "T1572",
+   "T1046",
+   "T1078",
+   "T1005",
+   "T1552.004",
+   "T1588.004",
+   "T1562.004",
+   "T1110.003",
+   "T1105",
+   "T1574.006"
+  ],
+  "tech_count": 15,
+  "tldr": "On 2026-11-23 GreyNoise reported that an unattributed actor, tracked as GT13, took data from 24 Check Point Security Management Servers at 22 or more organizations in 17 countries and territories (finance, energy, government, transportation, mining, engineering, manufacturing). The actor first hijacked an internet-facing Rejetto HFS file server through CVE-2026-61500, turned it into a relay, and f",
+  "thumb": "thumbs/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise.svg",
+  "case_rel": "../days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/",
+  "category": "edge-network",
+  "cat_label": "Edge / Network",
+  "cat_color": "#1d7a8c",
+  "actor": "GT13 (GreyNoise Threat 13, unattributed)",
+  "cve_count": 12,
+  "kev_count": 9,
+  "kev_cves": [
+   {
+    "cve": "CVE-2021-21972",
+    "due": "2021-11-17",
+    "ransom": true
+   },
+   {
+    "cve": "CVE-2021-34473",
+    "due": "2021-11-17",
+    "ransom": true
+   },
+   {
+    "cve": "CVE-2020-1472",
+    "due": "2022-05-03",
+    "ransom": true
+   },
+   {
+    "cve": "CVE-2021-26855",
+    "due": "2022-05-03",
+    "ransom": true
+   },
+   {
+    "cve": "CVE-2023-4966",
+    "due": "2023-11-08",
+    "ransom": true
+   },
+   {
+    "cve": "CVE-2024-21893",
+    "due": "2024-02-02",
+    "ransom": true
+   },
+   {
+    "cve": "CVE-2023-34048",
+    "due": "2024-02-12",
+    "ransom": false
+   },
+   {
+    "cve": "CVE-2025-5777",
+    "due": "2025-07-11",
+    "ransom": true
+   },
+   {
+    "cve": "CVE-2026-16232",
+    "due": "2026-07-25",
+    "ransom": false
+   }
+  ],
+  "q": "gt13 inside check point management servers: cve-2026-16232 driven through a hijacked rejetto hfs relay gt13 (greynoise threat 13, unattributed) unattributed network-edge linux finance energy government transportation mining engineering manufacturing t1190 t1606.001 t1098.004 t1082 t1090.002 t1572 t1046 t1078 t1005 t1552.004 t1588.004 t1562.004 t1110.003 t1105 t1574.006 edge / network cve-2021-21972 cve-2021-34473 cve-2020-1472 cve-2021-26855 cve-2023-4966 cve-2024-21893 cve-2023-34048 cve-2025-5777 cve-2026-16232"
+ },
+ {
   "date": "2026-12-02",
   "year": "2026",
   "month": "2026-12",

@@ -66,6 +66,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [FrostyNeighbor](./frostyneighbor/) | 1 |
 | [G1027](./g1027/) | 1 |
 | [GREYVIBE](./greyvibe/) | 1 |
+| [GT13 (GreyNoise Threat 13, unattributed)](./gt13-greynoise-threat-13-unattributed/) | 1 |
 | [Ghostwriter](./ghostwriter/) | 1 |
 | [Gold Sahara](./gold-sahara/) | 1 |
 | [Hawkmoth (Anubis RaaS)](./hawkmoth-anubis-raas/) | 1 |

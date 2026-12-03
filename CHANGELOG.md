@@ -1,3 +1,21 @@
+## 2026.12.03 — Day 163 — GT13 inside Check Point management servers (CVE-2026-16232)
+
+### Added
+- `days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/` — unattributed GT13 (GreyNoise, 2026-11-23) took data from 24 Check Point management servers at 22+ organizations, using a hijacked Rejetto HFS relay (CVE-2026-61500) and the SmartConsole bypass CVE-2026-16232.
+- Sigma (4): application-token audit logins; Chisel reverse tunnel; nftables IP-options drop; ld.so.preload write.
+- KQL (3): token logins with source flags; post-login activity burst; port exposure and indicator sweep.
+- YARA (1 file, 2 rules): published script names and relay markers in text artefacts.
+- Suricata (1 file, 4 sids): domain DNS and SNI, User-Agent, management port exposure.
+- PEAK hunts (3): token logins; relay host artefacts; exposure and network indicators.
+- `iocs.csv` (46 entries) — domains, time-bounded egress IPs, paths, CVEs. `kev.md` — 9/12 CVEs on the cached KEV catalog (live catalog not verified).
+- `kill_chain.svg` — template A, canonical palette, intrusion and detection lanes.
+
+### Pedagogy
+- Never expose a firewall management plane to the internet.
+- A patch released in July does not protect a server still unpatched in October.
+- Forward appliance audit logs and baseline login methods.
+- Keep inference (AI use, implant trace) labelled as inference.
+
 ## 2026.12.02 — Day 162 — Docker Sandboxes CVE-2026-136998: an approved credential binding reused by a swapped kit version
 
 ### Added
