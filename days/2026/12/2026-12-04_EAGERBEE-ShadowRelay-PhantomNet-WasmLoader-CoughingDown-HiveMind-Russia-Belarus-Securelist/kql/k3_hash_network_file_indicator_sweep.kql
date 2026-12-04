@@ -1,0 +1,79 @@
+// Title: EAGERBEE / ShadowRelay / PhantomNet / HelloNet / Typhoon Loader indicator sweep - MD5, network destinations, DNS names and published file paths
+// Id: c2f7a913-6e4b-4d08-91a5-0b3e8d6f2c47
+// MITRE: T1071.001 (Web Protocols), T1573.001 (Symmetric Cryptography), T1095 (Non-Application Layer Protocol), T1572 (Protocol Tunneling),
+//        T1105 (Ingress Tool Transfer), T1543.003 (Windows Service), T1574.001 (Hijack Execution Flow: DLL)
+// Reference: https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/ (Kaspersky Securelist, 2026-12-03)
+// Author: Jarmi
+// Date: 2026-12-04
+// Tested on: not executed. Microsoft Defender XDR advanced hunting (DeviceFileEvents, DeviceProcessEvents, DeviceImageLoadEvents, DeviceNetworkEvents, DeviceEvents).
+// FP notes: Kaspersky publishes MD5 only (no SHA256). C12F657EFA3FA47E43E2B313A4E28D27 is a 2022 EAGERBEE sample, kept for historical context.
+//           IPs are hosting/VPS addresses and may be reassigned: treat an IP-only hit outside 2026 as low confidence. Port 58311 to 107.148.37.48
+//           and 443 to 5.39.253.206 are the published ports; the Typhoon Loader C2 port is not published. AutoIt3.exe and winpty-agent.exe are
+//           legitimate binaries: path hits on them need the writing process for context. Advanced hunting retention is 30 days by default.
+let lookback = 30d;
+let md5Iocs = datatable(MD5:string, Family:string) [
+    "ced9a1d9f49704d4fbc9a3b03d8610a1","EAGERBEE",
+    "d7078d00009d85cc42aa367635d4ddc4","EAGERBEE",
+    "43f77c670bd24663463f169a533d749c","EAGERBEE",
+    "c12f657efa3fa47e43e2b313a4e28d27","EAGERBEE (2022 sample, historical)",
+    "a73f0fa21e7f895d6182aaa0290d889e","ShadowRelay loader",
+    "9466aa6a33ee07d0b3cb4189d439a3ca","ShadowRelay",
+    "e2a4fa22e28b65aa5abcaf6ddcb10623","ShadowRelay",
+    "3fc2e5595db5fd940064055400ba0b89","ShadowRelay",
+    "24425b8093a62f0dd6146433c1512da8","ShadowRelay",
+    "1bfe2b9493128574907a8279256a8bcc","HelloBackdoor",
+    "49d010bce681df8d560184e5aaa3cfe2","WasmLoader (PhantomNet 2026)",
+    "8ebef026edb03188c032074521584f67","WasmLoader (PhantomNet 2026)",
+    "a435b2a7b224fa96a614a12350200d59","WasmLoader (PhantomNet 2026)",
+    "6a63d036581e091260e959f2821a7baf","Typhoon Loader",
+    "6001829a128fe264b4403138700c11a8","puh.exe (ViPNet exclusion tool)",
+    "05f52c204d17e8e77c49307b20ed51f0","vmtools.exe (unknown malware)"
+];
+let ipIocs = datatable(RemoteIP:string, Role:string) [
+    "176.32.39.195","Typhoon Loader C2",
+    "82.25.35.104","EAGERBEE C2",
+    "45.89.229.19","PhantomNet 2026 C2 (WebSocket, TCP 80)",
+    "5.39.253.206","ShadowRelay C2 (TCP 443) and plink SSH server",
+    "38.180.38.218","ShadowRelay C2",
+    "107.148.37.48","plink SSH server (TCP 58311)"
+];
+let domainIocs = dynamic(["top.argshipgis.com","top.glongtim.com","seat.glongtim.com"]);
+let pathIocs = dynamic([@"\users\public\libraries\mscoree.dll", @"\users\public\libraries\clrver.exe", @"\users\public\libraries\mscoree.cab",
+    @"\users\public\libraries\data.dat", @"\users\public\libraries\auto.au3", @"\users\public\libraries\autoit3.exe", @"\users\public\libraries\cache.dat",
+    @"\programdata\sysconfig.dat", @"\programdata\winpty-agent.exe", @"\programdata\taxcom\cryptoaxw.exe",
+    @"\programdata\microsoft\servermanager\eventmt.exe", @"\programdata\microsoft\search\eventmg.exe", @"\program files\sobol\sblupdate64.exe",
+    @"\windows\system32\zomnet.dll", @"\windows\system32\imsman.dll", @"\windows\system32\ntmsvers.dll", @"\windows\system32\tsvipsrv.dll",
+    @"\windows\fonts\hottower.ttf", @"\windows\puh.exe", @"\windows\cursors\vmtools.exe", @"\windows\installru.cmd", @"\windows\data.dat",
+    @"\infotecs\vipnet update system\wtsapi32.dll", @"\infotecs\vipnet csp\rngsdkcfg.exe"]);
+let hashHits = union
+    (DeviceFileEvents | where Timestamp > ago(lookback) | project Timestamp, DeviceName, MD5, Path = FolderPath, Src = "DeviceFileEvents"),
+    (DeviceProcessEvents | where Timestamp > ago(lookback) | project Timestamp, DeviceName, MD5, Path = FolderPath, Src = "DeviceProcessEvents"),
+    (DeviceImageLoadEvents | where Timestamp > ago(lookback) | project Timestamp, DeviceName, MD5, Path = FolderPath, Src = "DeviceImageLoadEvents")
+    | extend MD5 = tolower(MD5)
+    | join kind=inner md5Iocs on MD5
+    | project Timestamp, DeviceName, IndicatorType = "md5", Indicator = MD5, Context = Family, Detail = strcat(Src, " ", Path);
+let netHits = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | join kind=inner ipIocs on RemoteIP
+    | project Timestamp, DeviceName, IndicatorType = "ipv4", Indicator = RemoteIP, Context = Role,
+              Detail = strcat(InitiatingProcessFileName, " -> ", RemoteIP, ":", tostring(RemotePort), " ", ActionType);
+let urlHits = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where RemoteUrl has_any (domainIocs)
+    | project Timestamp, DeviceName, IndicatorType = "domain", Indicator = RemoteUrl, Context = "EAGERBEE C2 domain",
+              Detail = strcat(InitiatingProcessFileName, " -> ", RemoteIP, ":", tostring(RemotePort));
+let dnsHits = DeviceEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType == "DnsQueryResponse"
+    | extend Query = tostring(parse_json(AdditionalFields).DnsQueryString)
+    | where Query has_any (domainIocs)
+    | project Timestamp, DeviceName, IndicatorType = "domain", Indicator = Query, Context = "EAGERBEE C2 domain (DNS)", Detail = InitiatingProcessFileName;
+let pathHits = DeviceFileEvents
+    | where Timestamp > ago(lookback)
+    | extend LowerPath = tolower(FolderPath)
+    | where LowerPath has_any (pathIocs)
+    | project Timestamp, DeviceName, IndicatorType = "path", Indicator = FolderPath, Context = "published implant path", Detail = strcat(ActionType, " by ", InitiatingProcessFileName, " MD5=", MD5);
+union hashHits, netHits, urlHits, dnsHits, pathHits
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Hits = count(), Contexts = make_set(Context, 10), Details = make_set(Detail, 20)
+            by DeviceName, IndicatorType, Indicator
+| order by LastSeen desc

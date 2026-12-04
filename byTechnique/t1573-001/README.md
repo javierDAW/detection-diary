@@ -4,11 +4,12 @@
 
 # Techniques: T1573.001
 
-16 day(s) covering this technique.
+17 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-04 | CoughingDown's implant stack in Russia and Belarus: EAGERBEE HiveMind, ShadowRelay and a WebAssembly-loaded PhantomNet | CoughingDown | [`2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/`](../../days/2026/12/2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/) |
 | 2026-12-01 | Rhysida-branded affiliate and the OpenCode AI assistant: Metabase CVE-2026-72898 to Veeam wipe and encryption | Rhysida-branded affiliate | [`2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/`](../../days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/) |
 | 2026-11-28 | SilentAir and LIMINAL PANDA: SS7/Diameter hijacking from inside Asian mobile operators, with GTPDoor v3 and SCTPE | SilentAir · LIMINAL PANDA | [`2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/`](../../days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/) |
 | 2026-11-09 | BITTER (TA397) PapRAT: ftp.exe .ico scripts, VHDX and RAR lures, and Type 194 MSI droppers against South Asian government and energy targets | BITTER | [`2026-11-09_BITTER-PapRAT-ftp-exe-LNK-VHDX-MSI-WmRAT-South-Asia-Espionage/`](../../days/2026/11/2026-11-09_BITTER-PapRAT-ftp-exe-LNK-VHDX-MSI-WmRAT-South-Asia-Espionage/) |

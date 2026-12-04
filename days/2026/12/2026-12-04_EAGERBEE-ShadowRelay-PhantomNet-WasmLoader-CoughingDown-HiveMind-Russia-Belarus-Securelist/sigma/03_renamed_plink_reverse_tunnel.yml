@@ -1,0 +1,56 @@
+title: Renamed PuTTY Plink Used as SSH Reverse Tunnel (CoughingDown Post-Exploitation 2026)
+id: d59183c4-6ad8-4043-aa91-25f09961afb2
+status: experimental
+description: |
+  Detects the renamed Plink reverse tunnels Kaspersky documented in the EAGERBEE / ShadowRelay / PhantomNet intrusions in Russia and
+  Belarus (Securelist, 2026-12-03). Observed format: <plink> -C -N -R 8291:<local_ip>:8291 <user>@107.148.37.48 -P 58311 -pw <pw>.
+  Published renamed file names: anythink.exe, mozproxy.exe, frontpage.exe, psagent.exe, chromeupdate.exe, pagent.exe. Published SSH
+  servers: 107.148.37.48 and 5.39.253.206. Forwarded ports were mostly 3389, 8291, 443 and 80.
+  Three branches: (a) one of the published file names with a Plink-style tunnel flag; (b) a published SSH server IP on the command line;
+  (c) HEURISTIC, beyond the published facts: any process whose command line carries Plink remote-forward and inline password flags
+  (-N, -R, -pw) while the image is not plink.exe (original file name Plink). Branch (c) may need tuning in environments that run other
+  SSH clients with similar flags.
+references:
+  - https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+author: Jarmi
+date: 2026/12/04
+tags:
+  - attack.command-and-control
+  - attack.t1572
+  - attack.defense-evasion
+  - attack.t1036.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_names:
+    Image|endswith:
+      - '\anythink.exe'
+      - '\mozproxy.exe'
+      - '\frontpage.exe'
+      - '\psagent.exe'
+      - '\chromeupdate.exe'
+      - '\pagent.exe'
+  selection_tunnel_hint:
+    CommandLine|contains:
+      - ' -R '
+      - ' -pw '
+      - ' -N '
+  selection_ips:
+    CommandLine|contains:
+      - '107.148.37.48'
+      - '5.39.253.206'
+  selection_flags:
+    CommandLine|contains|all:
+      - ' -N '
+      - ' -R '
+      - ' -pw '
+  filter_genuine_plink:
+    - Image|endswith: '\plink.exe'
+    - OriginalFileName: 'Plink'
+  condition: (selection_names and selection_tunnel_hint) or selection_ips or (selection_flags and not filter_genuine_plink)
+falsepositives:
+  - Administrators who copy Plink under a custom name for automation (rare; validate the user, parent process and destination)
+  - Other SSH clients using the same flag letters (branch c only)
+
+level: high

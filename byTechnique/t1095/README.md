@@ -4,11 +4,12 @@
 
 # Techniques: T1095
 
-6 day(s) covering this technique.
+7 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-04 | CoughingDown's implant stack in Russia and Belarus: EAGERBEE HiveMind, ShadowRelay and a WebAssembly-loaded PhantomNet | CoughingDown | [`2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/`](../../days/2026/12/2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/) |
 | 2026-11-28 | SilentAir and LIMINAL PANDA: SS7/Diameter hijacking from inside Asian mobile operators, with GTPDoor v3 and SCTPE | SilentAir · LIMINAL PANDA | [`2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/`](../../days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/) |
 | 2026-09-02 | Sality: CrowdStrike and law enforcement poison the peer lists of a 23-year-old P2P botnet | SALTY SPIDER | [`2026-09-02_Sality-P2P-Botnet-Sinkhole-EggJagger-Takedown/`](../../days/2026/09/2026-09-02_Sality-P2P-Botnet-Sinkhole-EggJagger-Takedown/) |
 | 2026-07-18 | Bad Connection: STA1/STA2 SS7 and Diameter Signalling Surveillance — and Iran's Wartime Use of the Same Playbook | STA1 · STA2 | [`2026-07-18_STA1-STA2-SS7-Diameter-Telecom-Signaling-Surveillance/`](../../days/2026/07/2026-07-18_STA1-STA2-SS7-Diameter-Telecom-Signaling-Surveillance/) |

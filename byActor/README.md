@@ -49,6 +49,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [CloudZ](./cloudz/) | 1 |
 | [CopperDragon](./copperdragon/) | 1 |
 | [Cordial Spider (CrowdStrike)](./cordial-spider-crowdstrike/) | 1 |
+| [CoughingDown](./coughingdown/) | 1 |
 | [CrashStealer (unattributed developer/operator)](./crashstealer-unattributed-developer-operator/) | 1 |
 | [CyberAv3ngers](./cyberav3ngers/) | 1 |
 | [Cyberkick Ltd. (RoboVPN)](./cyberkick-ltd-robovpn/) | 1 |

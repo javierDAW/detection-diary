@@ -4,11 +4,12 @@
 
 # Techniques: T1059.003
 
-19 day(s) covering this technique.
+20 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-04 | CoughingDown's implant stack in Russia and Belarus: EAGERBEE HiveMind, ShadowRelay and a WebAssembly-loaded PhantomNet | CoughingDown | [`2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/`](../../days/2026/12/2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/) |
 | 2026-11-23 | Operation ShadowCloud: GraphDoor and GitDoor backdoors use Microsoft Graph, SharePoint, GitHub and Ably as C2 against government networks in Asia and Africa | Unattributed (Chinese-speaking, tool overlap with FamousSparrow and CopperTurtle) | [`2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/`](../../days/2026/11/2026-11-23_GraphDoor-GitDoor-Operation-ShadowCloud-Microsoft-Graph-SharePoint-C2-Gov-Asia-Africa-Kaspersky/) |
 | 2026-11-16 | CopperDragon's Sparrow framework: three China-nexus clusters (SilentDelivery, OceanGate, DarkWire) share one toolset against telecom, government and research targets | CopperDragon | [`2026-11-16_CopperDragon-Sparrow-Framework-SilentDelivery-OceanGate-DarkWire-China-Nexus-Check-Point/`](../../days/2026/11/2026-11-16_CopperDragon-Sparrow-Framework-SilentDelivery-OceanGate-DarkWire-China-Nexus-Check-Point/) |
 | 2026-11-09 | BITTER (TA397) PapRAT: ftp.exe .ico scripts, VHDX and RAR lures, and Type 194 MSI droppers against South Asian government and energy targets | BITTER | [`2026-11-09_BITTER-PapRAT-ftp-exe-LNK-VHDX-MSI-WmRAT-South-Asia-Espionage/`](../../days/2026/11/2026-11-09_BITTER-PapRAT-ftp-exe-LNK-VHDX-MSI-WmRAT-South-Asia-Espionage/) |

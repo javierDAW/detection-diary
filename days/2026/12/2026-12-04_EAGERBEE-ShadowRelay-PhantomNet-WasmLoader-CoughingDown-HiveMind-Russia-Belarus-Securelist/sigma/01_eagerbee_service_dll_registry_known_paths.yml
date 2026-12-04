@@ -1,0 +1,42 @@
+title: EAGERBEE or PhantomNet svchost Service DLL Registered from a Published Path (CoughingDown, Russia and Belarus 2026)
+id: d5fea423-22fd-4495-82c6-21905dbfedc8
+status: experimental
+description: |
+  Detects a ServiceDll value written under HKLM\SYSTEM\CurrentControlSet\Services\<name>\Parameters that points to one of the
+  EAGERBEE service DLLs published by Kaspersky (Securelist, "From EAGERBEE to PhantomNet 2026", 2026-12-03):
+  C:\Windows\System32\zomnet.dll (service Ntmssvc), C:\Windows\System32\imsman.dll (service Irmon) and
+  C:\Windows\System32\ntmsvers.dll (no service name published, so only the DLL name is matched). It also detects any registry write
+  under the Services\ScNetSvc key, the PhantomNet 2026 persistence service (display name "Network Services Manager", hosted by
+  svchost.exe -k netsvcs). Ntmssvc and Irmon are also names of legitimate Windows services on some builds, so the rule anchors on the
+  DLL file name, not on the service name. The PhantomNet service DLL path is not published, hence the key-name selection.
+  Vendor links the use of these implants to the Chinese-speaking CoughingDown cluster; victims in Russia and Belarus.
+references:
+  - https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+author: Jarmi
+date: 2026/12/04
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1543.003
+  - attack.defense-evasion
+  - attack.t1112
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_servicedll:
+    TargetObject|contains: '\Services\'
+    TargetObject|endswith: '\Parameters\ServiceDll'
+  selection_eagerbee_dll:
+    Details|endswith:
+      - '\zomnet.dll'
+      - '\imsman.dll'
+      - '\ntmsvers.dll'
+  selection_phantomnet_key:
+    TargetObject|contains: '\Services\ScNetSvc\'
+  condition: (selection_servicedll and selection_eagerbee_dll) or selection_phantomnet_key
+falsepositives:
+  - None known for the three DLL names; confirm the file hash and signature before closing
+  - A legitimate third-party product that happens to use a service named ScNetSvc (verify the ImagePath, ServiceDll and publisher)
+
+level: high

@@ -1,0 +1,55 @@
+title: EAGERBEE Ntmssvc Service Installation via sc.exe or reg.exe (Network Monitor Serial Service)
+id: 674b489a-8baa-4e44-8fd5-46dab7215a02
+status: experimental
+description: |
+  Detects the service installation commands Kaspersky observed through a ShadowRelay session in May 2026 (Securelist, 2026-12-03):
+  sc create Ntmssvc ... displayname= "Network Monitor Serial Service", sc description Ntmssvc "Retrieves the serial number of any
+  portable music player connected to your computer.", and reg add ...\Services\Ntmssvc\Parameters /v ServiceDll ... zomnet.dll.
+  The sc.exe selection anchors on the fake display name and description text, not on the service name Ntmssvc, because Ntmssvc is
+  also a legitimate Windows service name on some builds. The reg.exe selection requires a ServiceDll value and one of the published
+  EAGERBEE DLL names (zomnet.dll, imsman.dll, ntmsvers.dll).
+  HEURISTIC EXTENSION (low confidence, beyond the observed commands): the sc.exe selection also matches the PhantomNet 2026 service name
+  ScNetSvc and its display name "Network Services Manager"; the installation command line for that service is not published.
+references:
+  - https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+author: Jarmi
+date: 2026/12/04
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1543.003
+  - attack.defense-evasion
+  - attack.t1112
+  - attack.execution
+  - attack.t1569.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_sc_img:
+    - Image|endswith: '\sc.exe'
+    - OriginalFileName: 'sc.exe'
+  selection_sc_strings:
+    CommandLine|contains:
+      - 'Network Monitor Serial Service'
+      - 'portable music player connected to your computer'
+      - 'ScNetSvc'
+      - 'Network Services Manager'
+  selection_reg_img:
+    - Image|endswith: '\reg.exe'
+    - OriginalFileName: 'reg.exe'
+  selection_reg_servicedll:
+    CommandLine|contains|all:
+      - ' add '
+      - 'ServiceDll'
+  selection_reg_dll:
+    CommandLine|contains:
+      - 'zomnet.dll'
+      - 'imsman.dll'
+      - 'ntmsvers.dll'
+  condition: (selection_sc_img and selection_sc_strings) or (selection_reg_img and selection_reg_servicedll and selection_reg_dll)
+falsepositives:
+  - Unlikely for the EAGERBEE display name, description and DLL names
+  - A legitimate product installing a service called ScNetSvc or with display name "Network Services Manager" (heuristic part of the rule)
+
+level: high

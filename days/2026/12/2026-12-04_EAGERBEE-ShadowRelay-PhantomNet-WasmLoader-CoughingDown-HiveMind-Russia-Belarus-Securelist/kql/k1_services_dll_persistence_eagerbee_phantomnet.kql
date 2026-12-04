@@ -1,0 +1,50 @@
+// Title: EAGERBEE / PhantomNet / ShadowRelay service persistence - ServiceDll writes, service install commands, svchost groups and service image loads
+// Id: 5b0e7c2a-4f1d-4c6e-9a83-2d71e6b4f905
+// MITRE: T1543.003 (Create or Modify System Process: Windows Service), T1112 (Modify Registry), T1569.002 (System Services: Service Execution)
+// Reference: https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/ (Kaspersky Securelist, 2026-12-03)
+// Author: Jarmi
+// Date: 2026-12-04
+// Tested on: not executed. Written for Microsoft Defender XDR advanced hunting (DeviceRegistryEvents, DeviceProcessEvents, DeviceImageLoadEvents).
+// FP notes: Ntmssvc, Irmon and AppMgmt are also legitimate Windows service names on some builds, so every branch anchors on the published DLL
+//           file names (zomnet.dll, imsman.dll, ntmsvers.dll), the fake display names / descriptions, or the PhantomNet service ScNetSvc.
+//           ShadowRelay loader runs as service AppMgmt and starts CryptoAxw.exe from C:\ProgramData\Taxcom; the AppMgmt branch therefore
+//           requires that child path. ntmsvers.dll has no published service name. ScNetSvc hits: verify publisher before escalating.
+let lookback = 30d;
+let eagerbeeDlls = dynamic(["zomnet.dll","imsman.dll","ntmsvers.dll"]);
+let fakeServiceText = dynamic(["Network Monitor Serial Service","portable music player connected to your computer","Network Services Manager","ScNetSvc"]);
+let reg = DeviceRegistryEvents
+    | where Timestamp > ago(lookback)
+    | where RegistryKey has @"\Services\"
+    | where (RegistryValueName =~ "ServiceDll" and RegistryValueData has_any (eagerbeeDlls))
+         or RegistryKey has @"\Services\ScNetSvc"
+    | project Timestamp, DeviceName, Branch = "registry_servicedll_or_scnetsvc_key", Detail = strcat(RegistryKey, " | ", RegistryValueName, " = ", RegistryValueData),
+              Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+let install = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where (FileName =~ "sc.exe" and ProcessCommandLine has_any (fakeServiceText))
+         or (FileName =~ "reg.exe" and ProcessCommandLine has "ServiceDll" and ProcessCommandLine has_any (eagerbeeDlls))
+    | project Timestamp, DeviceName, Branch = "service_install_command", Detail = ProcessCommandLine,
+              Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+let svchostGroups = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where FileName =~ "svchost.exe" and ProcessCommandLine has "netsvcs"
+    | where ProcessCommandLine has_any ("Irmon","Ntmssvc","ScNetSvc")
+    | project Timestamp, DeviceName, Branch = "svchost_netsvcs_suspect_service", Detail = ProcessCommandLine,
+              Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+let shadowRelayChild = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where FolderPath has @"\ProgramData\Taxcom\" or FileName in~ ("CryptoAxw.exe","SblUpdate64.exe","EventMD.exe","EventMg.exe","EventMt.exe","Conexant.exe")
+    | where ProcessCommandLine matches regex @'\.exe"?\s+[0-9a-fA-F]{20}\b'
+    | project Timestamp, DeviceName, Branch = "shadowrelay_launch_20hex_argument", Detail = strcat(FolderPath, " | ", ProcessCommandLine),
+              Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+let imageLoads = DeviceImageLoadEvents
+    | where Timestamp > ago(lookback)
+    | where InitiatingProcessFileName =~ "svchost.exe"
+    | where FileName in~ ("zomnet.dll","imsman.dll","ntmsvers.dll","tsvipsrv.dll")
+    | project Timestamp, DeviceName, Branch = "svchost_loads_published_dll", Detail = strcat(FolderPath, " MD5=", MD5),
+              Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+union reg, install, svchostGroups, shadowRelayChild, imageLoads
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Hits = count(), Branches = make_set(Branch, 10),
+            Details = make_set(Detail, 20), Actors = make_set(ActorCmd, 10) by DeviceName
+| extend BranchCount = array_length(Branches)
+| order by BranchCount desc, LastSeen desc

@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">CoughingDown implant stack kill chain: EAGERBEE, ShadowRelay, PhantomNet</title>
+<desc id="d">Left lane: seven stages seen on victim hosts in Russia and Belarus: EAGERBEE service DLLs, HiveMind memory plugin, ShadowRelay, hands-on-keyboard activity, HelloNet components on ViPNet hosts, PhantomNet with WasmLoader, and Typhoon Loader with ShadowRelay again. Right lane: infrastructure and detection anchors. Critical anchors are the service DLL registration, renamed plink tunnels and files in the Public Libraries folder.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent - header bar / pill only; lanes and stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-espionage" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">CoughingDown: EAGERBEE, ShadowRelay and PhantomNet 2026</text>
+<text class="meta" x="20" y="58">Vendor: Kaspersky Securelist - Date: 2026-12-03 - Cluster: CoughingDown (medium) - Day 164</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080"/>
+<rect class="laneR" x="450" y="85" width="410" height="1080"/>
+<text class="laneLabelL" x="30" y="107">VICTIM HOSTS (component view)</text>
+<text class="laneLabelR" x="460" y="107">INFRASTRUCTURE AND ANCHORS</text>
+<rect class="stageK" x="30" y="120" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="140" r="14"/>
+<text class="badgeText" x="50" y="144">1</text>
+<text class="label" x="72" y="144">EAGERBEE service DLLs</text>
+<text class="sub" x="45" y="168">Initial access vector unknown</text>
+<text class="sub" x="45" y="184">DLLs in System32 under svchost netsvcs</text>
+<text class="sub" x="45" y="200">imsman.dll packed with VMProtect</text>
+<text class="mono" x="45" y="226">zomnet.dll = Ntmssvc</text>
+<text class="mono" x="45" y="244">imsman.dll = Irmon</text>
+<rect class="stage" x="30" y="270" width="395" height="135"/>
+<circle class="badge" cx="50" cy="290" r="14"/>
+<text class="badgeText" x="50" y="294">2</text>
+<text class="label" x="72" y="294">HiveMind plugin in memory</text>
+<text class="sub" x="45" y="318">Sent over TLS, XOR 0xB2 plus zlib</text>
+<text class="sub" x="45" y="334">Reflective load, export Transfile</text>
+<text class="sub" x="45" y="350">About 49 main commands</text>
+<text class="mono" x="45" y="376">puredllHM2x64.dll</text>
+<text class="mono" x="45" y="394">In use since at least July 2024</text>
+<rect class="stage" x="30" y="420" width="395" height="135"/>
+<circle class="badge" cx="50" cy="440" r="14"/>
+<text class="badgeText" x="50" y="444">3</text>
+<text class="label" x="72" y="444">ShadowRelay beside EAGERBEE</text>
+<text class="sub" x="45" y="468">About one third of EAGERBEE cases</text>
+<text class="sub" x="45" y="484">Loader service AppMgmt</text>
+<text class="sub" x="45" y="500">Shell and file plugins, relay mode</text>
+<text class="mono" x="45" y="526">CryptoAxw.exe + 20 hex argument</text>
+<text class="mono" x="45" y="544">AES over TCP 443</text>
+<rect class="stageK" x="30" y="570" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="590" r="14"/>
+<text class="badgeText" x="50" y="594">4</text>
+<text class="label" x="72" y="594">Hands-on-keyboard activity</text>
+<text class="sub" x="45" y="618">Renamed plink reverse SSH tunnels</text>
+<text class="sub" x="45" y="634">WMI and task docker lateral movement</text>
+<text class="sub" x="45" y="650">WDigest, SAM, LSASS dump, RAR theft</text>
+<text class="mono" x="45" y="676">plink -C -N -R ... -P 58311</text>
+<text class="mono" x="45" y="694">pagent.exe  chromeupdate.exe</text>
+<rect class="stage" x="30" y="720" width="395" height="135"/>
+<circle class="badge" cx="50" cy="740" r="14"/>
+<text class="badgeText" x="50" y="744">5</text>
+<text class="label" x="72" y="744">HelloNet parts on ViPNet hosts</text>
+<text class="sub" x="45" y="768">HelloInjector wtsapi32.dll sideload</text>
+<text class="sub" x="45" y="784">HelloBackdoor runs the next actions</text>
+<text class="sub" x="45" y="800">puh.exe adds AutoIt to exclusions</text>
+<text class="mono" x="45" y="826">Rngsdkcfg.Exe  puh.exe</text>
+<text class="mono" x="45" y="844">ViPNet Application Control</text>
+<rect class="stageK" x="30" y="870" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="890" r="14"/>
+<text class="badgeText" x="50" y="894">6</text>
+<text class="label" x="72" y="894">PhantomNet 2026 and WasmLoader</text>
+<text class="sub" x="45" y="918">AutoIt first run decrypts data.dat</text>
+<text class="sub" x="45" y="934">WasmLoader mscoree.dll uses Wasm3</text>
+<text class="sub" x="45" y="950">Service ScNetSvc, C2 over WebSocket</text>
+<text class="mono" x="45" y="976">Public Libraries folder</text>
+<text class="mono" x="45" y="994">SysConfig.dat in ProgramData</text>
+<rect class="stage" x="30" y="1020" width="395" height="135"/>
+<circle class="badge" cx="50" cy="1040" r="14"/>
+<text class="badgeText" x="50" y="1044">7</text>
+<text class="label" x="72" y="1044">Typhoon Loader, ShadowRelay again</text>
+<text class="sub" x="45" y="1068">Raw TCP through AFD calls</text>
+<text class="sub" x="45" y="1084">Config hidden in a Fonts file</text>
+<text class="sub" x="45" y="1100">RemoteShell restarts ShadowRelay</text>
+<text class="mono" x="45" y="1126">tsvipsrv.dll  HOTTOWER.TTF</text>
+<text class="mono" x="45" y="1144">SblUpdate64.exe via wmic</text>
+<rect class="opK" x="460" y="125" width="395" height="155"/>
+<text class="label" x="475" y="149">Anchor: service registry</text>
+<text class="sub" x="475" y="173">ServiceDll pointing to published DLLs</text>
+<text class="sub" x="475" y="189">Display name Network Monitor Serial Service</text>
+<text class="sub" x="475" y="205">System 7045 and Security 4697</text>
+<text class="sub" x="475" y="221">Anchor on DLL path, not service name</text>
+<text class="mono" x="475" y="251">Sigma 01 and 02, KQL k1</text>
+<text class="mono" x="475" y="269">hunt H1</text>
+<rect class="op" x="460" y="295" width="395" height="155"/>
+<text class="label" x="475" y="319">EAGERBEE C2</text>
+<text class="sub" x="475" y="343">Three published domains</text>
+<text class="sub" x="475" y="359">One published IP address</text>
+<text class="sub" x="475" y="375">Plugin body encrypted inside TLS</text>
+<text class="sub" x="475" y="391">Memory scan the Irmon svchost</text>
+<text class="mono" x="475" y="421">top.argshipgis[.]com</text>
+<text class="mono" x="475" y="439">82.25.35[.]104  sids 001-004</text>
+<rect class="opK" x="460" y="465" width="395" height="155"/>
+<text class="label" x="475" y="489">ShadowRelay and tunnel servers</text>
+<text class="sub" x="475" y="513">Same IP seen in HelloNet tunnelling</text>
+<text class="sub" x="475" y="529">Second C2 and a plink SSH server</text>
+<text class="sub" x="475" y="545">Three or more behaviours in one hour</text>
+<text class="sub" x="475" y="561">Outbound SSH from servers is the tell</text>
+<text class="mono" x="475" y="591">5.39.253[.]206  107.148.37[.]48</text>
+<text class="mono" x="475" y="609">Sigma 03, KQL k2, hunt H2</text>
+<rect class="op" x="460" y="635" width="395" height="155"/>
+<text class="label" x="475" y="659">Anchor: ViPNet integrity</text>
+<text class="sub" x="475" y="683">DLLs in ViPNet folders</text>
+<text class="sub" x="475" y="699">Unexpected Application Control entries</text>
+<text class="sub" x="475" y="715">autoit3.exe on an exclusion list</text>
+<text class="sub" x="475" y="731">Compare with a known-good export</text>
+<text class="mono" x="475" y="761">hunt H3</text>
+<text class="mono" x="475" y="779">KQL k3 path sweep</text>
+<rect class="opK" x="460" y="805" width="395" height="155"/>
+<text class="label" x="475" y="829">PhantomNet C2 and files</text>
+<text class="sub" x="475" y="853">Executables or DLLs in Public Libraries</text>
+<text class="sub" x="475" y="869">Folder normally holds library-ms files</text>
+<text class="sub" x="475" y="885">WebSocket with AES-256-CBC inside</text>
+<text class="sub" x="475" y="901">Up to five C2 servers supported</text>
+<text class="mono" x="475" y="931">45.89.229[.]19:80</text>
+<text class="mono" x="475" y="949">Sigma 04, YARA, sid 005</text>
+<rect class="op" x="460" y="975" width="395" height="155"/>
+<text class="label" x="475" y="999">Typhoon Loader C2</text>
+<text class="sub" x="475" y="1023">Port stored in the loader config</text>
+<text class="sub" x="475" y="1039">User-mode socket hooks are bypassed</text>
+<text class="sub" x="475" y="1055">Use flow logs, not API telemetry</text>
+<text class="sub" x="475" y="1071">Only MD5 hashes are published</text>
+<text class="mono" x="475" y="1101">176.32.39[.]195</text>
+<text class="mono" x="475" y="1119">38.180.38[.]218  sid 006</text>
+<line class="arrow" x1="227" y1="255" x2="227" y2="270" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="405" x2="227" y2="420" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="555" x2="227" y2="570" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="705" x2="227" y2="720" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="855" x2="227" y2="870" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="1005" x2="227" y2="1020" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="187" x2="460" y2="202" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="337" x2="460" y2="372" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="637" x2="460" y2="542" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="787" x2="460" y2="712" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="937" x2="460" y2="882" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="1087" x2="460" y2="1052" marker-end="url(#ah)"/>
+<rect class="footer" x="20" y="1175" width="840" height="95"/>
+<text class="footerH" x="35" y="1197">Defender takeaways</text>
+<text class="footerT" x="35" y="1217">Check ServiceDll values, watch renamed plink, and treat any binary in Public Libraries as suspicious.</text>
+<text class="footerT" x="35" y="1234">Russia and Belarus: dozens of organizations for EAGERBEE and ShadowRelay, fewer than ten for PhantomNet 2026.</text>
+<text class="footerT" x="35" y="1251">The vendor ties three implants to CoughingDown, not the whole HelloNet campaign. Scope for all implants.</text>
+</svg>

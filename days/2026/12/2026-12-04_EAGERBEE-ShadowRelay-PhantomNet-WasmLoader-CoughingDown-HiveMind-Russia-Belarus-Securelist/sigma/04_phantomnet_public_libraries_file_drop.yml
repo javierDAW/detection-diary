@@ -1,0 +1,64 @@
+title: PhantomNet 2026 or HelloNet Component Written to a Published Path (Public Libraries, ProgramData, Windows)
+id: 90c62a63-8ee7-47b8-b8ef-c7b466316021
+status: experimental
+description: |
+  Detects creation of files at the paths Kaspersky published for PhantomNet 2026 and earlier HelloNet tooling (Securelist,
+  "From EAGERBEE to PhantomNet 2026", 2026-12-03).
+  PhantomNet 2026 under %PUBLIC%\Libraries: data.dat (AES-256-CBC encrypted shellcode), mscoree.dll (WasmLoader, Wasm3-based),
+  clrver.exe, mscoree.cab, *.ext plugins, auto.au3, AutoIt3.exe (legitimate AutoIt, abused), cf_<8 hex>.dat, cache.dat. Under
+  %ALLUSERSPROFILE%: path, SysConfig.dat and winpty-agent.exe (legitimate binary dropped by RemoteShell).
+  HelloNet and related tooling: C:\Windows\puh.exe (adds ViPNet Application Control exclusions), C:\Windows\cursors\vmtools.exe,
+  C:\Windows\InstallRU.cmd, C:\Windows\data.dat, C:\Windows\System32\tsvipsrv.dll (Typhoon Loader) and its config
+  C:\Windows\Fonts\HOTTOWER.TTF, and the ViPNet-folder implants wtsapi32.dll (HelloInjector) and Rngsdkcfg.exe (HelloBackdoor).
+  %PUBLIC%\Libraries legitimately holds .library-ms files only, so executables, DLLs, cabinets and scripts there are unusual.
+  The generic names (data.dat, cache.dat, path, AutoIt3.exe) make this a medium-confidence rule; pivot on the writing process.
+references:
+  - https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/
+author: Jarmi
+date: 2026/12/04
+tags:
+  - attack.defense-evasion
+  - attack.t1027
+  - attack.t1574.001
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_public_libraries_dir:
+    TargetFilename|contains: '\Users\Public\Libraries\'
+  selection_public_libraries_name:
+    TargetFilename|endswith:
+      - '\data.dat'
+      - '\mscoree.dll'
+      - '\clrver.exe'
+      - '\mscoree.cab'
+      - '.ext'
+      - '\auto.au3'
+      - '\AutoIt3.exe'
+      - '\cache.dat'
+  selection_public_libraries_cf:
+    TargetFilename|contains: '\Users\Public\Libraries\cf_'
+    TargetFilename|endswith: '.dat'
+  selection_programdata:
+    TargetFilename|endswith:
+      - '\ProgramData\path'
+      - '\ProgramData\SysConfig.dat'
+      - '\ProgramData\winpty-agent.exe'
+  selection_hellonet:
+    TargetFilename|endswith:
+      - '\Windows\puh.exe'
+      - '\Windows\cursors\vmtools.exe'
+      - '\Windows\InstallRU.cmd'
+      - '\Windows\data.dat'
+      - '\Windows\System32\tsvipsrv.dll'
+      - '\Windows\Fonts\HOTTOWER.TTF'
+      - '\InfoTeCS\VIPNet Update System\wtsapi32.dll'
+      - '\InfoTeCS\ViPNet CSP\Rngsdkcfg.Exe'
+  condition: (selection_public_libraries_dir and selection_public_libraries_name) or selection_public_libraries_cf or selection_programdata or selection_hellonet
+falsepositives:
+  - Software that stores generic files such as data.dat or cache.dat under the Public Libraries folder (rare; check the writing process)
+  - Legitimate deployments of AutoIt or winpty that use these folders (unusual locations, verify)
+
+level: medium

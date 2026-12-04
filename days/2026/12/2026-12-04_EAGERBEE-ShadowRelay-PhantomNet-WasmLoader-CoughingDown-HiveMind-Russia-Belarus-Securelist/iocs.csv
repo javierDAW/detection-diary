@@ -1,0 +1,54 @@
+type,value,context,confidence,source
+ipv4,5.39.253.206,ShadowRelay C2 (TCP 443) and plink SSH server,medium,Securelist 2026-12-03
+ipv4,38.180.38.218,ShadowRelay C2,medium,Securelist 2026-12-03
+ipv4,107.148.37.48,"Plink SSH server, TCP 58311",medium,Securelist 2026-12-03
+ipv4,82.25.35.104,EAGERBEE C2,medium,Securelist 2026-12-03
+ipv4,45.89.229.19,"PhantomNet 2026 C2, TCP 80 WebSocket",medium,Securelist 2026-12-03
+ipv4,176.32.39.195,Typhoon Loader C2,medium,Securelist 2026-12-03
+domain,top.argshipgis.com,EAGERBEE C2,medium,Securelist 2026-12-03
+domain,top.glongtim.com,EAGERBEE C2,medium,Securelist 2026-12-03
+domain,seat.glongtim.com,EAGERBEE C2,medium,Securelist 2026-12-03
+md5,CED9A1D9F49704D4FBC9A3B03D8610A1,EAGERBEE imsman.dll,high,Securelist 2026-12-03
+md5,D7078D00009D85CC42AA367635D4DDC4,EAGERBEE zomnet.dll,high,Securelist 2026-12-03
+md5,43F77C670BD24663463F169A533D749C,EAGERBEE ntmsvers.dll,high,Securelist 2026-12-03
+md5,C12F657EFA3FA47E43E2B313A4E28D27,"Earliest EAGERBEE sample (April 2022), historical",high,Securelist 2026-12-03
+md5,A73F0FA21E7F895D6182AAA0290D889E,ShadowRelay loader,high,Securelist 2026-12-03
+md5,9466AA6A33EE07D0B3CB4189D439A3CA,ShadowRelay,high,Securelist 2026-12-03
+md5,E2A4FA22E28B65AA5ABCAF6DDCB10623,ShadowRelay SblUpdate64.exe,high,Securelist 2026-12-03
+md5,3FC2E5595DB5FD940064055400BA0B89,ShadowRelay,high,Securelist 2026-12-03
+md5,24425B8093A62F0DD6146433C1512DA8,ShadowRelay,high,Securelist 2026-12-03
+md5,1BFE2B9493128574907A8279256A8BCC,HelloBackdoor Rngsdkcfg.Exe,high,Securelist 2026-12-03
+md5,49D010BCE681DF8D560184E5AAA3CFE2,WasmLoader,high,Securelist 2026-12-03
+md5,8EBEF026EDB03188C032074521584F67,WasmLoader,high,Securelist 2026-12-03
+md5,A435B2A7B224FA96A614A12350200D59,WasmLoader,high,Securelist 2026-12-03
+md5,6A63D036581E091260E959F2821A7BAF,Typhoon Loader tsvipsrv.dll,high,Securelist 2026-12-03
+md5,6001829A128FE264B4403138700C11A8,puh.exe ViPNet exclusion tool,high,Securelist 2026-12-03
+md5,05F52C204D17E8E77C49307B20ED51F0,"vmtools.exe, unidentified malware",high,Securelist 2026-12-03
+path,C:\Windows\System32\zomnet.dll,EAGERBEE service DLL,medium,Securelist 2026-12-03
+path,C:\Windows\System32\imsman.dll,EAGERBEE service DLL,medium,Securelist 2026-12-03
+path,C:\Windows\System32\ntmsvers.dll,EAGERBEE DLL,medium,Securelist 2026-12-03
+path,C:\ProgramData\Taxcom\CryptoAxw.exe,ShadowRelay launched by loader,medium,Securelist 2026-12-03
+path,C:\ProgramData\Microsoft\ServerManager\EventMt.exe,ShadowRelay,medium,Securelist 2026-12-03
+path,C:\ProgramData\Microsoft\Search\EventMg.exe,ShadowRelay,medium,Securelist 2026-12-03
+path,C:\Program Files\Sobol\SblUpdate64.exe,ShadowRelay,medium,Securelist 2026-12-03
+path,C:\Program Files (x86)\InfoTeCS\VIPNet Update System\wtsapi32.dll,HelloInjector,medium,Securelist 2026-12-03
+path,C:\Program Files (x86)\InfoTeCS\ViPNet CSP\Rngsdkcfg.Exe,HelloBackdoor,medium,Securelist 2026-12-03
+path,C:\Windows\puh.exe,ViPNet exclusion tool,medium,Securelist 2026-12-03
+path,C:\Windows\cursors\vmtools.exe,Unidentified malware,medium,Securelist 2026-12-03
+path,C:\Windows\InstallRU.cmd,Script uploaded by PhantomNet RemoteShell,medium,Securelist 2026-12-03
+path,C:\Windows\System32\tsvipsrv.dll,Typhoon Loader,medium,Securelist 2026-12-03
+path,C:\Windows\Fonts\HOTTOWER.TTF,Typhoon Loader configuration,medium,Securelist 2026-12-03
+path,%PUBLIC%\Libraries\mscoree.dll,WasmLoader,medium,Securelist 2026-12-03
+path,%PUBLIC%\Libraries\data.dat,PhantomNet encrypted shellcode,medium,Securelist 2026-12-03
+path,%PUBLIC%\Libraries\auto.au3,AutoIt first-run loader,medium,Securelist 2026-12-03
+path,C:\ProgramData\SysConfig.dat,PhantomNet persistence settings,medium,Securelist 2026-12-03
+path,C:\ProgramData\path,PhantomNet stored loader path,medium,Securelist 2026-12-03
+string,Network Monitor Serial Service,Fake display name of the Ntmssvc EAGERBEE service,medium,Securelist 2026-12-03
+string,ScNetSvc,PhantomNet default service name,medium,Securelist 2026-12-03
+string,Network Services Manager,PhantomNet service display name,medium,Securelist 2026-12-03
+string,OneDrive client application,ShadowRelay service description,medium,Securelist 2026-12-03
+string,SManger2025\code\WasmLoader,Debug path fragment in WasmLoader,medium,Securelist 2026-12-03
+string,puredllHM2x64.dll,HiveMind module name,medium,Securelist 2026-12-03
+string,zmm_tls_dll_v3.dll,Internal name of imsman.dll,medium,Securelist 2026-12-03
+string,-C -N -R 8291:,Renamed plink reverse tunnel fragment,medium,Securelist 2026-12-03
+note,Only MD5 hashes are published; ShadowRelay is not firmly attributed; IPs may be reassigned,Analyst note,high,Analyst

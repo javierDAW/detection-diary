@@ -1,3 +1,21 @@
+## 2026.12.04 — Day 164 — CoughingDown's EAGERBEE, ShadowRelay and PhantomNet 2026 against Russia and Belarus
+
+### Added
+- `days/2026/12/2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/` — Kaspersky (Securelist, 2026-12-03) links three backdoors to each other and to the HelloNet ViPNet campaign, and ties their use to CoughingDown (medium confidence): HiveMind plugin, WebAssembly loader and Typhoon Loader.
+- Sigma (4): `01_eagerbee_service_dll_registry_known_paths.yml`; `02_service_install_commands_ntmssvc_netsvcs.yml`; `03_renamed_plink_reverse_tunnel.yml`; `04_phantomnet_public_libraries_file_drop.yml`.
+- KQL (3): service persistence correlation; operator behaviour cluster; hash, network and path sweep.
+- YARA (1 file, 3 rules): WasmLoader; PhantomNet plugins; EAGERBEE, ShadowRelay and HelloNet markers.
+- Suricata (1 file, 6 sids): 902700001-902700006, C2 domains and IPs.
+- PEAK hunts (3): service DLL persistence; plink and lateral movement; PhantomNet footprint on ViPNet hosts.
+- `iocs.csv` (53 entries) — IPs, domains, MD5, paths, strings. No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, espionage accent.
+
+### Pedagogy
+- Check the `ServiceDll` value, not the service name.
+- Renamed tools keep their command-line grammar.
+- Security products' allow lists are an attack surface.
+- Scope for every implant before eradicating one.
+
 ## 2026.12.03 — Day 163 — GT13 inside Check Point management servers (CVE-2026-16232)
 
 ### Added

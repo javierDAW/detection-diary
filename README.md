@@ -13,20 +13,20 @@
 ## Gallery
 
 <!-- AUTOGEN:GALLERY:START -->
-**163 cases** · **229 actors/clusters** · **419 ATT&CK techniques** · **16 platforms** · **107 sectors** · 2026-04-28 -> 2026-12-03
+**164 cases** · **230 actors/clusters** · **421 ATT&CK techniques** · **16 platforms** · **107 sectors** · 2026-04-28 -> 2026-12-04
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/"><img src="days/2026/12/2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/kill_chain.svg" alt="2026-12-04 kill chain" width="240"></a><br><sub><b>2026-12-04</b><br>CoughingDown</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/"><img src="days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/kill_chain.svg" alt="2026-12-03 kill chain" width="240"></a><br><sub><b>2026-12-03</b><br>GT13 (GreyNoise Threat 13, unattributed)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/"><img src="days/2026/12/2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/kill_chain.svg" alt="2026-12-02 kill chain" width="240"></a><br><sub><b>2026-12-02</b><br>No threat actor (vulnerability research, Endor Labs)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/"><img src="days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/kill_chain.svg" alt="2026-12-01 kill chain" width="240"></a><br><sub><b>2026-12-01</b><br>Rhysida-branded affiliate</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/"><img src="days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/kill_chain.svg" alt="2026-12-01 kill chain" width="240"></a><br><sub><b>2026-12-01</b><br>Rhysida-branded affiliate</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/"><img src="days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/kill_chain.svg" alt="2026-11-30 kill chain" width="240"></a><br><sub><b>2026-11-30</b><br>PolinRider (North Korea-linked, Contagious Interview sub-cluster)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/"><img src="days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/kill_chain.svg" alt="2026-11-29 kill chain" width="240"></a><br><sub><b>2026-11-29</b><br>Unattributed (opportunistic exploitation)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/"><img src="days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/kill_chain.svg" alt="2026-11-28 kill chain" width="240"></a><br><sub><b>2026-11-28</b><br>SilentAir · LIMINAL PANDA</sub></td>
 </tr>
 </table>
 <!-- AUTOGEN:GALLERY:END -->

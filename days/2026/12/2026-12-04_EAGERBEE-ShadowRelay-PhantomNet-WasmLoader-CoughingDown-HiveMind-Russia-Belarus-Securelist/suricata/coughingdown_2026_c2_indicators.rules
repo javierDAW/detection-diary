@@ -1,0 +1,23 @@
+# Title: EAGERBEE / ShadowRelay / PhantomNet 2026 / Typhoon Loader network indicators (CoughingDown-linked intrusions, Russia and Belarus)
+# Author: Jarmi
+# Date: 2026-12-04
+# Reference: https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/ (Kaspersky Securelist, 2026-12-03)
+# Variables: $HOME_NET and $EXTERNAL_NET are the standard suricata.yaml address-groups. No custom variables.
+# Scope:
+#   sid 902700001 DNS query for top.argshipgis.com (EAGERBEE C2).
+#   sid 902700002 DNS query for top.glongtim.com (EAGERBEE C2).
+#   sid 902700003 DNS query for seat.glongtim.com (EAGERBEE C2).
+#   sid 902700004 any IP traffic to 82.25.35.104 (EAGERBEE C2) or 176.32.39.195 (Typhoon Loader C2, raw TCP, port not published).
+#   sid 902700005 established TCP to 45.89.229.19 port 80 (PhantomNet 2026 C2, WebSocket with AES-256-CBC payloads).
+#   sid 902700006 any IP traffic to 5.39.253.206 (ShadowRelay C2 on TCP 443, also plink SSH server), 38.180.38.218 (ShadowRelay C2)
+#                 or 107.148.37.48 (plink SSH server, TCP 58311 observed).
+# Caveats: Kaspersky publishes no wire-format signature (no URI, User-Agent, JA3/JA4 or byte pattern) for these families, so these rules
+#   are indicator matches only. The DNS rules match the exact published names and any subdomain of them (dotprefix + endswith); the
+#   parent domains are not published as actor-owned and are not matched. IPs are VPS/hosting addresses that can be reassigned: medium
+#   confidence while the report is fresh, decaying over time.
+alert dns $HOME_NET any -> any any (msg:"JARMI EAGERBEE - DNS query for top.argshipgis.com (CoughingDown-linked C2)"; dns.query; dotprefix; content:".top.argshipgis.com"; nocase; endswith; reference:url,securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/; classtype:trojan-activity; sid:902700001; rev:1; metadata:created_at 2026_12_04, confidence medium;)
+alert dns $HOME_NET any -> any any (msg:"JARMI EAGERBEE - DNS query for top.glongtim.com (CoughingDown-linked C2)"; dns.query; dotprefix; content:".top.glongtim.com"; nocase; endswith; reference:url,securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/; classtype:trojan-activity; sid:902700002; rev:1; metadata:created_at 2026_12_04, confidence medium;)
+alert dns $HOME_NET any -> any any (msg:"JARMI EAGERBEE - DNS query for seat.glongtim.com (CoughingDown-linked C2)"; dns.query; dotprefix; content:".seat.glongtim.com"; nocase; endswith; reference:url,securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/; classtype:trojan-activity; sid:902700003; rev:1; metadata:created_at 2026_12_04, confidence medium;)
+alert ip $HOME_NET any -> [82.25.35.104,176.32.39.195] any (msg:"JARMI EAGERBEE or Typhoon Loader - traffic to published C2 IP (82.25.35.104 or 176.32.39.195)"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/; classtype:trojan-activity; sid:902700004; rev:1; metadata:created_at 2026_12_04, confidence medium;)
+alert tcp $HOME_NET any -> 45.89.229.19 80 (msg:"JARMI PhantomNet 2026 - established TCP to published C2 45.89.229.19 port 80 (WebSocket)"; flow:established,to_server; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/; classtype:trojan-activity; sid:902700005; rev:1; metadata:created_at 2026_12_04, confidence medium;)
+alert ip $HOME_NET any -> [5.39.253.206,38.180.38.218,107.148.37.48] any (msg:"JARMI ShadowRelay or plink tunnel - traffic to published C2 or SSH server IP"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/; classtype:trojan-activity; sid:902700006; rev:1; metadata:created_at 2026_12_04, confidence medium;)
