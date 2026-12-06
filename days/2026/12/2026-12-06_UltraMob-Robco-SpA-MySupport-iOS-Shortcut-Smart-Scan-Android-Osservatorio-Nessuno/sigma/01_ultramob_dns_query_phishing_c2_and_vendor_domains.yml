@@ -1,0 +1,47 @@
+title: DNS Query to UltraMob Spyware Phishing, C2 or Robco SpA Infrastructure Domains
+id: 40f1f90d-6293-4ccf-a66c-b7b24b6156dc
+status: experimental
+description: |
+  Detects DNS resolution of domains tied to the UltraMob Android and iOS commercial spyware framework, attributed by Osservatorio
+  Nessuno (2026-11-30) to the Italian vendor Robco SpA (iOS publisher identity MKV Srls). supportassistances.com subdomains host the
+  Italian-language phishing pages that clone carriers (Very Mobile, TIM, Vodafone, WindTre, Lyca Mobile, Kena Mobile), a medical-records
+  lure (ior), a Lotto lure (lotto) and the iCloud Shortcut download (configios). mobassistance.com subdomains host the C2 REST API
+  (/v1/checkUpdate, /v1/redeem/), the WebSocket channel (socket-connection) and the MinIO exfiltration endpoint. robcospa.com
+  subdomains (traefik, fleetdm, ultra-cl-test, ultra-pa1, ultra-pa2, ultra-cl, magazzino) are vendor operational / test infrastructure
+  named in the report; the parent-domain match is broader and lower confidence (it would also match ordinary vendor web traffic).
+  Phones usually resolve through carrier DNS, so this only fires where a device uses corporate DNS (Wi-Fi, VPN, tethered laptop).
+  Confidence: high for supportassistances.com / mobassistance.com, medium for robcospa.com. Indicators may age; re-validate.
+references:
+  - https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/
+  - https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html
+author: Jarmi
+date: 2026/12/06
+tags:
+  - attack.initial-access
+  - attack.command-and-control
+  - attack.t1660
+  - attack.t1437.001
+logsource:
+  category: dns
+detection:
+  selection_phishing:
+    QueryName|endswith:
+      - '.supportassistances.com'
+  selection_phishing_apex:
+    QueryName: 'supportassistances.com'
+  selection_c2:
+    QueryName|endswith:
+      - '.mobassistance.com'
+  selection_c2_apex:
+    QueryName: 'mobassistance.com'
+  selection_vendor:
+    QueryName|endswith:
+      - '.robcospa.com'
+  selection_firebase:
+    QueryName: 'dmapkcrashrepo.firebasestorage.app'
+  condition: selection_phishing or selection_phishing_apex or selection_c2 or selection_c2_apex or selection_vendor or selection_firebase
+falsepositives:
+  - Security researchers, sandboxes or threat-intel enrichment resolving the domains
+  - Legitimate business contact with Robco SpA (only for the robcospa.com selection)
+
+level: high

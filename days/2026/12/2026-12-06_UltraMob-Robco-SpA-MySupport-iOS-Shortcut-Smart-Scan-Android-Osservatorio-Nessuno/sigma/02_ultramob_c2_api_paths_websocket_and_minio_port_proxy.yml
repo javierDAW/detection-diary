@@ -1,0 +1,39 @@
+title: Web Proxy Request to UltraMob C2 API Paths, WebSocket Channel or MinIO Exfiltration Port on mobassistance.com
+id: 7a37ce1f-ed65-485c-9b6d-2fab07f4d6b5
+status: experimental
+description: |
+  Detects proxy log entries matching the UltraMob C2 request shapes published by Osservatorio Nessuno (2026-11-30):
+  https://support-connect.mobassistance.com/v1/checkUpdate (device check-in; header curVer carries an RSA-encrypted deviceID),
+  /v1/checkUpdate/app (APNs token XOR-encrypted in header curPack), /v1/redeem/<redeemCode> (the "Pro" activation code step of the
+  iOS Shortcut flow), the WebSocket channel wss://support.mobassistance.com/socket-connection and MinIO (S3-compatible) uploads to
+  support.mobassistance.com:32004, bucket dm-service-bucket. Traffic is TLS, so URI fields are only visible on a TLS-inspecting proxy;
+  the host + port 32004 selection works without inspection. A selection on the URI paths alone (without the host) is deliberately not
+  included because /v1/checkUpdate is too generic. Confidence: high when it fires.
+references:
+  - https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/
+author: Jarmi
+date: 2026/12/06
+tags:
+  - attack.command-and-control
+  - attack.exfiltration
+  - attack.t1437.001
+  - attack.t1646
+logsource:
+  category: proxy
+detection:
+  selection_host:
+    cs-host|endswith: 'mobassistance.com'
+  selection_paths:
+    c-uri|contains:
+      - '/v1/checkUpdate'
+      - '/v1/redeem/'
+      - '/socket-connection'
+      - 'dm-service-bucket'
+  selection_minio_port:
+    cs-host|endswith: 'mobassistance.com'
+    dst_port: 32004
+  condition: (selection_host and selection_paths) or selection_minio_port
+falsepositives:
+  - Researchers or sandboxes replaying the published C2 endpoints
+
+level: high

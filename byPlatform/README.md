@@ -12,9 +12,10 @@ Source of truth: each day's `README.md` frontmatter.
 | Group | Days |
 |---|---|
 | [active-directory](./active-directory/) | 2 |
-| [android](./android/) | 5 |
+| [android](./android/) | 6 |
 | [cloud-multi](./cloud-multi/) | 52 |
 | [cryptocurrency](./cryptocurrency/) | 1 |
+| [ios](./ios/) | 1 |
 | [iot](./iot/) | 11 |
 | [linux](./linux/) | 73 |
 | [macos](./macos/) | 21 |

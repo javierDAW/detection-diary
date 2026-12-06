@@ -1,0 +1,23 @@
+# Title: UltraMob commercial spyware (Robco SpA) - DNS, TLS SNI, IP and HTTP indicators for phishing, C2 and MinIO exfiltration
+# Author: Jarmi
+# Date: 2026-12-06
+# Reference: https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/ (Osservatorio Nessuno, 2026-11-30)
+#            https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html (The Hacker News, 2026-12-05)
+# Confidence: high for supportassistances.com / mobassistance.com and 80.211.135.203 around the report date; medium for robcospa.com
+#   (vendor domain, also matches benign business traffic); low value for sid 902720006 (C2 is HTTPS / WSS, so plain-HTTP URI matching only
+#   fires on misconfigured or test traffic). The IP is Aruba shared hosting and can be reassigned; re-validate before acting on old hits.
+#   Phones on carrier data bypass these sensors; coverage is corporate / guest Wi-Fi, VPN and tethered laptops.
+# Custom variables: none beyond the standard $HOME_NET / $EXTERNAL_NET.
+# Scope:
+#   sid 902720001 DNS query for *.supportassistances.com (phishing lures + configios iOS Shortcut delivery)
+#   sid 902720002 DNS query for *.mobassistance.com (C2 API, WebSocket, MinIO)
+#   sid 902720003 DNS query for *.robcospa.com (vendor operational / test infrastructure)
+#   sid 902720004 TLS SNI support.mobassistance.com or support-connect.mobassistance.com
+#   sid 902720005 any TCP session start to 80.211.135.203 (hosts phishing, Shortcut endpoint, Robco test env; MinIO port 32004 included)
+#   sid 902720006 plain-HTTP request to /v1/redeem/ or /v1/checkUpdate on a mobassistance.com Host header
+alert dns $HOME_NET any -> any any (msg:"JARMI UltraMob spyware phishing / Shortcut delivery domain DNS query (supportassistances.com)"; dns.query; dotprefix; content:".supportassistances.com"; nocase; endswith; reference:url,osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/; classtype:trojan-activity; sid:902720001; rev:1; metadata:created_at 2026_12_06, confidence high;)
+alert dns $HOME_NET any -> any any (msg:"JARMI UltraMob spyware C2 domain DNS query (mobassistance.com)"; dns.query; dotprefix; content:".mobassistance.com"; nocase; endswith; reference:url,osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/; classtype:trojan-activity; sid:902720002; rev:1; metadata:created_at 2026_12_06, confidence high;)
+alert dns $HOME_NET any -> any any (msg:"JARMI UltraMob vendor infrastructure DNS query (robcospa.com, medium confidence)"; dns.query; dotprefix; content:".robcospa.com"; nocase; endswith; reference:url,osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/; classtype:policy-violation; sid:902720003; rev:1; metadata:created_at 2026_12_06, confidence medium;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI UltraMob spyware C2 TLS SNI (support / support-connect.mobassistance.com)"; flow:established,to_server; tls.sni; pcre:"/^support(-connect)?\.mobassistance\.com$/i"; reference:url,osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/; classtype:trojan-activity; sid:902720004; rev:1; metadata:created_at 2026_12_06, confidence high;)
+alert tcp $HOME_NET any -> 80.211.135.203 any (msg:"JARMI UltraMob spyware infrastructure IP 80.211.135.203 contacted (phishing, Shortcut endpoint, MinIO 32004)"; flow:to_server; flags:S,12; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/; classtype:trojan-activity; sid:902720005; rev:1; metadata:created_at 2026_12_06, confidence medium;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI UltraMob spyware C2 API path over plain HTTP (/v1/redeem or /v1/checkUpdate on mobassistance.com, low value - real C2 is TLS)"; flow:established,to_server; http.host; content:"mobassistance.com"; nocase; endswith; http.uri; pcre:"/^\/v1\/(redeem\/|checkUpdate)/"; reference:url,osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/; classtype:trojan-activity; sid:902720006; rev:1; metadata:created_at 2026_12_06, confidence low;)

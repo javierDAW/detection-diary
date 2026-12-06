@@ -1,0 +1,36 @@
+type,value,context,confidence,source
+ipv4,80.211.135.203,"Aruba (Italy) host for most UltraMob domains: phishing pages, Shortcut endpoint, Robco test environment",high,Osservatorio Nessuno 2026-11-30
+domain,supportassistances.com,"Phishing and Shortcut delivery domain; subdomains lycamobile vodafone tim verymobile kenamobile windtre ior lotto configios",high,Osservatorio Nessuno 2026-11-30
+domain,mobassistance.com,"C2 domain; subdomains support-connect supports support supportdev support-connect-pa2 supports-pa2",high,Osservatorio Nessuno 2026-11-30
+domain,support-connect.mobassistance.com,"HTTPS C2 API host (checkUpdate and redeem)",high,Osservatorio Nessuno 2026-11-30
+domain,support.mobassistance.com,"WebSocket C2 and MinIO exfiltration host",high,Osservatorio Nessuno 2026-11-30
+domain,configios.supportassistances.com,"Serves the signed iCloud Shortcut (JSON with ShortcutURL)",high,Osservatorio Nessuno 2026-11-30
+domain,traefik.robcospa.com,"Robco Spa vendor infrastructure",medium,Osservatorio Nessuno 2026-11-30
+domain,fleetdm.robcospa.com,"Robco Spa vendor infrastructure",medium,Osservatorio Nessuno 2026-11-30
+domain,ultra-proxied.ultra-cl-test.robcospa.com,"Robco test environment",medium,Osservatorio Nessuno 2026-11-30
+domain,minio-api.ultra-cl-test.robcospa.com,"Robco test environment MinIO API",medium,Osservatorio Nessuno 2026-11-30
+domain,storage-api.ultra-pa2.robcospa.com,"Robco storage API",medium,Osservatorio Nessuno 2026-11-30
+domain,magazzino.robcospa.com,"Robco vendor infrastructure",medium,Osservatorio Nessuno 2026-11-30
+domain,dmapkcrashrepo.firebasestorage.app,"Firebase storage referenced by the implant",medium,Osservatorio Nessuno 2026-11-30
+url,https://support-connect.mobassistance.com/v1/checkUpdate,"C2 check-in; header curVer carries RSA-encrypted deviceID",high,Osservatorio Nessuno 2026-11-30
+url,https://support-connect.mobassistance.com/v1/checkUpdate/app,"Receives XOR-encrypted APNs token in header curPack",high,Osservatorio Nessuno 2026-11-30
+url,https://support-connect.mobassistance.com/v1/redeem/<redeemCode>,"Pro redeem code step that returns activationCode",high,Osservatorio Nessuno 2026-11-30
+url,wss://support.mobassistance.com/socket-connection,"WebSocket C2 channel (Android and iOS)",high,Osservatorio Nessuno 2026-11-30
+string,support.mobassistance.com:32004,"MinIO exfiltration endpoint; bucket dm-service-bucket",high,Osservatorio Nessuno 2026-11-30
+string,dm-service-bucket,"MinIO bucket name",high,Osservatorio Nessuno 2026-11-30
+sha256,1a10ae63ec23165a7b7cf81247a0263c63fe2dd169d028b5c0e403de84b0e024,"SupportoVery.apk stage 1 dropper com.smart.scan.installer",high,Osservatorio Nessuno 2026-11-30
+sha256,7beefe82b81faa4baba0aae735fe5e5a4ceb7190975d2776be710e84c55367ae,"Stage 2 com.smart.scan 2.9.1 permission checker (not in the source IOC list)",medium,Osservatorio Nessuno 2026-11-30
+sha256,6ccc01957469c36c64f0cf4d2b4667399fb6d85be95ed9ae04c694fcb1a4bae5,"Stage 3 com.smart.scan 2.9.1-final silent agent",high,Osservatorio Nessuno 2026-11-30
+sha256,11dcb13f9a8a7dcc9821cf4a4bf823e23f614434fdb8ff12113b54b6111f7c39,"emptyApp.apk stage 4 cleanup; source IOC list links it to middle.apk (inconsistent)",medium,Osservatorio Nessuno 2026-11-30
+sha256,284b69d0ca709b4dde06d0fd2ab2714fa59da81a2681f4988710759fe1f3fd17,"Other sample on VirusTotal, not analysed by the authors",low,Osservatorio Nessuno 2026-11-30
+string,com.smart.scan.installer,"Android dropper package name",high,Osservatorio Nessuno 2026-11-30
+string,com.smart.scan,"Android implant package name (stages 2 to 4)",high,Osservatorio Nessuno 2026-11-30
+string,com.app.smart.scan,"Android implant code namespace",high,Osservatorio Nessuno 2026-11-30
+string,smart_support_accessibility_service,"Android accessibility service / process name",high,Osservatorio Nessuno 2026-11-30
+string,com.mkv.MobAssistance,"iOS bundle ID of the MySupport app",high,Osservatorio Nessuno 2026-11-30
+string,group.com.mkv.MobAssistance.notif,"iOS sacrificial app group used by bad_query in v1.1.7",high,Osservatorio Nessuno 2026-11-30
+string,id6744459741,"App Store ID of MySupport (removed 2026-10-07)",high,Osservatorio Nessuno 2026-11-30
+string,O=DM md5 469C282C8BCD6288D929EB0F053FADED,"Android signing certificate subject and MD5",medium,Osservatorio Nessuno 2026-11-30
+note,hashes-weak,"Each operator branding produces a different APK; prefer infrastructure and behaviour over hashes",high,Osservatorio Nessuno 2026-11-30
+note,no-victims-reported,"Report gives no victim count; THN cites under 5000 iOS downloads (Sensor Tower)",medium,The Hacker News 2026-12-05
+note,indicators-historical,"Report published 2026-11-30; re-validate infrastructure before treating it as live",high,Analyst note

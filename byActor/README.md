@@ -130,6 +130,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Red Lamassu](./red-lamassu/) | 1 |
 | [RedHook](./redhook/) | 1 |
 | [Rhysida-branded affiliate](./rhysida-branded-affiliate/) | 1 |
+| [Robco SpA](./robco-spa/) | 1 |
 | [SALTY SPIDER](./salty-spider/) | 1 |
 | [STA1](./sta1/) | 1 |
 | [STA2](./sta2/) | 1 |

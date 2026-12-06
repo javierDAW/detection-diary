@@ -1,3 +1,21 @@
+## 2026.12.06 — Day 166 — UltraMob: Robco SpA spyware for iOS and Android
+
+### Added
+- `days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/` — Osservatorio Nessuno (2026-11-30) and THN (2026-12-05): Italian vendor Robco SpA's Android and iOS spyware, delivered by carrier-themed phishing and an App Store app activated by an iCloud Shortcut and a redeem code; iOS 26.0-26.6.1 WhatsApp read via the public bad_query escape. First Italian commercial-spyware case.
+- Sigma (3): `01_ultramob_dns_query_phishing_c2_and_vendor_domains.yml`; `02_ultramob_c2_api_paths_websocket_and_minio_port_proxy.yml`; `03_ultramob_connection_to_aruba_infrastructure_ip.yml` — DNS, proxy and firewall anchors.
+- KQL (3): network sweep; carrier-lure mail and clicks; APK hash and name sweep on workstations.
+- YARA (1 file, 2 rules): unpacked Android content; extracted iOS UltraLib binaries (untested, not compiled).
+- Suricata (1 file, 6 sids): 902720001-902720006, DNS, SNI, IP and plain-HTTP path.
+- PEAK hunts (3): managed phone triage; network telemetry and lures; high-risk user scoping and evidence preservation.
+- `iocs.csv` (36 entries) — infrastructure, package names, hashes. No CVE in the case, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, mobile accent, device lane versus operator lane.
+
+### Pedagogy
+- A store app can be inert until an out-of-band step activates it.
+- Inventory enabled Android accessibility services like admin accounts.
+- Per-operator rebranding makes hashes weak; track infrastructure and behaviour.
+- Acquire evidence before removing an implant.
+
 ## 2026.12.05 — Day 165 — PLC2Shell: pre-auth code execution in CODESYS Control (CVE-2026-127148)
 
 ### Added

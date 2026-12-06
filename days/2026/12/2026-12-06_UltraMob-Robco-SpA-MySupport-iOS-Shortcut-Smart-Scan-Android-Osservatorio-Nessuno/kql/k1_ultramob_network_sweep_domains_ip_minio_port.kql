@@ -1,0 +1,43 @@
+// Title: UltraMob spyware - network sweep for phishing / C2 / vendor domains, infrastructure IP and MinIO port 32004
+// Id: 3e0b7c2a-5d14-4f6b-9a8e-2c1d7f4e6b01
+// MITRE: Mobile T1660 (Phishing), T1437.001 (Application Layer Protocol: Web Protocols), T1646 (Exfiltration Over C2 Channel)
+// Reference: https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/ (Osservatorio Nessuno, 2026-11-30)
+// Author: Jarmi
+// Date: 2026-12-06
+// Tested on: not tested. Defender XDR advanced hunting (DeviceNetworkEvents) plus Sentinel CommonSecurityLog (firewall / proxy CEF).
+// Confidence: high for supportassistances.com / mobassistance.com / 80.211.135.203 near the report date; medium for robcospa.com.
+// FP notes: phones are rarely onboarded to Defender for Endpoint, so DeviceNetworkEvents mostly covers laptops (phishing link opened on a
+//           PC, tethered phones, analysts). CommonSecurityLog covers corporate Wi-Fi / VPN egress where BYOD phones are NATed. The IP is
+//           shared hosting (Aruba) and may be reassigned; re-validate with passive DNS for hits long after 2026-11-30.
+let lookback = 30d;
+let badSuffixes = dynamic(["supportassistances.com", "mobassistance.com", "robcospa.com", "dmapkcrashrepo.firebasestorage.app"]);
+let badIp = "80.211.135.203";
+let endpointHits = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| extend Host = tolower(tostring(split(RemoteUrl, "/")[0]))
+| where RemoteIP == badIp
+     or Host has_any (badSuffixes)
+     or (RemotePort == 32004 and Host endswith "mobassistance.com")
+| project Timestamp, Source = "DeviceNetworkEvents", DeviceName, User = InitiatingProcessAccountName,
+          Process = InitiatingProcessFileName, RemoteIP, RemotePort, Host, ActionType;
+let gatewayHits = CommonSecurityLog
+| where TimeGenerated > ago(lookback)
+| extend Host = tolower(coalesce(DestinationHostName, tostring(parse_url(RequestURL).Host)))
+| where DestinationIP == badIp
+     or Host has_any (badSuffixes)
+     or (DestinationPort == 32004 and (DestinationIP == badIp or Host endswith "mobassistance.com"))
+| project Timestamp = TimeGenerated, Source = strcat("CommonSecurityLog/", DeviceVendor), DeviceName = SourceHostName,
+          User = SourceUserName, Process = ApplicationProtocol, RemoteIP = DestinationIP, RemotePort = DestinationPort,
+          Host, ActionType = DeviceAction;
+union endpointHits, gatewayHits
+| extend Family = case(Host has "supportassistances.com", "phishing / Shortcut delivery",
+                       Host has "mobassistance.com" and RemotePort == 32004, "MinIO exfiltration",
+                       Host has "mobassistance.com", "C2 API / WebSocket",
+                       Host has "robcospa.com", "vendor infrastructure",
+                       Host has "firebasestorage.app", "Firebase storage",
+                       RemoteIP == badIp and RemotePort == 32004, "MinIO exfiltration (IP)",
+                       "infrastructure IP")
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Hits = count(), Hosts = make_set(Host, 20),
+            Ports = make_set(RemotePort, 10), Families = make_set(Family, 10)
+            by Source, DeviceName, User
+| order by FirstSeen asc

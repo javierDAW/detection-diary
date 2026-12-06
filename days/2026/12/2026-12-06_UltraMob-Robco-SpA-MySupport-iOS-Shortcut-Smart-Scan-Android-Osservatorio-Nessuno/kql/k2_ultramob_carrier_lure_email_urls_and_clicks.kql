@@ -1,0 +1,30 @@
+// Title: UltraMob spyware - phishing URLs on supportassistances.com (carrier, medical-records, Lotto and configios lures) in email and clicks
+// Id: 8a6f2d41-0c3b-4e7a-b5d9-1f2e3a4b5c02
+// MITRE: Mobile T1660 (Phishing); Enterprise T1566.002 (Spearphishing Link)
+// Reference: https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/ (Osservatorio Nessuno, 2026-11-30)
+// Author: Jarmi
+// Date: 2026-12-06
+// Tested on: not tested. Defender for Office 365 tables EmailUrlInfo, EmailEvents, UrlClickEvents.
+// Confidence: high for the listed subdomains. The report does not say how links reached victims (SMS, messaging apps or email); email
+//             is only one possible vector, so an empty result does not rule out targeting. Pages are Italian-language only.
+// FP notes: threat-intel newsletters and security vendor mail quoting the domains (defanged links normally do not parse as URLs).
+let lookback = 60d;
+let lureSubdomains = dynamic(["lycamobile", "vodafone", "tim", "verymobile", "kenamobile", "windtre", "ior", "lotto", "configios"]);
+let urlHits = EmailUrlInfo
+| where Timestamp > ago(lookback)
+| where UrlDomain endswith "supportassistances.com" or UrlDomain endswith "mobassistance.com"
+| extend Sub = tostring(split(UrlDomain, ".")[0])
+| extend Lure = iff(Sub in (lureSubdomains), Sub, "other")
+| project NetworkMessageId, Url, UrlDomain, Lure;
+let clickHits = UrlClickEvents
+| where Timestamp > ago(lookback)
+| where Url has "supportassistances.com" or Url has "mobassistance.com"
+| summarize Clicks = count(), ClickedBy = make_set(AccountUpn, 20), ClickActions = make_set(ActionType, 5),
+            FirstClick = min(Timestamp) by NetworkMessageId;
+EmailEvents
+| where Timestamp > ago(lookback)
+| join kind=inner urlHits on NetworkMessageId
+| join kind=leftouter clickHits on NetworkMessageId
+| project Timestamp, RecipientEmailAddress, SenderFromAddress, SenderIPv4, Subject, DeliveryAction, Lure, Url,
+          Clicks, ClickedBy, ClickActions, FirstClick
+| order by Timestamp desc

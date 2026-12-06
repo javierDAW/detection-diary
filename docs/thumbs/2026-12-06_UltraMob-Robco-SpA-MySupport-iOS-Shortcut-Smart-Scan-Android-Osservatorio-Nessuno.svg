@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+  <title id="t">UltraMob spyware kill chain - Android and iOS</title>
+  <desc id="d">Two lanes. Left lane, the victim device: Italian carrier-themed phishing, the Android three-stage dropper with Accessibility abuse and a hidden silent agent, the iOS MySupport app activated by an iCloud Shortcut and a redeem code, and data collection including WhatsApp through the bad_query sandbox escape on iOS 26.0 to 26.6.1. Right lane, the operator: Robco SpA, Aruba hosting at 80.211.135.203, C2 on mobassistance.com over HTTPS and WebSocket, MinIO exfiltration on port 32004, and cleanup. Critical badges mark the silent agent, the WhatsApp collection, the C2 API and the exfiltration. Detection anchors are DNS and SNI for the domains, the IP, port 32004 and package names.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent - header bar / pill only; lanes & stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+  <rect class="bg" x="0" y="0" width="880" height="1280"/>
+  <rect class="acc-mobile" x="0" y="0" width="880" height="8"/>
+  <text class="head" x="20" y="36">UltraMob: commercial iOS and Android spyware (Robco SpA)</text>
+  <text class="meta" x="20" y="58">Vendor: Osservatorio Nessuno · Date: 2026-11-30 (THN 2026-12-05) · Cluster: Robco SpA · Day 166</text>
+  <rect class="laneL" x="20" y="85" width="410" height="1080" rx="6"/>
+  <rect class="laneR" x="450" y="85" width="410" height="1080" rx="6"/>
+  <text class="laneLabelL" x="30" y="104">VICTIM DEVICE (Android and iOS)</text>
+  <text class="laneLabelR" x="460" y="104">OPERATOR / INFRASTRUCTURE</text>
+  <rect class="stage" x="30" y="120" width="395" height="135" rx="5"/>
+  <circle class="badge" cx="50" cy="140" r="14"/>
+  <text class="badgeText" x="50" y="144">1</text>
+  <text class="label" x="72" y="144">Carrier-themed phishing page (Italian only)</text>
+  <text class="sub" x="44" y="168">Clones of Very Mobile, TIM, Vodafone, WindTre, Lyca, Kena;</text>
+  <text class="sub" x="44" y="184">Rizzoli records and Lotto Italia gift-card lures;</text>
+  <text class="sub" x="44" y="200">buttons 'Download Smart Scan'; some say disable Play Protect</text>
+  <text class="mono" x="44" y="226">supportassistances[.]com subdomains</text>
+  <text class="mono" x="44" y="244">T1566.002 / T1660 (mobile phishing)</text>
+  <line class="arrow" x1="227" y1="255" x2="227" y2="270" marker-end="url(#ah)"/>
+  <rect class="stage" x="30" y="270" width="395" height="135" rx="5"/>
+  <circle class="badge" cx="50" cy="290" r="14"/>
+  <text class="badgeText" x="50" y="294">2</text>
+  <text class="label" x="72" y="294">Android stage 1: SupportoVery.apk dropper</text>
+  <text class="sub" x="44" y="318">Sideloaded APK, package com.smart.scan.installer v1.0;</text>
+  <text class="sub" x="44" y="334">embeds middle.apk and final.apk (Ackpine installer);</text>
+  <text class="sub" x="44" y="350">asks user to install the 'verification app'</text>
+  <text class="mono" x="44" y="376">sha256 1a10ae63ec23...03de84b0e024 (full in iocs.csv)</text>
+  <text class="mono" x="44" y="394">cert O=DM  md5 469C282C8BCD6288D929EB0F053FADED</text>
+  <line class="arrow" x1="227" y1="405" x2="227" y2="420" marker-end="url(#ah)"/>
+  <rect class="stage" x="30" y="420" width="395" height="135" rx="5"/>
+  <circle class="badge" cx="50" cy="440" r="14"/>
+  <text class="badgeText" x="50" y="444">3</text>
+  <text class="label" x="72" y="444">Android stage 2: Smart Scan permission checker</text>
+  <text class="sub" x="44" y="468">com.smart.scan 2.9.1 (code 58), fake 'Verify SIM activation';</text>
+  <text class="sub" x="44" y="484">Accessibility clicks grant all permissions and turn off</text>
+  <text class="sub" x="44" y="500">Play Protect; volumes set to zero, overlays hide the clicks</text>
+  <text class="mono" x="44" y="526">CheckActivity  smart_support_accessibility_service</text>
+  <text class="mono" x="44" y="544">T1453 / T1629 / T1517</text>
+  <line class="arrow" x1="227" y1="555" x2="227" y2="570" marker-end="url(#ah)"/>
+  <rect class="stageK" x="30" y="570" width="395" height="135" rx="5"/>
+  <circle class="badgeK" cx="50" cy="590" r="14"/>
+  <text class="badgeText" x="50" y="594">4</text>
+  <text class="label" x="72" y="594">Android stage 3: silent agent (no launcher icon)</text>
+  <text class="sub" x="44" y="618">Label 'Impostazioni'; WebSocket C2 and MinIO upload;</text>
+  <text class="sub" x="44" y="634">mic, camera, screenshots, location, browser history,</text>
+  <text class="sub" x="44" y="650">WhatsApp / Telegram / Messenger text via Accessibility</text>
+  <text class="mono" x="44" y="676">com.smart.scan 2.9.1-final  com.app.smart.scan.service.WebSocket</text>
+  <text class="mono" x="44" y="694">T1429 / T1430 / T1513 / T1636.003</text>
+  <line class="arrow" x1="227" y1="705" x2="227" y2="720" marker-end="url(#ah)"/>
+  <rect class="stage" x="30" y="720" width="395" height="135" rx="5"/>
+  <circle class="badge" cx="50" cy="740" r="14"/>
+  <text class="badgeText" x="50" y="744">5</text>
+  <text class="label" x="72" y="744">iOS: MySupport app plus iCloud Shortcut</text>
+  <text class="sub" x="44" y="768">App Store app (MKV Srls, id6744459741, v1.0.2 to 1.1.7)</text>
+  <text class="sub" x="44" y="784">posing as a cell-tower tester; Shortcut fetched from the</text>
+  <text class="sub" x="44" y="800">'configios' subdomain; input 5G returns Base64 C2 URL</text>
+  <text class="mono" x="44" y="826">com.mkv.MobAssistance  GetNearestTowerCell intent</text>
+  <text class="mono" x="44" y="844">Apple removed the app on 2026-10-07</text>
+  <line class="arrow" x1="227" y1="855" x2="227" y2="870" marker-end="url(#ah)"/>
+  <rect class="stage" x="30" y="870" width="395" height="135" rx="5"/>
+  <circle class="badge" cx="50" cy="890" r="14"/>
+  <text class="badgeText" x="50" y="894">6</text>
+  <text class="label" x="72" y="894">iOS: redeem code gates activation</text>
+  <text class="sub" x="44" y="918">Pro code at /v1/redeem/&lt;code&gt; returns activationCode;</text>
+  <text class="sub" x="44" y="934">XOR with hardcoded key, stored in Keychain as deviceID;</text>
+  <text class="sub" x="44" y="950">UltraLib.startOperations then opens the C2 channels</text>
+  <text class="mono" x="44" y="976">Empty deviceID: C2 answers false and the Shortcut halts</text>
+  <text class="mono" x="44" y="994">APNs token sent encrypted in header curPack</text>
+  <line class="arrow" x1="227" y1="1005" x2="227" y2="1020" marker-end="url(#ah)"/>
+  <rect class="stageK" x="30" y="1020" width="395" height="135" rx="5"/>
+  <circle class="badgeK" cx="50" cy="1040" r="14"/>
+  <text class="badgeText" x="50" y="1044">7</text>
+  <text class="label" x="72" y="1044">Collection and WhatsApp sandbox escape (v1.1.7)</text>
+  <text class="sub" x="44" y="1068">Mic (also locked), location, contacts, photos, archive.zip;</text>
+  <text class="sub" x="44" y="1084">v1.1.7 reads WhatsApp ChatStorage.sqlite using the public</text>
+  <text class="sub" x="44" y="1100">bad_query n-day; works on iOS 26.0 to 26.6.1 only</text>
+  <text class="mono" x="44" y="1126">group.com.mkv.MobAssistance.notif  WhatsAppChats.json</text>
+  <text class="mono" x="44" y="1144">T1429 / T1409 / T1404</text>
+  <rect class="op" x="460" y="125" width="395" height="155" rx="5"/>
+  <circle class="badgeR" cx="480" cy="145" r="14"/>
+  <text class="badgeText" x="480" y="149">A</text>
+  <text class="label" x="502" y="149">Operator: Robco SpA (MKV Srls decoy publisher)</text>
+  <text class="sub" x="474" y="173">Italian vendor named by Osservatorio Nessuno;</text>
+  <text class="sub" x="474" y="189">shared administrator with Makrovision Srl;</text>
+  <text class="sub" x="474" y="205">same backend and bucket on Android and iOS</text>
+  <text class="mono" x="474" y="251">Attribution to the vendor: medium-high</text>
+  <text class="mono" x="474" y="269">No customers or victims named in the report</text>
+  <line class="arrowR" x1="657" y1="280" x2="657" y2="295" marker-end="url(#ah)"/>
+  <rect class="op" x="460" y="295" width="395" height="155" rx="5"/>
+  <circle class="badgeR" cx="480" cy="315" r="14"/>
+  <text class="badgeText" x="480" y="319">B</text>
+  <text class="label" x="502" y="319">Hosting: Aruba (Italy) 80.211.135.203</text>
+  <text class="sub" x="474" y="343">Most domains share one server: phishing pages,</text>
+  <text class="sub" x="474" y="359">the Shortcut endpoint and a Robco test environment;</text>
+  <text class="sub" x="474" y="375">vendor hosts incl. fleetdm and traefik under robcospa.com</text>
+  <text class="mono" x="474" y="421">80.211.135.203  mobassistance[.]com</text>
+  <text class="mono" x="474" y="439">supportassistances[.]com  robcospa[.]com</text>
+  <line class="arrowR" x1="657" y1="450" x2="657" y2="465" marker-end="url(#ah)"/>
+  <rect class="opK" x="460" y="465" width="395" height="155" rx="5"/>
+  <circle class="badgeK" cx="480" cy="485" r="14"/>
+  <text class="badgeText" x="480" y="489">C</text>
+  <text class="label" x="502" y="489">C2 API over HTTPS</text>
+  <text class="sub" x="474" y="513">support-connect.mobassistance[.]com;</text>
+  <text class="sub" x="474" y="529">/v1/checkUpdate, /v1/checkUpdate/app, /v1/redeem/&lt;code&gt;;</text>
+  <text class="sub" x="474" y="545">header curVer holds RSA-encrypted deviceID</text>
+  <text class="mono" x="474" y="591">https://support-connect.mobassistance[.]com/v1/checkUpdate</text>
+  <text class="mono" x="474" y="609">Suricata sid 902720004 (SNI)</text>
+  <line class="arrowR" x1="657" y1="620" x2="657" y2="635" marker-end="url(#ah)"/>
+  <rect class="op" x="460" y="635" width="395" height="155" rx="5"/>
+  <circle class="badgeR" cx="480" cy="655" r="14"/>
+  <text class="badgeText" x="480" y="659">D</text>
+  <text class="label" x="502" y="659">C2 channel over WebSocket</text>
+  <text class="sub" x="474" y="683">Operators push START_ENVIRONMENTAL, SET_SETTING,</text>
+  <text class="sub" x="474" y="699">TAKE_PHOTO, TAKE_SCREENSHOT, SEND_FILE, UNINSTALL;</text>
+  <text class="sub" x="474" y="715">iOS handles only START_ENVIRONMENTAL</text>
+  <text class="mono" x="474" y="761">wss://support.mobassistance[.]com/socket-connection</text>
+  <text class="mono" x="474" y="779">Sigma 02 (proxy), Sigma 01 (DNS)</text>
+  <line class="arrowR" x1="657" y1="790" x2="657" y2="805" marker-end="url(#ah)"/>
+  <rect class="opK" x="460" y="805" width="395" height="155" rx="5"/>
+  <circle class="badgeK" cx="480" cy="825" r="14"/>
+  <text class="badgeText" x="480" y="829">E</text>
+  <text class="label" x="502" y="829">Exfiltration to MinIO (S3-compatible)</text>
+  <text class="sub" x="474" y="853">Credentials are bundled in the app or sent on</text>
+  <text class="sub" x="474" y="869">INIT_CONNECTION; FSExporter uploads archive.zip;</text>
+  <text class="sub" x="474" y="885">Firebase storage bucket also referenced</text>
+  <text class="mono" x="474" y="931">support.mobassistance[.]com:32004  dm-service-bucket</text>
+  <text class="mono" x="474" y="949">dmapkcrashrepo.firebasestorage.app</text>
+  <line class="arrowR" x1="657" y1="960" x2="657" y2="975" marker-end="url(#ah)"/>
+  <rect class="op" x="460" y="975" width="395" height="155" rx="5"/>
+  <circle class="badgeR" cx="480" cy="995" r="14"/>
+  <text class="badgeText" x="480" y="999">F</text>
+  <text class="label" x="502" y="999">Cleanup and anti-removal</text>
+  <text class="sub" x="474" y="1023">Overlay blocks uninstall and permission revoke;</text>
+  <text class="sub" x="474" y="1039">hard UNINSTALL clears data then upgrades to an empty</text>
+  <text class="sub" x="474" y="1055">stage 4 app signed with the same key</text>
+  <text class="mono" x="474" y="1101">emptyApp.apk  com.smart.scan code 9999 v10.0</text>
+  <text class="mono" x="474" y="1119">sha256 11dcb13f9a8a...b6111f7c39 (full in iocs.csv)</text>
+  <line class="arrowX" x1="425" y1="337" x2="460" y2="372" marker-end="url(#ah)"/>
+  <line class="arrowX" x1="425" y1="637" x2="460" y2="712" marker-end="url(#ah)"/>
+  <line class="arrowX" x1="425" y1="937" x2="460" y2="882" marker-end="url(#ah)"/>
+  <line class="arrowX" x1="425" y1="1087" x2="460" y2="1052" marker-end="url(#ah)"/>
+  <rect class="footer" x="20" y="1175" width="840" height="95" rx="5"/>
+  <text class="footerH" x="34" y="1196">Detection anchors</text>
+  <text class="footerT" x="34" y="1214">DNS / SNI: supportassistances.com, mobassistance.com, robcospa.com. IP 80.211.135.203, TCP 32004. Sigma 01-03, Suricata 902720001-6.</text>
+  <text class="footerT" x="34" y="1230">Device: packages com.smart.scan and com.smart.scan.installer, bundle com.mkv.MobAssistance, accessibility service name, iOS 26.0-26.6.1.</text>
+  <text class="footerT" x="34" y="1246">Hashes are weak (each operator branding builds a different APK); prefer infrastructure and behaviour. Hunts H1-H3.</text>
+</svg>

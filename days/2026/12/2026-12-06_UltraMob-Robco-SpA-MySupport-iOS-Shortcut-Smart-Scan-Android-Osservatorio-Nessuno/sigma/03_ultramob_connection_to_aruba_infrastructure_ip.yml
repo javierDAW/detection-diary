@@ -1,0 +1,32 @@
+title: Network Connection to UltraMob Infrastructure IP 80.211.135.203 (Phishing, Shortcut Endpoint and Robco Test Environment)
+id: af1a4631-3065-49e1-bfd5-ec33270f7878
+status: experimental
+description: |
+  Detects firewall-logged connections to 80.211.135.203 (Aruba, Italy), which Osservatorio Nessuno (2026-11-30) reports as hosting most
+  UltraMob domains, including the carrier-themed phishing pages, the iOS Shortcut endpoint and a Robco SpA test environment. TCP 32004 to
+  the same address is flagged separately because the report names support.mobassistance.com:32004 as the MinIO exfiltration endpoint
+  (the IP-to-port mapping for 32004 is an inference from shared hosting, not stated per-port in the source). Hosting IPs are reassigned
+  over time: confidence high near the report date, decaying afterwards; re-validate with passive DNS before acting on old hits.
+references:
+  - https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/
+author: Jarmi
+date: 2026/12/06
+tags:
+  - attack.command-and-control
+  - attack.exfiltration
+  - attack.t1437.001
+  - attack.t1646
+logsource:
+  category: firewall
+detection:
+  selection_ip:
+    dst_ip: '80.211.135.203'
+  selection_minio:
+    dst_ip: '80.211.135.203'
+    dst_port: 32004
+  condition: selection_ip or selection_minio
+falsepositives:
+  - Other tenants later hosted on the same Aruba address after the infrastructure is taken down or moved
+  - Researchers and scanners
+
+level: high

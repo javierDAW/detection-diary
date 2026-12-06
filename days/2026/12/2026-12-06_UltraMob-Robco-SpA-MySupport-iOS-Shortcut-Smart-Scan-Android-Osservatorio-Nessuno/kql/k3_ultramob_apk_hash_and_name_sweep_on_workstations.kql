@@ -1,0 +1,31 @@
+// Title: UltraMob spyware - sweep for the published Smart Scan APK hashes and lure file names on workstations (downloads, pulled APKs, adb dumps)
+// Id: c5d93b17-6e2a-4a88-9f40-7b1c2d3e4f03
+// MITRE: Mobile T1660 (Phishing); Enterprise T1105 (Ingress Tool Transfer) for the APK landing on a workstation
+// Reference: https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/ (Osservatorio Nessuno, 2026-11-30)
+// Author: Jarmi
+// Date: 2026-12-06
+// Tested on: not tested. Defender XDR DeviceFileEvents on Windows / macOS / Linux endpoints.
+// Confidence: high on a SHA256 match, low on name-only matches. The authors warn hashes are weak: each operator branding yields a
+//             different APK, so absence of a hash match proves nothing. The SHA256 11dcb13f... is listed by the report as stage 4
+//             emptyApp.apk (com.smart.scan versionCode 9999) but its IOC list also maps it to middle.apk; treat the label as unverified.
+// FP notes: analysts, sandboxes and IR workstations holding samples; generic names such as "final.apk" or "middle.apk".
+let lookback = 90d;
+let ultramobSha256 = dynamic([
+    "1a10ae63ec23165a7b7cf81247a0263c63fe2dd169d028b5c0e403de84b0e024",  // stage 1 dropper com.smart.scan.installer v1.0
+    "7beefe82b81faa4baba0aae735fe5e5a4ceb7190975d2776be710e84c55367ae",  // stage 2 com.smart.scan 2.9.1 (versionCode 58)
+    "6ccc01957469c36c64f0cf4d2b4667399fb6d85be95ed9ae04c694fcb1a4bae5",  // stage 3 com.smart.scan 2.9.1-final ("Impostazioni")
+    "11dcb13f9a8a7dcc9821cf4a4bf823e23f614434fdb8ff12113b54b6111f7c39",  // stage 4 emptyApp.apk (mapping inconsistent in source)
+    "284b69d0ca709b4dde06d0fd2ab2714fa59da81a2681f4988710759fe1f3fd17"   // additional VirusTotal sample listed, not analysed by source
+]);
+let lureNames = dynamic(["SupportoVery.apk", "emptyApp.apk"]);
+let analystDevices = dynamic(["<add_known_malware_lab_host>"]);
+DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where DeviceName !in (analystDevices)
+| where SHA256 in (ultramobSha256)
+     or FileName in~ (lureNames)
+     or (FileName endswith ".apk" and FileOriginUrl has_any ("supportassistances.com", "mobassistance.com", "robcospa.com"))
+| extend MatchType = case(SHA256 in (ultramobSha256), "sha256", FileOriginUrl has_any ("supportassistances.com", "mobassistance.com"), "origin-url", "file-name")
+| project Timestamp, DeviceName, ActionType, FileName, FolderPath, SHA256, FileOriginUrl, FileOriginReferrerUrl,
+          InitiatingProcessFileName, InitiatingProcessAccountName, MatchType
+| order by Timestamp desc
