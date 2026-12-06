@@ -4,11 +4,12 @@
 
 # Platforms: linux
 
-72 day(s) covering this platform.
+73 day(s) covering this platform.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-05 | PLC2Shell: pre-authentication code execution in the CODESYS Control runtime (CVE-2026-127148) | Unattributed (no exploitation reported) | [`2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/`](../../days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/) |
 | 2026-12-03 | GT13 inside Check Point management servers: CVE-2026-16232 driven through a hijacked Rejetto HFS relay | GT13 (GreyNoise Threat 13, unattributed) | [`2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/`](../../days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/) |
 | 2026-12-02 | Docker Sandboxes CVE-2026-136998: an approved credential binding is reused by a swapped kit version | No threat actor (vulnerability research, Endor Labs) | [`2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/`](../../days/2026/12/2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/) |
 | 2026-11-30 | PolinRider: North Korea-linked worm poisons 7,600+ GitHub repositories and resolves its C2 from an Ethereum dead drop | PolinRider (North Korea-linked, Contagious Interview sub-cluster) | [`2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/`](../../days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/) |

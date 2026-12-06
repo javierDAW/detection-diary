@@ -1,5 +1,50 @@
 [
  {
+  "date": "2026-12-05",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security",
+  "title": "PLC2Shell: pre-authentication code execution in the CODESYS Control runtime (CVE-2026-127148)",
+  "clusters": [
+   "Unattributed (no exploitation reported)"
+  ],
+  "country": "None (vulnerability research)",
+  "platforms": [
+   "ot-ics",
+   "linux",
+   "windows"
+  ],
+  "sectors": [
+   "manufacturing",
+   "energy",
+   "water",
+   "building-automation"
+  ],
+  "techniques": [
+   "T1190",
+   "T1059.004",
+   "T1037.004",
+   "T0883",
+   "T0866",
+   "T0889",
+   "T0836",
+   "T0831",
+   "T0832"
+  ],
+  "tech_count": 9,
+  "tldr": "CERT@VDE published VDE-2026-169 on 2026-11-30 for CVE-2026-127148, a CVSS 9.8 out-of-bounds write in the two CODESYS components that handle online-service packets; it needs no password and no user action. Limes Security published its PLC2Shell research on 2026-12-02 and reports lab code execution on Windows, Linux and VxWorks runtimes and on a Schneider Electric Modicon M241, plus persistence that",
+  "thumb": "thumbs/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security.svg",
+  "case_rel": "../days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/",
+  "category": "ot-ics",
+  "cat_label": "OT / ICS",
+  "cat_color": "#2f8f4e",
+  "actor": "Unattributed (no exploitation reported)",
+  "cve_count": 11,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "plc2shell: pre-authentication code execution in the codesys control runtime (cve-2026-127148) unattributed (no exploitation reported) none (vulnerability research) ot-ics linux windows manufacturing energy water building-automation t1190 t1059.004 t1037.004 t0883 t0866 t0889 t0836 t0831 t0832 ot / ics "
+ },
+ {
   "date": "2026-12-04",
   "year": "2026",
   "month": "2026-12",

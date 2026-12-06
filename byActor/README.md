@@ -210,7 +210,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Unattributed (help desk impersonation operators)](./unattributed-help-desk-impersonation-operators/) | 1 |
 | [Unattributed (no adversary identified)](./unattributed-no-adversary-identified/) | 1 |
 | [Unattributed (no confirmed exploitation)](./unattributed-no-confirmed-exploitation/) | 1 |
-| [Unattributed (no exploitation reported)](./unattributed-no-exploitation-reported/) | 1 |
+| [Unattributed (no exploitation reported)](./unattributed-no-exploitation-reported/) | 2 |
 | [Unattributed (opportunistic exploitation)](./unattributed-opportunistic-exploitation/) | 2 |
 | [Unattributed (opportunistic mass exploitation)](./unattributed-opportunistic-mass-exploitation/) | 1 |
 | [Unattributed AhsayCBS exploitation (Huntress and Bitdefender reports)](./unattributed-ahsaycbs-exploitation-huntress-and-bitdefender-reports/) | 1 |

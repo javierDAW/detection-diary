@@ -1,3 +1,21 @@
+## 2026.12.05 — Day 165 — PLC2Shell: pre-auth code execution in CODESYS Control (CVE-2026-127148)
+
+### Added
+- `days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/` — CERT@VDE (VDE-2026-169, 2026-11-30) and Limes Security (PLC2Shell, 2026-12-02): unauthenticated out-of-bounds write in the CODESYS online-service components, CVSS 9.8, 1,094 exposed controllers on 2026-12-03. First CODESYS case; no exploitation reported, exploit details withheld.
+- Sigma (3): `01_codesys_online_services_inbound_from_unexpected_source.yml`; `02_codesys_runtime_spawns_shell_or_network_utility_linux.yml`; `03_codesys_runtime_config_or_init_tampering_linux.yml` — exposure and behaviour hunting, low confidence.
+- KQL (3): inbound sources with first-seen flag; connections from public IPs; runtime child processes and file changes.
+- YARA (1 file, 2 rules): files naming the CVE next to CODESYS context; no sample exists.
+- Suricata (1 file, 6 sids): 902710001-902710006, access-policy rules without content matches.
+- PEAK hunts (3): exposure and version inventory; unexpected sources; controller integrity against baseline.
+- `iocs.csv` (25 entries) — identifiers, ports and paths only; no IOCs published. `kev.md` — 0/11 CVEs on CISA KEV (cached catalog 2026.10.16, not verified live).
+- `kill_chain.svg` — template A, canonical palette, ot-ics accent, potential attack path versus defender evidence.
+
+### Pedagogy
+- An engineering protocol that parses data before authentication leaves reachability as the only control.
+- When the exploit is withheld, write policy and integrity detections and label them honestly.
+- A compromised controller can mislead its own HMI: keep an independent measurement path.
+- Persistence that survives reboot turns recovery into a reflash.
+
 ## 2026.12.04 — Day 164 — CoughingDown's EAGERBEE, ShadowRelay and PhantomNet 2026 against Russia and Belarus
 
 ### Added

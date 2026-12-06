@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "detection-diary cumulative coverage — 164 cases; score = number of cases featuring the technique.",
+  "description": "detection-diary cumulative coverage — 165 cases; score = number of cases featuring the technique.",
   "sorting": 3,
   "showTacticRowBackground": true,
   "tacticRowBackground": "#2a4a6a",
@@ -14,15 +14,15 @@
   "hideDisabled": false,
   "techniques": [
     {
-      "techniqueID": "T1071.001",
-      "score": 62,
-      "comment": "62 case(s); first 2026-04-28, last 2026-12-04",
+      "techniqueID": "T1190",
+      "score": 63,
+      "comment": "63 case(s); first 2026-04-28, last 2026-12-05",
       "enabled": true
     },
     {
-      "techniqueID": "T1190",
+      "techniqueID": "T1071.001",
       "score": 62,
-      "comment": "62 case(s); first 2026-04-28, last 2026-12-03",
+      "comment": "62 case(s); first 2026-04-28, last 2026-12-04",
       "enabled": true
     },
     {
@@ -74,6 +74,12 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1059.004",
+      "score": 25,
+      "comment": "25 case(s); first 2026-04-29, last 2026-12-05",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1219",
       "score": 25,
       "comment": "25 case(s); first 2026-05-05, last 2026-11-24",
@@ -89,12 +95,6 @@
       "techniqueID": "T1059.001",
       "score": 24,
       "comment": "24 case(s); first 2026-04-28, last 2026-11-17",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1059.004",
-      "score": 24,
-      "comment": "24 case(s); first 2026-04-29, last 2026-11-26",
       "enabled": true
     },
     {
@@ -824,6 +824,12 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1037.004",
+      "score": 4,
+      "comment": "4 case(s); first 2026-05-02, last 2026-12-05",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1040",
       "score": 4,
       "comment": "4 case(s); first 2026-04-30, last 2026-11-28",
@@ -1043,12 +1049,6 @@
       "techniqueID": "T1037",
       "score": 3,
       "comment": "3 case(s); first 2026-04-30, last 2026-10-19",
-      "enabled": true
-    },
-    {
-      "techniqueID": "T1037.004",
-      "score": 3,
-      "comment": "3 case(s); first 2026-05-02, last 2026-09-09",
       "enabled": true
     },
     {
@@ -2387,6 +2387,6 @@
       "#b03030"
     ],
     "minValue": 0,
-    "maxValue": 62
+    "maxValue": 63
   }
 }
