@@ -4,11 +4,12 @@
 
 # Techniques: T1566.002
 
-22 day(s) covering this technique.
+23 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-07 | Patchwork exposed workspaces: BADNEWS and Protego via password-protected RAR, LNK and DLL side-loading against Pakistan | Patchwork | [`2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/`](../../days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/) |
 | 2026-12-06 | UltraMob: Robco SpA commercial spyware for iOS and Android delivered through carrier-themed phishing and an iCloud Shortcut | Robco SpA | [`2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/`](../../days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/) |
 | 2026-11-30 | PolinRider: North Korea-linked worm poisons 7,600+ GitHub repositories and resolves its C2 from an Ethereum dead drop | PolinRider (North Korea-linked, Contagious Interview sub-cluster) | [`2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/`](../../days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/) |
 | 2026-11-24 | Chaos ransomware affiliates arrested in Ukraine: AI-voice vishing as IT support, VPN-lookalike phishing and 40.5M USD in ransoms | Chaos ransomware affiliates (ex-Conti network, lineage Royal and BlackSuit per press) | [`2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/`](../../days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/) |

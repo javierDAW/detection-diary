@@ -4,11 +4,12 @@
 
 # Techniques: T1204.002
 
-28 day(s) covering this technique.
+29 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-07 | Patchwork exposed workspaces: BADNEWS and Protego via password-protected RAR, LNK and DLL side-loading against Pakistan | Patchwork | [`2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/`](../../days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/) |
 | 2026-11-30 | PolinRider: North Korea-linked worm poisons 7,600+ GitHub repositories and resolves its C2 from an Ethereum dead drop | PolinRider (North Korea-linked, Contagious Interview sub-cluster) | [`2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/`](../../days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/) |
 | 2026-11-26 | Hex.pm CVE-2026-129514: unauthenticated Erlang-term struct deserialization RCE on the Elixir/Erlang package registry (6 servers hit) | Unattributed (Hex.pm intrusion) | [`2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/`](../../days/2026/11/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/) |
 | 2026-11-16 | CopperDragon's Sparrow framework: three China-nexus clusters (SilentDelivery, OceanGate, DarkWire) share one toolset against telecom, government and research targets | CopperDragon | [`2026-11-16_CopperDragon-Sparrow-Framework-SilentDelivery-OceanGate-DarkWire-China-Nexus-Check-Point/`](../../days/2026/11/2026-11-16_CopperDragon-Sparrow-Framework-SilentDelivery-OceanGate-DarkWire-China-Nexus-Check-Point/) |

@@ -1,0 +1,63 @@
+title: Patchwork Known DLL Side-Loading Pair Loaded From C:\Users\Public or C:\Windows\Tasks
+id: 5e2291ca-f994-4228-833a-328b22d2a120
+status: experimental
+description: |
+  Detects a DLL load where the host executable and the DLL match one of the side-loading pairs Group-IB attributes to Patchwork
+  ("Patchwork Exposed", 2026-12-03) and the DLL sits in the operator staging folders C:\Users\Public or C:\Windows\Tasks.
+  Pairs: cef_frame.exe or cef_demo.exe / cef_frame.dll (Tencent-signed host, DLL exports TbsAppInstance); NVIDIA_Share.exe /
+  libcef.dll (reads Nvidia.png); Cortana.exe / cortana.dll; SystemSettings.exe / SystemSettings.dll (reads readme.DAT);
+  dpapimig.exe / SAMLIB.dll (reads Cisco.lib); java.exe / jli.dll (reads Update.dat); vlc.exe / libvlc.dll (reads sys.ini);
+  Fondue.exe / APPWIZ.cpl (reads editor.dat). The loaders are MinGW-built and decrypt BADNEWS in memory (AES-256 via CryptDecrypt,
+  XOR+RC4 on data appended to a PNG, or a separate data file). Legitimate copies of these binaries live under Program Files,
+  System32 or application folders, never in C:\Users\Public or C:\Windows\Tasks. Requires Sysmon EID 7 (ImageLoad) with a
+  config that logs non-Microsoft DLLs. Confidence: high.
+references:
+  - https://www.group-ib.com/blog/patchwork-exposed/
+author: Jarmi
+date: 2026/12/07
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.defense-evasion
+  - attack.t1574.001
+  - attack.t1036.005
+  - attack.t1620
+logsource:
+  category: image_load
+  product: windows
+detection:
+  selection_staging_dir:
+    ImageLoaded|contains:
+      - '\Users\Public\'
+      - '\Windows\Tasks\'
+  selection_pair_cef:
+    Image|endswith:
+      - '\cef_frame.exe'
+      - '\cef_demo.exe'
+    ImageLoaded|endswith: '\cef_frame.dll'
+  selection_pair_nvidia:
+    Image|endswith: '\NVIDIA_Share.exe'
+    ImageLoaded|endswith: '\libcef.dll'
+  selection_pair_cortana:
+    Image|endswith: '\Cortana.exe'
+    ImageLoaded|endswith: '\cortana.dll'
+  selection_pair_settings:
+    Image|endswith: '\SystemSettings.exe'
+    ImageLoaded|endswith: '\SystemSettings.dll'
+  selection_pair_dpapimig:
+    Image|endswith: '\dpapimig.exe'
+    ImageLoaded|endswith: '\SAMLIB.dll'
+  selection_pair_java:
+    Image|endswith: '\java.exe'
+    ImageLoaded|endswith: '\jli.dll'
+  selection_pair_vlc:
+    Image|endswith: '\vlc.exe'
+    ImageLoaded|endswith: '\libvlc.dll'
+  selection_pair_fondue:
+    Image|endswith: '\Fondue.exe'
+    ImageLoaded|endswith: '\APPWIZ.cpl'
+  condition: selection_staging_dir and (selection_pair_cef or selection_pair_nvidia or selection_pair_cortana or selection_pair_settings or selection_pair_dpapimig or selection_pair_java or selection_pair_vlc or selection_pair_fondue)
+falsepositives:
+  - Portable applications (VLC, Java) deliberately unpacked by a user into C:\Users\Public (rare; check signer and parent scheduled task)
+
+level: critical

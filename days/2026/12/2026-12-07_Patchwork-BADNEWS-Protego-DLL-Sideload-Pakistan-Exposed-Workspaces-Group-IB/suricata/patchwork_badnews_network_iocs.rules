@@ -1,0 +1,27 @@
+# Title: Patchwork (India-nexus) BADNEWS / Protego - DNS, TLS SNI, HTTP beacon paths, staging URL shape, infrastructure IPs, Smart Install exposure
+# Author: Jarmi
+# Date: 2026-12-07
+# Reference: Group-IB "Patchwork Exposed: Revealing the Tradecraft and Operations" (2026-12-03, Faraz Ali, Mansour Alhmoud); The Hacker News (2026-12-07)
+# Engine: Suricata 7.x (sticky buffers). Untested: no rule load or pcap replay was run.
+# Custom variables: none beyond the standard $HOME_NET / $EXTERNAL_NET.
+# Confidence / caveats:
+#   - Indicators age: domains and IPs are from the 2026-12-03 report; re-validate (passive DNS, WHOIS) before blocking.
+#   - BADNEWS and Protego beacon over HTTPS (POST to two-segment random .php paths). sids 9026700003 / 9026700004 only fire on plain HTTP
+#     or behind TLS inspection; sid 9026700002 (SNI) is the main no-inspection anchor.
+#   - Beacon periodicity (uid= every ~2.5 s, cuud= / couth= every ~3.5 s) is better hunted in flow/proxy logs (see hunt H2) than in IDS rules.
+#   - No user agents or mutexes are published for this activity; none are used here.
+#   - sid 9026700006 is hygiene (low confidence for attribution): Cisco Smart Install (TCP 4786) reachable from the internet was abused by
+#     the operators to pull device configurations. Any inbound session to 4786 is worth review regardless of actor.
+# Scope:
+#   sid 9026700001 DNS query for Patchwork beacon/C2 and staging/lure domains (incl. subdomains of gov-pksupport.org)
+#   sid 9026700002 TLS SNI for the same domain set
+#   sid 9026700003 HTTP POST to a published BADNEWS beacon path (five paths) or the Protego path on wtechnote.org
+#   sid 9026700004 HTTP request to the staging URL shape /download/fetch/list<N>/<digits>/view/<guid>
+#   sid 9026700005 TCP session start to one of the ten published infrastructure IPs
+#   sid 9026700006 inbound TCP session start to Cisco Smart Install port 4786 from the internet
+alert dns $HOME_NET any -> any any (msg:"JARMI Patchwork BADNEWS/Protego C2 or staging domain DNS query"; dns.query; pcre:"/(^|\.)(secscience\.org|graypark\.org|metaslate\.org|techmomentum\.org|techoption\.org|webmajic\.org|wtechnote\.org|asiannetmark\.org|pakonline\.org|pakcop\.org|pksecure\.org|paksecure\.org|paksecurity\.org|cas-edu\.org|fysat\.org|webrobt\.org|navalinfo\.org|lvksecurity\.org|peeca\.site|gov-pksupport\.org)$/i"; reference:url,www.group-ib.com/blog/patchwork-exposed/; classtype:trojan-activity; sid:9026700001; rev:1; metadata:created_at 2026_12_07, confidence high;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI Patchwork BADNEWS/Protego C2 or staging domain in TLS SNI"; flow:established,to_server; tls.sni; pcre:"/(^|\.)(secscience\.org|graypark\.org|metaslate\.org|techmomentum\.org|techoption\.org|webmajic\.org|wtechnote\.org|asiannetmark\.org|pakonline\.org|pakcop\.org|pksecure\.org|paksecure\.org|paksecurity\.org|cas-edu\.org|fysat\.org|webrobt\.org|navalinfo\.org|lvksecurity\.org|peeca\.site|gov-pksupport\.org)$/i"; reference:url,www.group-ib.com/blog/patchwork-exposed/; classtype:trojan-activity; sid:9026700002; rev:1; metadata:created_at 2026_12_07, confidence high;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI Patchwork BADNEWS or Protego beacon POST to published .php path (plain HTTP or TLS-inspected)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:".php"; endswith; pcre:"/^\/(sXwc0Gznwd3F\/C3gwzSFOY0YX|uBF7J3Oasiut\/pE7rAq5Rz02L|SqX55Z32TtCh\/oA3gW185qmtI|tHjFCiMNw5Bs\/H7OG7pFMzFh5|A2Di9b0OMuxQ\/fh4rfnHdEOr4|c019e2b6b055-48d2\/a5c5a153b6caddd7)\.php$/"; reference:url,www.group-ib.com/blog/patchwork-exposed/; classtype:trojan-activity; sid:9026700003; rev:1; metadata:created_at 2026_12_07, confidence high;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI Patchwork staging URL shape /download/fetch/list<N>/<digits>/view/<guid> (lure / payload download)"; flow:established,to_server; http.uri; content:"/download/fetch/list"; startswith; pcre:"/^\/download\/fetch\/list\d+\/\d+\/view\/[0-9a-f-]{8,}/i"; reference:url,www.group-ib.com/blog/patchwork-exposed/; classtype:trojan-activity; sid:9026700004; rev:1; metadata:created_at 2026_12_07, confidence medium;)
+alert ip $HOME_NET any -> [158.62.198.68,162.216.241.163,162.252.173.88,178.83.121.208,185.233.166.207,193.226.78.46,200.102.179.152,205.234.170.30,205.234.170.213,213.145.86.206] any (msg:"JARMI Patchwork published infrastructure IP contacted (re-validate, hosting may be reassigned)"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,www.group-ib.com/blog/patchwork-exposed/; classtype:trojan-activity; sid:9026700005; rev:1; metadata:created_at 2026_12_07, confidence medium;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 4786 (msg:"JARMI Inbound Cisco Smart Install TCP 4786 session from internet (config theft abused by Patchwork operators, hygiene)"; flow:to_server; flags:S,12; threshold:type limit, track by_dst, count 1, seconds 3600; reference:url,www.group-ib.com/blog/patchwork-exposed/; classtype:attempted-recon; sid:9026700006; rev:1; metadata:created_at 2026_12_07, confidence low;)

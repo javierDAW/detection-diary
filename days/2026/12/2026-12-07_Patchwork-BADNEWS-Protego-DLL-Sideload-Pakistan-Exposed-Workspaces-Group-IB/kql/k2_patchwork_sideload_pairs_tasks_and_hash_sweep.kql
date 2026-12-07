@@ -1,0 +1,56 @@
+// Title: Patchwork - side-loading pairs and stager files in C:\Users\Public / C:\Windows\Tasks, masquerading tasks and published hash sweep
+// Id: 2b7e9c41-5f03-4d8a-b6e2-9a1c4d7f3e22
+// MITRE: T1574.001 (DLL Side-Loading), T1053.005 (Scheduled Task), T1036.004 / T1036.005 (Masquerading), T1070.004 (File Deletion), T1620
+// Reference: Group-IB "Patchwork Exposed: Revealing the Tradecraft and Operations" (2026-12-03)
+// Author: Jarmi
+// Date: 2026-12-07
+// Tested on: not tested. Defender XDR advanced hunting (DeviceFileEvents, DeviceImageLoadEvents, DeviceProcessEvents, DeviceEvents).
+// Confidence: high for hash hits and pair-in-staging-folder hits; medium for task-name hits without a staging path.
+// FP notes: legitimate Google / Edge updater tasks use different names (GoogleUpdateTaskMachineCore/UA, MicrosoftEdgeUpdateTaskMachineCore)
+//           and Program Files paths. Hashes are from the report and campaign-specific; absence of a hash hit proves nothing. Re-validate before
+//           blocking. ScheduledTaskCreated in DeviceEvents requires MDE; adjust the AdditionalFields keys to your tenant.
+let lookback = 30d;
+let stagingRx = @"(?i)\\(Users\\Public|Windows\\Tasks)\\";
+let pairExe = dynamic(["cef_frame.exe", "cef_demo.exe", "nvidia_share.exe", "cortana.exe", "systemsettings.exe", "dpapimig.exe",
+                       "java.exe", "vlc.exe", "fondue.exe", "msdtc32.exe", "protego.exe"]);
+let pairDll = dynamic(["cef_frame.dll", "libcef.dll", "cortana.dll", "systemsettings.dll", "samlib.dll", "jli.dll", "libvlc.dll",
+                       "appwiz.cpl", "msdtctm.dll", "msvcp140.dll", "vcruntime140.dll"]);
+let pairData = dynamic(["cef.md", "nvidia.png", "readme.dat", "cisco.lib", "update.dat", "sys.ini", "editor.dat"]);
+let taskNames = dynamic(["GoogleReport", "MicrosoftEdgeUpdateTask", "GoogleTaskMachineQ", "GoogleUpdateTaskMachineBA", "GoogleUpdateTask",
+                         "GoogleErrorReport"]);
+let sha256s = dynamic(["2e96a97fe4567644496707b21e8f56dab4d73ce2c233ae468dc9e51bb6bd7225",
+                       "9e97ed6a733f9592bbd3d27af754967dd2c421b0ea4d0a17c0134e21e545f656",
+                       "5dc55f319326417ef66a69045feee207a062b4120a74877e3f4f30eaf61ae5cf",
+                       "be0a57397f20f03e642357dbb33ed0455d18cd999e94f8547bc3202e3d73d3ac"]);
+let sha1s = dynamic(["46cf5f300a695122cd8eec090fcfa079aacd2ec8", "874976e94f1b84962b17af984e7068b764a21bbc",
+                     "cb785aeab82bb7c975e26b761c327ca03709e995", "241cd58e0585aa96280c88a0a9ce3d642e750481"]);
+let fileHits = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where SHA256 in (sha256s) or SHA1 in (sha1s)
+     or (FolderPath matches regex stagingRx and tolower(FileName) in (pairExe, pairDll, pairData))
+| project Timestamp, DeviceName, Source = "file", Detail = strcat(ActionType, " ", FolderPath), SHA256, SHA1,
+          Process = InitiatingProcessFileName, CommandLine = InitiatingProcessCommandLine;
+let loadHits = DeviceImageLoadEvents
+| where Timestamp > ago(lookback)
+| where SHA256 in (sha256s) or SHA1 in (sha1s)
+     or (FolderPath matches regex stagingRx and tolower(FileName) in (pairDll)
+         and tolower(InitiatingProcessFileName) in (pairExe))
+| project Timestamp, DeviceName, Source = "image load", Detail = strcat(InitiatingProcessFolderPath, " -> ", FolderPath), SHA256, SHA1,
+          Process = InitiatingProcessFileName, CommandLine = InitiatingProcessCommandLine;
+let procHits = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where SHA256 in (sha256s) or SHA1 in (sha1s)
+     or (ProcessCommandLine has_any (taskNames) and ProcessCommandLine matches regex stagingRx)
+     or (FolderPath matches regex stagingRx and tolower(FileName) in (pairExe) and InitiatingProcessFileName =~ "svchost.exe")
+| project Timestamp, DeviceName, Source = "process", Detail = ProcessCommandLine, SHA256, SHA1,
+          Process = FileName, CommandLine = InitiatingProcessCommandLine;
+let taskHits = DeviceEvents
+| where Timestamp > ago(lookback)
+| where ActionType == "ScheduledTaskCreated"
+| extend TaskName = tostring(parse_json(AdditionalFields).TaskName), TaskContent = tostring(parse_json(AdditionalFields).TaskContent)
+| where TaskName has_any (taskNames)
+| extend Confidence = iff(TaskContent matches regex stagingRx, "high", "medium - check action path")
+| project Timestamp, DeviceName, Source = strcat("task (", Confidence, ")"), Detail = strcat(TaskName, " | ", substring(TaskContent, 0, 400)),
+          SHA256 = "", SHA1 = "", Process = InitiatingProcessFileName, CommandLine = InitiatingProcessCommandLine;
+union fileHits, loadHits, procHits, taskHits
+| order by DeviceName asc, Timestamp asc

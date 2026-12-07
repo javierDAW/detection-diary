@@ -21,10 +21,10 @@ Source of truth: each day's `README.md` frontmatter.
 | [macos](./macos/) | 21 |
 | [microsoft-365](./microsoft-365/) | 1 |
 | [mobile](./mobile/) | 1 |
-| [network-edge](./network-edge/) | 46 |
+| [network-edge](./network-edge/) | 47 |
 | [nutanix-ahv](./nutanix-ahv/) | 1 |
 | [ot-ics](./ot-ics/) | 13 |
 | [saas](./saas/) | 1 |
 | [supply-chain](./supply-chain/) | 32 |
 | [vmware-esxi](./vmware-esxi/) | 2 |
-| [windows](./windows/) | 95 |
+| [windows](./windows/) | 96 |

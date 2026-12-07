@@ -4,11 +4,12 @@
 
 # Techniques: T1105
 
-33 day(s) covering this technique.
+34 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-07 | Patchwork exposed workspaces: BADNEWS and Protego via password-protected RAR, LNK and DLL side-loading against Pakistan | Patchwork | [`2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/`](../../days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/) |
 | 2026-12-06 | UltraMob: Robco SpA commercial spyware for iOS and Android delivered through carrier-themed phishing and an iCloud Shortcut | Robco SpA | [`2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/`](../../days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/) |
 | 2026-12-03 | GT13 inside Check Point management servers: CVE-2026-16232 driven through a hijacked Rejetto HFS relay | GT13 (GreyNoise Threat 13, unattributed) | [`2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/`](../../days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/) |
 | 2026-11-27 | PavinLoader: MSBuild UsingTask loader with a trojanized phone-number library and a custom virtual machine | PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis) | [`2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/`](../../days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/) |

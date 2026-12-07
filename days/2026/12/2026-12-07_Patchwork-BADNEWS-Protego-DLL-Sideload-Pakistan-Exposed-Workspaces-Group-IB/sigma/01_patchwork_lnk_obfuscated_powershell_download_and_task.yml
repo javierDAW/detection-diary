@@ -1,0 +1,71 @@
+title: Patchwork LNK-Launched Obfuscated PowerShell Stager (Empty-Quote Cmdlets, Pester.bat Proxy, where p*s*ll)
+id: 880c9a30-1f6c-41fd-b0e3-17e9157f2749
+status: experimental
+description: |
+  Detects the PowerShell launch variants used by Patchwork (India-nexus; aka Dropping Elephant, Quilted Tiger, Zinc Emerson) LNK files
+  delivered inside password-protected RAR archives, as documented by Group-IB "Patchwork Exposed" (2026-12-03). Variant 1 runs
+  powershell.exe directly (sometimes -w 1) with cmdlets split by empty single-quote pairs (iw''r, s''ap''s, g''cm sch*, e''r''a''s''e)
+  and $ProgressPreference=SilentlyContinue. Variant 2 uses cmd.exe (sometimes spawned through conhost.exe) running
+  "where p*s*ll.?x?" to locate PowerShell, wg''et for download and padded extensions (.ezxzez, .dylyly, .dzlzlz) stripped with -replace.
+  Variant 3 proxies execution through the signed Pester.bat under C:\Program Files\WindowsPowerShell\Modules\Pester\3.4.0\bin\.
+  The stager downloads a decoy PDF, an executable, a malicious DLL and msvcp140.dll / vcruntime140.dll into C:\Users\Public or
+  C:\Windows\Tasks, registers a scheduled task that runs every minute and deletes the LNK by wildcard (e.g. *6.?n?).
+  Exact obfuscation varies per campaign; this rule keeps to the string shapes published in the report. Confidence: high for the
+  obfuscation selections, medium for the Pester.bat selection (Pester is a legitimate inbox module).
+references:
+  - https://www.group-ib.com/blog/patchwork-exposed/
+author: Jarmi
+date: 2026/12/07
+tags:
+  - attack.execution
+  - attack.defense-evasion
+  - attack.t1204.002
+  - attack.t1059.001
+  - attack.t1059.003
+  - attack.t1027
+  - attack.t1070.004
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_ps_split_cmdlets:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+    CommandLine|contains:
+      - "iw''r"
+      - "s''ap''s"
+      - "g''cm sch"
+      - "e''r''a''s''e"
+  selection_cmd_where_ps:
+    CommandLine|contains:
+      - 'where p*s*ll.?x?'
+      - "wg''et"
+  selection_padded_ext:
+    CommandLine|contains:
+      - '.ezxzez'
+      - '.dylyly'
+      - '.dzlzlz'
+  selection_pester_proxy:
+    CommandLine|contains: '\WindowsPowerShell\Modules\Pester\3.4.0\bin\Pester.bat'
+  selection_pester_staging:
+    CommandLine|contains:
+      - 'C:\Users\Public'
+      - 'C:\Windows\Tasks'
+      - 'GoogleUpdateTask'
+  selection_progress_staging:
+    CommandLine|contains|all:
+      - 'ProgressPreference'
+      - 'SilentlyContinue'
+  selection_progress_paths:
+    CommandLine|contains:
+      - 'C:\Users\Public'
+      - 'C:\Windows\Tasks'
+  selection_parent_explorer:
+    ParentImage|endswith: '\explorer.exe'
+  condition: selection_ps_split_cmdlets or selection_cmd_where_ps or selection_padded_ext or (selection_pester_proxy and selection_pester_staging) or (selection_progress_staging and selection_progress_paths and selection_parent_explorer)
+falsepositives:
+  - Administrators running Pester tests from the inbox module path (only matches together with Public / Tasks paths or the GoogleUpdateTask name)
+  - Software installers that set ProgressPreference and write to C:\Users\Public when launched by a user double-click (rare)
+
+level: high

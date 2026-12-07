@@ -1,0 +1,51 @@
+// Title: Patchwork - RAR / LNK lure attachments and staging URLs (/download/fetch/list<N>/ shape) in inbound email and clicks
+// Id: 9c4a7e12-3b58-4f6d-a1e9-5d2b8c7f4a33
+// MITRE: T1566.001 (Spearphishing Attachment), T1566.002 (Spearphishing Link), T1204.001 / T1204.002 (User Execution)
+// Reference: Group-IB "Patchwork Exposed: Revealing the Tradecraft and Operations" (2026-12-03)
+// Author: Jarmi
+// Date: 2026-12-07
+// Tested on: not tested. Defender for Office 365 tables EmailEvents, EmailAttachmentInfo, EmailUrlInfo, UrlClickEvents.
+// Confidence: high for staging domains / exact lure names; low for the generic "password in body + RAR" heuristic (part 3).
+// FP notes: Patchwork sends from compromised legitimate mailboxes, so sender reputation and SPF/DKIM pass - do not filter on them.
+//           Password-protected RAR cannot be scanned by the gateway; Defender may tag it as encrypted (verify the field in your tenant).
+//           Lure names are campaign-specific and will change. Body text is not exposed in these tables; the password heuristic uses Subject
+//           only and is noisy - treat as a scoping aid. Re-validate domains before blocking.
+let lookback = 30d;
+let lureNames = dynamic(["Ufone_annual_2026", "ZONG", "Advisory_2026", "ICASSE2026", "AIRMed26", "Suspention", "P26SPF211985",
+                         "Bank_Requisition", "FAKE_CAPTCHA", "84578", "Report_2026", "Application_Form", "PICT"]);
+let stagingDomains = dynamic(["pakonline.org", "pakcop.org", "pksecure.org", "paksecure.org", "paksecurity.org", "cas-edu.org",
+                              "fysat.org", "webrobt.org", "navalinfo.org", "lvksecurity.org", "peeca.site", "gov-pksupport.org"]);
+let stagingPathRx = @"(?i)/download/fetch/list\d+/\d+/view/[0-9a-f-]{8,}";
+// 1) Attachments: RAR or LNK with a published lure base name
+let attach = EmailAttachmentInfo
+| where Timestamp > ago(lookback)
+| where FileType in~ ("rar", "lnk") or FileName endswith ".rar" or FileName endswith ".lnk"
+| extend Base = tostring(split(FileName, ".")[0])
+| where Base in~ (lureNames)
+| project NetworkMessageId, Evidence = strcat("attachment ", FileName), SHA256;
+// 2) URLs: staging domains or the staging path shape
+let urls = EmailUrlInfo
+| where Timestamp > ago(lookback)
+| where UrlDomain has_any (stagingDomains) or Url matches regex stagingPathRx
+| project NetworkMessageId, Evidence = strcat("url ", Url), SHA256 = "";
+// 3) Low-confidence heuristic: any RAR attachment whose subject mentions a password
+let pwHeur = EmailAttachmentInfo
+| where Timestamp > ago(lookback)
+| where FileName endswith ".rar"
+| join kind=inner (EmailEvents | where Timestamp > ago(lookback) | where Subject has_any ("password", "pwd", "passcode")
+                   | project NetworkMessageId) on NetworkMessageId
+| project NetworkMessageId, Evidence = strcat("heuristic RAR + password subject: ", FileName), SHA256;
+let hits = union attach, urls, pwHeur;
+let clicks = UrlClickEvents
+| where Timestamp > ago(lookback)
+| where Url has_any (stagingDomains) or Url matches regex stagingPathRx
+| summarize Clicks = count(), ClickedBy = make_set(AccountUpn, 20) by NetworkMessageId;
+hits
+| join kind=inner (EmailEvents | where Timestamp > ago(lookback)
+                   | project NetworkMessageId, Timestamp, SenderFromAddress, RecipientEmailAddress, Subject, DeliveryAction, DeliveryLocation)
+    on NetworkMessageId
+| join kind=leftouter clicks on NetworkMessageId
+| summarize FirstSeen = min(Timestamp), Evidence = make_set(Evidence, 10), Recipients = make_set(RecipientEmailAddress, 50),
+            Clicks = sum(Clicks), ClickedBy = make_set(ClickedBy, 20)
+            by SenderFromAddress, Subject, DeliveryAction
+| order by Clicks desc, FirstSeen desc

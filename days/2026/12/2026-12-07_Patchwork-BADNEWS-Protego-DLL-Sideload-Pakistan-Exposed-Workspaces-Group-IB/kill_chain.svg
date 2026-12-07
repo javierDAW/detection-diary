@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">Patchwork BADNEWS and Protego kill chain</title>
+<desc id="d">Two-lane diagram. Left lane: victim endpoint chain from password-protected RAR lure through obfuscated PowerShell, every-minute scheduled task, DLL side-loading (critical), in-memory BADNEWS (critical), HTTPS beacon and post-selection proxy. Right lane: Patchwork infrastructure and exposed operator workspaces: look-alike domains, staging servers, Protego C2, exploitation toolkit, password spraying and Smart Install abuse, BADNEWS C2 paths. Detection anchors: task every minute from Public or Windows Tasks, DLL load from user-writable folder, beacon paths and domains.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent - header bar / pill only; lanes & stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-espionage" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">Patchwork: BADNEWS / Protego via RAR + LNK + DLL side-loading</text>
+<text class="meta" x="20" y="58">Vendor: Group-IB · Date: 2026-12-03 · Cluster: Patchwork (India-nexus) · Day 167</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080" rx="6"/>
+<rect class="laneR" x="450" y="85" width="410" height="1080" rx="6"/>
+<text class="laneLabelL" x="300" y="103">VICTIM ENDPOINT</text>
+<text class="laneLabelR" x="640" y="103">OPERATOR INFRASTRUCTURE</text>
+<rect class="stage" x="30" y="120" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="140" r="14"/>
+<text class="badgeText" x="50" y="145">1</text>
+<text class="label" x="72" y="144">Delivery: password-protected RAR</text>
+<text class="sub" x="44" y="168">Sender: compromised legitimate mailbox, routine business text</text>
+<text class="sub" x="44" y="184">RAR attached or hosted; password written in the email body</text>
+<text class="sub" x="44" y="200">Lures: Ufone AGM submission, ZONG fiber outage report</text>
+<text class="mono" x="44" y="226">Ufone_annual_2026.rar  ZONG.rar</text>
+<text class="mono" x="44" y="244">/download/fetch/list1/&lt;digits&gt;/view/&lt;guid&gt;</text>
+<line class="arrow" x1="227" y1="255" x2="227" y2="270" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="270" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="290" r="14"/>
+<text class="badgeText" x="50" y="295">2</text>
+<text class="label" x="72" y="294">LNK runs obfuscated PowerShell</text>
+<text class="sub" x="44" y="318">Decoy PDF shown; exe, DLL, msvcp140/vcruntime140 downloaded</text>
+<text class="sub" x="44" y="334">Variants: direct, where p*s*ll.?x? via cmd, Pester.bat proxy</text>
+<text class="sub" x="44" y="350">LNK deleted by wildcard after execution</text>
+<text class="mono" x="44" y="376">iw''r  s''ap''s  &amp;(g''cm sch*)  wg''et</text>
+<text class="mono" x="44" y="394">C:\Users\Public  C:\Windows\Tasks</text>
+<line class="arrow" x1="227" y1="405" x2="227" y2="420" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="420" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="440" r="14"/>
+<text class="badgeText" x="50" y="445">3</text>
+<text class="label" x="72" y="444">Persistence: task every minute</text>
+<text class="sub" x="44" y="468">Names imitate Google and Edge updaters</text>
+<text class="sub" x="44" y="484">Runs the side-loading exe every minute (365-day repetition)</text>
+<text class="sub" x="44" y="500">Real updaters live under Program Files: check exe path</text>
+<text class="mono" x="44" y="526">GoogleReport  MicrosoftEdgeUpdateTask</text>
+<text class="mono" x="44" y="544">GoogleUpdateTask  GoogleErrorReport</text>
+<line class="arrow" x1="227" y1="555" x2="227" y2="570" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="570" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="590" r="14"/>
+<text class="badgeText" x="50" y="595">4</text>
+<text class="label" x="72" y="594">DLL side-loading (critical)</text>
+<text class="sub" x="44" y="618">Signed or familiar exe loads a MinGW-built malicious DLL</text>
+<text class="sub" x="44" y="634">Payload: AES-256 in DLL, PNG tail (XOR+RC4) or data file</text>
+<text class="sub" x="44" y="650">cef_frame, NVIDIA_Share, SystemSettings, dpapimig, java, vlc</text>
+<text class="mono" x="44" y="676">cef_frame.dll export TbsAppInstance</text>
+<text class="mono" x="44" y="694">NVIDIA_Share.exe + libcef.dll + Nvidia.png</text>
+<line class="arrow" x1="227" y1="705" x2="227" y2="720" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="720" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="740" r="14"/>
+<text class="badgeText" x="50" y="745">5</text>
+<text class="label" x="72" y="744">BADNEWS runs in memory (critical)</text>
+<text class="sub" x="44" y="768">Recon: host name, machine GUID, firmware, public IP, country</text>
+<text class="sub" x="44" y="784">cmd.exe, file transfer, screenshots, keylogging</text>
+<text class="sub" x="44" y="800">Used only by Patchwork since 2015 per sources</text>
+<text class="mono" x="44" y="826">myexternalip.com  api.iplocation.net</text>
+<text class="mono" x="44" y="844">sha256 5dc55f31...ae5cf (implant)</text>
+<line class="arrow" x1="227" y1="855" x2="227" y2="870" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="870" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="890" r="14"/>
+<text class="badgeText" x="50" y="895">6</text>
+<text class="label" x="72" y="894">C2 beacon over HTTPS</text>
+<text class="sub" x="44" y="918">POST to two random 12-char segments ending .php</text>
+<text class="sub" x="44" y="934">uid= every 2.5 s; cuud= and couth= every 3.5 s</text>
+<text class="sub" x="44" y="950">Six Base64 fields joined by a custom separator</text>
+<text class="mono" x="44" y="976">/sXwc0Gznwd3F/C3gwzSFOY0YX.php</text>
+<text class="mono" x="44" y="994">secscience.org  metaslate.org</text>
+<line class="arrow" x1="227" y1="1005" x2="227" y2="1020" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="1020" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="1040" r="14"/>
+<text class="badgeText" x="50" y="1045">7</text>
+<text class="label" x="72" y="1044">Post-selection actions</text>
+<text class="sub" x="44" y="1068">GoProxy root certificate installed; system proxy on 8080</text>
+<text class="sub" x="44" y="1084">Protego downloader: WMI software inventory, fake error</text>
+<text class="sub" x="44" y="1100">Other tools: Quasar, Brute Ratel C4, xRAT (THN)</text>
+<text class="mono" x="44" y="1126">msdtc32.exe + msdtctm.dll + editor.dat</text>
+<text class="mono" x="44" y="1144">"Optional update delivery is not working."</text>
+<rect class="op" x="460" y="125" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="145" r="14"/>
+<text class="badgeText" x="480" y="150">A</text>
+<text class="label" x="502" y="149">Look-alike and themed domains</text>
+<text class="sub" x="474" y="173">Pakistan-themed names: pk*, gov-pksupport.org and subdomains</text>
+<text class="sub" x="474" y="189">Energy and China-themed names: gcl-power, avic-cn</text>
+<text class="sub" x="474" y="205">baykartach.com imitates a Turkish defense firm (no campaign)</text>
+<text class="mono" x="474" y="251">fia. nr3c. pieas. suparco. .gov-pksupport.org</text>
+<text class="mono" x="474" y="269">mail.baykartach.com</text>
+<line class="arrowR" x1="657" y1="280" x2="657" y2="295" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="295" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="315" r="14"/>
+<text class="badgeText" x="480" y="320">B</text>
+<text class="label" x="502" y="319">Staging servers</text>
+<text class="sub" x="474" y="343">Host RAR and payloads for download</text>
+<text class="sub" x="474" y="359">URL shape /download/fetch/list&lt;N&gt;/&lt;digits&gt;/view/&lt;guid&gt;</text>
+<text class="sub" x="474" y="375">Compromised mailboxes send the lure</text>
+<text class="mono" x="474" y="421">pakonline.org pakcop.org pksecure.org</text>
+<text class="mono" x="474" y="439">paksecure.org cas-edu.org fysat.org</text>
+<line class="arrowR" x1="657" y1="450" x2="657" y2="465" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="465" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="485" r="14"/>
+<text class="badgeText" x="480" y="490">C</text>
+<text class="label" x="502" y="489">Protego C2</text>
+<text class="sub" x="474" y="513">POST from msdtc32.exe after WMI inventory</text>
+<text class="sub" x="474" y="529">Public IP via api.ipify.org, hardware ID collected</text>
+<text class="sub" x="474" y="545">Report lists wtechnote.org origin 103.57.248.146</text>
+<text class="mono" x="474" y="591">wtechnote.org</text>
+<text class="mono" x="474" y="609">/c019e2b6b055-48d2/a5c5a153b6caddd7.php</text>
+<line class="arrowR" x1="657" y1="620" x2="657" y2="635" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="635" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="655" r="14"/>
+<text class="badgeText" x="480" y="660">D</text>
+<text class="label" x="502" y="659">Exposed workspace A: toolkit</text>
+<text class="sub" x="474" y="683">pk_pentest, fake_imap.py (rogue IMAP 143 and 993)</text>
+<text class="sub" x="474" y="699">Roundcube _host abuse, roundcube_sessauth forgery</text>
+<text class="sub" x="474" y="715">Web shells PHP/JSP via PUT, WebDAV, forms; GodPotato present</text>
+<text class="mono" x="474" y="761">multi_target_attack.sh  session_forgery.py</text>
+<text class="mono" x="474" y="779">probe2.sh ... probe64.sh  dump_all.sh</text>
+<line class="arrowR" x1="657" y1="790" x2="657" y2="805" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="805" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="825" r="14"/>
+<text class="badgeText" x="480" y="830">E</text>
+<text class="label" x="502" y="829">Spraying and edge abuse</text>
+<text class="sub" x="474" y="853">creds_huge.txt 1,200 pw vs 65 mailboxes; creds_focus 400 vs 20</text>
+<text class="sub" x="474" y="869">Targets: Roundcube, Zimbra, CWP, GeoServer, WordPress, ASP.NET</text>
+<text class="sub" x="474" y="885">Cisco Smart Install (TCP 4786) abused to pull device config</text>
+<text class="mono" x="474" y="931">tcp/4786  password spraying (T1110.003)</text>
+<text class="mono" x="474" y="949">no CVE IDs published</text>
+<line class="arrowR" x1="657" y1="960" x2="657" y2="975" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="975" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="995" r="14"/>
+<text class="badgeText" x="480" y="1000">F</text>
+<text class="label" x="502" y="999">BADNEWS beacon infrastructure</text>
+<text class="sub" x="474" y="1023">Five paths on six domains; two domains share one path</text>
+<text class="sub" x="474" y="1039">Origin examples: 162.216.241.163 (secscience.org)</text>
+<text class="sub" x="474" y="1055">Re-validate: hosting and domains age fast</text>
+<text class="mono" x="474" y="1101">graypark.org techmomentum.org techoption.org</text>
+<text class="mono" x="474" y="1119">webmajic.org  /A2Di9b0OMuxQ/fh4rfnHdEOr4.php</text>
+<line class="arrowX" x1="460" y1="202" x2="425" y2="187" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="372" x2="425" y2="337" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="937" x2="460" y2="1052" marker-end="url(#ah)"/>
+<rect class="footer" x="20" y="1175" width="840" height="95" rx="6"/>
+<text class="footerH" x="34" y="1198">Detection anchors</text>
+<text class="footerT" x="34" y="1218">1. Task repeating every minute whose exe sits in C:\Users\Public or C:\Windows\Tasks (Sigma 02, KQL k2).</text>
+<text class="footerT" x="34" y="1236">2. Known exe/DLL pair with the DLL loaded from a user-writable folder (Sigma 03). 3. Beacon paths, SNI, domains (Suricata 9026700001-6).</text>
+<text class="footerT" x="34" y="1254">Indicators age: re-validate before blocking. No CVE, mutex or user agent is published for this activity.</text>
+</svg>

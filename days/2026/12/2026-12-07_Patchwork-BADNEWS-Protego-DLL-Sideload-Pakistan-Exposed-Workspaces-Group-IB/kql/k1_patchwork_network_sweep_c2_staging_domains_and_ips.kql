@@ -1,0 +1,46 @@
+// Title: Patchwork (BADNEWS / Protego) - network sweep for beacon, C2 and staging domains, infrastructure IPs and IP-lookup precursors
+// Id: 6d1f3b8e-2a47-4c59-9e10-7b3c5a8d2f11
+// MITRE: T1071.001 (Web Protocols), T1105 (Ingress Tool Transfer), T1016 (System Network Configuration Discovery, public IP lookup - analyst mapping, not in the report list)
+// Reference: Group-IB "Patchwork Exposed: Revealing the Tradecraft and Operations" (2026-12-03, Faraz Ali, Mansour Alhmoud); The Hacker News (2026-12-07)
+// Author: Jarmi
+// Date: 2026-12-07
+// Tested on: not tested. Defender XDR advanced hunting (DeviceNetworkEvents, DeviceEvents DnsQueryResponse where available).
+// Confidence: high for the beacon / C2 domains and staging domains near the report date; medium for bare IP hits (hosting can be reassigned).
+// FP notes: indicators age; re-validate with passive DNS before blocking. baykartach.com is a lookalike with no observed campaign - kept
+//           separate with low confidence. The IP-lookup services (myexternalip.com, api.iplocation.net, api.ipify.org, ip2c.org) are benign
+//           and noisy on their own; they are only reported when the same process also touches the staging folders (see ProcessFolder).
+let lookback = 30d;
+let c2Domains = dynamic(["secscience.org", "graypark.org", "metaslate.org", "techmomentum.org", "techoption.org", "webmajic.org",
+                         "wtechnote.org", "asiannetmark.org"]);
+let stagingDomains = dynamic(["pakonline.org", "pakcop.org", "pksecure.org", "paksecure.org", "paksecurity.org", "cas-edu.org",
+                              "fysat.org", "webrobt.org", "navalinfo.org", "lvksecurity.org", "peeca.site", "gov-pksupport.org"]);
+let lookalike = dynamic(["baykartach.com"]);
+let badIps = dynamic(["158.62.198.68", "162.216.241.163", "162.252.173.88", "178.83.121.208", "185.233.166.207", "193.226.78.46",
+                      "200.102.179.152", "205.234.170.30", "205.234.170.213", "213.145.86.206"]);
+let ipLookup = dynamic(["myexternalip.com", "api.iplocation.net", "api.ipify.org", "ip2c.org"]);
+let netHits = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| extend Host = tolower(tostring(split(RemoteUrl, "/")[0]))
+| extend Category = case(Host has_any (c2Domains), "beacon/C2 domain",
+                         Host has_any (stagingDomains), "staging/lure domain",
+                         Host has_any (lookalike), "lookalike (no campaign, low)",
+                         RemoteIP in (badIps), "infrastructure IP",
+                         Host has_any (ipLookup) and (InitiatingProcessFolderPath has @"\Users\Public\" or InitiatingProcessFolderPath has @"\Windows\Tasks\"), "IP lookup from staging folder",
+                         "")
+| where isnotempty(Category)
+| project Timestamp, DeviceName, Category, Host, RemoteIP, RemotePort, ActionType,
+          Process = InitiatingProcessFileName, ProcessFolder = InitiatingProcessFolderPath,
+          ProcessSHA256 = InitiatingProcessSHA256, Account = InitiatingProcessAccountName;
+let dnsHits = DeviceEvents
+| where Timestamp > ago(lookback)
+| where ActionType == "DnsQueryResponse"
+| extend Host = tolower(tostring(parse_json(AdditionalFields).DnsQueryString))
+| where Host has_any (c2Domains) or Host has_any (stagingDomains) or Host has_any (lookalike)
+| project Timestamp, DeviceName, Category = "DNS query", Host, RemoteIP = "", RemotePort = int(null), ActionType,
+          Process = InitiatingProcessFileName, ProcessFolder = InitiatingProcessFolderPath,
+          ProcessSHA256 = InitiatingProcessSHA256, Account = InitiatingProcessAccountName;
+union netHits, dnsHits
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Hits = count(), Hosts = make_set(Host, 25),
+            RemoteIPs = make_set(RemoteIP, 25), Processes = make_set(Process, 10), Folders = make_set(ProcessFolder, 10)
+            by DeviceName, Category
+| order by Category asc, Hits desc

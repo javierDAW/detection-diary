@@ -1,0 +1,60 @@
+title: Patchwork Scheduled Task Masquerading as Google or Edge Update Pointing to C:\Users\Public or C:\Windows\Tasks
+id: 4cd3cfa0-cfb8-4c8b-a4f5-b037299c5f7c
+status: experimental
+description: |
+  Detects creation of the scheduled tasks Patchwork uses for persistence of its DLL side-loading chain (Group-IB "Patchwork Exposed",
+  2026-12-03): GoogleReport, MicrosoftEdgeUpdateTask, GoogleTaskMachineQ, GoogleUpdateTaskMachineBA, GoogleUpdateTask and
+  GoogleErrorReport. The task runs the side-loading executable every minute (one variant registers a trigger one minute later,
+  repeating every minute for 365 days). Legitimate Google Update and Edge Update tasks have different exact names (for example
+  GoogleUpdateTaskMachineCore / GoogleUpdateTaskMachineUA, MicrosoftEdgeUpdateTaskMachineCore) and point to binaries under
+  C:\Program Files or C:\Program Files (x86); requiring a C:\Users\Public or C:\Windows\Tasks reference in the same command line
+  removes that noise. Registration through Register-ScheduledTask in a PowerShell script block is not covered by process_creation;
+  pair with Security EID 4698 / TaskScheduler 106 (see hunt H1). Confidence: high.
+references:
+  - https://www.group-ib.com/blog/patchwork-exposed/
+author: Jarmi
+date: 2026/12/07
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.defense-evasion
+  - attack.t1053.005
+  - attack.t1036.004
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_creator:
+    - Image|endswith:
+        - '\schtasks.exe'
+        - '\powershell.exe'
+        - '\pwsh.exe'
+    - CommandLine|contains:
+        - 'schtasks'
+        - 'Register-ScheduledTask'
+        - 'New-ScheduledTaskTrigger'
+  selection_task_name:
+    CommandLine|contains:
+      - 'GoogleReport'
+      - 'MicrosoftEdgeUpdateTask'
+      - 'GoogleTaskMachineQ'
+      - 'GoogleUpdateTaskMachineBA'
+      - 'GoogleUpdateTask'
+      - 'GoogleErrorReport'
+  selection_staging_path:
+    CommandLine|contains:
+      - 'C:\Users\Public\'
+      - 'C:\Windows\Tasks\'
+      - '\Users\Public\'
+      - '\Windows\Tasks\'
+  filter_program_files:
+    CommandLine|contains:
+      - '\Program Files\Google\'
+      - '\Program Files (x86)\Google\'
+      - '\Program Files (x86)\Microsoft\EdgeUpdate\'
+      - '\Program Files\Microsoft\EdgeUpdate\'
+  condition: selection_creator and selection_task_name and selection_staging_path and not filter_program_files
+falsepositives:
+  - Badly packaged enterprise software that copies a Google or Edge updater to C:\Users\Public (very rare; verify signer and hash)
+
+level: high

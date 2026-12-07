@@ -1,3 +1,20 @@
+## 2026.12.07 — Day 167 — Patchwork: BADNEWS and Protego against Pakistan via RAR, LNK and DLL side-loading
+
+### Added
+- `days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/` — Group-IB (2026-12-03) analysis of two exposed Patchwork (India-nexus) operator workspaces: 123 referenced organizations, over 100 in Pakistan, plus China and Sri Lanka. Password-protected RAR, obfuscated PowerShell LNK, every-minute task, DLL side-loading and in-memory BADNEWS; operator spraying, webmail exploitation and Smart Install abuse.
+- Sigma (3): `01_patchwork_lnk_obfuscated_powershell_download_and_task.yml`; `02_patchwork_scheduled_task_masquerade_public_or_tasks_path.yml`; `03_patchwork_known_sideload_pairs_from_public_or_tasks.yml` — stager strings; task names with staging paths; known exe/DLL pairs loaded from user-writable folders.
+- KQL (3): network sweep; side-load pairs, tasks and hashes; RAR/LNK lures and staging URLs in email.
+- YARA (1 file, 3 rules): LNK stager; MinGW loader DLL; BADNEWS and Protego strings for memory (untested, not compiled).
+- Suricata (1 file, 6 sids): 9026700001-9026700006, DNS, SNI, beacon POST, staging URL, IPs, Smart Install hygiene.
+- PEAK hunts (3): minute tasks and side-loading; email, network and beacon periodicity; webmail spraying, edge exploitation and Smart Install.
+- `iocs.csv` (162 entries) — hashes, domains, IPs, URLs, task names. No CVE in the case, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, espionage accent, victim endpoint versus operator infrastructure.
+
+### Pedagogy
+- Alert on where a DLL loads from, not on the name of the signed executable that loads it.
+- Task names are free text: the executable path decides.
+- Exposed operator workspaces reveal the initial access method that the phishing chain hides.
+
 ## 2026.12.06 — Day 166 — UltraMob: Robco SpA spyware for iOS and Android
 
 ### Added
