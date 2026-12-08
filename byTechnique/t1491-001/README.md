@@ -4,9 +4,10 @@
 
 # Techniques: T1491.001
 
-1 day(s) covering this technique.
+2 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-08 | SnowSoul, QingLong and United Legion: four coexisting lockers whose file handling can destroy data before recovery is possible | SnowSoul | [`2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/`](../../days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/) |
 | 2026-07-19 | INC Ransom Hits Georgia's City of Acworth: Municipal Double Extortion and the GOLD IONIC Playbook | INC Ransom | [`2026-07-19_INCRansom-Acworth-Municipal-DoubleExtortion/`](../../days/2026/07/2026-07-19_INCRansom-Acworth-Municipal-DoubleExtortion/) |

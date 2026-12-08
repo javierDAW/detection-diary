@@ -4,11 +4,12 @@
 
 # Techniques: T1486
 
-22 day(s) covering this technique.
+23 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-08 | SnowSoul, QingLong and United Legion: four coexisting lockers whose file handling can destroy data before recovery is possible | SnowSoul | [`2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/`](../../days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/) |
 | 2026-12-01 | Rhysida-branded affiliate and the OpenCode AI assistant: Metabase CVE-2026-72898 to Veeam wipe and encryption | Rhysida-branded affiliate | [`2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/`](../../days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/) |
 | 2026-11-24 | Chaos ransomware affiliates arrested in Ukraine: AI-voice vishing as IT support, VPN-lookalike phishing and 40.5M USD in ransoms | Chaos ransomware affiliates (ex-Conti network, lineage Royal and BlackSuit per press) | [`2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/`](../../days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/) |
 | 2026-11-10 | Anubis ransomware intrusion: Lindnor backdoor on MSSQL servers, BYOVD security killers and AnyDesk persisted in Safe Mode | Hawkmoth (Anubis RaaS) | [`2026-11-10_Anubis-Hawkmoth-Lindnor-Backdoor-MSSQL-BYOVD-Safe-Mode-AnyDesk-Ransomware/`](../../days/2026/11/2026-11-10_Anubis-Hawkmoth-Lindnor-Backdoor-MSSQL-BYOVD-Safe-Mode-AnyDesk-Ransomware/) |

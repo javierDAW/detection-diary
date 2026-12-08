@@ -4,11 +4,12 @@
 
 # Techniques: T1070.004
 
-16 day(s) covering this technique.
+17 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-08 | SnowSoul, QingLong and United Legion: four coexisting lockers whose file handling can destroy data before recovery is possible | SnowSoul | [`2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/`](../../days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/) |
 | 2026-12-07 | Patchwork exposed workspaces: BADNEWS and Protego via password-protected RAR, LNK and DLL side-loading against Pakistan | Patchwork | [`2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/`](../../days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/) |
 | 2026-11-28 | SilentAir and LIMINAL PANDA: SS7/Diameter hijacking from inside Asian mobile operators, with GTPDoor v3 and SCTPE | SilentAir · LIMINAL PANDA | [`2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/`](../../days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/) |
 | 2026-11-21 | ARMORY CASTLE: vCenter zero-day CVE-2026-123890 (SRP session key disclosure) to Golden SAML, ESXi and NTDS theft | ARMORY CASTLE (formerly UNC5221) | [`2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/`](../../days/2026/11/2026-11-21_ARMORY-CASTLE-vCenter-CVE-2026-123890-SRP-Session-Key-BONESAW-Golden-SAML-ESXi-NTDS-GTIG/) |

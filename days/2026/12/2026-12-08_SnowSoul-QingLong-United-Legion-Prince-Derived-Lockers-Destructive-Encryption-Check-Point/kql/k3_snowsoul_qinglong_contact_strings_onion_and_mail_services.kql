@@ -1,0 +1,51 @@
+// Title: SnowSoul / QingLong / United Legion - contact and leak-site strings (onion host, extortion mailboxes, qTox IDs) in command lines,
+//        file names and network telemetry
+// Id: d486796e-4928-43dd-967c-cf426121aad4
+// MITRE: T1657 (Financial Theft), T1486 (Data Encrypted for Impact)
+// Reference: https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/ (Check Point, 2026-12-03)
+//            https://cybersecuritynews.com/snowsoul-ransomwareyou/ (IOC table, 2026-12-07)
+// Author: Jarmi
+// Date: 2026-12-08
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceProcessEvents, DeviceNetworkEvents, DeviceFileEvents). Not executed against live telemetry.
+//            Part A: published contact strings typed or pasted into command lines (victim staff contacting the operator, or scripts that open
+//            the note) - high confidence for the indicator. Part B: endpoint network telemetry to the published onion host (only visible via a
+//            tor2web gateway or a DNS leak) or to the mail2tor.co mail service. mail2tor.co is a shared anonymous mail service: a hit means
+//            "someone used this service", not "this actor" - low confidence alone. Part C: notes opened by text editors (victim reading a note).
+// FP notes: Security analysts searching the IOCs. Exclude SOC hosts with <add_known_analysis_hosts>.
+let lookback = 30d;
+let analysisHosts = dynamic(["<add_known_analysis_hosts>"]);
+let onionLabel = "torpje7g4vkxiqgc473dro7onbpkgmryhj6jd67anwy5jh7jknsjuzid";
+let contacts = dynamic([
+    "qingtam@proton.me", "snowsoul@mail2tor.co", "troyaekl@proton.me", "12ddsqb@protonmail.com", "qinglong@onionmail.org",
+    "troyal@tutamail.com", "troyal1@tutamail.com", "theroyalt@onionmail.org", "theryoa9@tutamail.com", "troyaekl@tutamail.com",
+    "theroyalteam963",
+    "526ABCCA94B1043037D633BDC8DC42C0561A0CC9851D7D2B009375652C33C16E0F2AAFB96A8B",
+    "2383E6FB5C55CA86EE55B4A278170EF97A0D2B57FDEDFDBD888B151F9E62EA097429A2461128"
+]);
+// Part A - contact strings and the onion host in process command lines
+let cmdHits = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where ProcessCommandLine has_any (contacts) or ProcessCommandLine has onionLabel
+    | project Timestamp, DeviceId, DeviceName, Signal = "contact_string_in_cmdline", Confidence = "high",
+              Detail = ProcessCommandLine, Process = FileName, Account = AccountName;
+// Part B - network: onion label through a gateway / DNS leak, or the mail2tor.co service
+let netHits = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where RemoteUrl has onionLabel or RemoteUrl has "mail2tor.co"
+    | project Timestamp, DeviceId, DeviceName,
+              Signal = iff(RemoteUrl has onionLabel, "onion_leak_site_via_gateway_or_dns", "mail2tor_service_contact"),
+              Confidence = iff(RemoteUrl has onionLabel, "high", "low"),
+              Detail = strcat(RemoteUrl, " ", RemoteIP, ":", tostring(RemotePort)), Process = InitiatingProcessFileName, Account = InitiatingProcessAccountName;
+// Part C - a SnowSoul / QingLong note opened by an editor (victim reading the note); hash checks live in k1
+let noteOpen = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where FileName in~ ("notepad.exe", "notepad++.exe", "wordpad.exe", "write.exe")
+    | where ProcessCommandLine has_any ("SnowSoul.txt", "qinglong.txt")
+    | project Timestamp, DeviceId, DeviceName, Signal = "ransom_note_opened", Confidence = "high",
+              Detail = ProcessCommandLine, Process = FileName, Account = AccountName;
+union cmdHits, netHits, noteOpen
+| where DeviceName !in~ (analysisHosts)
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Signals = make_set(Signal), Confidence = make_set(Confidence),
+            Details = make_set(Detail, 20), Processes = make_set(Process, 10), Accounts = make_set(Account, 10)
+            by DeviceId, DeviceName
+| order by LastSeen desc

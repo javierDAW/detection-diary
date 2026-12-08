@@ -1,3 +1,20 @@
+## 2026.12.08 — Day 168 — SnowSoul, QingLong and United Legion: coexisting lockers with destructive file handling
+
+### Added
+- `days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/` — Check Point Exposure Management (2026-12-03) links SnowSoul, QingLong and the United Legion leak site into one low-ransom operation (since September 2025, mostly Chinese victims). Six samples, four Windows builds (.NET, Prince-derived Go, QingLong v3 EC and v4 Kyber768); v3 destroys originals after a weak marker and size check, v4 overwrites before writing its `.meta` sidecar.
+- Sigma (4): `01_snowsoul_hkcu_run_value_updatetask_or_snowsoul.yml`; `02_snowsoul_qinglong_ransom_note_written.yml`; `03_snowsoul_qinglong_encrypted_extension_written.yml`; `04_qinglong_meta_sidecar_created_in_user_document_folders.yml` — Run persistence; note names; renamed extensions; `.meta` sidecars (low).
+- KQL (3): hash sweep and HKCU Run; per-process destructive file-processing score; contact strings, onion and mail services.
+- YARA (1 file, 3 rules): note contacts; PRIN v3 marker (low, not unique); seven executable hashes (compiled with yara-python).
+- Suricata (1 file, 5 sids): 902730001-902730005, onion label in DNS, HTTP Host and SNI; mail2tor.co DNS and SNI (low).
+- PEAK hunts (3): Run persistence and hash sweep; destructive file processing and memory-first recovery triage; contact infrastructure and the unpublished initial-access gap.
+- `iocs.csv` (37 entries) — 13 hashes, onion host, 10 mailboxes, qTox and Discord, Run key, notes, extensions, marker. No CVE in the case, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, ransomware accent, victim host versus operator and extortion infrastructure.
+
+### Pedagogy
+- Weak completeness checks in a locker turn encryption into destruction; paying does not guarantee recovery.
+- Capture memory before any reboot and preserve `.tmp`, `.meta` and zero-length leftovers.
+- The USN journal order (temp write, delete, rename versus overwrite, sidecar) identifies the build without the binary.
+
 ## 2026.12.07 — Day 167 — Patchwork: BADNEWS and Protego against Pakistan via RAR, LNK and DLL side-loading
 
 ### Added

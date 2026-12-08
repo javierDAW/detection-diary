@@ -1,0 +1,30 @@
+title: File Renamed or Written With SnowSoul or QingLong Encrypted Extension
+id: b1333e97-b267-4030-a224-ccda93f4f5a1
+status: experimental
+description: |
+  Detects files created or renamed with the encrypted-file extensions published for the SnowSoul / QingLong lockers
+  (Check Point, 2026-12-03): .SnowSoul and .qinglong. Some builds instead append a random five-character suffix, which cannot be matched
+  statically; use kql/k2 for the behavioural variant. A single event is already suspicious; volume is the strong signal. Sigma does not
+  carry the threshold: aggregate in the SIEM (for example more than 20 matches from the same host and process within 5 minutes) to
+  separate an active encryption burst from a stray file. High confidence for the extension strings.
+references:
+  - https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/
+  - https://cybersecuritynews.com/snowsoul-ransomwareyou/
+author: Jarmi
+date: 2026/12/08
+tags:
+  - attack.impact
+  - attack.t1486
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|endswith:
+      - '.SnowSoul'
+      - '.qinglong'
+  condition: selection
+falsepositives:
+  - Analysts handling encrypted victim samples in a sandbox or malware lab
+
+level: high

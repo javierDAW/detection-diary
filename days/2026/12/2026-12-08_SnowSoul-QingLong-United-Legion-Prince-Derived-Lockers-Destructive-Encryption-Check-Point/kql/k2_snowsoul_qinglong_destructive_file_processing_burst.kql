@@ -1,0 +1,47 @@
+// Title: SnowSoul / QingLong - destructive encryption behaviour: one process renaming files to .SnowSoul / .qinglong or random 5-char suffixes,
+//        writing .tmp replacements and .meta sidecars, dropping notes and leaving zero-length remnants
+// Id: fe5bbfb8-8d6a-48f1-b53c-fd46638c8c5f
+// MITRE: T1486 (Data Encrypted for Impact), T1485 (Data Destruction), T1070.004 (File Deletion)
+// Reference: https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/ (Check Point, 2026-12-03)
+//            https://intel.threadlinqs.com/threat/TL-2026-7595
+// Author: Jarmi
+// Date: 2026-12-08
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceFileEvents). Not executed against live telemetry.
+//            Behaviour per Check Point: QingLong v3 writes an encrypted replacement to a .tmp file, checks only a marker and a minimum size,
+//            then deletes the original (a corrupt replacement can pass); QingLong v4 (Kyber768) overwrites in place then writes a separate
+//            .meta recovery sidecar; leftovers include .tmp, .meta and zero-length remnants with 3-5 character suffixes; extensions are
+//            .SnowSoul, .qinglong or a random five-character suffix; notes are SnowSoul.txt / qinglong.txt / Qinglong.txt.
+//            Exact temp and sidecar naming is NOT published, so the random-suffix and .tmp / .meta logic is a generic, medium-to-low confidence clue;
+//            the named extensions and notes are high confidence. Thresholds are starting points: tune per environment.
+// FP notes: Backup, sync, archive and build tools create bursts of .tmp files and renames; the score requires several signals together.
+//           Populate <add_known_bulk_writers> with backup / sync / packaging process names seen in your estate.
+let lookback = 7d;
+let binSize = 5m;
+let bulkWriters = dynamic(["<add_known_bulk_writers>"]);
+let noteNames = dynamic(["snowsoul.txt", "qinglong.txt"]);
+DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("FileCreated", "FileRenamed", "FileModified", "FileDeleted")
+| where InitiatingProcessFileName !in~ (bulkWriters)
+| extend Ext = tolower(extract(@"\.([^.\\]+)$", 1, FileName))
+| extend IsNamedExt = Ext in ("snowsoul", "qinglong"),
+         IsRandom5 = ActionType == "FileRenamed" and FileName matches regex @"\.[A-Za-z0-9]{5}$" and Ext !in ("snowsoul", "qinglong")
+                     and isnotempty(PreviousFileName) and tolower(PreviousFileName) != tolower(FileName),
+         IsTmp = Ext == "tmp" and ActionType == "FileCreated",
+         IsMeta = Ext == "meta" and ActionType == "FileCreated",
+         IsNote = tolower(FileName) in (noteNames),
+         IsDelete = ActionType == "FileDeleted",
+         IsZeroRemnant = ActionType in ("FileCreated", "FileRenamed") and FileSize == 0 and FileName matches regex @"\.[A-Za-z0-9]{3,5}$"
+| where IsNamedExt or IsRandom5 or IsTmp or IsMeta or IsNote or IsDelete or IsZeroRemnant
+| summarize NamedExt = countif(IsNamedExt), Random5Renames = countif(IsRandom5), TmpCreated = countif(IsTmp), MetaCreated = countif(IsMeta),
+            Notes = countif(IsNote), Deletes = countif(IsDelete), ZeroLen = countif(IsZeroRemnant),
+            Folders = dcount(FolderPath), SampleFiles = make_set(FileName, 15), SampleSha = make_set(InitiatingProcessSHA256, 5)
+            by DeviceId, DeviceName, InitiatingProcessFileName, InitiatingProcessId, InitiatingProcessCommandLine, Window = bin(Timestamp, binSize)
+| extend Score = iff(NamedExt > 0, 5, 0) + iff(Notes > 0, 5, 0)
+               + iff(Random5Renames >= 20, 3, 0)
+               + iff(TmpCreated >= 20 and Deletes >= 20, 2, 0)        // QingLong v3: .tmp replacement then delete original
+               + iff(MetaCreated >= 20, 2, 0)                          // QingLong v4: in-place overwrite then .meta sidecar
+               + iff(ZeroLen >= 10, 1, 0)
+               + iff(Folders >= 10, 1, 0)
+| where Score >= 5
+| order by Score desc, Window desc

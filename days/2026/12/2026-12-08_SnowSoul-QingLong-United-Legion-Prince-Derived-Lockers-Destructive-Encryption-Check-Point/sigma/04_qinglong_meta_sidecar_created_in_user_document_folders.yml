@@ -1,0 +1,45 @@
+title: QingLong v4 Style Recovery Sidecar .meta File Created in User Document Folders
+id: acaaf6ef-e488-45b7-a980-cabd05b4803b
+status: experimental
+description: |
+  GENERIC, low confidence. Check Point (2026-12-03) reports that the QingLong v4 build (Kyber768 key protection) encrypts each file in
+  place and then writes a separate .meta recovery sidecar next to it; QingLong v3 leaves .tmp files behind. This rule flags .meta file
+  creation inside user document locations by a process that is not a known media, sync or developer tool. The exact sidecar naming
+  (for example original name plus .meta) and the encryptor path are not published, so the rule cannot be precise. Correlate in the SIEM:
+  many .meta creations by one process in a short window, plus SnowSoul / QingLong notes (sigma/02), is the meaningful pattern. Do NOT
+  delete these sidecars during response: they hold the per-file recovery data.
+references:
+  - https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/
+  - https://intel.threadlinqs.com/threat/TL-2026-7595
+author: Jarmi
+date: 2026/12/08
+tags:
+  - attack.impact
+  - attack.t1486
+  - attack.t1485
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_ext:
+    TargetFilename|endswith: '.meta'
+  selection_paths:
+    TargetFilename|contains:
+      - '\Documents\'
+      - '\Desktop\'
+      - '\Pictures\'
+      - '\Downloads\'
+  filter_known_tools:
+    Image|endswith:
+      - '\Unity.exe'
+      - '\Code.exe'
+      - '\git.exe'
+      - '\OneDrive.exe'
+      - '\Dropbox.exe'
+      - '\explorer.exe'
+  condition: selection_ext and selection_paths and not filter_known_tools
+falsepositives:
+  - Game engines, photo editors, backup and sync clients that write .meta companion files (Unity projects are the most common source)
+  - Developer tooling working inside user profile folders
+
+level: low

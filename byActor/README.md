@@ -144,6 +144,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [SilentAir](./silentair/) | 1 |
 | [Silver Fox](./silver-fox/) | 1 |
 | [Sleepless Threat](./sleepless-threat/) | 1 |
+| [SnowSoul](./snowsoul/) | 1 |
 | [SourTrade](./sourtrade/) | 1 |
 | [Spirals](./spirals/) | 1 |
 | [Static Tundra](./static-tundra/) | 1 |

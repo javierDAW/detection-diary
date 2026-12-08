@@ -1,0 +1,64 @@
+// Title: SnowSoul / QingLong / United Legion - sweep for the published executable and ransom-note SHA-256 values, plus the .NET SnowSoul HKCU Run persistence
+// Id: 1e8f04ed-3bfe-4cfd-abd1-cc6d14801b3e
+// MITRE: T1486 (Data Encrypted for Impact), T1547.001 (Registry Run Keys / Startup Folder), T1112 (Modify Registry)
+// Reference: https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/ (Check Point, 2026-12-03)
+//            https://cybersecuritynews.com/snowsoul-ransomwareyou/ (IOC table, 2026-12-07); https://intel.threadlinqs.com/threat/TL-2026-7595
+// Author: Jarmi
+// Date: 2026-12-08
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceFileEvents, DeviceProcessEvents, DeviceRegistryEvents). Not executed against live telemetry.
+//            Part A uses the seven published executable hashes (two .NET SnowSoul, one Go SnowSoul derived from Prince-Ransomware, two Go QingLong v3,
+//            one Go QingLong v4 with Kyber768, one historical sample) and the six published ransom-note hashes - high confidence.
+//            Part B matches the HKCU Run persistence of the .NET SnowSoul builds. Sources disagree on name vs data ("UpdateTask" / "SnowSoul"),
+//            so both forms are accepted; the executable path written as data is NOT published.
+// FP notes: A Run value named UpdateTask alone is generic (some updaters use it); the query raises it only with lower weight (Confidence column).
+//           Hash matches from analyst sandboxes or IR evidence shares are expected - exclude them with <add_known_analysis_hosts>.
+let lookback = 30d;
+let analysisHosts = dynamic(["<add_known_analysis_hosts>"]);
+let exeHashes = dynamic([
+    "3408763918356dd0440b3cedbb4a0e2d20c509e004e87963499f23c9da620b24", // .NET SnowSoul
+    "86170f0bdbd542e3464b459a48b62f29cd62537505efa0b8f80ba856b7727068", // .NET SnowSoul
+    "6d80ce152922b693b11f77619b96bb5b2e8f45b4128f4f8ee815c8e12343d93f", // Go SnowSoul (Prince-derived)
+    "3505d5259348aae88fb042e05cb12cdef5f9a1ca2354ee8abb18e43ac5b1e536", // Go QingLong v3
+    "4c579c18f434c8a54fa57ed243fbf204933e5e7a2480d6490bae5588a731c931", // Go QingLong v3
+    "427d4bbd668be7741748b60a4dedaf9c862713acc62d28936281764ca5760c26", // Go QingLong v4 (Kyber768)
+    "71db44ccaa100fc6cef923f069753f6258c807421b94a53e6ac6f01834f93b52"  // historical sample
+]);
+let noteHashes = dynamic([
+    "e4886866c302d278d7e1af6f27959fd41e51b4df2df1f4601272da75c7bbd4ec",
+    "33ba529bc07b6a7e01e8d197a915da857204392062cd128c8f89b9e05b89d192",
+    "93ee2dbabe5bd2c9c79fed206a03dbe9d8878ef4b3b231d068e7264d15aacdd3",
+    "6e9318c39d208e1041e989b9c2bd7d0f5687e76ebc96ae02557b193e7396f67e",
+    "e6c773438313f8e2d721e50fbcd266cd2f136540bd69897bdf8f06f5e8761d43",
+    "bc4af4e8ba07bd132b7385bbdcc85ac4ab1ba8427a4c20ee2c1975b88499afa9"
+]);
+// Part A1 - executables and notes seen on disk
+let fileHits = DeviceFileEvents
+    | where Timestamp > ago(lookback)
+    | where SHA256 in (exeHashes) or SHA256 in (noteHashes)
+    | project Timestamp, DeviceId, DeviceName, Signal = iff(SHA256 in (exeHashes), "locker_exe_hash_on_disk", "ransom_note_hash_on_disk"),
+              Confidence = "high", Detail = FolderPath, SHA256, Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+// Part A2 - executables launched (or launching children)
+let procHits = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where SHA256 in (exeHashes) or InitiatingProcessSHA256 in (exeHashes)
+    | project Timestamp, DeviceId, DeviceName, Signal = "locker_exe_hash_executed", Confidence = "high", Detail = ProcessCommandLine,
+              SHA256 = iff(SHA256 in (exeHashes), SHA256, InitiatingProcessSHA256), Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+// Part B - HKCU Run value UpdateTask and/or SnowSoul (.NET builds only)
+let runHits = DeviceRegistryEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType in ("RegistryValueSet", "RegistryKeyCreated")
+    | where RegistryKey has @"\Software\Microsoft\Windows\CurrentVersion\Run"
+    | where not(RegistryKey startswith "HKEY_LOCAL_MACHINE")
+    | where RegistryValueName =~ "SnowSoul" or RegistryValueData has "SnowSoul" or RegistryValueName =~ "UpdateTask"
+    | project Timestamp, DeviceId, DeviceName,
+              Signal = "hkcu_run_updatetask_or_snowsoul",
+              Confidence = iff(RegistryValueName =~ "SnowSoul" or RegistryValueData has "SnowSoul", "high", "medium"),
+              Detail = strcat(RegistryKey, " | ", RegistryValueName, " = ", RegistryValueData),
+              SHA256 = InitiatingProcessSHA256, Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+union fileHits, procHits, runHits
+| where DeviceName !in~ (analysisHosts)
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Signals = make_set(Signal), Confidence = make_set(Confidence),
+            Details = make_set(Detail, 25), Hashes = make_set(SHA256, 20), Actors = make_set(Actor, 10), ActorCmds = make_set(ActorCmd, 10)
+            by DeviceId, DeviceName
+| extend SignalCount = array_length(Signals)
+| order by SignalCount desc, LastSeen desc

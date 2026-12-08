@@ -1,0 +1,21 @@
+# Title: SnowSoul / QingLong / United Legion (Check Point, 2026-12-03) - onion leak / contact host leaking to clearnet, tor2web access, mail2tor.co contact service
+# Author: Jarmi
+# Date: 2026-12-08
+# Reference: https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/
+#            https://cybersecuritynews.com/snowsoul-ransomwareyou/
+# Variables: $HOME_NET internal address space; $EXTERNAL_NET everything else (standard suricata.yaml address-groups). No custom variables.
+# Context: the operation publishes its leak / contact site on torpje7g4vkxiqgc473dro7onbpkgmryhj6jd67anwy5jh7jknsjuzid.onion (port 88).
+# Traffic inside Tor is invisible to the sensor; these rules catch the clearnet traces: a resolver query leaking the .onion name, a tor2web /
+# onion gateway request carrying the onion label in the Host header or TLS SNI, and contact with the mail2tor.co mail service named in the notes.
+# Scope: sid 902730001 DNS query containing the onion label (high confidence for the indicator);
+# sid 902730002 HTTP Host header containing the onion label, e.g. a tor2web gateway or a direct request to port 88 (high);
+# sid 902730003 TLS SNI containing the onion label via an HTTPS onion gateway (high);
+# sid 902730004 DNS query for mail2tor.co or a subdomain (LOW: shared anonymous mail service, not actor infrastructure);
+# sid 902730005 TLS SNI for mail2tor.co or a subdomain (LOW, same caveat).
+# Caveats: the lockers have no C2 and no data theft per Check Point, so a hit here means a person (victim staff, negotiator, or an affiliate)
+# visiting the leak / contact site or mailbox, not malware beaconing. No IP addresses were published; none are used.
+alert dns $HOME_NET any -> any any (msg:"JARMI SnowSoul/QingLong - DNS query leaking the United Legion onion leak/contact host"; dns.query; content:"torpje7g4vkxiqgc473dro7onbpkgmryhj6jd67anwy5jh7jknsjuzid"; nocase; reference:url,blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/; classtype:policy-violation; sid:902730001; rev:1; metadata:created_at 2026_12_08, confidence high;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI SnowSoul/QingLong - HTTP Host carries the United Legion onion label (tor2web gateway or port 88 access)"; flow:established,to_server; http.host; content:"torpje7g4vkxiqgc473dro7onbpkgmryhj6jd67anwy5jh7jknsjuzid"; nocase; reference:url,blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/; classtype:policy-violation; sid:902730002; rev:1; metadata:created_at 2026_12_08, confidence high;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI SnowSoul/QingLong - TLS SNI carries the United Legion onion label (HTTPS onion gateway)"; flow:established,to_server; tls.sni; content:"torpje7g4vkxiqgc473dro7onbpkgmryhj6jd67anwy5jh7jknsjuzid"; nocase; reference:url,blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/; classtype:policy-violation; sid:902730003; rev:1; metadata:created_at 2026_12_08, confidence high;)
+alert dns $HOME_NET any -> any any (msg:"JARMI SnowSoul/QingLong - DNS query for mail2tor.co anonymous mail service used as extortion contact (low confidence, shared service)"; dns.query; content:"mail2tor.co"; nocase; endswith; reference:url,cybersecuritynews.com/snowsoul-ransomwareyou/; classtype:policy-violation; sid:902730004; rev:1; metadata:created_at 2026_12_08, confidence low;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI SnowSoul/QingLong - TLS SNI for mail2tor.co anonymous mail service used as extortion contact (low confidence, shared service)"; flow:established,to_server; tls.sni; content:"mail2tor.co"; nocase; endswith; reference:url,cybersecuritynews.com/snowsoul-ransomwareyou/; classtype:policy-violation; sid:902730005; rev:1; metadata:created_at 2026_12_08, confidence low;)

@@ -1,0 +1,33 @@
+title: SnowSoul or QingLong Ransom Note File Written
+id: aef66b14-aa47-4cb1-ac44-f11f2789a72f
+status: experimental
+description: |
+  Detects creation of the ransom note file names published for the SnowSoul / QingLong / United Legion extortion operation
+  (Check Point, 2026-12-03; Cyber Security News IOC table, 2026-12-07): SnowSoul.txt, qinglong.txt and Qinglong.txt. Notes are dropped
+  next to encrypted files, so many writes by one process in a short window indicate active encryption. The note demands Monero and
+  threatens a forum leak (360 community profile). Directories where notes are dropped are not published; the rule matches the name
+  anywhere. Hash-match the six published note SHA-256 values separately (kql/k1, iocs.csv). High confidence for the name, which is
+  distinctive; Windows file systems are case-insensitive, so the qinglong.txt entry covers both spellings.
+references:
+  - https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/
+  - https://cybersecuritynews.com/snowsoul-ransomwareyou/
+  - https://bbs.360.cn/thread-16168961-1-1.html
+author: Jarmi
+date: 2026/12/08
+tags:
+  - attack.impact
+  - attack.t1486
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|endswith:
+      - '\SnowSoul.txt'
+      - '\qinglong.txt'
+      - '\Qinglong.txt'
+  condition: selection
+falsepositives:
+  - Threat intelligence or incident response staff saving copies of the ransom note for analysis (expected on analyst workstations or sandboxes only)
+
+level: critical

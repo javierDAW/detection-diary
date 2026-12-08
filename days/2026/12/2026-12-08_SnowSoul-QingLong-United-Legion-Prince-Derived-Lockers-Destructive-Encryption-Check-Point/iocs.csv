@@ -1,0 +1,38 @@
+type,value,context,confidence,source
+sha256,3408763918356dd0440b3cedbb4a0e2d20c509e004e87963499f23c9da620b24,.NET SnowSoul locker (victim ID-2219),high,Cyber Security News 2026-12-07 (Check Point report); Threadlinqs TL-2026-7595
+sha256,86170f0bdbd542e3464b459a48b62f29cd62537505efa0b8f80ba856b7727068,.NET SnowSoul locker (victim ID-1402),high,Cyber Security News 2026-12-07 (Check Point report); Threadlinqs TL-2026-7595
+sha256,6d80ce152922b693b11f77619b96bb5b2e8f45b4128f4f8ee815c8e12343d93f,Go SnowSoul locker derived from Prince-Ransomware (ID-9999),medium,Cyber Security News 2026-12-07 (Check Point report)
+sha256,3505d5259348aae88fb042e05cb12cdef5f9a1ca2354ee8abb18e43ac5b1e536,Go QingLong v3 locker (ID-1190),medium,Cyber Security News 2026-12-07 (Check Point report)
+sha256,4c579c18f434c8a54fa57ed243fbf204933e5e7a2480d6490bae5588a731c931,Go QingLong v3 locker (ID-1190),medium,Cyber Security News 2026-12-07 (Check Point report)
+sha256,427d4bbd668be7741748b60a4dedaf9c862713acc62d28936281764ca5760c26,Go QingLong v4 locker with Kyber768 and .meta sidecar (ID-1416),medium,Cyber Security News 2026-12-07 (Check Point report)
+sha256,71db44ccaa100fc6cef923f069753f6258c807421b94a53e6ac6f01834f93b52,Historical sample listed with the operation,low,Cyber Security News 2026-12-07 (Check Point report)
+sha256,e4886866c302d278d7e1af6f27959fd41e51b4df2df1f4601272da75c7bbd4ec,Ransom note qinglong (ID-1139),medium,Cyber Security News 2026-12-07 (Check Point report)
+sha256,33ba529bc07b6a7e01e8d197a915da857204392062cd128c8f89b9e05b89d192,Ransom note Qinglong.txt (ID-1190),medium,Cyber Security News 2026-12-07 (Check Point report)
+sha256,93ee2dbabe5bd2c9c79fed206a03dbe9d8878ef4b3b231d068e7264d15aacdd3,Ransom note SnowSoul.txt (ID-1293),medium,Cyber Security News 2026-12-07 (Check Point report)
+sha256,6e9318c39d208e1041e989b9c2bd7d0f5687e76ebc96ae02557b193e7396f67e,Ransom note qinglong (ID-1395),medium,Cyber Security News 2026-12-07 (Check Point report)
+sha256,e6c773438313f8e2d721e50fbcd266cd2f136540bd69897bdf8f06f5e8761d43,Ransom note qinglong (ID-1408),medium,Cyber Security News 2026-12-07 (Check Point report)
+sha256,bc4af4e8ba07bd132b7385bbdcc85ac4ab1ba8427a4c20ee2c1975b88499afa9,Ransom note SnowSoul (ID-1418),medium,Cyber Security News 2026-12-07 (Check Point report)
+domain,torpje7g4vkxiqgc473dro7onbpkgmryhj6jd67anwy5jh7jknsjuzid.onion,United Legion leak and contact site (hidden service port 88),high,Cyber Security News 2026-12-07; Threadlinqs TL-2026-7595
+email,qingtam@proton.me,Extortion contact in current notes,medium,Cyber Security News 2026-12-07 (Check Point report)
+email,snowsoul@mail2tor.co,Extortion contact in current notes,medium,Cyber Security News 2026-12-07 (Check Point report)
+email,troyaekl@proton.me,Extortion contact in current notes,medium,Cyber Security News 2026-12-07 (Check Point report)
+email,12ddsqb@protonmail.com,Extortion contact in current notes,medium,Cyber Security News 2026-12-07 (Check Point report)
+email,qinglong@onionmail.org,Extortion contact in QingLong notes,medium,Cyber Security News 2026-12-07 (Check Point report)
+email,troyal@tutamail.com,Legacy extortion contact (2025 SnowSoul notes),high,360 Community family profile 2025-09-08; Cyber Security News 2026-12-07
+email,troyal1@tutamail.com,Legacy extortion contact (2025 SnowSoul notes),high,360 Community family profile 2025-09-08; Cyber Security News 2026-12-07
+email,theroyalt@onionmail.org,Legacy extortion contact (2025 SnowSoul notes),high,360 Community family profile 2025-09-08; Cyber Security News 2026-12-07
+email,theryoa9@tutamail.com,Legacy extortion contact,medium,Cyber Security News 2026-12-07 (Check Point report)
+email,troyaekl@tutamail.com,Legacy extortion contact,medium,Cyber Security News 2026-12-07 (Check Point report)
+string,526ABCCA94B1043037D633BDC8DC42C0561A0CC9851D7D2B009375652C33C16E0F2AAFB96A8B,qTox ID in later notes and on the leak site,medium,Cyber Security News 2026-12-07 (Check Point report)
+string,2383E6FB5C55CA86EE55B4A278170EF97A0D2B57FDEDFDBD888B151F9E62EA097429A2461128,Legacy qTox ID in 2025 SnowSoul notes,high,360 Community family profile 2025-09-08; Cyber Security News 2026-12-07
+string,@theroyalteam963,Discord handle in 2025 SnowSoul notes,high,360 Community family profile 2025-09-08; Cyber Security News 2026-12-07
+regkey,HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\UpdateTask,.NET SnowSoul persistence (value name vs data SnowSoul differs between sources),medium,Cyber Security News 2026-12-07; Threadlinqs TL-2026-7595
+string,SnowSoul.txt,Ransom note name,high,Check Point report via Cyber Security News 2026-12-07; 360 Community 2025-09-08
+string,qinglong.txt,Ransom note name (also Qinglong.txt),high,Check Point report via Cyber Security News 2026-12-07
+string,.SnowSoul,Encrypted file extension,high,Check Point report via Cyber Security News 2026-12-07
+string,.qinglong,Encrypted file extension (other builds use a random five-character suffix),high,Check Point report via Cyber Security News 2026-12-07
+string,.meta,QingLong v4 recovery sidecar next to each processed file,medium,Check Point 2026-12-03
+string,50 52 49 4E 00 03,PRIN v3 encrypted-file marker (Prince lineage; not unique),low,Threadlinqs TL-2026-7595
+note,Initial access is not described by Check Point or any secondary source,Coverage gap,high,Check Point 2026-12-03
+note,Vendor hashes come from the Check Point PDF as relayed by Cyber Security News; two .NET hashes and the onion host also appear on Threadlinqs,Data quality,high,Analyst note
+note,No IP addresses were published for this operation,Coverage gap,high,Analyst note

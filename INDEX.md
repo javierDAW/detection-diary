@@ -4,7 +4,7 @@
 
 # INDEX
 
-**167 cases** · **232 actors/clusters** · **428 ATT&CK techniques** · **17 platforms** · **107 sectors** · 2026-04-28 -> 2026-12-07
+**168 cases** · **233 actors/clusters** · **428 ATT&CK techniques** · **17 platforms** · **108 sectors** · 2026-04-28 -> 2026-12-08
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)**. Browse facets: [by actor](byActor/) · [by technique](byTechnique/) · [by platform](byPlatform/).
 
@@ -17,24 +17,24 @@
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/"><img src="days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/kill_chain.svg" alt="2026-12-08 kill chain" width="240"></a><br><sub><b>2026-12-08</b><br>SnowSoul</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/"><img src="days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/kill_chain.svg" alt="2026-12-07 kill chain" width="240"></a><br><sub><b>2026-12-07</b><br>Patchwork</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/"><img src="days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/kill_chain.svg" alt="2026-12-06 kill chain" width="240"></a><br><sub><b>2026-12-06</b><br>Robco SpA</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/"><img src="days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/kill_chain.svg" alt="2026-12-05 kill chain" width="240"></a><br><sub><b>2026-12-05</b><br>Unattributed (no exploitation reported)</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/"><img src="days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/kill_chain.svg" alt="2026-12-05 kill chain" width="240"></a><br><sub><b>2026-12-05</b><br>Unattributed (no exploitation reported)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/"><img src="days/2026/12/2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/kill_chain.svg" alt="2026-12-04 kill chain" width="240"></a><br><sub><b>2026-12-04</b><br>CoughingDown</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/"><img src="days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/kill_chain.svg" alt="2026-12-03 kill chain" width="240"></a><br><sub><b>2026-12-03</b><br>GT13 (GreyNoise Threat 13, unattributed)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/"><img src="days/2026/12/2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/kill_chain.svg" alt="2026-12-02 kill chain" width="240"></a><br><sub><b>2026-12-02</b><br>No threat actor (vulnerability research, Endor Labs)</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/"><img src="days/2026/12/2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/kill_chain.svg" alt="2026-12-02 kill chain" width="240"></a><br><sub><b>2026-12-02</b><br>No threat actor (vulnerability research, Endor Labs)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/"><img src="days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/kill_chain.svg" alt="2026-12-01 kill chain" width="240"></a><br><sub><b>2026-12-01</b><br>Rhysida-branded affiliate</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/"><img src="days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/kill_chain.svg" alt="2026-11-30 kill chain" width="240"></a><br><sub><b>2026-11-30</b><br>PolinRider (North Korea-linked, Contagious Interview sub-cluster)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/"><img src="days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/kill_chain.svg" alt="2026-11-29 kill chain" width="240"></a><br><sub><b>2026-11-29</b><br>Unattributed (opportunistic exploitation)</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/"><img src="days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/kill_chain.svg" alt="2026-11-29 kill chain" width="240"></a><br><sub><b>2026-11-29</b><br>Unattributed (opportunistic exploitation)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/"><img src="days/2026/11/2026-11-28_SilentAir-LIMINAL-PANDA-SS7-Diameter-Hijack-GTPDoor-v3-SCTPE-Asian-Telcos-Enea/kill_chain.svg" alt="2026-11-28 kill chain" width="240"></a><br><sub><b>2026-11-28</b><br>SilentAir · LIMINAL PANDA</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/"><img src="days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/kill_chain.svg" alt="2026-11-27 kill chain" width="240"></a><br><sub><b>2026-11-27</b><br>PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/11/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/"><img src="days/2026/11/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/kill_chain.svg" alt="2026-11-26 kill chain" width="240"></a><br><sub><b>2026-11-26</b><br>Unattributed (Hex.pm intrusion)</sub></td>
 </tr>
 </table>
 
@@ -42,10 +42,11 @@
 
 ## All cases by month
 
-<details><summary><b>2026-12</b> — 7 case(s)</summary>
+<details><summary><b>2026-12</b> — 8 case(s)</summary>
 
 | Date | Case | Clusters | Platforms |
 |---|---|---|---|
+| 2026-12-08 | [SnowSoul, QingLong and United Legion: four coexisting lockers whose file handling can destroy data before recovery is possible](days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/) | SnowSoul | windows |
 | 2026-12-07 | [Patchwork exposed workspaces: BADNEWS and Protego via password-protected RAR, LNK and DLL side-loading against Pakistan](days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/) | Patchwork | windows, network-edge |
 | 2026-12-06 | [UltraMob: Robco SpA commercial spyware for iOS and Android delivered through carrier-themed phishing and an iCloud Shortcut](days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/) | Robco SpA | ios, android |
 | 2026-12-05 | [PLC2Shell: pre-authentication code execution in the CODESYS Control runtime (CVE-2026-127148)](days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/) | Unattributed (no exploitation reported) | ot-ics, linux, windows |

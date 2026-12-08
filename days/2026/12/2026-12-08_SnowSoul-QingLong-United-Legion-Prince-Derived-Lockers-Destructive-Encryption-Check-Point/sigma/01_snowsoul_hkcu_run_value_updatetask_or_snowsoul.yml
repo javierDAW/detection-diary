@@ -1,0 +1,44 @@
+title: SnowSoul .NET Locker HKCU Run Persistence Value UpdateTask or SnowSoul
+id: 55997cd2-7c3d-47ca-a38b-a2e9fdeaaa6f
+status: experimental
+description: |
+  Detects a value written under HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run that matches the persistence reported for the two
+  .NET SnowSoul ransomware builds (Check Point, 2026-12-03). Sources disagree on which string is the value name and which is the data:
+  Cyber Security News (2026-12-07) lists a value "UpdateTask" and a Run value named "SnowSoul"; Threadlinqs TL-2026-7595 reports value name
+  "UpdateTask" with data "SnowSoul". The rule matches either form. Selection A (value name SnowSoul, or data containing SnowSoul) is
+  high confidence; selection B (value name UpdateTask alone) is a generic name and is medium confidence on its own. The executable path
+  written as data is not published. Only the .NET builds persist; Go SnowSoul and QingLong builds do not.
+references:
+  - https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/
+  - https://cybersecuritynews.com/snowsoul-ransomwareyou/
+  - https://intel.threadlinqs.com/threat/TL-2026-7595
+author: Jarmi
+date: 2026/12/08
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1547.001
+  - attack.defense-evasion
+  - attack.t1112
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains: '\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\'
+  selection_hkcu:
+    TargetObject|startswith:
+      - 'HKU\'
+      - 'HKCU\'
+  selection_name_snowsoul:
+    TargetObject|endswith: '\CurrentVersion\Run\SnowSoul'
+  selection_data_snowsoul:
+    Details|contains: 'SnowSoul'
+  selection_name_updatetask:
+    TargetObject|endswith: '\CurrentVersion\Run\UpdateTask'
+  condition: selection_key and selection_hkcu and (selection_name_snowsoul or selection_data_snowsoul or selection_name_updatetask)
+falsepositives:
+  - Legitimate software registering a per-user Run value literally named UpdateTask (verify the data path, signer and parent process)
+  - Security tooling or lab replays writing test values containing the SnowSoul string
+
+level: high
