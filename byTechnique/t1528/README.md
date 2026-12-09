@@ -4,11 +4,12 @@
 
 # Techniques: T1528
 
-18 day(s) covering this technique.
+19 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-09 | Huntress: device-code phishing registers 468 rogue Windows devices in 305 Entra tenants and mints Primary Refresh Tokens that survive password resets | Unattributed (device-code phishing with ROADtools / GraphSpy tradecraft) | [`2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/`](../../days/2026/12/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/) |
 | 2026-12-02 | Docker Sandboxes CVE-2026-136998: an approved credential binding is reused by a swapped kit version | No threat actor (vulnerability research, Endor Labs) | [`2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/`](../../days/2026/12/2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/) |
 | 2026-11-19 | Microsoft agent-framework 1.26.1 and 1.26.2: poisoned PyPI releases drop a .pth startup hook that steals cloud and CI credentials | Unattributed (agent-framework PyPI compromise) | [`2026-11-19_Microsoft-agent-framework-1.26.1-1.26.2-PyPI-af_runtime_diag-pth-Azure-Identity-Stealer/`](../../days/2026/11/2026-11-19_Microsoft-agent-framework-1.26.1-1.26.2-PyPI-af_runtime_diag-pth-Azure-Identity-Stealer/) |
 | 2026-11-11 | Agentic AI tooling harvests GitHub-exposed application secrets and pivots through Entra service principals into Azure Key Vault, Run Command and AI resources | Unattributed (agentic AI offensive framework) | [`2026-11-11_Microsoft-Agentic-AI-GitHub-Exposed-App-Secrets-Entra-Service-Principal-Key-Vault/`](../../days/2026/11/2026-11-11_Microsoft-Agentic-AI-GitHub-Exposed-App-Secrets-Entra-Service-Principal-Key-Vault/) |

@@ -1,5 +1,44 @@
 [
  {
+  "date": "2026-12-09",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs",
+  "title": "Huntress: device-code phishing registers 468 rogue Windows devices in 305 Entra tenants and mints Primary Refresh Tokens that survive password resets",
+  "clusters": [
+   "Unattributed (device-code phishing with ROADtools / GraphSpy tradecraft)"
+  ],
+  "country": "Unattributed",
+  "platforms": [
+   "cloud-multi"
+  ],
+  "sectors": [
+   "cross-sector"
+  ],
+  "techniques": [
+   "T1566",
+   "T1078.004",
+   "T1528",
+   "T1550.001",
+   "T1098.005",
+   "T1090.002",
+   "T1583",
+   "T1588.002"
+  ],
+  "tech_count": 8,
+  "tldr": "Huntress reported on 2026-12-03 an ongoing device-code phishing campaign that, during November 2026, registered 468 attacker-controlled Windows devices tied to 326 identities in 305 organizations' Microsoft Entra ID tenants. The lure is a fake Adobe-protected NDA that sends the victim to the legitimate Microsoft device login page; the attacker then redeems the tokens with a Python script from a da",
+  "thumb": "thumbs/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs.svg",
+  "case_rel": "../days/2026/12/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/",
+  "category": "identity-cloud",
+  "cat_label": "Identity / Cloud / SaaS",
+  "cat_color": "#6a4ca6",
+  "actor": "Unattributed (device-code phishing with ROADtools / GraphSpy tradecraft)",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "huntress: device-code phishing registers 468 rogue windows devices in 305 entra tenants and mints primary refresh tokens that survive password resets unattributed (device-code phishing with roadtools / graphspy tradecraft) unattributed cloud-multi cross-sector t1566 t1078.004 t1528 t1550.001 t1098.005 t1090.002 t1583 t1588.002 identity / cloud / saas "
+ },
+ {
   "date": "2026-12-08",
   "year": "2026",
   "month": "2026-12",

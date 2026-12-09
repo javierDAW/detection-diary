@@ -1,3 +1,20 @@
+## 2026.12.09 — Day 169 — Huntress: device-code phishing registers rogue Entra devices and mints PRTs
+
+### Added
+- `days/2026/12/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/` — Huntress (2026-12-03) reports an unattributed device-code phishing campaign that registered 468 ROADtools-default Windows devices (`MH-` + 16 hex, build 10.0.19041.928) across 326 identities in 305 Entra tenants during November 2026; the resulting PRT survives password resets.
+- Sigma (4): `01_entra_device_registration_roadtools_default_build.yml`; `02_entra_device_name_campaign_patterns.yml`; `03_entra_signin_device_code_auth_broker_scripted_client.yml`; `04_roadtools_roadtx_device_registration_cli.yml` (low confidence).
+- KQL (3): scored AuditLogs registration fingerprint; device-code lure followed by scripted redemption; post-registration UA switch and inbox rules.
+- YARA (1 file, 2 rules): Dsreg registration string heuristic (low); campaign device names in exported logs.
+- Suricata (1 file, 5 sids): 902720001-902720005, aged redemption IPs and scripted user agents (TLS inspection needed for 003-005; network coverage is weak by design).
+- PEAK hunts (3): rogue registration fingerprint; lure-to-scripted-redemption pairing; PRT persistence after password reset.
+- `iocs.csv` (28 entries) — 5 redemption IPs, user agents, builds, 11 `MH-` names, error code. No CVE in the case, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, identity-cloud accent, victim tenant versus operator infrastructure (Operations A, B, C).
+
+### Pedagogy
+- A device record is a credential: delete the device, a password reset does not remove a PRT.
+- Tool defaults are detections: ROADtools' hardcoded build and `Dsreg/10.0` user agent fingerprint the whole campaign.
+- Network sensors are blind to identity-plane campaigns; Entra audit and sign-in logs are the control.
+
 ## 2026.12.08 — Day 168 — SnowSoul, QingLong and United Legion: coexisting lockers with destructive file handling
 
 ### Added

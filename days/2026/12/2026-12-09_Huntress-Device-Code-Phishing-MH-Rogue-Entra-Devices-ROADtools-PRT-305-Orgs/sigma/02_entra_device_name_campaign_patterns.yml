@@ -1,0 +1,37 @@
+title: Entra ID Device Registration With Campaign Device Name Patterns (MH- hex, Device- hex, GraphSpy-Device)
+id: 6f235203-d773-4ace-83df-0492eebfb6e3
+status: experimental
+description: |
+  Detects Entra ID device registration or device add events whose device name matches naming patterns Huntress
+  (2026-12-03) observed for rogue devices registered after device-code phishing. Operation A: MH- followed by 16
+  uppercase hex characters (example MH-51FB898341CEA47A; one name appeared in 24 organizations over 10 days).
+  Operation C (low confidence, GraphSpy or similar tooling): Device- followed by 8 hex characters, or the literal
+  GraphSpy-Device. DESKTOP- names used by Operations A and B are NOT included because they collide with every default
+  Windows hostname; pair those with sigma 01 (build) instead. Confidence: high for MH- pattern, low for Device- / GraphSpy.
+  The device name lives inside TargetResources; the regex is applied to the serialized field.
+references:
+  - https://www.huntress.com/blog/device-code-phishing-m365-registrations
+author: Jarmi
+date: 2026/12/09
+tags:
+  - attack.persistence
+  - attack.t1098.005
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection_op:
+    OperationName:
+      - 'Register device'
+      - 'Add device'
+  selection_name_mh:
+    TargetResources|re: 'MH-[0-9A-F]{16}\b'
+  selection_name_graphspy:
+    - TargetResources|contains: 'GraphSpy-Device'
+    - TargetResources|re: '\bDevice-[0-9A-Fa-f]{8}\b'
+  condition: selection_op and (selection_name_mh or selection_name_graphspy)
+falsepositives:
+  - Organisations whose own device naming convention uses an MH- or Device- prefix followed by hex (verify against the CMDB naming standard)
+  - Security teams testing GraphSpy in the tenant
+
+level: high

@@ -1,0 +1,26 @@
+# Title: Device-code phishing rogue Entra device registrations (Huntress, 2026-12-03) - token redemption infrastructure and ROADtools client strings
+# Author: Jarmi
+# Date: 2026-12-09
+# Reference: https://www.huntress.com/blog/device-code-phishing-m365-registrations
+# Variables: $HOME_NET internal address space; $EXTERNAL_NET everything else (standard suricata.yaml address-groups). No custom variables.
+# Scope:
+#   sid 902720001 inbound traffic from the five token-redemption IPs Huntress published to your own exposed services
+#                 (federated IdP / ADFS, VPN, OWA) - the only place the campaign IPs could touch your network;
+#   sid 902720002 outbound traffic from $HOME_NET to the same five IPs (unexpected; possible operator reuse or insider tooling);
+#   sid 902720003 HTTP request with the ROADtools registration UA Dsreg/10.0 (Windows 10.0.19041.928);
+#   sid 902720004 HTTP request with UA python-requests/2.32.5 or python-requests/2.34.2 to login.microsoftonline.com;
+#   sid 902720005 HTTP request with a HeadlessChrome on Linux UA to login.microsoftonline.com (Operation B browser automation).
+# Caveats - READ BEFORE DEPLOYING:
+#   Network detection is WEAK for this campaign and the identity plane (Entra sign-in and audit logs, sigma/ and kql/) is the control.
+#   The phishing stage runs on the victim's browser against the legitimate Microsoft device login page over TLS, and token redemption
+#   plus device registration run from attacker infrastructure straight to Microsoft: none of that crosses your sensors.
+#   The five IPs (181.214.147.42, 92.62.251.249, 37.252.11.196, 146.103.38.149, 193.109.193.166) are aged datacenter addresses
+#   (BK Customers, FREAKHOSTING LTD, Artnet Sp. z o.o., Datacamp Limited); expect decay and shared-hosting false positives.
+#   sids 902720003-902720005 only fire where TLS is decrypted (break-and-inspect proxy) because login.microsoftonline.com is HTTPS-only;
+#   on such a proxy they flag in-network use of the same tooling (red team, insider, compromised build host), not the external campaign.
+#   Residential proxy exits used in the phishing stage are deliberately not listed: Huntress saw no exit IP reused across more than two victims.
+alert ip [181.214.147.42,92.62.251.249,37.252.11.196,146.103.38.149,193.109.193.166] any -> $HOME_NET any (msg:"JARMI Device-code phishing campaign - inbound traffic from Huntress-published token redemption IP (aged IOC, decays)"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,www.huntress.com/blog/device-code-phishing-m365-registrations; classtype:misc-attack; sid:902720001; rev:1; metadata:created_at 2026_12_09, confidence medium;)
+alert ip $HOME_NET any -> [181.214.147.42,92.62.251.249,37.252.11.196,146.103.38.149,193.109.193.166] any (msg:"JARMI Device-code phishing campaign - outbound traffic to Huntress-published token redemption IP (aged IOC, decays)"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,www.huntress.com/blog/device-code-phishing-m365-registrations; classtype:misc-activity; sid:902720002; rev:1; metadata:created_at 2026_12_09, confidence low;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI ROADtools device registration user agent Dsreg/10.0 (Windows 10.0.19041.928) seen (requires TLS decryption, low confidence)"; flow:established,to_server; http.user_agent; content:"Dsreg/10.0 (Windows 10.0.19041.928)"; fast_pattern; reference:url,www.huntress.com/blog/device-code-phishing-m365-registrations; classtype:policy-violation; sid:902720003; rev:1; metadata:created_at 2026_12_09, confidence low;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI python-requests 2.32.5 or 2.34.2 client to login.microsoftonline.com - scripted token redemption pattern (requires TLS decryption, low confidence)"; flow:established,to_server; http.host; content:"login.microsoftonline.com"; endswith; http.user_agent; content:"python-requests/2.3"; startswith; pcre:"/^python-requests\/2\.3(?:2\.5|4\.2)\b/"; reference:url,www.huntress.com/blog/device-code-phishing-m365-registrations; classtype:policy-violation; sid:902720004; rev:1; metadata:created_at 2026_12_09, confidence low;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI HeadlessChrome on Linux to login.microsoftonline.com - browser automation pattern of Operation B (requires TLS decryption, low confidence)"; flow:established,to_server; http.host; content:"login.microsoftonline.com"; endswith; http.user_agent; content:"(X11|3b| Linux x86_64)"; content:"HeadlessChrome/"; reference:url,www.huntress.com/blog/device-code-phishing-m365-registrations; classtype:policy-violation; sid:902720005; rev:1; metadata:created_at 2026_12_09, confidence low;)

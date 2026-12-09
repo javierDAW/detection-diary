@@ -1,0 +1,46 @@
+// Title: After a new device registration - non-interactive UA switch to scripting clients and new inbox rules (PRT persistence / data theft)
+// Id: ba072f9f-5071-491f-b85d-de5f0d3dbc0b
+// MITRE: T1098.005 (Account Manipulation: Device Registration), T1550.001 (Use Alternate Authentication Material: Application Access Token),
+//        T1078.004 (Valid Accounts: Cloud Accounts), T1564.008 (Hide Artifacts: Email Hiding Rules)
+// Reference: https://www.huntress.com/blog/device-code-phishing-m365-registrations (Huntress, 2026-12-03)
+// Author: Jarmi
+// Date: 2026-12-09
+// Tested on: not executed. Written for Microsoft Sentinel AuditLogs + AADNonInteractiveUserSignInLogs + OfficeActivity (Exchange).
+//            Huntress: the registered device yields a Primary Refresh Token that survives a password reset ("the device has to be deleted"),
+//            can satisfy Conditional Access requiring a registered device and gives access to Office, OneDrive, SharePoint and Exchange;
+//            non-interactive sign-in logs may show a switch from a standard UA to node or python-requests. Huntress recommends auditing
+//            inbox rules and MFA methods; it does not publish specific rule names, so the inbox-rule branch is a generic clue.
+// FP notes: Users creating their own inbox rules after enrolling a new laptop. Rank by the UA switch first; inbox rules add context.
+let lookback = 30d;
+let followWindow = 7d;
+let scriptUA = @"(?i)^(python-requests/|python-httpx/|node-fetch|undici|axios/|node$)";
+let newDevices = AuditLogs
+| where TimeGenerated > ago(lookback)
+| where OperationName in ("Register device", "Add device") and Result =~ "success"
+| extend UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName)
+| mv-expand Target = TargetResources
+| extend DeviceName = tostring(Target.displayName), DeviceId = tostring(Target.id)
+| where isnotempty(UserPrincipalName)
+| project RegTime = TimeGenerated, UserPrincipalName, DeviceName, DeviceId;
+let uaSwitch = AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(lookback)
+| where UserAgent matches regex scriptUA
+| summarize ScriptSignins = count(), ScriptUAs = make_set(UserAgent, 10), ScriptIps = make_set(IPAddress, 20),
+            ScriptApps = make_set(AppDisplayName, 20), ScriptResources = make_set(ResourceDisplayName, 20),
+            FirstScript = min(TimeGenerated), LastScript = max(TimeGenerated) by UserPrincipalName;
+let inboxRules = OfficeActivity
+| where TimeGenerated > ago(lookback)
+| where Operation in ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules")
+| extend UserPrincipalName = tolower(UserId)
+| summarize InboxRuleOps = count(), RuleOps = make_set(Operation, 5), RuleClientIps = make_set(ClientIP, 10),
+            FirstRule = min(TimeGenerated) by UserPrincipalName;
+newDevices
+| extend UserPrincipalName = tolower(UserPrincipalName)
+| join kind=leftouter (uaSwitch | extend UserPrincipalName = tolower(UserPrincipalName)) on UserPrincipalName
+| join kind=leftouter inboxRules on UserPrincipalName
+| extend ScriptAfterReg = isnotempty(LastScript) and LastScript between (RegTime .. (RegTime + followWindow)),
+         RuleAfterReg = isnotempty(FirstRule) and FirstRule between (RegTime .. (RegTime + followWindow))
+| where ScriptAfterReg or RuleAfterReg
+| project RegTime, UserPrincipalName, DeviceName, DeviceId, ScriptAfterReg, ScriptSignins, ScriptUAs, ScriptIps, ScriptApps,
+          ScriptResources, RuleAfterReg, InboxRuleOps, RuleOps, RuleClientIps
+| order by ScriptAfterReg desc, RegTime desc

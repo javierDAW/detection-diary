@@ -1,0 +1,41 @@
+title: Entra ID Device Registration Reporting the ROADtools Default Windows Build 10.0.19041.928
+id: 985f0005-9ea1-419c-8472-0ffe122603c0
+status: experimental
+description: |
+  Detects an Entra ID device registration or device add event whose audit record carries the ROADtools default
+  Windows build 10.0.19041.928 or the ROADtools registration user agent "Dsreg/10.0 (Windows 10.0.19041.928)".
+  Huntress (2026-12-03) tracked an ongoing device-code phishing campaign (November 2026; 468 rogue Windows devices,
+  326 identities, 305 organizations, unattributed) in which a Python script redeemed Microsoft Authentication Broker
+  tokens, registered a new device and obtained a Primary Refresh Token (PRT). Operation A and the first device of
+  Operation B reported build 10.0.19041.928 (Windows 10 2004, out of servicing since 2021) with no hardware identifiers.
+  Huntress also lists 10.0.19045.2006, 10.0.19045.0 and 10.0.26100 as hunt builds; they are included as a second
+  selection because real devices report them too. Source: Huntress blog, corroborated by BleepingComputer, Help Net
+  Security and The Register. Confidence: high for 10.0.19041.928 / Dsreg UA, low for the other builds on their own.
+  Field names follow the Sentinel AuditLogs schema; the build and user agent sit in TargetResources modifiedProperties
+  and AdditionalDetails, so a contains match on the serialized field is used.
+references:
+  - https://www.huntress.com/blog/device-code-phishing-m365-registrations
+author: Jarmi
+date: 2026/12/09
+tags:
+  - attack.persistence
+  - attack.t1098.005
+  - attack.defense-evasion
+  - attack.t1550.001
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection_op:
+    OperationName:
+      - 'Register device'
+      - 'Add device'
+  selection_roadtools:
+    - TargetResources|contains: '10.0.19041.928'
+    - AdditionalDetails|contains: 'Dsreg/10.0 (Windows 10.0.19041.928)'
+  condition: selection_op and selection_roadtools
+falsepositives:
+  - Authorised red-team or penetration-test use of ROADtools (roadtx) against the tenant
+  - A genuine unpatched Windows 10 2004 build 19041.928 machine joining the tenant (should itself be investigated, out of servicing since 2021)
+
+level: high

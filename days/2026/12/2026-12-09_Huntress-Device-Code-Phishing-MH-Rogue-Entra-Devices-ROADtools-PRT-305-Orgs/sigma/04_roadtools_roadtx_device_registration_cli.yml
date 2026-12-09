@@ -1,0 +1,44 @@
+title: ROADtools roadtx or roadrecon Command Line Used for Token, PRT or Device Registration Operations
+id: 3a5126b1-6169-4fd3-95d8-c63768af74a3
+status: experimental
+description: |
+  GENERIC, low confidence. Detects execution of the ROADtools CLIs (roadtx, roadrecon) with sub-commands related to
+  token acquisition, device registration or Primary Refresh Token handling. Huntress (2026-12-03) attributes the device
+  registrations in the November 2026 device-code phishing campaign to ROADtools (default build 10.0.19041.928 and
+  Dsreg user agent), but the attacker ran it on its own infrastructure, so this rule will NOT see the campaign itself.
+  It is a hygiene / insider / red-team visibility rule: ROADtools on a corporate endpoint outside an approved
+  engagement deserves review. Huntress does not publish attacker command lines; the sub-command names are taken from
+  the public ROADtools project and are hunting clues only.
+references:
+  - https://www.huntress.com/blog/device-code-phishing-m365-registrations
+  - https://github.com/dirkjanm/ROADtools
+author: Jarmi
+date: 2026/12/09
+tags:
+  - attack.resource-development
+  - attack.t1588.002
+  - attack.persistence
+  - attack.t1098.005
+logsource:
+  category: process_creation
+detection:
+  selection_tool:
+    CommandLine|contains:
+      - 'roadtx '
+      - 'roadtx.exe'
+      - 'roadrecon '
+      - 'roadrecon.exe'
+      - 'roadtools'
+  selection_action:
+    CommandLine|contains:
+      - 'gettokens'
+      - 'device '
+      - 'prt'
+      - 'register'
+      - 'devicecode'
+  condition: selection_tool and selection_action
+falsepositives:
+  - Authorised penetration testers and identity security engineers using ROADtools
+  - Security training labs
+
+level: medium

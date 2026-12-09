@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">Device-code phishing to rogue Entra device kill chain</title>
+<desc id="d">Two-lane kill chain. Left lane, victim tenant: fake Adobe NDA lure, device-code approval for the Microsoft Authentication Broker, scripted token redemption, rogue device registration with ROADtools defaults, Primary Refresh Token persistence that survives password reset, access to Microsoft 365 and data theft. Right lane, operator side: Operations A, B and C with distinct device naming, five datacenter redemption IPs, residential proxies and public tooling. Detection anchors are the device registration audit record, the scripted user agent switch and device deletion as the fix.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent — header bar / pill only; lanes & stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-identity-cloud" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">Device-code phishing: rogue Entra devices and PRT persistence</text>
+<text class="meta" x="20" y="58">Vendor: Huntress · Date: 2026-12-03 · Cluster: Unattributed · Day 169</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080"/>
+<rect class="laneR" x="450" y="85" width="410" height="1080"/>
+<text class="laneLabelL" x="30" y="108">VICTIM TENANT (Entra ID / M365)</text>
+<text class="laneLabelR" x="460" y="108">OPERATOR INFRASTRUCTURE AND TOOLING</text>
+<rect class="stage" x="30" y="120" width="395" height="135"/>
+<circle class="badge" cx="50" cy="140" r="14"/><text class="badgeText" x="50" y="144">1</text>
+<text class="label" x="72" y="144">Lure: fake Adobe-protected NDA</text>
+<text class="sub" x="42" y="168">Fake NDA from a named sender with Microsoft and</text>
+<text class="sub" x="42" y="184">Adobe branding; victim told to authenticate</text>
+<text class="sub" x="42" y="200">Link leads to the real Microsoft device login page</text>
+<text class="mono" x="42" y="226">T1566 / phishing sign-ins via proxies</text>
+<text class="mono" x="42" y="244">no exit IP used against more than 2 victims</text>
+<path class="arrow" d="M227,255 L227,270" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="270" width="395" height="135"/>
+<circle class="badge" cx="50" cy="290" r="14"/><text class="badgeText" x="50" y="294">2</text>
+<text class="label" x="72" y="294">Device-code approval</text>
+<text class="sub" x="42" y="318">Victim types the attacker-generated device code</text>
+<text class="sub" x="42" y="334">Legitimate Microsoft page; app = Authentication</text>
+<text class="sub" x="42" y="350">Broker; first sign-ins show a CMSI interrupt</text>
+<text class="mono" x="42" y="376">AADSTS50199 / T1528</text>
+<text class="mono" x="42" y="394">device-code sign-in in SigninLogs</text>
+<path class="arrow" d="M227,405 L227,420" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="420" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="440" r="14"/><text class="badgeText" x="50" y="444">3</text>
+<text class="label" x="72" y="444">Token redemption by script</text>
+<text class="sub" x="42" y="468">Script redeems access and refresh tokens from a</text>
+<text class="sub" x="42" y="484">different datacenter IP (Poland in the sample)</text>
+<text class="sub" x="42" y="500">Non-interactive logs: UA switch to scripting client</text>
+<text class="mono" x="42" y="526">python-requests/2.32.5</text>
+<text class="mono" x="42" y="544">T1550.001 / T1078.004</text>
+<path class="arrow" d="M227,555 L227,570" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="570" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="590" r="14"/><text class="badgeText" x="50" y="594">4</text>
+<text class="label" x="72" y="594">Rogue device registration</text>
+<text class="sub" x="42" y="618">New Windows device joins the victim Entra tenant</text>
+<text class="sub" x="42" y="634">ROADtools defaults: build and no hardware IDs</text>
+<text class="sub" x="42" y="650">Name pattern MH- + 16 hex (Operation A)</text>
+<text class="mono" x="42" y="676">Dsreg/10.0 (Windows 10.0.19041.928)</text>
+<text class="mono" x="42" y="694">T1098.005 / audit: Register device</text>
+<path class="arrow" d="M227,705 L227,720" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="720" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="740" r="14"/><text class="badgeText" x="50" y="744">5</text>
+<text class="label" x="72" y="744">Primary Refresh Token persistence</text>
+<text class="sub" x="42" y="768">PRT minted for the rogue device</text>
+<text class="sub" x="42" y="784">Survives password reset and revoked sessions</text>
+<text class="sub" x="42" y="800">Can satisfy registered-device Conditional Access</text>
+<text class="mono" x="42" y="826">fix: delete device, revoke, then reset</text>
+<text class="mono" x="42" y="844">T1078.004 / T1550.001</text>
+<path class="arrow" d="M227,855 L227,870" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="870" width="395" height="135"/>
+<circle class="badge" cx="50" cy="890" r="14"/><text class="badgeText" x="50" y="894">6</text>
+<text class="label" x="72" y="894">Access to Microsoft 365</text>
+<text class="sub" x="42" y="918">Azure AD and Office sign-ins, then OneDrive,</text>
+<text class="sub" x="42" y="934">SharePoint and Exchange; mostly weekday hours</text>
+<text class="sub" x="42" y="950">Review inbox rules and added MFA methods</text>
+<text class="mono" x="42" y="976">Defender: session compromised (device code)</text>
+<text class="mono" x="42" y="994">T1078.004</text>
+<path class="arrow" d="M227,1005 L227,1020" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="1020" width="395" height="135"/>
+<circle class="badge" cx="50" cy="1040" r="14"/><text class="badgeText" x="50" y="1044">7</text>
+<text class="label" x="72" y="1044">Data theft (reported objective)</text>
+<text class="sub" x="42" y="1068">Huntress: objective is data theft</text>
+<text class="sub" x="42" y="1084">No ransom or extortion step reported</text>
+<text class="sub" x="42" y="1100">No attribution; Storm-2372 is a technique overlap</text>
+<text class="mono" x="42" y="1126">468 devices / 326 identities / 305 orgs</text>
+<text class="mono" x="42" y="1144">Nov 2026, ongoing at 2026-12-03</text>
+<rect class="op" x="460" y="125" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="145" r="14"/><text class="badgeText" x="480" y="149">A</text>
+<text class="label" x="502" y="149">Operation A (high confidence)</text>
+<text class="sub" x="472" y="173">MH- + 16 hex and DESKTOP- + 8 chars names</text>
+<text class="sub" x="472" y="189">ROADtools build 10.0.19041.928, no hardware IDs</text>
+<text class="sub" x="472" y="205">IPs 3-5 registered both sets, 13x within 10 min</text>
+<text class="sub" x="472" y="221">46 MH- names reused across organizations</text>
+<text class="mono" x="472" y="251">^MH-[0-9A-F]{16}$</text>
+<text class="mono" x="472" y="269">MH-51FB898341CEA47A (24 orgs)</text>
+<rect class="op" x="460" y="295" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="315" r="14"/><text class="badgeText" x="480" y="319">B</text>
+<text class="label" x="502" y="319">Operation B (high confidence)</text>
+<text class="sub" x="472" y="343">Username+domain+8 hex, then DESKTOP- + 6 chars</text>
+<text class="sub" x="472" y="359">Second device within 28 min (build 19045.2006)</text>
+<text class="sub" x="472" y="375">Headless Chrome on Linux, python-requests 2.34.2</text>
+<text class="sub" x="472" y="391">Same 13 accounts, own IPs</text>
+<text class="mono" x="472" y="421">HeadlessChrome/&lt;ver&gt; (X11; Linux x86_64)</text>
+<text class="mono" x="472" y="439">python-requests/2.34.2</text>
+<rect class="op" x="460" y="465" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="485" r="14"/><text class="badgeText" x="480" y="489">C</text>
+<text class="label" x="502" y="489">Operation C (low confidence)</text>
+<text class="sub" x="472" y="513">Device- + 8 hex and GraphSpy-Device names</text>
+<text class="sub" x="472" y="529">GraphSpy or similar tooling, build 10.0.26100</text>
+<text class="sub" x="472" y="545">Datacenter IPs, no shared infrastructure</text>
+<text class="sub" x="472" y="561">Link to the campaign is low confidence</text>
+<text class="mono" x="472" y="591">GraphSpy-Device</text>
+<text class="mono" x="472" y="609">build 10.0.26100</text>
+<rect class="op" x="460" y="635" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="655" r="14"/><text class="badgeText" x="480" y="659">D</text>
+<text class="label" x="502" y="659">Scripted redemption IPs (aged)</text>
+<text class="sub" x="472" y="683">Five datacenter IPs used in sequence</text>
+<text class="sub" x="472" y="699">361 accounts in 337 orgs; 1,186 failed, 197 ok</text>
+<text class="sub" x="472" y="715">BK Customers, FREAKHOSTING, Artnet, Datacamp</text>
+<text class="sub" x="472" y="731">IP 3 appeared 2 h after a lease ended Nov 9</text>
+<text class="mono" x="472" y="761">181.214.147.42  92.62.251.249  37.252.11.196</text>
+<text class="mono" x="472" y="779">146.103.38.149  193.109.193.166</text>
+<rect class="op" x="460" y="805" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="825" r="14"/><text class="badgeText" x="480" y="829">E</text>
+<text class="label" x="502" y="829">Residential proxy exits</text>
+<text class="sub" x="472" y="853">Phishing-stage sign-ins routed via proxy exits</text>
+<text class="sub" x="472" y="869">DataImpulse, Oxylabs, NodeMaven, IPRoyal, Shifter</text>
+<text class="sub" x="472" y="885">Mostly US and UK broadband</text>
+<text class="sub" x="472" y="901">IP blocklists are ineffective for this stage</text>
+<text class="mono" x="472" y="931">max 2 victims per exit IP</text>
+<text class="mono" x="472" y="949">T1090.002</text>
+<rect class="op" x="460" y="975" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="995" r="14"/><text class="badgeText" x="480" y="999">F</text>
+<text class="label" x="502" y="999">Public tooling and overlaps</text>
+<text class="sub" x="472" y="1023">ROADtools: default build and Dsreg user agent</text>
+<text class="sub" x="472" y="1039">GraphSpy: default device name</text>
+<text class="sub" x="472" y="1055">Technique overlaps Microsoft Storm-2372 (Feb 2025)</text>
+<text class="sub" x="472" y="1071">Huntress does not attribute to any actor</text>
+<text class="mono" x="472" y="1101">Dsreg/10.0 (Windows 10.0.19041.928)</text>
+<text class="mono" x="472" y="1119">Huntress 2026-12-03</text>
+<path class="arrowX" d="M460,670 L425,500" marker-end="url(#ah)"/>
+<path class="arrowX" d="M460,420 L425,600" marker-end="url(#ah)"/>
+<path class="arrowX" d="M460,560 L425,660" marker-end="url(#ah)"/>
+<rect class="footer" x="20" y="1175" width="840" height="95"/>
+<text class="footerH" x="32" y="1196">Detection anchors</text>
+<text class="footerT" x="32" y="1216">Register device audit record with build 10.0.19041.928 / MH- names (Sigma 01-02, KQL k1) · Dsreg UA and GraphSpy-Device (YARA)</text>
+<text class="footerT" x="32" y="1234">device-code sign-in then scripted redemption from another IP (Sigma 03, KQL k2) · inbox rules after registration (KQL k3)</text>
+<text class="footerT" x="32" y="1252">fix = delete the rogue device, then revoke sessions and reset credentials · block device-code flow with Conditional Access</text>
+</svg>

@@ -1,0 +1,42 @@
+// Title: Device code / Authentication Broker sign-in (or AADSTS50199) followed by scripted token redemption from a different IP
+// Id: 71e67df8-48be-4d1d-9995-c8acdefe6e32
+// MITRE: T1566.002 (Phishing: Spearphishing Link), T1528 (Steal Application Access Token), T1078.004 (Valid Accounts: Cloud Accounts),
+//        T1090.003 (Proxy: Multi-hop Proxy)
+// Reference: https://www.huntress.com/blog/device-code-phishing-m365-registrations (Huntress, 2026-12-03)
+// Author: Jarmi
+// Date: 2026-12-09
+// Tested on: not executed. Written for Microsoft Sentinel SigninLogs + AADNonInteractiveUserSignInLogs.
+//            Huntress: phishing-stage sign-ins arrive via residential proxies (DataImpulse, Oxylabs, NodeMaven, IPRoyal, Shifter; mostly
+//            US/UK broadband; no exit IP reused against more than two victims) and show AADSTS50199 for Microsoft Authentication Broker.
+//            Tokens are then redeemed by a Python script from datacenter IPs (python-requests/2.32.5 or /2.34.2). The five redemption IPs
+//            below are the ones Huntress published (5 IPs, 361 accounts, 337 orgs, 1,186 failed + 197 successful sign-ins). They are aged
+//            and will decay; the behavioural branch (UA + IP change) is the durable part.
+// FP notes: Legitimate CLI tools using the device code flow from Python/Node. Allowlist automation identities via <add_known_automation_upns>.
+let lookback = 14d;
+let pairWindow = 2h;
+let campaignIps = dynamic(["181.214.147.42", "92.62.251.249", "37.252.11.196", "146.103.38.149", "193.109.193.166"]);
+let scriptUA = @"(?i)^(python-requests/|python-httpx/|node-fetch|undici|axios/|node$|Dsreg/10\.0)";
+let automation = dynamic(["<add_known_automation_upns>"]);
+let allSignins = union isfuzzy=true
+    (SigninLogs | extend Table = "Interactive"),
+    (AADNonInteractiveUserSignInLogs | extend Table = "NonInteractive")
+| where TimeGenerated > ago(lookback)
+| where UserPrincipalName !in (automation);
+let lure = allSignins
+| where AuthenticationProtocol =~ "deviceCode" or ResultType == "50199" or AppDisplayName =~ "Microsoft Authentication Broker"
+| where UserAgent !matches regex scriptUA
+| project LureTime = TimeGenerated, UserPrincipalName, LureIp = IPAddress, LureUA = UserAgent, LureApp = AppDisplayName,
+          LureResult = ResultType, LureProtocol = AuthenticationProtocol, LureAsn = AutonomousSystemNumber;
+let redeem = allSignins
+| where UserAgent matches regex scriptUA or IPAddress in (campaignIps)
+| project RedeemTime = TimeGenerated, UserPrincipalName, RedeemIp = IPAddress, RedeemUA = UserAgent, RedeemApp = AppDisplayName,
+          RedeemResult = ResultType, RedeemTable = Table, RedeemCountry = tostring(LocationDetails.countryOrRegion);
+lure
+| join kind=inner redeem on UserPrincipalName
+| where RedeemTime between (LureTime .. (LureTime + pairWindow)) and RedeemIp != LureIp
+| extend KnownCampaignIp = RedeemIp in (campaignIps)
+| summarize FirstLure = min(LureTime), FirstRedeem = min(RedeemTime), LureIps = make_set(LureIp, 10), RedeemIps = make_set(RedeemIp, 10),
+            RedeemUAs = make_set(RedeemUA, 10), RedeemCountries = make_set(RedeemCountry, 10), Successes = countif(RedeemResult == "0"),
+            AnyKnownCampaignIp = max(toint(KnownCampaignIp))
+            by UserPrincipalName
+| order by AnyKnownCampaignIp desc, Successes desc, FirstRedeem desc

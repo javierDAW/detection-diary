@@ -1,0 +1,29 @@
+type,value,context,confidence,source
+ipv4,181.214.147.42,Scripted token redemption IP (BK Customers) active 16 days; aged,medium,Huntress 2026-12-03
+ipv4,92.62.251.249,Scripted token redemption IP (FREAKHOSTING LTD) active 8 days; aged,medium,Huntress 2026-12-03
+ipv4,37.252.11.196,Scripted token redemption IP (Artnet Sp. z o.o.) active 4 days; aged,medium,Huntress 2026-12-03
+ipv4,146.103.38.149,Scripted token redemption IP (BK Customers) active 5 days; aged,medium,Huntress 2026-12-03
+ipv4,193.109.193.166,Scripted token redemption IP (Datacamp Limited) ongoing at publication; aged,medium,Huntress 2026-12-03
+string,python-requests/2.32.5,User agent of scripted sign-ins in Operation A,high,Huntress 2026-12-03
+string,python-requests/2.34.2,User agent of scripted sign-ins in Operation B,medium,Huntress 2026-12-03
+string,Dsreg/10.0 (Windows 10.0.19041.928),ROADtools device registration user agent,high,Huntress 2026-12-03
+string,10.0.19041.928,ROADtools default Windows build reported by rogue devices (no hardware IDs),high,Huntress 2026-12-03
+string,10.0.19045.2006,Windows build of second device in Operation B,medium,Huntress 2026-12-03
+string,10.0.26100,Windows build in Operation C (GraphSpy or similar),low,Huntress 2026-12-03
+string,^MH-[0-9A-F]{16}$,Rogue device name regex (Operation A),high,Huntress 2026-12-03
+string,MH-51FB898341CEA47A,Rogue device name seen in 24 organizations,high,Huntress 2026-12-03
+string,MH-AD72DAD766A59028,Rogue device name seen in 18 organizations,high,Huntress 2026-12-03
+string,MH-4AE06D5094ABCAD7,Rogue device name seen in 17 organizations,high,Huntress 2026-12-03
+string,MH-F80EA97CA5FB3E90,Rogue device name seen in 14 organizations,high,Huntress 2026-12-03
+string,MH-8588A5E037F15197,Rogue device name seen in 11 organizations,high,Huntress 2026-12-03
+string,MH-0355F2C9C8243D00,Rogue device name seen in 6 organizations,high,Huntress 2026-12-03
+string,MH-0A25978CCAE9BF67,Rogue device name seen in 6 organizations,high,Huntress 2026-12-03
+string,MH-88FC3793D7573345,Rogue device name seen in 6 organizations,high,Huntress 2026-12-03
+string,MH-711B0E99A370D9AE,Rogue device name seen in 6 organizations,high,Huntress 2026-12-03
+string,MH-565CE7A7663C3537,Rogue device name seen in 6 organizations,high,Huntress 2026-12-03
+string,MH-5A7AEAE27625C08C,Rogue device name seen in 5 organizations,high,Huntress 2026-12-03
+string,GraphSpy-Device,Operation C default device name,low,Huntress 2026-12-03
+string,AADSTS50199,First sign-in error for Microsoft Authentication Broker in the phishing stage,medium,Huntress 2026-12-03
+string,Microsoft Authentication Broker,Application whose tokens are obtained via the device code and used for device registration,high,Huntress 2026-12-03
+note,Residential proxy providers named for phishing-stage sign-ins: DataImpulse; Oxylabs; NodeMaven; IPRoyal; Shifter,No exit IP used against more than two victims; IP blocklists ineffective,medium,Huntress 2026-12-03
+note,No CVE involved,Identity-plane abuse of the OAuth device code flow; no KEV cross-reference applies,high,Huntress 2026-12-03

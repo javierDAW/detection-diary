@@ -13,7 +13,7 @@ Source of truth: each day's `README.md` frontmatter.
 |---|---|
 | [active-directory](./active-directory/) | 2 |
 | [android](./android/) | 6 |
-| [cloud-multi](./cloud-multi/) | 52 |
+| [cloud-multi](./cloud-multi/) | 53 |
 | [cryptocurrency](./cryptocurrency/) | 1 |
 | [ios](./ios/) | 1 |
 | [iot](./iot/) | 11 |

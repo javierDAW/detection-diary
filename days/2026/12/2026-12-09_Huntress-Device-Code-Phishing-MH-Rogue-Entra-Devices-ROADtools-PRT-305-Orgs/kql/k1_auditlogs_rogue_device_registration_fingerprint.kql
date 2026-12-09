@@ -1,0 +1,47 @@
+// Title: Entra ID rogue device registration fingerprint - ROADtools default build, campaign device names, no hardware identifiers
+// Id: df340f06-fa55-43a9-9088-29756b243927
+// MITRE: T1098.005 (Account Manipulation: Device Registration), T1550.001 (Use Alternate Authentication Material: Application Access Token)
+// Reference: https://www.huntress.com/blog/device-code-phishing-m365-registrations (Huntress, 2026-12-03)
+// Author: Jarmi
+// Date: 2026-12-09
+// Tested on: not executed. Written for Microsoft Sentinel AuditLogs (Entra ID audit logs).
+//            Huntress publishes the device name patterns (MH- + 16 hex, DESKTOP- + 6/8 chars, Device- + 8 hex, GraphSpy-Device),
+//            the reported builds (10.0.19041.928 ROADtools default, 10.0.19045.2006, 10.0.19045.0, 10.0.26100), the registration
+//            user agent Dsreg/10.0 (Windows 10.0.19041.928) and the absence of hardware identifiers. The exact property names inside
+//            TargetResources.modifiedProperties vary by operation; the query extracts them defensively and also searches the raw JSON.
+// FP notes: Real Windows 10 22H2 (19045) and Windows 11 24H2 (26100) devices are common; build alone is weak. Score combines build,
+//           name pattern, Dsreg UA and the Operation B two-device burst. Populate <add_known_device_name_prefixes> with your naming standard.
+let lookback = 30d;
+let huntBuilds = dynamic(["10.0.19041.928", "10.0.19045.2006", "10.0.19045.0", "10.0.26100"]);
+let knownPrefixes = dynamic(["<add_known_device_name_prefixes>"]);
+let regs = AuditLogs
+| where TimeGenerated > ago(lookback)
+| where OperationName in ("Register device", "Add device")
+| mv-expand Target = TargetResources
+| where tostring(Target.type) =~ "Device" or isnotempty(tostring(Target.displayName))
+| extend DeviceName = tostring(Target.displayName)
+| extend RawTarget = tostring(Target), RawDetails = tostring(AdditionalDetails)
+| extend OsVersion = extract(@"(10\.0\.[0-9]{5}(?:\.[0-9]+)?)", 1, RawTarget)
+| extend RegUserAgent = extract(@"(Dsreg/10\.0 \(Windows [^)]+\))", 1, RawDetails)
+| extend HasHwId = RawTarget has_any ("HardwareId", "hardwareId", "DevicePhysicalIds")
+| extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIp = tostring(InitiatedBy.user.ipAddress)
+| extend NameMH = DeviceName matches regex @"^MH-[0-9A-F]{16}$",
+         NameOpC = DeviceName == "GraphSpy-Device" or DeviceName matches regex @"^Device-[0-9A-Fa-f]{8}$",
+         NameDesktop = DeviceName matches regex @"^DESKTOP-[A-Za-z0-9]{6,8}$",
+         RoadtoolsBuild = OsVersion == "10.0.19041.928",
+         HuntBuild = OsVersion in (huntBuilds),
+         DsregUA = isnotempty(RegUserAgent)
+| where not(DeviceName has_any (knownPrefixes))
+| project TimeGenerated, OperationName, Result, Actor, ActorIp, DeviceName, OsVersion, RegUserAgent, HasHwId,
+          NameMH, NameOpC, NameDesktop, RoadtoolsBuild, HuntBuild, DsregUA, CorrelationId;
+// Operation B: a second DESKTOP- device registered by the same account within 28 minutes of the first
+let burst = regs
+| summarize Devices = dcount(DeviceName), Names = make_set(DeviceName, 10), First = min(TimeGenerated), Last = max(TimeGenerated) by Actor
+| where Devices >= 2 and Last - First <= 28m
+| project Actor, BurstNames = Names;
+regs
+| join kind=leftouter burst on Actor
+| extend Score = toint(NameMH) * 4 + toint(NameOpC) * 2 + toint(RoadtoolsBuild) * 3 + toint(DsregUA) * 3
+               + toint(HuntBuild and not(HasHwId)) * 1 + toint(isnotempty(BurstNames)) * 2 + toint(NameDesktop and HuntBuild) * 1
+| where Score >= 3
+| order by Score desc, TimeGenerated desc

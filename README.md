@@ -13,20 +13,20 @@
 ## Gallery
 
 <!-- AUTOGEN:GALLERY:START -->
-**168 cases** · **233 actors/clusters** · **428 ATT&CK techniques** · **17 platforms** · **108 sectors** · 2026-04-28 -> 2026-12-08
+**169 cases** · **234 actors/clusters** · **429 ATT&CK techniques** · **17 platforms** · **108 sectors** · 2026-04-28 -> 2026-12-09
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/"><img src="days/2026/12/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/kill_chain.svg" alt="2026-12-09 kill chain" width="240"></a><br><sub><b>2026-12-09</b><br>Unattributed (device-code phishing with ROADtools / GraphSpy tradecraft)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/"><img src="days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/kill_chain.svg" alt="2026-12-08 kill chain" width="240"></a><br><sub><b>2026-12-08</b><br>SnowSoul</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/"><img src="days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/kill_chain.svg" alt="2026-12-07 kill chain" width="240"></a><br><sub><b>2026-12-07</b><br>Patchwork</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/"><img src="days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/kill_chain.svg" alt="2026-12-06 kill chain" width="240"></a><br><sub><b>2026-12-06</b><br>Robco SpA</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/"><img src="days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/kill_chain.svg" alt="2026-12-06 kill chain" width="240"></a><br><sub><b>2026-12-06</b><br>Robco SpA</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/"><img src="days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/kill_chain.svg" alt="2026-12-05 kill chain" width="240"></a><br><sub><b>2026-12-05</b><br>Unattributed (no exploitation reported)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/"><img src="days/2026/12/2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/kill_chain.svg" alt="2026-12-04 kill chain" width="240"></a><br><sub><b>2026-12-04</b><br>CoughingDown</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/"><img src="days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/kill_chain.svg" alt="2026-12-03 kill chain" width="240"></a><br><sub><b>2026-12-03</b><br>GT13 (GreyNoise Threat 13, unattributed)</sub></td>
 </tr>
 </table>
 <!-- AUTOGEN:GALLERY:END -->
