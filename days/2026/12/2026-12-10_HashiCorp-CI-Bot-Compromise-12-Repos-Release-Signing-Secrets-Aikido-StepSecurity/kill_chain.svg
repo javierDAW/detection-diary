@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">HashiCorp CI machine-user compromise kill chain</title>
+<desc id="d">Two-lane kill chain. Left lane, HashiCorp CI on GitHub: two long-lived bot accounts of unknown origin push probe branches and pull requests to 12 repositories on 2026-12-05, workflows and Go tests dump secrets and request OIDC tokens, the actor adapts when GitHub holds runs, release and signing credentials are reported exposed, and HashiCorp contains it with bulletin HCSEC-2026-64. Right lane, attacker infrastructure and tradecraft: exfil server 32.197.127.15 on ports 8443 and 18739, lhr.life tunnels and webhook.site, HashiCorp-listed indicators, zz- file naming and targeted secret names. Critical badges mark secret exfiltration and OIDC or Vault abuse. Detection anchors: probe file names, runner egress, job-log markers, machine-user audit events.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent — header bar / pill only; lanes & stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-supply-chain" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">HashiCorp CI compromise: bot accounts, probe branches, exposed secrets</text>
+<text class="meta" x="20" y="58">Vendor: Aikido, StepSecurity · Date: 2026-12-07 · Cluster: Unattributed · Day 170</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080"/>
+<rect class="laneR" x="450" y="85" width="410" height="1080"/>
+<text class="laneLabelL" x="30" y="108">HASHICORP CI (GITHUB ORG hashicorp)</text>
+<text class="laneLabelR" x="460" y="108">ATTACKER INFRASTRUCTURE AND TRADECRAFT</text>
+<rect class="stage" x="30" y="120" width="395" height="135"/>
+<circle class="badge" cx="50" cy="140" r="14"/><text class="badgeText" x="50" y="144">1</text>
+<text class="label" x="72" y="144">Bot credentials obtained (unknown)</text>
+<text class="sub" x="42" y="168">Two long-lived machine users, not GitHub Apps</text>
+<text class="sub" x="42" y="184">hc-github-team-secure-vault-core, hashibot-web</text>
+<text class="sub" x="42" y="200">How the tokens were taken is not disclosed</text>
+<text class="mono" x="42" y="226">initial access: UNKNOWN (open question)</text>
+<text class="mono" x="42" y="244">T1078 (assessed, not confirmed)</text>
+<path class="arrow" d="M227,255 L227,270" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="270" width="395" height="135"/>
+<circle class="badge" cx="50" cy="290" r="14"/><text class="badgeText" x="50" y="294">2</text>
+<text class="label" x="72" y="294">Probe branches and PRs on 12 repos</text>
+<text class="sub" x="42" y="318">Sat 2026-12-05 from 13:59 UTC; new branches only</text>
+<text class="sub" x="42" y="334">Unsigned commits as Vault Automation / HashiBot</text>
+<text class="sub" x="42" y="350">PRs open to trigger test and workflow jobs</text>
+<text class="mono" x="42" y="376">probe-6223 .. probe-6858, ci/envprobe-2f9c1</text>
+<text class="mono" x="42" y="394">T1195.002 / T1677</text>
+<path class="arrow" d="M227,405 L227,420" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="420" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="440" r="14"/><text class="badgeText" x="50" y="444">3</text>
+<text class="label" x="72" y="444">Secrets dumped from CI jobs</text>
+<text class="sub" x="42" y="468">toJSON(secrets), github.token and env POSTed out</text>
+<text class="sub" x="42" y="484">Go test init() and a patched composite action</text>
+<text class="sub" x="42" y="500">Encoded values printed to job logs beat masking</text>
+<text class="mono" x="42" y="526">32.197.127.15:8443  webhook.site</text>
+<text class="mono" x="42" y="544">T1552.001 / T1041</text>
+<path class="arrow" d="M227,555 L227,570" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="570" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="590" r="14"/><text class="badgeText" x="50" y="594">4</text>
+<text class="label" x="72" y="594">OIDC tokens and CI Vault attempts</text>
+<text class="sub" x="42" y="618">OIDC tokens requested for AWS, Azure and GCP pool</text>
+<text class="sub" x="42" y="634">JWT login to the internal CI Vault, KV walk tried</text>
+<text class="sub" x="42" y="650">Aikido: Vault login failed; STS rejected audiences</text>
+<text class="mono" x="42" y="676">ci-vault.hashicorp.services auth/github-jwt</text>
+<text class="mono" x="42" y="694">T1528 / T1078.004</text>
+<path class="arrow" d="M227,705 L227,720" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="720" width="395" height="135"/>
+<circle class="badge" cx="50" cy="740" r="14"/><text class="badgeText" x="50" y="744">5</text>
+<text class="label" x="72" y="744">Adapting when GitHub holds runs</text>
+<text class="sub" x="42" y="768">About six technique changes in roughly 80 minutes</text>
+<text class="sub" x="42" y="784">Canary echo hello, then artifact with no network</text>
+<text class="sub" x="42" y="800">Vercel build of dev-portal ignored [skip ci]</text>
+<text class="mono" x="42" y="826">out/sec.json 1-day artifact</text>
+<text class="mono" x="42" y="844">T1027 / T1070</text>
+<path class="arrow" d="M227,855 L227,870" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="870" width="395" height="135"/>
+<circle class="badge" cx="50" cy="890" r="14"/><text class="badgeText" x="50" y="894">6</text>
+<text class="label" x="72" y="894">Release and signing material exposed</text>
+<text class="sub" x="42" y="918">Reported: HC_RELEASES_KEY_PROD and Signore secrets</text>
+<text class="sub" x="42" y="934">HashiCorp: no evidence signing key exfiltrated</text>
+<text class="sub" x="42" y="950">Sources conflict; no malicious release found</text>
+<text class="mono" x="42" y="976">HC_RELEASES_KEY_PROD  SIGNORE_CLIENT_SECRET</text>
+<text class="mono" x="42" y="994">T1552.004 (reported by Aikido)</text>
+<path class="arrow" d="M227,1005 L227,1020" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="1020" width="395" height="135"/>
+<circle class="badge" cx="50" cy="1040" r="14"/><text class="badgeText" x="50" y="1044">7</text>
+<text class="label" x="72" y="1044">Containment and disclosure</text>
+<text class="sub" x="42" y="1068">Aikido 2026-12-07; HashiCorp HCSEC-2026-64 same day</text>
+<text class="sub" x="42" y="1084">Releases restricted; credentials being rotated</text>
+<text class="sub" x="42" y="1100">Six of eight attacker branches deleted by 12-08</text>
+<text class="mono" x="42" y="1126">pin pre-2026-12-05 versions, keep lock files</text>
+<text class="mono" x="42" y="1144">no CVE assigned</text>
+<rect class="opK" x="460" y="125" width="395" height="155"/>
+<circle class="badgeK" cx="480" cy="145" r="14"/><text class="badgeText" x="480" y="149">A</text>
+<text class="label" x="502" y="149">Exfil server (high confidence)</text>
+<text class="sub" x="472" y="173">AWS us-east-1; receives secrets JSON on 8443</text>
+<text class="sub" x="472" y="189">Port 18739 receives the CI Vault KV dump</text>
+<text class="sub" x="472" y="205">StepSecurity recovered both from payloads</text>
+<text class="sub" x="472" y="221">Indicators decay; the address may be reassigned</text>
+<text class="mono" x="472" y="251">32.197.127.15:8443  32.197.127.15:18739</text>
+<text class="mono" x="472" y="269">T1041</text>
+<rect class="op" x="460" y="295" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="315" r="14"/><text class="badgeText" x="480" y="319">B</text>
+<text class="label" x="502" y="319">Tunnels and paste services</text>
+<text class="sub" x="472" y="343">Two lhr.life tunnel hosts used as POST targets</text>
+<text class="sub" x="472" y="359">webhook.site used by go-discover and dev-portal</text>
+<text class="sub" x="472" y="375">Attacker-specific webhook UUID paths in iocs.csv</text>
+<text class="sub" x="472" y="391">Generic hits need runner scoping</text>
+<text class="mono" x="472" y="421">196135808be492.app.lhr.life  7feffc3d6d4b50.app.lhr.life</text>
+<text class="mono" x="472" y="439">T1567 / T1102</text>
+<rect class="op" x="460" y="465" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="485" r="14"/><text class="badgeText" x="480" y="489">C</text>
+<text class="label" x="502" y="489">Indicators listed by HashiCorp</text>
+<text class="sub" x="472" y="513">From HCSEC-2026-64; not seen in recovered payloads</text>
+<text class="sub" x="472" y="529">Treat as medium confidence network blocks</text>
+<text class="sub" x="472" y="545">Aikido also lists 82.47.0.124 (webhook test)</text>
+<text class="mono" x="472" y="591">154.192.25.245  84.75.40.249  euploading.com</text>
+<text class="mono" x="472" y="609">T1071.001</text>
+<rect class="op" x="460" y="635" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="655" r="14"/><text class="badgeText" x="480" y="659">D</text>
+<text class="label" x="502" y="659">Targeted secret names</text>
+<text class="sub" x="472" y="683">Built from HashiCorp public workflow files</text>
+<text class="sub" x="472" y="699">Release keys, Signore, registry sync token, GitHub</text>
+<text class="sub" x="472" y="715">tokens, AWS CI keys, Artifactory, GitHub App key</text>
+<text class="mono" x="472" y="761">HC_RELEASES_KEY_PROD  TF_API_TOKEN</text>
+<text class="mono" x="472" y="779">ELEVATED_GITHUB_TOKEN  SIGNORE_CLIENT_ID</text>
+<rect class="op" x="460" y="805" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="825" r="14"/><text class="badgeText" x="480" y="829">E</text>
+<text class="label" x="502" y="829">File and branch naming</text>
+<text class="sub" x="472" y="853">zz- prefixed workflows sort last in listings</text>
+<text class="sub" x="472" y="869">zz_probe_NNNN_test.go with init() payload</text>
+<text class="sub" x="472" y="885">ci-exfil-17396.yml in packer; probe-NNNN branches</text>
+<text class="mono" x="472" y="931">zz-probe-6404.yml  zz-oidc-6726.yml</text>
+<text class="mono" x="472" y="949">PROBE6404B:  PROBEOK  PROBEERR</text>
+<rect class="op" x="460" y="975" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="995" r="14"/><text class="badgeText" x="480" y="999">F</text>
+<text class="label" x="502" y="999">Attribution and open questions</text>
+<text class="sub" x="472" y="1023">No actor named by Aikido, StepSecurity or HashiCorp</text>
+<text class="sub" x="472" y="1039">Open: first bot credential, source of Vault hostname</text>
+<text class="sub" x="472" y="1055">Open: any push to private vault-enterprise</text>
+<text class="mono" x="472" y="1101">confidence in attribution: none</text>
+<text class="mono" x="472" y="1119">vendors 2026-12-07 / 12-08</text>
+<path class="arrowX" d="M460,540 L425,360" marker-end="url(#ah)"/>
+<path class="arrowX" d="M460,370 L425,480" marker-end="url(#ah)"/>
+<path class="arrowX" d="M460,880 L425,760" marker-end="url(#ah)"/>
+<rect class="footer" x="20" y="1175" width="840" height="95"/>
+<text class="footerH" x="32" y="1196">Detection anchors</text>
+<text class="footerT" x="32" y="1216">Runner egress to 32.197.127.15, lhr.life, webhook.site (Sigma 01, KQL k1, Suricata) · env or secret dump commands (Sigma 02)</text>
+<text class="footerT" x="32" y="1234">zz- / ci-exfil workflow and probe Go test files (Sigma 03, YARA) · machine-user probe branches in audit log (Sigma 04)</text>
+<text class="footerT" x="32" y="1252">OIDC subject on probe refs (KQL k3) · fix = pin pre-12-05 versions, SHA-pin Actions, bind OIDC trust to ref, rotate bot tokens</text>
+</svg>

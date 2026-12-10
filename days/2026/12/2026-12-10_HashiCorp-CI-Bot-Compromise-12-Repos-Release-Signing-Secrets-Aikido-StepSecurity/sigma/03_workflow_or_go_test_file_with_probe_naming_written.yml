@@ -1,0 +1,48 @@
+title: Workflow, Composite Action or Go Test File With HashiCorp CI-Bot Compromise Probe Naming Written
+id: 6285807b-377e-4f08-abff-c05241334d9b
+status: experimental
+description: |
+  Detects creation of files whose names match those pushed by the compromised HashiCorp machine users on 2026-12-05
+  (StepSecurity 2026-12-08/09): workflows with a zz- prefix under .github/workflows (zz-6223-check.yml, zz-probe-6404.yml,
+  zz-probe-6404-pr.yml, zz-probe-6518.yml, zz-probe-6518gh.yml, zz-probe-6726.yml, zz-vault-6726.yml, zz-oidc-6726.yml,
+  zz-call-6726.yml, zz-selfhost-6726.yml, zz-probe-6858.yml), ci-exfil-*.yml (ci-exfil-17396.yml in packer), and Go tests
+  zz_probe_*_test.go (zz_probe_6404_test.go, zz_probe_6582_test.go) whose init() reads cloud and env vars. Applies to checkouts
+  on runners, developer workstations and code-scanning mirrors with file telemetry. The zz- prefix sorts last in directory
+  listings and is the actor's convention; a legitimate zz- workflow is rare but possible, hence the generic selections.
+references:
+  - https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline
+  - https://aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk
+author: Jarmi
+date: 2026/12/10
+tags:
+  - attack.initial-access
+  - attack.t1195.001
+  - attack.execution
+  - attack.t1677
+  - attack.persistence
+logsource:
+  category: file_event
+detection:
+  selection_workflow_dir:
+    TargetFilename|contains:
+      - '/.github/workflows/'
+      - '\.github\workflows\'
+  selection_workflow_name:
+    TargetFilename|contains:
+      - '/zz-'
+      - '\zz-'
+      - '/zz_'
+      - '\zz_'
+      - '/ci-exfil-'
+      - '\ci-exfil-'
+  selection_go_probe:
+    TargetFilename|contains:
+      - '/zz_probe_'
+      - '\zz_probe_'
+    TargetFilename|endswith: '_test.go'
+  condition: (selection_workflow_dir and selection_workflow_name) or selection_go_probe
+falsepositives:
+  - Repositories that legitimately use a zz- prefix to order workflows last
+  - Security research checkouts or detection-content repos that store the published samples
+
+level: high

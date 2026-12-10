@@ -1,0 +1,64 @@
+title: CI Runner or Build Host Connection to HashiCorp CI-Bot Compromise Infrastructure (Dec 2026)
+id: 921789d8-e5cf-43cc-beaf-ec4301ca68a9
+status: experimental
+description: |
+  Detects outbound connections to infrastructure tied to the 2026-12-05 compromise of two HashiCorp machine-user GitHub accounts
+  (hc-github-team-secure-vault-core, hashibot-web) that pushed secret-stealing workflows and Go tests to 12 hashicorp repos.
+  High-confidence selection: 32.197.127.15 (StepSecurity: toJSON(secrets), github.token and env POSTed to port 8443; Vault KV
+  dump sent to port 18739), the two lhr.life tunnel hosts 196135808be492.app.lhr.life and 7feffc3d6d4b50.app.lhr.life,
+  and the HashiCorp HCSEC-2026-64 indicators 154.192.25.245, 84.75.40.249 and euploading.com (listed by HashiCorp, not seen in
+  the recovered payloads). Generic, low-confidence selection: any CI runner process reaching *.lhr.life or webhook.site, both of
+  which were abused in this campaign (go-discover composite action and dev-portal next.config.ts posted env to webhook.site);
+  the attacker-specific webhook.site UUID paths live in iocs.csv and are not hardcoded here. Scope the generic selection to runner
+  hosts with a host-group filter in your SIEM. Indicators decay; re-validate before treating a hit as live.
+references:
+  - https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline
+  - https://aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk
+  - https://discuss.hashicorp.com/c/security
+  - https://bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software
+author: Jarmi
+date: 2026/12/10
+tags:
+  - attack.exfiltration
+  - attack.t1041
+  - attack.t1567
+  - attack.command-and-control
+  - attack.t1071.001
+  - attack.credential-access
+  - attack.t1552.001
+logsource:
+  category: network_connection
+detection:
+  selection_ioc_ip:
+    DestinationIp:
+      - '32.197.127.15'
+      - '154.192.25.245'
+      - '84.75.40.249'
+  selection_ioc_host:
+    DestinationHostname|endswith:
+      - '196135808be492.app.lhr.life'
+      - '7feffc3d6d4b50.app.lhr.life'
+      - 'euploading.com'
+  selection_generic_host:
+    DestinationHostname|endswith:
+      - '.lhr.life'
+      - 'webhook.site'
+  selection_generic_runner:
+    - Image|contains:
+        - '/actions-runner/'
+        - '/_work/'
+        - '\actions-runner\'
+        - '\_work\'
+    - Image|endswith:
+        - '/curl'
+        - '/wget'
+        - '/node'
+        - '/go'
+        - '/python3'
+  condition: selection_ioc_ip or selection_ioc_host or (selection_generic_host and selection_generic_runner)
+falsepositives:
+  - Developers legitimately testing webhooks against webhook.site or exposing local services through lhr.life tunnels from a runner
+  - Reassignment of the AWS us-east-1 address 32.197.127.15 to an unrelated tenant after the campaign
+  - Security tooling or sandboxes re-fetching the published indicators
+
+level: high

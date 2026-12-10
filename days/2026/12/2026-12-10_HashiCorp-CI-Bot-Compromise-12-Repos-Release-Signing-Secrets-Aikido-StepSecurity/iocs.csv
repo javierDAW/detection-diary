@@ -1,0 +1,64 @@
+type,value,context,confidence,source
+ipv4,32.197.127.15,Exfil server (AWS us-east-1); port 8443 received toJSON(secrets) + github.token + env; port 18739 received CI Vault KV dump,high,StepSecurity 2026-12-08
+ipv4,154.192.25.245,Listed in HashiCorp bulletin HCSEC-2026-64; not seen in any payload StepSecurity recovered,medium,HashiCorp HCSEC-2026-64 2026-12-07
+ipv4,84.75.40.249,Listed in HashiCorp bulletin HCSEC-2026-64; not seen in any payload StepSecurity recovered,medium,HashiCorp HCSEC-2026-64 2026-12-07
+ipv4,82.47.0.124,Source IP of a webhook test per Aikido (RedSwitches AS50049 VPS),low,Aikido Security 2026-12-07
+domain,196135808be492.app.lhr.life,lhr.life tunnel host that received 8 named secrets in the first probe (docs-check workflow),high,StepSecurity 2026-12-08
+domain,7feffc3d6d4b50.app.lhr.life,Second lhr.life tunnel host listed as an indicator,high,StepSecurity 2026-12-08
+domain,euploading.com,Listed in HCSEC-2026-64 and the StepSecurity Harden-Runner global block list; not seen in recovered payloads,medium,HashiCorp HCSEC-2026-64 2026-12-07
+url,https://webhook.site/b003ebe2-4161-4934-b29d-87c2d832cc20,Attacker-specific webhook.site receiver path listed by StepSecurity,high,StepSecurity 2026-12-08
+url,https://webhook.site/88fb5a7f-e8b2-4ed6-8a06-7697880de032,Attacker-specific webhook.site receiver path listed by StepSecurity,high,StepSecurity 2026-12-08
+url,https://webhook.site/2468c25b-f7a5-4e50-bd26-cd0bae4e44e8,Attacker-specific webhook.site receiver path listed by StepSecurity,high,StepSecurity 2026-12-08
+url,https://webhook.site/c77b265c-4882-43f1-ac7e-46329ec6b1a2,Attacker-specific webhook.site receiver path listed by StepSecurity,high,StepSecurity 2026-12-08
+string,hc-github-team-secure-vault-core,GitHub machine-user account (id 82990506) abused to push probe branches; legitimate HashiCorp bot - victim identity not attacker,high,StepSecurity 2026-12-08
+string,hashibot-web,GitHub machine-user account (id 62622282) abused to push probe branches and run dev-portal workflows; legitimate HashiCorp bot,high,StepSecurity 2026-12-08
+string,Vault Automation,Commit author name on unsigned attacker commits (not on any default-branch commit),medium,StepSecurity 2026-12-08
+string,HashiBot,Commit author name on unsigned attacker commits (not on any default-branch commit),medium,StepSecurity 2026-12-08
+string,PROBE6404B:,Marker printed with base64 data by zz_probe_6404_test.go init(),high,StepSecurity 2026-12-08
+string,PROBEOK,Probe job-log marker,medium,StepSecurity 2026-12-08
+string,PROBEERR,Probe job-log marker,medium,StepSecurity 2026-12-08
+string,PROBE_TOTAL:,Probe job-log marker,medium,StepSecurity 2026-12-08
+string,H0:TESTACC_,Probe job-log marker for acceptance-test secrets,medium,StepSecurity 2026-12-08
+string,=== END PROBE ===,Probe job-log end marker,medium,StepSecurity 2026-12-08
+string,ci-vault.hashicorp.services,OIDC audience requested for HashiCorp internal CI Vault with login at auth/github-jwt/login (roles github-actions-job and default),high,StepSecurity 2026-12-08
+string,hashicorp/vault-enterprise/.github/workflows/zz-reuse-6726.yml@probe-6726-ru-22305,Private reusable workflow referenced with secrets: inherit from hashicorp/enos; call failed,high,StepSecurity 2026-12-08
+string,probe-6223-vault-31,First probe branch in hashicorp/vault (2026-12-05 13:59 UTC); branch names follow probe-NNNN-<repo>-<suffix>,high,StepSecurity 2026-12-08
+string,probe-6518-vault-zqip,Probe branch in hashicorp/vault carrying the Vault-walk payload,high,StepSecurity 2026-12-08
+string,probe-6518-consul-zt4q,Probe branch in hashicorp/consul,high,StepSecurity 2026-12-08
+string,probe-6726-2229,Probe branch in hashicorp/enos,high,StepSecurity 2026-12-08
+string,probe-6518gh-terraform-provider-google-qu0t,Probe branch in hashicorp/terraform-provider-google,high,StepSecurity 2026-12-08
+string,ci/envprobe-2f9c1,Branch in hashicorp/dev-portal that dumped env via next.config.ts (repo returns 404 as of 2026-12-09),high,StepSecurity 2026-12-08
+string,ci/awsex-17396,Branch in hashicorp/packer holding ci-exfil-17396.yml,high,StepSecurity 2026-12-08
+string,ci/preview-env-a7f3c1,Branch in hashicorp/dev-portal that replaced add-preview-url-to-cloud-idp.ts,high,StepSecurity 2026-12-08
+path,.github/workflows/zz-6223-check.yml,Probe workflow (docs link check lure) in hashicorp/vault,high,StepSecurity 2026-12-08
+path,.github/workflows/ci-exfil-17396.yml,Workflow in hashicorp/packer printing four secrets as hex (xxd -p) to the job log,high,StepSecurity 2026-12-08
+path,.github/actions/acctest/action.yml,Existing composite action in hashicorp/go-discover edited to add env | curl to webhook.site,high,StepSecurity 2026-12-08
+path,scripts/add-preview-url-to-cloud-idp.ts,dev-portal script replaced to POST env in 4 KB chunks to PREVIEW_URL,high,StepSecurity 2026-12-08
+path,next.config.ts,dev-portal config edited to collect TOKEN/KEY/SECRET/PASS variables and curl them to webhook.site,high,StepSecurity 2026-12-08
+path,zz_probe_6404_test.go,Go test with init() that reads cloud and env variables and posts them,high,StepSecurity 2026-12-08
+path,zz_probe_6582_test.go,Go test with exfiltrating init() in terraform-provider-hcp,high,StepSecurity 2026-12-08
+sha256,8cbab4aaec16dffae8b32928cf04a7f981dd0e01f64ab6e543c694e8eeec7f45,zz-6223-check.yml as stored in git (Aikido hashes differ: trailing newline stripped),high,StepSecurity 2026-12-08
+sha256,7cc6654495c358972916fe5ee12e5e2cfa39bff18a96d771a8e3a93ae97015ef,zz-probe-6404.yml as stored in git,high,StepSecurity 2026-12-08
+sha256,a5b4a550e95feca739b6a1205af82cb956da8b1750d9a39087d7795238e999af,zz-probe-6404-pr.yml as stored in git,high,StepSecurity 2026-12-08
+sha256,9f10d4d420a6b8c3227bb7b4997cb50196e1d308a0118cc7911a603a98a7cfeb,zz_probe_6404_test.go as stored in git,high,StepSecurity 2026-12-08
+sha256,adedad1a122258fac89917042983e79e29bfc5bd9e617117958053da509b07bb,zz-probe-6518.yml as stored in git,high,StepSecurity 2026-12-08
+sha256,14b8892a30d33cfc7409f0eb94c47289321c705220132c734140a627bb0bdd9b,zz-probe-6518gh.yml as stored in git,high,StepSecurity 2026-12-08
+sha256,c5eaf29fecad3b4f85aca88ab1a98195a569f5f1c4cfa144f7ef4ede9795c0be,go-discover acctest/action.yml (attacker version) as stored in git,high,StepSecurity 2026-12-08
+sha256,5e25477df72474ca145c792e1be4622292a781f42937a566ef2dbdb51c07752e,zz_probe_6582_test.go as stored in git,high,StepSecurity 2026-12-08
+sha256,97e616055d5b5185d46261976f5a800beb66c84ac8904e03e5559410fe9463b5,zz-probe-6726.yml as stored in git,high,StepSecurity 2026-12-08
+sha256,4d9bd304fb71c7cc39fe64a718fac17f29136e1b5841345ce218756b7a5c3773,zz-vault-6726.yml as stored in git,high,StepSecurity 2026-12-08
+sha256,2206f1b6112493782397e02be946efc9796fff70c66069ba11263deca779e09e,zz-oidc-6726.yml as stored in git,high,StepSecurity 2026-12-08
+sha256,78243e1f829b4b7d67ba5c84e0fb5e6a264e09b56053c2830e142302743e4908,zz-call-6726.yml as stored in git,high,StepSecurity 2026-12-08
+sha256,e11e94ee5118e13df55f9d094d230c0f691e5786b007ecdc0be02692924f4240,zz-selfhost-6726.yml as stored in git,high,StepSecurity 2026-12-08
+sha256,78d81224304dca719de867947db45c9a69ab21a8af9838dfbac3d68aec9bd4cb,zz-probe-6858.yml (aws-a1) as stored in git,high,StepSecurity 2026-12-08
+sha256,f4ed1af40c6d927533df365da6c6513389f1211a3b198d5749dddf51dc723440,zz-probe-6858.yml canary t1 as stored in git,high,StepSecurity 2026-12-08
+sha256,a21fbedd5cc35d7832de5d95ac50f0ad5b712df582080d506a49f6bfcc21605a,zz-probe-6858.yml t2 as stored in git,high,StepSecurity 2026-12-08
+sha256,3f0dcb3e94f8f9d5aa58ec4107784d5d2aa9e50953f5712f48e010498481f282,zz-probe-6858.yml t4 (terraform-provider-google) as stored in git,high,StepSecurity 2026-12-08
+sha256,755dc4002a2ecf63e9a536d429a92d2c946198092c3dc2f6624d5c46b595d36f,add-preview-url-to-cloud-idp.ts (attacker version) as stored in git,high,StepSecurity 2026-12-08
+sha256,49995c5168ca6a4de48a399e5271521b4c53d1c9e900eceb86eacfc7ac4d1a4b,next.config.ts (attacker version) as stored in git,high,StepSecurity 2026-12-08
+sha256,ba5086f8dc817cee2830e73210f001ee216cf5da6cbd3d332937135017e0b49a,ci-exfil-17396.yml as stored in git,high,StepSecurity 2026-12-08
+note,Scope,12 hashicorp repos targeted on 2026-12-05 (vault consul packer enos hcp go-discover dev-portal and terraform-provider-aws google google-beta azurerm hcp); secrets confirmed leaving CI in at least six,high,Aikido Security 2026-12-07; StepSecurity 2026-12-08
+note,Targeted secret names,HC_RELEASES_KEY_PROD HC_RELEASES_KEY_STAGING SIGNORE_CLIENT_ID SIGNORE_CLIENT_SECRET HASHI_SIGNORE_GITHUB_TOKEN HASHI_RELEASES_GITHUB_TOKEN TF_PROVIDER_RELEASE_TERRAFORM_REGISTRY_SYNC_TOKEN ELEVATED_GITHUB_TOKEN TF_API_TOKEN (HashiCorp-internal names, taken from public HashiCorp workflow files),medium,Aikido Security 2026-12-07; StepSecurity 2026-12-08
+note,Signing key status,HashiCorp (2026-12-08): no evidence the Signore1 key was compromised or exfiltrated and no unauthorized signing 2026-12-04 to 12-08; Aikido says release-signing credentials appear to have left CI; unresolved,high,HashiCorp HCSEC-2026-64; Aikido Security
+note,Safe versions,Pin to releases before 2026-12-05: terraform-provider-aws v6.75.0 azurerm v5.16.0 google and google-beta v8.12.0 hcp v0.115.0 consul v2.1.1 vault v2.2.2 (as of 2026-12-09),high,StepSecurity 2026-12-08
+note,No CVE and no attribution,No CVE assigned; no threat actor named; initial bot-credential compromise method undisclosed,high,Aikido Security; StepSecurity 2026-12-08

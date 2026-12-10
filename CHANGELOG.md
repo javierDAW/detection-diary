@@ -1,3 +1,21 @@
+## 2026.12.10 — Day 170 — HashiCorp CI compromise: two hijacked bot accounts push secret-stealing workflows to 12 repos
+
+### Added
+- `days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/` — Aikido Security (2026-12-07) and StepSecurity (2026-12-08) report that on 2026-12-05 two long-lived HashiCorp machine users pushed probe branches with secret-stealing GitHub Actions workflows and Go tests to 12 repos (Vault, Consul, Packer, Terraform providers); HashiCorp confirmed in HCSEC-2026-64. Vendors disagree on whether release-signing keys were exfiltrated. Unattributed.
+- Sigma (4): `01_ci_runner_egress_...yml`; `02_ci_runner_env_or_secret_dump_...yml`; `03_workflow_or_go_test_file_with_probe_naming_written.yml`; `04_github_audit_probe_branch_or_machine_user_workflow_activity.yml`.
+- KQL (3): runner egress and env-dump processes; probe workflow files and Terraform lock drift; federated GitHub OIDC sign-ins from unexpected subjects.
+- YARA (1 file, 3 rules): payload strings, job-log markers, generic secret-dump workflow.
+- Suricata (1 file, 3 sids): 9031000001-9031000003, exfil IP ports, HCSEC-2026-64 IPs, tunnel-host DNS.
+- PEAK hunts (3): machine-user pushes with workflow changes; runner egress and encoded secrets in logs; OIDC federation from untrusted refs.
+- `iocs.csv` (63 entries) — exfil IP, tunnel hosts, probe branches, file hashes, log markers. No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, supply-chain accent, victim CI lane versus attacker infrastructure.
+
+### Pedagogy
+- A machine-user token runs code with repository secrets without touching the default branch.
+- Log masking does not stop hex or base64 encoded secrets.
+- OIDC trust must pin `sub`, `ref` and `workflow_ref`.
+- A valid signature proves key possession, not build integrity.
+
 ## 2026.12.09 — Day 169 — Huntress: device-code phishing registers rogue Entra devices and mints PRTs
 
 ### Added

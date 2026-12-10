@@ -1,0 +1,49 @@
+title: GitHub Audit Log - Probe-Style Branch Activity or HashiCorp Compromised Machine-User Workflow Trigger
+id: e67f354d-b932-471c-a9e4-67793d04313b
+status: experimental
+description: |
+  Detects GitHub audit-log events tied to the 2026-12-05 HashiCorp machine-user compromise (StepSecurity 2026-12-08/09, Aikido
+  2026-12-07, HCSEC-2026-64). The attackers used the long-lived bot accounts hc-github-team-secure-vault-core and hashibot-web,
+  pushed only to new branches (probe-6223-*, probe-6404-*, probe-6518-*, probe-6518gh-*, probe-6582-*, probe-6726-*,
+  probe-6858-*, ci/envprobe-2f9c1, ci/awsex-17396, ci/preview-env-a7f3c1), opened PRs to trigger CI, then deleted the branches
+  and closed the PRs. Field assumption: the rule uses action, actor, repo and the workflow-run field head_branch as exported by
+  the GitHub enterprise audit-log stream (SigmaHQ product github / service audit). Some exporters nest it as data.head_branch;
+  remap in your pipeline. Selection_actor is the literal IOC; for your own org, replace with your machine-user inventory and
+  alert on any non-default-branch workflow run they trigger. Branch-delete within minutes of a workflow run is a correlation
+  best done in the SIEM (sequence by repo and branch), not in this atomic rule.
+references:
+  - https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline
+  - https://aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk
+  - https://discuss.hashicorp.com/c/security
+author: Jarmi
+date: 2026/12/10
+tags:
+  - attack.initial-access
+  - attack.t1078.004
+  - attack.t1195.001
+  - attack.execution
+  - attack.t1677
+  - attack.defense-evasion
+  - attack.t1070
+logsource:
+  product: github
+  service: audit
+detection:
+  selection_action:
+    action|startswith:
+      - 'workflows.'
+      - 'pull_request.'
+      - 'git.'
+      - 'protected_branch.'
+  selection_branch:
+    head_branch|re: '^(probe-(6223|6404|6518|6518gh|6582|6726|6858)-|ci/(envprobe-2f9c1|awsex-17396|preview-env-a7f3c1)$)'
+  selection_actor:
+    actor:
+      - 'hc-github-team-secure-vault-core'
+      - 'hashibot-web'
+  condition: selection_action and (selection_branch or selection_actor)
+falsepositives:
+  - Normal sync and docs activity by the named HashiCorp bots on their usual branches (only relevant inside the hashicorp org)
+  - Internal branches that happen to use a probe- prefix for health checks
+
+level: high

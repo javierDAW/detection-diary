@@ -1,0 +1,47 @@
+// Title: HashiCorp CI-bot compromise (2026-12-05) - runner / build-host egress to campaign IOCs, generic webhook.site / lhr.life egress, and env-dump or hex/base64 secret encoding processes
+// Id: 7c41e0a2-5b9d-4f3e-8a61-0d2e9c4b7f15
+// MITRE: T1041 (Exfiltration Over C2 Channel), T1567 (Exfiltration Over Web Service), T1552.001 (Credentials In Files),
+//        T1027 (Obfuscated Files or Information), T1677 (Poisoned Pipeline Execution)
+// Reference: StepSecurity timeline blog (2026-12-08/09) https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline ; Aikido Security (2026-12-07) https://aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk ;
+//            HashiCorp HCSEC-2026-64 (2026-12-07, updated 2026-12-08) https://discuss.hashicorp.com/c/security
+// Author: Jarmi
+// Date: 2026/12/10
+// Tested on: not executed. Written for Microsoft Defender XDR DeviceNetworkEvents + DeviceProcessEvents on Linux self-hosted runners
+//            and build hosts (MDE for Linux). GitHub-hosted runners carry no MDE sensor: use StepSecurity Harden-Runner or runner egress
+//            logs for those. IOC part is high confidence (StepSecurity / HCSEC-2026-64). Generic part (webhook.site, *.lhr.life, env | curl,
+//            xxd -p, base64 of secret-like names) is low confidence; exact attacker command lines were not published verbatim.
+// FP notes: webhook.site and lhr.life are legitimate developer services. Populate <add_known_runner_hosts> with your runner device names
+//           (or a DeviceName prefix) so the generic branch only fires on CI hosts. 32.197.127.15 is AWS us-east-1 and may be reassigned.
+let lookback = 14d;
+let runnerHosts = dynamic(["<add_known_runner_hosts>"]);
+let iocIps = dynamic(["32.197.127.15", "154.192.25.245", "84.75.40.249"]);
+let iocHosts = dynamic(["196135808be492.app.lhr.life", "7feffc3d6d4b50.app.lhr.life", "euploading.com"]);
+let net = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where RemoteIP in (iocIps)
+     or RemoteUrl has_any (iocHosts)
+     or ((RemoteUrl endswith ".lhr.life" or RemoteUrl has "webhook.site") and DeviceName has_any (runnerHosts))
+| extend Signal = case(RemoteIP in (iocIps) or RemoteUrl has_any (iocHosts), "ioc_network",
+                       "generic_paste_or_tunnel_from_runner")
+| extend PortNote = case(RemoteIP == "32.197.127.15" and RemotePort == 8443, "secrets_json_post",
+                         RemoteIP == "32.197.127.15" and RemotePort == 18739, "vault_kv_dump", "")
+| project Timestamp, DeviceName, Signal, PortNote, RemoteIP, RemotePort, RemoteUrl,
+          InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessParentFileName, InitiatingProcessAccountName;
+let proc = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where DeviceName has_any (runnerHosts) or InitiatingProcessFolderPath has "actions-runner" or FolderPath has "/_work/"
+| where ProcessCommandLine matches regex @"(?i)\b(env|printenv)\s*\|\s*(curl|wget)\b"
+     or (ProcessCommandLine matches regex @"(?i)\b(xxd\s+-p|base64)\b"
+         and ProcessCommandLine matches regex @"(?i)(TOKEN|SECRET|_KEY|PASS|SIGNORE|HC_RELEASES|ACTIONS_ID_TOKEN_REQUEST)")
+     or ProcessCommandLine has_any ("PROBE6404B:", "PROBE_TOTAL:", "=== END PROBE ===", "auth/github-jwt/login", "ci-vault.hashicorp.services")
+| extend Signal = "env_or_secret_encoding_process"
+| project Timestamp, DeviceName, Signal, PortNote = "", RemoteIP = "", RemotePort = int(null), RemoteUrl = "",
+          InitiatingProcessFileName = FileName, InitiatingProcessCommandLine = ProcessCommandLine,
+          InitiatingProcessParentFileName = InitiatingProcessFileName, InitiatingProcessAccountName = AccountName;
+union net, proc
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(),
+            Signals = make_set(Signal, 5), Ports = make_set(PortNote, 5), Destinations = make_set(coalesce(RemoteUrl, RemoteIP), 20),
+            SampleCmd = take_any(InitiatingProcessCommandLine)
+            by DeviceName
+| extend Priority = iff(set_has_element(Signals, "ioc_network"), "incident", iff(array_length(Signals) > 1, "review_first", "review"))
+| order by Priority asc, LastSeen desc

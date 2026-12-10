@@ -1,5 +1,49 @@
 [
  {
+  "date": "2026-12-10",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity",
+  "title": "HashiCorp CI compromise: two hijacked bot accounts push secret-stealing workflows to 12 repos and release-signing credentials are reported exposed",
+  "clusters": [
+   "Unattributed (HashiCorp CI machine-user compromise)"
+  ],
+  "country": "Not attributed",
+  "platforms": [
+   "supply-chain",
+   "cloud-multi",
+   "linux"
+  ],
+  "sectors": [
+   "technology",
+   "software-development",
+   "cloud-infrastructure"
+  ],
+  "techniques": [
+   "T1078.004",
+   "T1195.002",
+   "T1677",
+   "T1552.001",
+   "T1528",
+   "T1041",
+   "T1567",
+   "T1027",
+   "T1070"
+  ],
+  "tech_count": 9,
+  "tldr": "On Saturday 2026-12-05 (13:59 to 19:54 UTC) two long-lived HashiCorp machine-user accounts, `hc-github-team-secure-vault-core` and `hashibot-web`, pushed probe branches and pull requests carrying secret-stealing GitHub Actions workflows and Go tests to 12 repositories in the `hashicorp` GitHub org (Vault, Consul, Packer, Enos, go-discover, dev-portal and the AWS, Google, Azure and HCP Terraform pr",
+  "thumb": "thumbs/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity.svg",
+  "case_rel": "../days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/",
+  "category": "supply-chain",
+  "cat_label": "Supply chain",
+  "cat_color": "#b07a3a",
+  "actor": "Unattributed (HashiCorp CI machine-user compromise)",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "hashicorp ci compromise: two hijacked bot accounts push secret-stealing workflows to 12 repos and release-signing credentials are reported exposed unattributed (hashicorp ci machine-user compromise) not attributed supply-chain cloud-multi linux technology software-development cloud-infrastructure t1078.004 t1195.002 t1677 t1552.001 t1528 t1041 t1567 t1027 t1070 supply chain "
+ },
+ {
   "date": "2026-12-09",
   "year": "2026",
   "month": "2026-12",

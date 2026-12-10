@@ -1,0 +1,18 @@
+# Title: HashiCorp CI-bot compromise (2026-12-05) - exfiltration infrastructure seen in recovered payloads and in HCSEC-2026-64
+# Author: Jarmi
+# Date: 2026-12-10
+# Reference: StepSecurity timeline blog (2026-12-08/09) https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline ; Aikido Security (2026-12-07) https://aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk ;
+#            HashiCorp HCSEC-2026-64 (2026-12-07, updated 2026-12-08) https://discuss.hashicorp.com/c/security
+# Variables: $HOME_NET internal address space (include self-hosted runner subnets); $EXTERNAL_NET everything else
+#            (standard suricata.yaml address-groups). No custom variables.
+# Scope: sid 9031000001 any TCP session from $HOME_NET to 32.197.127.15 on 8443 (toJSON(secrets) + github.token + env POST) or 18739
+#        (Vault KV walk of kv/github/hashicorp/<repo>), AWS us-east-1, per StepSecurity;
+#        sid 9031000002 any IP traffic to 154.192.25.245 or 84.75.40.249 (HCSEC-2026-64 indicators, not seen in recovered payloads);
+#        sid 9031000003 DNS query for the two lhr.life tunnel hosts used for exfil or for euploading.com (HCSEC-2026-64).
+# Caveats: IOC rules, high confidence on the campaign window (2026-12-05 onward); indicators decay and the AWS address may be reassigned.
+#          GitHub-hosted runners egress outside your sensor: only self-hosted runners ([self-hosted, ubuntu-22.04-x64] was targeted) and
+#          developer networks are covered. webhook.site and generic *.lhr.life traffic are not alerted here (legitimate developer use);
+#          hunt them from runner subnets with the generic Sigma / KQL heuristics instead. The webhook.site UUID paths are in iocs.csv.
+alert tcp $HOME_NET any -> 32.197.127.15 [8443,18739] (msg:"JARMI HashiCorp CI-bot compromise - connection to secrets exfil / Vault KV dump server 32.197.127.15 (8443/18739)"; flow:to_server; flags:S,12; reference:url,www.stepsecurity.io/blog; classtype:trojan-activity; sid:9031000001; rev:1; metadata:created_at 2026_12_10, confidence high;)
+alert ip $HOME_NET any -> [154.192.25.245,84.75.40.249] any (msg:"JARMI HashiCorp CI-bot compromise - traffic to HCSEC-2026-64 listed IP (154.192.25.245 / 84.75.40.249)"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,discuss.hashicorp.com/c/security; classtype:trojan-activity; sid:9031000002; rev:1; metadata:created_at 2026_12_10, confidence medium;)
+alert dns $HOME_NET any -> any 53 (msg:"JARMI HashiCorp CI-bot compromise - DNS query for exfil tunnel host (lhr.life) or euploading.com"; dns.query; pcre:"/^(?:196135808be492\.app\.lhr\.life|7feffc3d6d4b50\.app\.lhr\.life|(?:[^.]+\.)*euploading\.com)$/i"; reference:url,www.stepsecurity.io/blog; classtype:trojan-activity; sid:9031000003; rev:1; metadata:created_at 2026_12_10, confidence high;)

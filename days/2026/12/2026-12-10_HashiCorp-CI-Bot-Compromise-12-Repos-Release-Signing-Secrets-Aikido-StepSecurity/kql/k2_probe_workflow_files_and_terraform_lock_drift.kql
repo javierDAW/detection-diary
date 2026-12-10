@@ -1,0 +1,46 @@
+// Title: HashiCorp CI-bot compromise (2026-12-05) - probe workflow / Go test files on checkouts, and .terraform.lock.hcl or provider version drift on build hosts since 2026-12-05
+// Id: 2f9a6d14-8c3b-4e57-b0a9-6e1d5c8f3a27
+// MITRE: T1195.001 (Compromise Software Dependencies and Development Tools), T1677 (Poisoned Pipeline Execution), T1554 (Compromise Host Software Binary)
+// Reference: StepSecurity timeline blog (2026-12-08/09) https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline ; HashiCorp HCSEC-2026-64 https://discuss.hashicorp.com/c/security ;
+//            Aikido Security (2026-12-07) https://aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk
+// Author: Jarmi
+// Date: 2026/12/10
+// Tested on: not executed. Microsoft Defender XDR DeviceFileEvents + DeviceProcessEvents (Linux / Windows / macOS sensors on runners and
+//            developer workstations). Part A file names are published IOCs (high confidence). Part B is a review aid, not a compromise
+//            indicator: HashiCorp reports no evidence that published releases were compromised. It lists lock-file writes and terraform
+//            init/upgrade runs since 2026-12-05 so you can confirm providers stay pinned to versions published before the incident
+//            (aws v6.75.0, azurerm v5.16.0, google / google-beta v8.12.0, hcp v0.115.0, consul v2.1.1, vault v2.2.2).
+// FP notes: Part B fires on every legitimate lock update; triage by repo owner. Part A may hit detection-content or research repos that
+//           store the samples; add them to <add_known_research_paths>.
+let since = datetime(2026-12-05T00:00:00Z);
+let researchPaths = dynamic(["<add_known_research_paths>"]);
+let probeFiles = dynamic(["zz-6223-check.yml", "zz-probe-6404.yml", "zz-probe-6404-pr.yml", "zz_probe_6404_test.go", "zz-probe-6518.yml",
+                          "zz-probe-6518gh.yml", "zz-probe-6726.yml", "zz-vault-6726.yml", "zz-oidc-6726.yml", "zz-call-6726.yml",
+                          "zz-selfhost-6726.yml", "zz-probe-6858.yml", "zz_probe_6582_test.go", "ci-exfil-17396.yml", "zz-reuse-6726.yml"]);
+let partA = DeviceFileEvents
+| where Timestamp > since
+| where FileName in~ (probeFiles)
+     or (FolderPath has_any (@"/.github/workflows/", @"\.github\workflows\") and FileName matches regex @"(?i)^(zz[-_]|ci-exfil-).*\.ya?ml$")
+     or FileName matches regex @"(?i)^zz_probe_\d+_test\.go$"
+     or (FolderPath has_any (@"/.github/actions/acctest/", @"\.github\actions\acctest\") and FileName =~ "action.yml")
+     or (FileName in~ ("add-preview-url-to-cloud-idp.ts", "next.config.ts") and FolderPath has "dev-portal")
+| where not(FolderPath has_any (researchPaths))
+| extend Part = "A_probe_file", Detail = strcat(ActionType, " ", FolderPath)
+| project Timestamp, DeviceName, Part, FileName, Detail, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName;
+let partB_files = DeviceFileEvents
+| where Timestamp > since
+| where FileName =~ ".terraform.lock.hcl" and ActionType in ("FileCreated", "FileModified")
+| extend Part = "B_lock_write", Detail = FolderPath
+| project Timestamp, DeviceName, Part, FileName, Detail, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName;
+let partB_proc = DeviceProcessEvents
+| where Timestamp > since
+| where FileName in~ ("terraform", "terraform.exe")
+| where ProcessCommandLine matches regex @"(?i)\b(init\s+.*-upgrade|providers\s+lock|init\s+-upgrade)\b"
+| extend Part = "B_terraform_upgrade", Detail = ProcessCommandLine
+| project Timestamp, DeviceName, Part, FileName, Detail, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName = AccountName;
+union partA, partB_files, partB_proc
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(), Parts = make_set(Part, 5),
+            Files = make_set(FileName, 30), Details = make_set(Detail, 20), Writers = make_set(InitiatingProcessFileName, 10)
+            by DeviceName
+| extend Priority = iff(set_has_element(Parts, "A_probe_file"), "incident_review", "lockfile_review")
+| order by Priority asc, LastSeen desc

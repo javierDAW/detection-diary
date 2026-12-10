@@ -1,0 +1,49 @@
+// Title: HashiCorp CI-bot compromise (2026-12-05) - cloud sign-ins by GitHub Actions OIDC federated identities with an unexpected subject (branch / ref / workflow)
+// Id: 9b3e57c1-1d4a-4a8f-9e2c-5f7a0b6d8e43
+// MITRE: T1078.004 (Valid Accounts: Cloud Accounts), T1550.001 (Use Alternate Authentication Material: Application Access Token),
+//        T1528 (Steal Application Access Token), T1677 (Poisoned Pipeline Execution)
+// Reference: StepSecurity timeline blog (2026-12-08/09) https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline (payloads requested GitHub OIDC tokens for AWS, Azure
+//            and a GCP workload identity pool, and for audience ci-vault.hashicorp.services followed by Vault login at auth/github-jwt/login);
+//            HashiCorp HCSEC-2026-64 https://discuss.hashicorp.com/c/security
+// Author: Jarmi
+// Date: 2026/12/10
+// Tested on: not executed. Microsoft Sentinel. Part 1 uses AADServicePrincipalSignInLogs (Entra workload identity federation); the
+//            federated subject is not a first-class column in every tenant - the query searches the raw record for repo:/ref: strings,
+//            which is an assumption (low confidence). Part 2 uses AWSCloudTrail AssumeRoleWithWebIdentity; the GitHub sub claim is read
+//            from RequestParameters / UserIdentityPrincipalid as an assumption (field layout varies by connector version). GCP STS
+//            (workload identity pool) logs are not covered here: if you ingest GCPAuditLogs, filter
+//            google.identity.sts.v1.SecurityTokenService.ExchangeToken for the same subject patterns.
+// FP notes: Expected subjects are inventory-specific. Populate <add_known_github_orgs> and <add_known_oidc_allowed_refs>
+//           (e.g. "repo:myorg/myrepo:ref:refs/heads/main", "repo:myorg/myrepo:environment:prod"). Anything from a non-default branch,
+//           a pull_request subject, or a ref matching probe- / ci/ patterns is the signal.
+let lookback = 14d;
+let ghOrgs = dynamic(["<add_known_github_orgs>"]);
+let allowedRefs = dynamic(["<add_known_oidc_allowed_refs>"]);
+let suspiciousRef = @"(?i)(ref:refs/heads/(probe-\d+|ci/(envprobe|awsex|preview-env))|:pull_request|ref:refs/pull/)";
+let entra = AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(lookback)
+| extend Raw = tostring(pack_all())
+| where Raw has "token.actions.githubusercontent.com" or Raw has "repo:"
+| extend Subject = extract(@"(repo:[^""\s,]+)", 1, Raw)
+| where isnotempty(Subject)
+| where Subject has_any (ghOrgs) or array_length(ghOrgs) == 0
+| extend Cloud = "Azure", Principal = ServicePrincipalName, SrcIp = IPAddress, Outcome = tostring(ResultType)
+| project TimeGenerated, Cloud, Principal, Subject, SrcIp, Outcome, ResourceDisplayName;
+let aws = AWSCloudTrail
+| where TimeGenerated > ago(lookback)
+| where EventName == "AssumeRoleWithWebIdentity"
+| extend Raw = strcat(RequestParameters, " ", UserIdentityPrincipalid, " ", tostring(column_ifexists("AdditionalEventData", "")))
+| where Raw has "token.actions.githubusercontent.com" or Raw has "repo:"
+| extend Subject = extract(@"(repo:[^""\s,]+)", 1, Raw)
+| extend Cloud = "AWS", Principal = extract(@"""roleArn""\s*:\s*""([^""]+)""", 1, RequestParameters), SrcIp = SourceIpAddress,
+         Outcome = iff(isempty(ErrorCode), "Success", ErrorCode), ResourceDisplayName = RecipientAccountId
+| project TimeGenerated, Cloud, Principal, Subject, SrcIp, Outcome, ResourceDisplayName;
+union entra, aws
+| extend Allowed = Subject in (allowedRefs)
+| extend Suspicious = Subject matches regex suspiciousRef or not(Allowed)
+| where Suspicious
+| summarize FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated), Count = count(),
+            Subjects = make_set(Subject, 20), SrcIps = make_set(SrcIp, 20), Outcomes = make_set(Outcome, 5)
+            by Cloud, Principal, ResourceDisplayName
+| extend Priority = iff(Subjects has_any ("probe-", "ci/envprobe", "ci/awsex", "ci/preview-env"), "incident", "review")
+| order by Priority asc, LastSeen desc
