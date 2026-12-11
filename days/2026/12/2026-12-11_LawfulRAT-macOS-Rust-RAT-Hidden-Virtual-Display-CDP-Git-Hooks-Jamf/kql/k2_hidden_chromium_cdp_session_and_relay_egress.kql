@@ -1,0 +1,42 @@
+// Title: LawfulRAT (Jamf Threat Labs, 2026-12-07) - Chromium launched with --remote-debugging-port + --user-data-dir by an unusual parent, and egress to the published relay domains
+// Id: 46aa55a5-5ad0-4263-8248-acd79f82c7da
+// MITRE: T1185 (Browser Session Hijacking), T1539 (Steal Web Session Cookie), T1071.001 (Web Protocols), T1090 (Proxy),
+//        T1573.002 (Asymmetric Cryptography)
+// Reference: Jamf Threat Labs (2026-12-07) https://www.jamf.com/blog/lawfulrat-macos-rat/
+// Author: Jarmi
+// Date: 2026-12-11
+// Tested on: not executed. Microsoft Defender XDR DeviceProcessEvents + DeviceNetworkEvents with MDE for macOS.
+//            High confidence: relay domains ministryofsound2026.digital and serevantaitalio.pro (incl. support.serevantaitalio.pro), TCP 443.
+//            Medium confidence: browser launched with both CDP flags whose parent is not launchd / Dock / Finder or a dev tool.
+//            The Cloudflare addresses 188.114.96.0 / 188.114.97.0 seen in Jamf detonation are shared front-door IPs and are
+//            deliberately NOT used as indicators. The exact CDP port and copied-profile path are not published.
+// FP notes: Puppeteer / Playwright / Selenium on developer Macs. Populate <add_known_automation_parents>. Domains registered
+//           early Sept 2026; indicators decay, re-validate before treating a hit as live.
+let lookback = 30d;
+let relayDomains = dynamic(["ministryofsound2026.digital", "serevantaitalio.pro"]);
+let browsers = dynamic(["Google Chrome", "Brave Browser", "Microsoft Edge", "Opera"]);
+let okParents = dynamic(["launchd", "Dock", "Finder", "chromedriver", "node", "<add_known_automation_parents>"]);
+let cdp = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where FileName in~ (browsers)
+| where ProcessCommandLine has "--remote-debugging-port" and ProcessCommandLine has "--user-data-dir"
+| where InitiatingProcessFolderPath has "/Library/Application Support/com.apple.updateservice/"
+     or not(InitiatingProcessFileName in~ (okParents))
+| extend Signal = iff(InitiatingProcessFolderPath has "com.apple.updateservice", "cdp_browser_from_lawfulrat_path", "cdp_browser_unusual_parent")
+| extend UserDataDir = extract(@'--user-data-dir=("[^"]+"|\S+)', 1, ProcessCommandLine)
+| project Timestamp, DeviceName, Signal, Detail = UserDataDir, ProcessName = FileName, CommandLine = ProcessCommandLine,
+          Parent = InitiatingProcessFileName, ParentPath = InitiatingProcessFolderPath, Account = AccountName;
+let net = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where RemoteUrl has_any (relayDomains)
+| extend Signal = "relay_domain_egress"
+| project Timestamp, DeviceName, Signal, Detail = strcat(RemoteUrl, ":", tostring(RemotePort), " ", RemoteIP), ProcessName = InitiatingProcessFileName,
+          CommandLine = InitiatingProcessCommandLine, Parent = InitiatingProcessParentFileName, ParentPath = InitiatingProcessFolderPath,
+          Account = InitiatingProcessAccountName;
+union cdp, net
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(), Signals = make_set(Signal, 5),
+            Details = make_set(Detail, 20), Processes = make_set(ProcessName, 10), Parents = make_set(ParentPath, 10)
+            by DeviceName
+| extend Priority = case(set_has_element(Signals, "relay_domain_egress") or set_has_element(Signals, "cdp_browser_from_lawfulrat_path"), "incident",
+                         array_length(Signals) > 1, "review_first", "review")
+| order by Priority asc, LastSeen desc

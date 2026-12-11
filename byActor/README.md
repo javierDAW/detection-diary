@@ -204,6 +204,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Unattributed (Chinese-speaking, tool overlap with FamousSparrow and CopperTurtle)](./unattributed-chinese-speaking-tool-overlap-with-famoussparrow-and-copperturtle/) | 1 |
 | [Unattributed (HashiCorp CI machine-user compromise)](./unattributed-hashicorp-ci-machine-user-compromise/) | 1 |
 | [Unattributed (Hex.pm intrusion)](./unattributed-hex-pm-intrusion/) | 1 |
+| [Unattributed (LawfulRAT operator)](./unattributed-lawfulrat-operator/) | 1 |
 | [Unattributed (LiteLLM 1.107.0 release-pipeline compromise)](./unattributed-litellm-1-107-0-release-pipeline-compromise/) | 1 |
 | [Unattributed (Montana Empire operator)](./unattributed-montana-empire-operator/) | 1 |
 | [Unattributed (SCKit operator)](./unattributed-sckit-operator/) | 1 |

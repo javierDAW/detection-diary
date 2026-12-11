@@ -1,3 +1,20 @@
+## 2026.12.11 — Day 171 — LawfulRAT: Rust macOS RAT drives the victim's signed-in browser from a hidden virtual display
+
+### Added
+- `days/2026/12/2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/` — Jamf Threat Labs (2026-12-07) analysis of LawfulRAT, a two-stage Rust macOS RAT and infostealer posing as a TradingView installer. Four persistence layers (LaunchAgents, `.zshrc`, global git hooks), Cloudflare-fronted WebSocket relays, `CGVirtualDisplay` plus Chromium DevTools on a copied profile. Unattributed; no CVE.
+- Sigma (4): `01`-`04`; com.apple.updateservice LaunchAgents; git `core.hooksPath`; debug-port Chromium; `dscl -authonly` after an osascript prompt.
+- KQL (3): persistence triad scored per device; debug-port browsers plus relay egress; fake prompt, keychain dump, staging and keylogger files.
+- YARA (1 file, 3 rules): on-disk persistence text (high), code-signing identifiers (medium), Rust source paths (low).
+- Suricata (1 file, 3 sids): relay SNI, relay DNS, WebSocket tunnel path (decrypted TLS only).
+- PEAK hunts (3): persistence triad; hidden Chromium CDP and virtual display; fake Software Update prompt and TCC prompts.
+- `iocs.csv` (36 entries) — hashes, relay domains, WebSocket paths, persistence paths, signing ids, certificate fingerprints. No `kev.md`: no CVE involved.
+- `kill_chain.svg` — template A, canonical palette, `acc-malware-re` accent, victim and operator lanes.
+
+### Pedagogy
+- Remove all persistence layers as a set; `com.apple.*` names in user folders need a signature check.
+- With encrypted strings, write YARA on on-disk artifacts and signing metadata, and label the rest low confidence.
+- Browser-session control survives password resets: revoke sessions and rotate secrets.
+
 ## 2026.12.10 — Day 170 — HashiCorp CI compromise: two hijacked bot accounts push secret-stealing workflows to 12 repos
 
 ### Added

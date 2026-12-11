@@ -1,0 +1,37 @@
+type,value,context,confidence,source
+sha256,ba13b482dcce907cabd1650215085addc929b6aaf5de487e5839ce05267ed390,LawfulRAT disk image (volume SystemInstall; seen as LX480Essentials / Tracery / NormalScanner / Modular Character Mega Bundle .dmg),high,Jamf Threat Labs 2026-12-07
+sha256,10ac82920e7ade71c8b9d654073a968386ae5117b9c9b85ea783c9c1f6214fb5,LawfulRAT agent universal Mach-O (SystemInstall / core),high,Jamf Threat Labs 2026-12-07
+sha256,2d0bbf1352cf8d7395eacb7c4bf8b53fe56690bdcbb58ca66548ea7c4dc2364a,LawfulRAT agent x86_64 slice,high,Jamf Threat Labs 2026-12-07
+sha256,19f19d82b01c6f00630fb961938403890f4b77a29af37ff725b7b6554d7e6e9a,LawfulRAT agent arm64 slice,high,Jamf Threat Labs 2026-12-07
+sha256,071b74b0b46000f898d7073d87389c9c076c561c689b4bc8aebd742c16993e43,klh keylogger helper (arm64 Rust),high,Jamf Threat Labs 2026-12-07
+sha256,79438577ddf50d0d8b276edbd2ad1a2590770af6409661ed55121fd2e88d9ffa,.repair script for one detonation user; hash varies per user,low,Jamf Threat Labs 2026-12-07
+domain,ministryofsound2026.digital,Relay domain port 443 behind Cloudflare; registered early Sept 2026,medium,Jamf Threat Labs 2026-12-07
+domain,serevantaitalio.pro,Relay domain port 443 behind Cloudflare,medium,Jamf Threat Labs 2026-12-07
+domain,support.serevantaitalio.pro,Support tunnel host; first passive DNS 2026-09-08,medium,Jamf Threat Labs 2026-12-07
+ipv4,188.114.96.0,Cloudflare address seen during detonation; shared infrastructure so weak indicator,low,Jamf Threat Labs 2026-12-07
+ipv4,188.114.97.0,Cloudflare address seen during detonation; shared infrastructure so weak indicator,low,Jamf Threat Labs 2026-12-07
+url,/rra/v1/tunnel,Outer WebSocket path (subprotocol rra-tunnel-v1); visible only with TLS decryption,medium,Jamf Threat Labs 2026-12-07
+url,/rra/support/v1/tunnel,Support WebSocket path (subprotocol rra-support-tunnel-v1 and X-RRA-Support-Capability header),medium,Jamf Threat Labs 2026-12-07
+path,~/Library/Application Support/com.apple.updateservice/core,Persistent copy of the agent (also .lock / hlp / .repair in same folder),high,Jamf Threat Labs 2026-12-07
+path,~/Library/LaunchAgents/com.apple.updateservice.plist,Main LaunchAgent (Label com.apple.updateservice; RunAtLoad; KeepAlive),high,Jamf Threat Labs 2026-12-07
+path,~/Library/LaunchAgents/com.apple.updateservice.repair.plist,Repair LaunchAgent (StartInterval 300),high,Jamf Threat Labs 2026-12-07
+path,~/.githooks/post-checkout,Git hook launching core; pre-commit and post-merge hooks are also written,high,Jamf Threat Labs 2026-12-07
+path,~/Library/Updates/.kls,Keylogger output file; staging folder ~/Library/Updates is not present on default macOS,high,Jamf Threat Labs 2026-12-07
+path,~/Library/Updates/.klh.lock,Keylogger helper lock file,high,Jamf Threat Labs 2026-12-07
+path,SystemInstall.app/Contents/Resources/klh.app/Contents/MacOS/klh,Keylogger helper inside the app bundle,high,Jamf Threat Labs 2026-12-07
+string,com.apple.tradingview.f2ad7be9,Ad-hoc code-signing identifier of the agent (no Team ID),high,Jamf Threat Labs 2026-12-07
+string,klh-1e78a0eae39e7390,Ad-hoc code-signing identifier of the keylogger helper,high,Jamf Threat Labs 2026-12-07
+string,7cf85cf129669b709dac2e75b4a13d2f3bd1f2f6,CDHash of the agent signature,medium,Jamf Threat Labs 2026-12-07
+string,RRA-Hub-Inner-Server-CA,Private CA name for inner mutual TLS,medium,Jamf Threat Labs 2026-12-07
+string,RRA-Agent-Client-CA,Private CA that issued the RRA-Shared-Agent client certificate,medium,Jamf Threat Labs 2026-12-07
+string,FEA4502D3F865C29869E2738A6954962D06812F323790B2D57F86E118691D6EE,SHA256 fingerprint of RRA-Hub-Inner-Server-CA,medium,Jamf Threat Labs 2026-12-07
+string,9754C3655F0DAFCC48B5B68EB37DFFD1F1B413A57239E9738BD2121478662D6D,SHA256 fingerprint of RRA-Agent-Client-CA (colons removed),low,Jamf Threat Labs 2026-12-07
+string,rra-tunnel-v1,WebSocket subprotocol of the outer tunnel,medium,Jamf Threat Labs 2026-12-07
+string,rra-support-tunnel-v1,WebSocket subprotocol of the support tunnel,medium,Jamf Threat Labs 2026-12-07
+string,RRA-LAWFUL-SUPPORT-SESSION-V1,Support label hashed with SHA-256 in the agent (source of the LawfulRAT name),low,Jamf Threat Labs 2026-12-07
+string,bc1pt0kuefmvcrz5hc7h5a9teyngt7nnf87760lrvvy6j0688gd0az0qhzuq7w,Clipper replacement address (BTC),medium,Jamf Threat Labs 2026-12-07
+string,0xdBC53eb62F06d4A9eF03aCe17AD1E7183dBb0183,Clipper replacement address (ETH),medium,Jamf Threat Labs 2026-12-07
+string,A6fh4jbBpf3GyaovzFQJQjNHLraa3s1PvnuVZDbzhCQt,Clipper replacement address (SOL),medium,Jamf Threat Labs 2026-12-07
+string,TXRRpTLVVdi4U7hW8iomGbtu3xsyFsS8kx,Clipper replacement address (TRX),medium,Jamf Threat Labs 2026-12-07
+note,No attribution published; no victim count; delivery page not recovered,Jamf draws no link to SafeDep's August 2026 fake TradingView report,high,Jamf Threat Labs 2026-12-07
+note,Indicators decay: relay domains registered early Sept 2026 and executable created 2026-11-26,Re-validate before treating any domain as live,medium,Jamf Threat Labs 2026-12-07

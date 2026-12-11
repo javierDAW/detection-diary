@@ -1,0 +1,43 @@
+// Title: LawfulRAT (Jamf Threat Labs, 2026-12-07) - fake Software Update osascript prompt, dscl -authonly validation, TCC pane opening, keychain dump and ~/Library/Updates zip staging
+// Id: f8892da8-7e3e-438f-ad19-5f3d338e1f8c
+// MITRE: T1056.002 (GUI Input Capture), T1059.002 (AppleScript), T1555.001 (Keychain), T1056.001 (Keylogging),
+//        T1113 (Screen Capture), T1560.001 (Archive via Utility), T1074.001 (Local Data Staging)
+// Reference: Jamf Threat Labs (2026-12-07) https://www.jamf.com/blog/lawfulrat-macos-rat/
+// Author: Jarmi
+// Date: 2026-12-11
+// Tested on: not executed. Microsoft Defender XDR DeviceProcessEvents + DeviceFileEvents with MDE for macOS.
+//            Jamf publishes the behaviours (osascript password dialog validated with /usr/bin/dscl, security dump-keychain,
+//            System Settings panes Privacy_AllFiles / ScreenCapture / Accessibility / ListenEvent, staging in ~/Library/Updates
+//            archived with /usr/bin/zip, keylogger output ~/Library/Updates/.kls and lock .klh.lock) but NOT verbatim command
+//            lines. String matches below are generic, medium confidence; the ~/Library/Updates/.kls / .klh.lock file names are high.
+// FP notes: MDM / admin scripts use osascript + dscl -authonly; security dump-keychain is used by some backup and dev tooling.
+//           Populate <add_known_admin_scripts>. Score by number of distinct behaviours per device within 1 hour.
+let lookback = 14d;
+let adminScripts = dynamic(["<add_known_admin_scripts>"]);
+let p = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where not(InitiatingProcessCommandLine has_any (adminScripts))
+| extend Behaviour = case(
+    FileName =~ "osascript" and ProcessCommandLine has "display dialog" and ProcessCommandLine has "hidden answer", "osascript_password_dialog",
+    FileName =~ "dscl" and ProcessCommandLine has "-authonly", "dscl_authonly",
+    FileName =~ "security" and ProcessCommandLine has "dump-keychain", "keychain_dump",
+    FileName =~ "security" and ProcessCommandLine has "find-generic-password" and ProcessCommandLine has "Safe Storage", "safe_storage_read",
+    FileName =~ "open" and ProcessCommandLine has "x-apple.systempreferences" and ProcessCommandLine has_any ("Privacy_AllFiles", "Privacy_ScreenCapture", "Privacy_Accessibility", "Privacy_ListenEvent"), "tcc_pane_opened",
+    FileName =~ "zip" and ProcessCommandLine has "/Library/Updates", "zip_staging",
+    FileName =~ "ioreg" and ProcessCommandLine has "IOPlatformExpertDevice" and InitiatingProcessFolderPath has "com.apple.updateservice", "device_id_from_lawfulrat",
+    "")
+| where isnotempty(Behaviour)
+| project Timestamp, DeviceName, Behaviour, Detail = ProcessCommandLine, Parent = InitiatingProcessFileName, ParentPath = InitiatingProcessFolderPath, Account = AccountName;
+let f = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where FolderPath has "/Library/Updates/" and FileName in~ (".kls", ".klh.lock")
+| extend Behaviour = "keylogger_output"
+| project Timestamp, DeviceName, Behaviour, Detail = strcat(FolderPath, " ", FileName), Parent = InitiatingProcessFileName, ParentPath = InitiatingProcessFolderPath, Account = InitiatingProcessAccountName;
+union p, f
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Behaviours = make_set(Behaviour, 10), Samples = make_set(Detail, 15),
+            Parents = make_set(ParentPath, 10)
+            by DeviceName, Account, Window = bin(Timestamp, 1h)
+| extend Distinct = array_length(Behaviours)
+| extend Priority = case(set_has_element(Behaviours, "keylogger_output") or set_has_element(Behaviours, "device_id_from_lawfulrat"), "incident",
+                         Distinct >= 2, "review_first", "review")
+| order by Priority asc, Distinct desc, LastSeen desc

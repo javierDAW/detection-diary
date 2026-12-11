@@ -1,5 +1,59 @@
 [
  {
+  "date": "2026-12-11",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf",
+  "title": "LawfulRAT: a Rust macOS RAT and infostealer that drives the victim's signed-in browser from a hidden virtual display",
+  "clusters": [
+   "Unattributed (LawfulRAT operator)"
+  ],
+  "country": "Not attributed",
+  "platforms": [
+   "macos"
+  ],
+  "sectors": [
+   "finance",
+   "cryptocurrency",
+   "software-development",
+   "technology"
+  ],
+  "techniques": [
+   "T1204.002",
+   "T1036.005",
+   "T1553.001",
+   "T1543.001",
+   "T1546.004",
+   "T1546",
+   "T1071.001",
+   "T1573.002",
+   "T1090",
+   "T1185",
+   "T1539",
+   "T1056.001",
+   "T1056.002",
+   "T1555.001",
+   "T1115",
+   "T1113",
+   "T1123",
+   "T1125",
+   "T1059.002",
+   "T1059.004"
+  ],
+  "tech_count": 20,
+  "tldr": "Jamf Threat Labs published LawfulRAT on 2026-12-07: a two-stage Rust macOS remote access trojan and infostealer found as an undetected 3.2 MB disk image on VirusTotal, posing as a TradingView installer. Once the user overrides Gatekeeper it installs under a fake `com.apple.updateservice` name, survives through four mechanisms (LaunchAgent, `.zshrc`, global git hooks, a repair LaunchAgent) and tunn",
+  "thumb": "thumbs/2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf.svg",
+  "case_rel": "../days/2026/12/2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/",
+  "category": "malware-re",
+  "cat_label": "Malware / RE",
+  "cat_color": "#556070",
+  "actor": "Unattributed (LawfulRAT operator)",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "lawfulrat: a rust macos rat and infostealer that drives the victim's signed-in browser from a hidden virtual display unattributed (lawfulrat operator) not attributed macos finance cryptocurrency software-development technology t1204.002 t1036.005 t1553.001 t1543.001 t1546.004 t1546 t1071.001 t1573.002 t1090 t1185 t1539 t1056.001 t1056.002 t1555.001 t1115 t1113 t1123 t1125 t1059.002 t1059.004 malware / re "
+ },
+ {
   "date": "2026-12-10",
   "year": "2026",
   "month": "2026-12",

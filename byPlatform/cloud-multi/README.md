@@ -4,11 +4,12 @@
 
 # Platforms: cloud-multi
 
-53 day(s) covering this platform.
+54 day(s) covering this platform.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-10 | HashiCorp CI compromise: two hijacked bot accounts push secret-stealing workflows to 12 repos and release-signing credentials are reported exposed | Unattributed (HashiCorp CI machine-user compromise) | [`2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/`](../../days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/) |
 | 2026-12-09 | Huntress: device-code phishing registers 468 rogue Windows devices in 305 Entra tenants and mints Primary Refresh Tokens that survive password resets | Unattributed (device-code phishing with ROADtools / GraphSpy tradecraft) | [`2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/`](../../days/2026/12/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/) |
 | 2026-12-01 | Rhysida-branded affiliate and the OpenCode AI assistant: Metabase CVE-2026-72898 to Veeam wipe and encryption | Rhysida-branded affiliate | [`2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/`](../../days/2026/12/2026-12-01_Rhysida-Affiliate-OpenCode-AI-Agent-Metabase-CVE-2026-72898-Veeam-Wipe-CloudSEK/) |
 | 2026-11-25 | O-UNC-053 and the INCEPTION leak site: legal-themed SSO vishing against Okta and NetIQ sign-in pages | O-UNC-053 (Okta); possible ShinyHunters rebrand to INCEPTION | [`2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/`](../../days/2026/11/2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/) |

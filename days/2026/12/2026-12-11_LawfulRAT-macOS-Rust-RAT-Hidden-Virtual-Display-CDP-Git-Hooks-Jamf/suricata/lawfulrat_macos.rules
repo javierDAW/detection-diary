@@ -1,0 +1,19 @@
+# Title: LawfulRAT - Rust macOS RAT / infostealer relay infrastructure and WebSocket tunnel (Jamf Threat Labs, 2026-12-07)
+# Author: Jarmi
+# Date: 2026-12-11
+# Reference: https://www.jamf.com/blog/lawfulrat-macos-rat/ ; BleepingComputer coverage (2026-12-08)
+# Variables: $HOME_NET internal address space (include macOS endpoint and VPN pools); $EXTERNAL_NET everything else
+#            (standard suricata.yaml address-groups). No custom variables.
+# Scope: sid 9032000001 TLS ClientHello SNI for the relay domains ministryofsound2026.digital / serevantaitalio.pro
+#        (incl. support.serevantaitalio.pro), TCP 443, high confidence;
+#        sid 9032000002 DNS query for the same domains, high confidence;
+#        sid 9032000003 HTTP WebSocket upgrade to /rra/v1/tunnel (subprotocol rra-tunnel-v1) or /rra/support/v1/tunnel
+#        (subprotocol rra-support-tunnel-v1, header X-RRA-Support-Capability). Visible ONLY where outer TLS is decrypted
+#        (TLS-inspecting proxy mirrored to the sensor); on raw traffic this rule never fires.
+# Caveats: relays sit behind Cloudflare (188.114.96.0 / 188.114.97.0 seen in Jamf detonation are shared front-door IPs, deliberately
+#          not used). Domains registered early Sept 2026; indicators decay. The agent's User-Agent is a stock Chrome 124 on macOS string
+#          and is NOT alerted on (massive FP). Inner mutual-TLS (RRA-Hub-Inner-Server-CA / RRA-Agent-Client-CA) rides inside the
+#          WebSocket and is not observable on the wire without decryption.
+alert tls $HOME_NET any -> $EXTERNAL_NET 443 (msg:"JARMI LawfulRAT macOS RAT - TLS SNI for relay domain (ministryofsound2026.digital / serevantaitalio.pro)"; flow:established,to_server; tls.sni; pcre:"/^(?:[^.]+\.)*(?:ministryofsound2026\.digital|serevantaitalio\.pro)$/i"; reference:url,www.jamf.com/blog/lawfulrat-macos-rat/; classtype:trojan-activity; sid:9032000001; rev:1; metadata:created_at 2026_12_11, confidence high;)
+alert dns $HOME_NET any -> any 53 (msg:"JARMI LawfulRAT macOS RAT - DNS query for relay domain (ministryofsound2026.digital / serevantaitalio.pro)"; dns.query; pcre:"/^(?:[^.]+\.)*(?:ministryofsound2026\.digital|serevantaitalio\.pro)$/i"; reference:url,www.jamf.com/blog/lawfulrat-macos-rat/; classtype:trojan-activity; sid:9032000002; rev:1; metadata:created_at 2026_12_11, confidence high;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI LawfulRAT macOS RAT - WebSocket upgrade to RRA tunnel path (/rra/v1/tunnel or /rra/support/v1/tunnel, decrypted TLS only)"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"/rra/"; startswith; pcre:"/^\/rra\/(?:support\/)?v1\/tunnel/"; http.header; content:"rra-"; nocase; pcre:"/Sec-WebSocket-Protocol\x3a\s*rra-(?:support-)?tunnel-v1/i"; reference:url,www.jamf.com/blog/lawfulrat-macos-rat/; classtype:trojan-activity; sid:9032000003; rev:1; metadata:created_at 2026_12_11, confidence high;)

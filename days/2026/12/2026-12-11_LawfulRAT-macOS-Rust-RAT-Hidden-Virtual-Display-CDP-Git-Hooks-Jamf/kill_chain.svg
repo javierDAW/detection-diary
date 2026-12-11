@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">LawfulRAT macOS RAT kill chain</title>
+<desc id="d">Two-lane kill chain. Left lane, a Mac victim: a fake TradingView disk image is opened with Open Anyway, the Rust agent installs under com.apple.updateservice, persists through a LaunchAgent, a zshrc line and global git hooks, connects to a Cloudflare relay over WebSocket, opens a hidden virtual display and a Chromium DevTools session on a copied profile, collects credentials with a fake Software Update prompt and logs keys. Right lane, operator infrastructure and tradecraft. Detection anchors are the persistence files, git hooksPath, remote-debugging Chromium and relay SNI.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent — header bar / pill only; lanes & stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-malware-re" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">LawfulRAT: Rust macOS RAT with hidden desktop and browser control</text>
+<text class="meta" x="20" y="58">Vendor: Jamf Threat Labs · Date: 2026-12-07 · Cluster: Unattributed · Day 171</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080"/>
+<rect class="laneR" x="450" y="85" width="410" height="1080"/>
+<text class="laneLabelL" x="30" y="108">MAC VICTIM</text>
+<text class="laneLabelR" x="460" y="108">OPERATOR INFRASTRUCTURE AND TRADECRAFT</text>
+<rect class="stage" x="30" y="120" width="395" height="135"/>
+<circle class="badge" cx="50" cy="140" r="14"/><text class="badgeText" x="50" y="144">1</text>
+<text class="label" x="72" y="144">Delivery: fake TradingView DMG</text>
+<text class="sub" x="42" y="168">DMG names: LX480Essentials, Tracery, NormalScanner</text>
+<text class="sub" x="42" y="184">Volume SystemInstall, TradingView-style icon, 3.2 MB</text>
+<text class="sub" x="42" y="200">Ad-hoc signed, not notarized: user must Open Anyway</text>
+<text class="mono" x="42" y="226">sha256 ba13b482dcce907c...ed390</text>
+<text class="mono" x="42" y="244">T1204.002 / T1036.005 / T1553.001</text>
+<path class="arrow" d="M227,255 L227,270" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="270" width="395" height="135"/>
+<circle class="badge" cx="50" cy="290" r="14"/><text class="badgeText" x="50" y="294">2</text>
+<text class="label" x="72" y="294">Stage 1 installs the agent</text>
+<text class="sub" x="42" y="318">Copies itself to Application Support/com.apple.updateservice</text>
+<text class="sub" x="42" y="334">Writes core, .lock, hlp, then .repair after 10 s pause</text>
+<text class="sub" x="42" y="350">Universal Mach-O (x86_64 + arm64), Rust, ~4.5 MB</text>
+<text class="mono" x="42" y="376">~/Library/Application Support/com.apple.updateservice/core</text>
+<text class="mono" x="42" y="394">T1036.005 / T1059.004</text>
+<path class="arrow" d="M227,405 L227,420" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="420" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="440" r="14"/><text class="badgeText" x="50" y="444">3</text>
+<text class="label" x="72" y="444">Persistence: four mechanisms</text>
+<text class="sub" x="42" y="468">LaunchAgent com.apple.updateservice (RunAtLoad, KeepAlive)</text>
+<text class="sub" x="42" y="484">.zshrc line launching core with &amp; disown</text>
+<text class="sub" x="42" y="500">Global git core.hooksPath = ~/.githooks (3 hooks)</text>
+<text class="mono" x="42" y="526">+ repair LaunchAgent, StartInterval 300</text>
+<text class="mono" x="42" y="544">T1543.001 / T1546.004 / T1546</text>
+<path class="arrow" d="M227,555 L227,570" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="570" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="590" r="14"/><text class="badgeText" x="50" y="594">4</text>
+<text class="label" x="72" y="594">Relay connection (Cloudflare)</text>
+<text class="sub" x="42" y="618">HTTPS 443 then WebSocket /rra/v1/tunnel</text>
+<text class="sub" x="42" y="634">Inner mutual TLS with private RRA CAs</text>
+<text class="sub" x="42" y="650">bincode framing, 35 message variants</text>
+<text class="mono" x="42" y="676">ministryofsound2026[.]digital  serevantaitalio[.]pro</text>
+<text class="mono" x="42" y="694">T1071.001 / T1573.002 / T1090</text>
+<path class="arrow" d="M227,705 L227,720" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="720" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="740" r="14"/><text class="badgeText" x="50" y="744">5</text>
+<text class="label" x="72" y="744">Hidden desktop and browser control</text>
+<text class="sub" x="42" y="768">CGVirtualDisplay 1920x1080 named HVNC Display</text>
+<text class="sub" x="42" y="784">Chromium with remote-debugging-port + copied profile</text>
+<text class="sub" x="42" y="800">CDP: navigate, click, Runtime.evaluate, setCookie</text>
+<text class="mono" x="42" y="826">--remote-debugging-port --user-data-dir (copy)</text>
+<text class="mono" x="42" y="844">T1185 / T1539 / T1113</text>
+<path class="arrow" d="M227,855 L227,870" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="870" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="890" r="14"/><text class="badgeText" x="50" y="894">6</text>
+<text class="label" x="72" y="894">Credential and secret collection</text>
+<text class="sub" x="42" y="918">Fake Software Update password prompt, dscl check</text>
+<text class="sub" x="42" y="934">Keychain dump, browsers, wallets, password managers</text>
+<text class="sub" x="42" y="950">Fake Ledger / Trezor seed prompts, ssh/aws/npmrc</text>
+<text class="mono" x="42" y="976">/usr/bin/dscl -authonly  security dump-keychain</text>
+<text class="mono" x="42" y="994">T1056.002 / T1555.001 / T1552.001</text>
+<path class="arrow" d="M227,1005 L227,1020" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="1020" width="395" height="135"/>
+<circle class="badge" cx="50" cy="1040" r="14"/><text class="badgeText" x="50" y="1044">7</text>
+<text class="label" x="72" y="1044">Surveillance, staging, clipper</text>
+<text class="sub" x="42" y="1068">klh helper keylogger via CGEventTap (120 s, 512 KB)</text>
+<text class="sub" x="42" y="1084">Screen, webcam, mic capture; clipboard address swap</text>
+<text class="sub" x="42" y="1100">Staging in ~/Library/Updates, zip archives</text>
+<text class="mono" x="42" y="1126">~/Library/Updates/.kls  .klh.lock</text>
+<text class="mono" x="42" y="1144">T1056.001 / T1115 / T1123 / T1125</text>
+<rect class="opK" x="460" y="125" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="145" r="14"/><text class="badgeText" x="480" y="149">A</text>
+<text class="label" x="502" y="149">Operator relay pool</text>
+<text class="sub" x="472" y="173">Two relay domains, early Sept 2026 registration</text>
+<text class="sub" x="472" y="189">Support host support.serevantaitalio.pro</text>
+<text class="sub" x="472" y="205">Cloudflare-proxied; IPs shared, weak indicators</text>
+<text class="mono" x="472" y="251">188.114.96.0  188.114.97.0 (weak)</text>
+<text class="mono" x="472" y="269">TLS SNI + DNS (Suricata 9032000001-2)</text>
+<path class="arrowR" d="M657,280 L657,295" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="295" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="315" r="14"/><text class="badgeText" x="480" y="319">B</text>
+<text class="label" x="502" y="319">Tunnel protocol</text>
+<text class="sub" x="472" y="343">Outer WebSocket subprotocol rra-tunnel-v1</text>
+<text class="sub" x="472" y="359">Support tunnel rra-support-tunnel-v1 + capability header</text>
+<text class="sub" x="472" y="375">Chrome 124 User-Agent: stock string, do not alert</text>
+<text class="mono" x="472" y="421">/rra/v1/tunnel  /rra/support/v1/tunnel</text>
+<text class="mono" x="472" y="439">Visible only with TLS decryption (sid 9032000003)</text>
+<path class="arrowR" d="M657,450 L657,465" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="465" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="485" r="14"/><text class="badgeText" x="480" y="489">C</text>
+<text class="label" x="502" y="489">Lawful support session label</text>
+<text class="sub" x="472" y="513">Encrypted label RRA-LAWFUL-SUPPORT-SESSION-V1</text>
+<text class="sub" x="472" y="529">Command families use the rra: prefix</text>
+<text class="sub" x="472" y="545">785 strings hidden with xorshift64* (encstr crate)</text>
+<text class="mono" x="472" y="591">rra:hvnc:create  rra:cdp:launch  rra:steal</text>
+<text class="mono" x="472" y="609">Cleartext strings NOT reliable in YARA</text>
+<path class="arrowR" d="M657,620 L657,635" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="635" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="655" r="14"/><text class="badgeText" x="480" y="659">D</text>
+<text class="label" x="502" y="659">Repair and resilience</text>
+<text class="sub" x="472" y="683">Repair agent restores binary and plist every 5 min</text>
+<text class="sub" x="472" y="699">Bug: restore copies the script itself over core</text>
+<text class="sub" x="472" y="715">Quoted heredoc leaves literal $LABEL and $EXE in plist</text>
+<text class="mono" x="472" y="761">.repair  com.apple.updateservice.repair.plist</text>
+<text class="mono" x="472" y="779">Sigma 01 + YARA persistence rule</text>
+<path class="arrowR" d="M657,790 L657,805" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="805" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="825" r="14"/><text class="badgeText" x="480" y="829">E</text>
+<text class="label" x="502" y="829">Attribution and scope</text>
+<text class="sub" x="472" y="853">Jamf: no attribution, no victim count</text>
+<text class="sub" x="472" y="869">Delivery page not recovered</text>
+<text class="sub" x="472" y="885">Same DMG on VirusTotal 4 times in 56 h, 4 countries</text>
+<text class="mono" x="472" y="931">Executable created 2026-11-26</text>
+<text class="mono" x="472" y="949">Jamf Threat Labs report 2026-12-07</text>
+<path class="arrowR" d="M657,960 L657,975" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="975" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="995" r="14"/><text class="badgeText" x="480" y="999">F</text>
+<text class="label" x="502" y="999">Intent (assessed)</text>
+<text class="sub" x="472" y="1023">Crypto and session theft: wallets, seed prompts, clipper</text>
+<text class="sub" x="472" y="1039">Developer secrets: ssh, aws, kube, npmrc, .env</text>
+<text class="sub" x="472" y="1055">Hands-on operator driving signed-in browsers</text>
+<text class="mono" x="472" y="1101">Low-and-slow, hidden display, no user-visible UI</text>
+<text class="mono" x="472" y="1119">Hunt H1, H2, H3 in hunts/</text>
+<path class="arrowX" d="M425,630 L460,620" marker-end="url(#ah)"/>
+<path class="arrowX" d="M425,790 L460,880" marker-end="url(#ah)"/>
+<rect class="footer" x="20" y="1175" width="840" height="95"/>
+<text class="footerH" x="32" y="1196">Detection anchors</text>
+<text class="footerT" x="32" y="1216">com.apple.updateservice LaunchAgents and Application Support folder (Sigma 01, YARA, KQL k1) · git core.hooksPath ~/.githooks (Sigma 02)</text>
+<text class="footerT" x="32" y="1234">Chromium remote-debugging-port + user-data-dir copy (Sigma 03, KQL k2) · dscl -authonly after osascript prompt (Sigma 04, KQL k3)</text>
+<text class="footerT" x="32" y="1252">Relay SNI/DNS (Suricata 9032000001-3) · fix = remove 4 persistence layers together, rotate browser, wallet and developer secrets</text>
+</svg>

@@ -1,0 +1,57 @@
+title: Chromium Browser Launched With Remote Debugging Port and Custom User Data Dir by Non-User Parent (LawfulRAT CDP Hijack, macOS)
+id: aac71bf7-7a08-400e-b669-cf16c2772ab9
+status: experimental
+description: |
+  Detects Google Chrome, Brave, Microsoft Edge or Opera on macOS started with both --remote-debugging-port and --user-data-dir by a
+  parent that is not a normal user-launch path (launchd / Dock / Finder) or a known developer automation framework. Jamf Threat Labs
+  (2026-12-07) documents that LawfulRAT launches a Chromium browser with --remote-debugging-port and --user-data-dir pointing to a COPY
+  of the victim profile, places the window on a hidden CGVirtualDisplay ("HVNC Display", 1920x1080@60Hz) or off-screen at
+  (-32000,-32000), then drives it over the Chrome DevTools Protocol (navigate, type, click, scroll, key, Runtime.evaluate, screenshot,
+  Network.setCookie) to operate the victim's authenticated sessions. The high-confidence branch requires the parent to live in
+  ~/Library/Application Support/com.apple.updateservice/; the generic branch is medium confidence. Jamf does not publish the exact
+  port number or the copied-profile path, so neither is hardcoded.
+references:
+  - https://www.jamf.com/blog/lawfulrat-macos-rat/
+author: Jarmi
+date: 2026/12/11
+tags:
+  - attack.collection
+  - attack.t1185
+  - attack.credential-access
+  - attack.t1539
+  - attack.defense-evasion
+logsource:
+  product: macos
+  category: process_creation
+detection:
+  selection_browser:
+    Image|endswith:
+      - '/Google Chrome'
+      - '/Brave Browser'
+      - '/Microsoft Edge'
+      - '/Opera'
+  selection_flags:
+    CommandLine|contains|all:
+      - '--remote-debugging-port'
+      - '--user-data-dir'
+  selection_parent_lawfulrat:
+    ParentImage|contains: '/Library/Application Support/com.apple.updateservice/'
+  filter_user_launch:
+    ParentImage|endswith:
+      - '/launchd'
+      - '/Dock'
+      - '/Finder'
+  filter_dev_automation:
+    ParentImage|contains:
+      - '/node_modules/'
+      - '/chromedriver'
+      - '/Visual Studio Code.app/'
+      - '/Cursor.app/'
+      - '/ms-playwright/'
+  condition: selection_browser and selection_flags and (selection_parent_lawfulrat or not (filter_user_launch or filter_dev_automation))
+falsepositives:
+  - Developers running Puppeteer, Playwright, Selenium or chromedriver from paths not covered by the filter
+  - Password managers, RPA or accessibility tools that drive Chrome over CDP
+  - Web test suites in CI on macOS build agents
+
+level: medium

@@ -1,0 +1,48 @@
+// Title: LawfulRAT (Jamf Threat Labs, 2026-12-07) - persistence triad on macOS: com.apple.updateservice LaunchAgents, ~/.zshrc append, ~/.githooks + global core.hooksPath
+// Id: df55ff60-cec7-4e03-9b62-4fbbb801db50
+// MITRE: T1543.001 (Launch Agent), T1546.004 (Unix Shell Configuration Modification), T1546 (Event Triggered Execution - git hooks),
+//        T1036.005 (Match Legitimate Name or Location), T1059.004 (Unix Shell)
+// Reference: Jamf Threat Labs (2026-12-07) https://www.jamf.com/blog/lawfulrat-macos-rat/ ; BleepingComputer coverage (2026-12-08)
+// Author: Jarmi
+// Date: 2026-12-11
+// Tested on: not executed. Written for Microsoft Defender XDR DeviceFileEvents + DeviceProcessEvents with MDE for macOS.
+//            High confidence: file names and directories published by Jamf (com.apple.updateservice.plist,
+//            com.apple.updateservice.repair.plist, Application Support/com.apple.updateservice/{core,.lock,hlp,.repair},
+//            ~/.githooks/{post-checkout,pre-commit,post-merge}). Medium confidence: writes to ~/.zshrc and ~/.gitconfig by a
+//            non-shell, non-editor process (Jamf does not publish the exact appended line or how the config is written).
+// FP notes: dotfile managers, Homebrew post-install scripts and IDEs modify ~/.zshrc and ~/.gitconfig. Populate
+//           <add_known_dotfile_tools> with your sanctioned process names. Scoring rewards hosts that show 2+ legs of the triad.
+let lookback = 30d;
+let knownDotfileTools = dynamic(["<add_known_dotfile_tools>", "brew", "vim", "nvim", "code", "Code Helper", "chezmoi", "zsh", "bash", "git"]);
+let files = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("FileCreated", "FileModified", "FileRenamed")
+| extend Leg = case(
+    FolderPath has "/Library/LaunchAgents/" and FileName in~ ("com.apple.updateservice.plist", "com.apple.updateservice.repair.plist"), "launchagent",
+    FolderPath has "/Library/Application Support/com.apple.updateservice/", "staging_dir",
+    FolderPath has "/.githooks/" and FileName in~ ("post-checkout", "pre-commit", "post-merge"), "githooks",
+    FileName =~ ".gitconfig" and not(InitiatingProcessFileName in~ (knownDotfileTools)), "gitconfig_write",
+    FileName =~ ".zshrc" and not(InitiatingProcessFileName in~ (knownDotfileTools)), "zshrc_write",
+    "")
+| where isnotempty(Leg)
+| project Timestamp, DeviceName, Leg, Path = FolderPath, FileName, InitiatingProcessFileName, InitiatingProcessFolderPath,
+          InitiatingProcessCommandLine, InitiatingProcessAccountName, SHA256;
+let procs = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where (FileName =~ "git" and ProcessCommandLine has "core.hooksPath" and ProcessCommandLine has ".githooks")
+     or (FileName =~ "launchctl" and ProcessCommandLine has "com.apple.updateservice")
+     or FolderPath has "/Library/Application Support/com.apple.updateservice/"
+     or InitiatingProcessFolderPath has "/Library/Application Support/com.apple.updateservice/"
+| extend Leg = case(FileName =~ "git", "git_hookspath_cmd",
+                    FileName =~ "launchctl", "launchctl_updateservice",
+                    "updateservice_process")
+| project Timestamp, DeviceName, Leg, Path = FolderPath, FileName, InitiatingProcessFileName, InitiatingProcessFolderPath,
+          InitiatingProcessCommandLine = ProcessCommandLine, InitiatingProcessAccountName = AccountName, SHA256;
+union files, procs
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(), Legs = make_set(Leg, 10),
+            Paths = make_set(strcat(Path, " ", FileName), 20), Writers = make_set(InitiatingProcessFileName, 10),
+            Hashes = make_set(SHA256, 10)
+            by DeviceName
+| extend HighLegs = array_length(set_intersect(Legs, dynamic(["launchagent", "staging_dir", "githooks", "updateservice_process", "launchctl_updateservice"])))
+| extend Priority = case(HighLegs >= 2, "incident", HighLegs == 1, "review_first", "review")
+| order by Priority asc, LastSeen desc

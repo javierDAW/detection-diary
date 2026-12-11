@@ -1,0 +1,39 @@
+title: Global Git core.hooksPath Redirected to ~/.githooks (LawfulRAT Git Hook Persistence, macOS)
+id: a9d24003-6081-44fc-a5eb-896fa4981b78
+status: experimental
+description: |
+  Detects a process setting the global Git option core.hooksPath to a .githooks directory in the user home. Jamf Threat Labs
+  (2026-12-07) reports that LawfulRAT writes ~/.githooks/post-checkout, pre-commit and post-merge, each launching the agent binary
+  ~/Library/Application Support/com.apple.updateservice/core and exiting 0, and sets the global git config core.hooksPath to
+  ~/.githooks so every git checkout, commit or merge on the host relaunches the RAT. Jamf does not publish the exact command line;
+  the agent may edit ~/.gitconfig directly instead of spawning git, in which case this rule stays silent and the companion KQL
+  (k1) file-write branch on .gitconfig and .githooks must be used. Low-to-medium confidence: generic Git hook persistence
+  heuristic scoped to the published hook directory name.
+references:
+  - https://www.jamf.com/blog/lawfulrat-macos-rat/
+author: Jarmi
+date: 2026/12/11
+tags:
+  - attack.persistence
+  - attack.t1546
+logsource:
+  product: macos
+  category: process_creation
+detection:
+  selection_git:
+    Image|endswith: '/git'
+    CommandLine|contains|all:
+      - 'config'
+      - 'core.hooksPath'
+  selection_global:
+    CommandLine|contains: '--global'
+  selection_path:
+    CommandLine|contains: '.githooks'
+  selection_parent_lawfulrat:
+    ParentImage|contains: '/Library/Application Support/com.apple.updateservice/'
+  condition: selection_git and (selection_global or selection_parent_lawfulrat) and (selection_path or selection_parent_lawfulrat)
+falsepositives:
+  - Developers or dotfile managers (husky, pre-commit, chezmoi) that legitimately set a global core.hooksPath, sometimes to ~/.githooks
+  - Corporate Git policy scripts pushed by MDM that enforce shared hooks
+
+level: medium

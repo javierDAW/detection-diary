@@ -1,0 +1,38 @@
+title: LawfulRAT LaunchAgent com.apple.updateservice Plist Created in User LaunchAgents (macOS)
+id: 7bd36bc0-27b1-47ee-ae5c-a81e30d9fe44
+status: experimental
+description: |
+  Detects creation of the two user LaunchAgents dropped by LawfulRAT, a Rust macOS RAT and infostealer documented by Jamf Threat
+  Labs on 2026-12-07: ~/Library/LaunchAgents/com.apple.updateservice.plist (Label com.apple.updateservice, RunAtLoad true,
+  KeepAlive SuccessfulExit false, launching ~/Library/Application Support/com.apple.updateservice/core) and
+  ~/Library/LaunchAgents/com.apple.updateservice.repair.plist (Label com.apple.updateservice.repair, StartInterval 300, running
+  the .repair shell script). Apple does not ship user LaunchAgents named com.apple.* in a user home, so the file names alone are a
+  strong lead. A second, lower-confidence selection fires on any file written under the staging directory
+  ~/Library/Application Support/com.apple.updateservice/. The repair script re-creates the plist every 300 seconds, so repeated
+  hits on one host are expected until both the script and the agent are removed.
+references:
+  - https://www.jamf.com/blog/lawfulrat-macos-rat/
+author: Jarmi
+date: 2026/12/11
+tags:
+  - attack.persistence
+  - attack.t1543.001
+  - attack.defense-evasion
+  - attack.t1036.005
+logsource:
+  product: macos
+  category: file_event
+detection:
+  selection_plist:
+    TargetFilename|contains: '/Library/LaunchAgents/'
+    TargetFilename|endswith:
+      - '/com.apple.updateservice.plist'
+      - '/com.apple.updateservice.repair.plist'
+  selection_staging:
+    TargetFilename|contains: '/Library/Application Support/com.apple.updateservice/'
+  condition: selection_plist or selection_staging
+falsepositives:
+  - None known for the exact plist names in a user LaunchAgents folder; Apple system agents live in /System/Library/LaunchAgents
+  - Backup or migration tools restoring an already infected home directory
+
+level: high
