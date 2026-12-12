@@ -4,11 +4,12 @@
 
 # Techniques: T1588.002
 
-4 day(s) covering this technique.
+5 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-12 | TURNTAG: STRUVITE's pylogix tool rewrites tag values on internet-exposed CompactLogix controllers | STRUVITE | [`2026-12-12_TURNTAG-STRUVITE-Pylogix-CIP-Tag-Writes-CompactLogix-Water-Utilities-Dragos/`](../../days/2026/12/2026-12-12_TURNTAG-STRUVITE-Pylogix-CIP-Tag-Writes-CompactLogix-Water-Utilities-Dragos/) |
 | 2026-12-09 | Huntress: device-code phishing registers 468 rogue Windows devices in 305 Entra tenants and mints Primary Refresh Tokens that survive password resets | Unattributed (device-code phishing with ROADtools / GraphSpy tradecraft) | [`2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/`](../../days/2026/12/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/) |
 | 2026-10-05 | TA419 impersonates AI policy experts: a reply-first lure and a Frameless BitB adversary-in-the-middle page that steals Microsoft sessions | TA419 | [`2026-10-05_TA419-AI-Policy-Experts-Frameless-BitB-AitM-Microsoft-Phishing/`](../../days/2026/10/2026-10-05_TA419-AI-Policy-Experts-Frameless-BitB-AitM-Microsoft-Phishing/) |
 | 2026-08-17 | PATCHCORD: three implants, three C2 transports and one Afghan telecom cover story | APT36 | [`2026-08-17_PATCHCORD-APT36-AfghanTelecom-SheetCord-HackerAI/`](../../days/2026/08/2026-08-17_PATCHCORD-APT36-AfghanTelecom-SheetCord-HackerAI/) |

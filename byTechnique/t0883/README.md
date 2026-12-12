@@ -4,11 +4,12 @@
 
 # Techniques: T0883
 
-3 day(s) covering this technique.
+4 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-12 | TURNTAG: STRUVITE's pylogix tool rewrites tag values on internet-exposed CompactLogix controllers | STRUVITE | [`2026-12-12_TURNTAG-STRUVITE-Pylogix-CIP-Tag-Writes-CompactLogix-Water-Utilities-Dragos/`](../../days/2026/12/2026-12-12_TURNTAG-STRUVITE-Pylogix-CIP-Tag-Writes-CompactLogix-Water-Utilities-Dragos/) |
 | 2026-12-05 | PLC2Shell: pre-authentication code execution in the CODESYS Control runtime (CVE-2026-127148) | Unattributed (no exploitation reported) | [`2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/`](../../days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/) |
 | 2026-07-26 | XCharge C6 EV Chargers: CCS2 Plug-In Root Shell via Exposed SSH/Telnet, Default Credentials, and Firmware Integrity Bypass (CVE-2026-9037, CVE-2026-9038, CVE-2026-9039) | Unattributed vulnerability research (SaiFlow); affected vendor: XCharge | [`2026-07-26_XCharge-C6-EV-Charger-CCS2-Root-Shell-CVE-2026-9037-CVE-2026-9038-CVE-2026-9039/`](../../days/2026/07/2026-07-26_XCharge-C6-EV-Charger-CCS2-Root-Shell-CVE-2026-9037-CVE-2026-9038-CVE-2026-9039/) |
 | 2026-06-27 | Lantronix EDS5000 BRIDGE:BREAK: Root Command Injection in a Serial-to-IP OT Bridge (CVE-2025-67038) | Unattributed — CVE-2025-67038 exploitation | [`2026-06-27_Lantronix-EDS5000-BRIDGEBREAK-CVE-2025-67038-OT-Bridge/`](../../days/2026/06/2026-06-27_Lantronix-EDS5000-BRIDGEBREAK-CVE-2025-67038-OT-Bridge/) |

@@ -1,0 +1,23 @@
+// Title: pylogix installation, pylogix files on disk and Python scripts that import pylogix (TURNTAG tooling hunt)
+// Id: 0e46ef62-2063-4db3-85d2-b3c26622d066
+// MITRE: Enterprise T1588.002 (Obtain Capabilities: Tool), Enterprise T1059.006 (Python), ICS T0855 (Unauthorized Command Message)
+// Reference: https://industrialcyber.co/industrial-cyber-attacks/dragos-links-struvite-hackers-to-turntag-malware-campaign-manipulating-exposed-industrial-controllers/
+//            https://pypi.org/project/pylogix/
+// Author: Jarmi
+// Date: 2026-12-12
+// Tested on: not tested. Written for Microsoft Defender XDR advanced hunting (DeviceProcessEvents, DeviceFileEvents).
+// Confidence: low. The library is legitimate; the value is an inventory of hosts able to write Logix tags from scripts.
+// FP notes: integrators, historian teams and OT security tooling.
+let lookback = 90d;
+let installs = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where ProcessCommandLine has "pylogix"
+| project Timestamp, DeviceName, AccountName, Evidence = "process", Detail = ProcessCommandLine, FileName;
+let files = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where FolderPath has "pylogix" and (FileName in~ ("lgx_comm.py", "eip.py") or FileName endswith ".py")
+| project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, Evidence = "file", Detail = FolderPath, FileName;
+union installs, files
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Evidence = make_set(Evidence), Details = make_set(Detail, 20)
+            by DeviceName, AccountName
+| order by FirstSeen desc

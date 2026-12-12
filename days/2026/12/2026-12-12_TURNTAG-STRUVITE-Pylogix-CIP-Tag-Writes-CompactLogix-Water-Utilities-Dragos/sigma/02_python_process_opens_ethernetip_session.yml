@@ -1,0 +1,38 @@
+title: Python Interpreter Opens an EtherNet/IP Session (Scripted CIP Client, TURNTAG-Style)
+id: f3dc6edd-f3f8-48ae-b131-5c69f583c93e
+status: experimental
+description: |
+  Detects python.exe or pythonw.exe connecting to TCP 44818 (EtherNet/IP explicit messaging). Dragos (2026-12-09) describes TURNTAG as a
+  small set of Python scripts built on the open-source pylogix library that record tag values, write operator-supplied values and read
+  them back to verify. Dragos recommends alerting on scripted CIP clients. Legitimate engineering tools are compiled applications, so a
+  Python interpreter talking CIP is unusual on most OT networks. Confidence: medium (data-science and integrator scripts also use pylogix
+  or pycomm3).
+references:
+  - https://www.dragos.com/blog/turntag-ics-malware-struvite
+  - https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/
+  - https://pypi.org/project/pylogix/
+author: Jarmi
+date: 2026/12/12
+tags:
+  - attack.execution
+  - attack.t1059.006
+  - attack.t0855
+  - attack.t0869
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_proc:
+    Image|endswith:
+      - '\python.exe'
+      - '\pythonw.exe'
+      - '\python3.exe'
+  selection_port:
+    Initiated: 'true'
+    DestinationPort: 44818
+  condition: selection_proc and selection_port
+falsepositives:
+  - Approved integrator or historian scripts built on pylogix or pycomm3
+  - OT security tooling that reads controllers for inventory
+
+level: high

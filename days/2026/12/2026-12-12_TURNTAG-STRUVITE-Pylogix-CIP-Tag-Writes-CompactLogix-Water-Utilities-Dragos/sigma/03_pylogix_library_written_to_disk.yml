@@ -1,0 +1,34 @@
+title: pylogix CIP Library Installed into a Python site-packages Folder
+id: 815f0b3d-b9a8-41d1-9f6f-dee768970b86
+status: experimental
+description: |
+  Inventory and hunting rule. TURNTAG, the STRUVITE tool that rewrote tag values on internet-exposed CompactLogix controllers in July 2026,
+  is built on pylogix (Dragos, 2026-12-09). The rule fires when pylogix core files are written into a Python site-packages folder on any
+  monitored host, which reveals hosts able to read and write Logix tags from scripts. The presence of the library is not malicious by
+  itself; review hosts that are not approved engineering or integration systems. Confidence: low.
+references:
+  - https://industrialcyber.co/industrial-cyber-attacks/dragos-links-struvite-hackers-to-turntag-malware-campaign-manipulating-exposed-industrial-controllers/
+  - https://pypi.org/project/pylogix/
+author: Jarmi
+date: 2026/12/12
+tags:
+  - attack.resource-development
+  - attack.t1588.002
+logsource:
+  category: file_event
+detection:
+  selection_folder:
+    TargetFilename|contains:
+      - '\site-packages\pylogix\'
+      - '/site-packages/pylogix/'
+      - '/dist-packages/pylogix/'
+  selection_file:
+    TargetFilename|endswith:
+      - 'lgx_comm.py'
+      - 'eip.py'
+  condition: selection_folder and selection_file
+falsepositives:
+  - Integrators, historian or reporting projects that legitimately use pylogix
+  - Python environments of OT security teams
+
+level: low

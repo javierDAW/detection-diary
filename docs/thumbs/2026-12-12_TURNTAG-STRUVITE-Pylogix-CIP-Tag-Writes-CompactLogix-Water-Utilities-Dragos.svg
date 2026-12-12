@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">TURNTAG and STRUVITE kill chain</title>
+<desc id="d">Two-lane kill chain. Left lane, the internet-exposed Rockwell controller: found by EtherNet/IP scanning on TCP 44818, wave 1 lockout of MicroLogix 1100 and 1400 on 26-27 July 2026, operator-prepared value files, a pylogix session that reads current tags, CIP Write Tag services that extend alarm timers and force bypass bits, a read-back to verify, and the physical effect. Right lane, STRUVITE tooling: exposure-based target lists, wave 1 tool, TURNTAG scripts on pylogix, pylogix default protocol fingerprints, CIP Security as the control that stops it, and the leak that exposed the tool. Detection anchors are CIP writes from non-engineering hosts, the pylogix Forward Open identity and a tag-value diff against an offline baseline.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent — header bar / pill only; lanes & stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-ot-ics" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">TURNTAG: STRUVITE rewrites tags on exposed CompactLogix PLCs</text>
+<text class="meta" x="20" y="58">Vendor: Dragos · Date: 2026-12-09 · Cluster: STRUVITE · Day 172</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080"/>
+<rect class="laneR" x="450" y="85" width="410" height="1080"/>
+<text class="laneLabelL" x="30" y="108">EXPOSED ROCKWELL CONTROLLER</text>
+<text class="laneLabelR" x="460" y="108">STRUVITE TOOLING AND INFRASTRUCTURE</text>
+<rect class="stage" x="30" y="120" width="395" height="135"/>
+<circle class="badge" cx="50" cy="140" r="14"/><text class="badgeText" x="50" y="144">1</text>
+<text class="label" x="72" y="144">Found on the internet</text>
+<text class="sub" x="42" y="168">EtherNet/IP answers on TCP 44818 from the internet</text>
+<text class="sub" x="42" y="184">Often a port forward on a cellular router</text>
+<text class="sub" x="42" y="200">ListIdentity leaks model, firmware and serial</text>
+<text class="mono" x="42" y="226">tcp/44818  udp/44818  udp/2222</text>
+<text class="mono" x="42" y="244">T0883 / T1595.001 / T0846</text>
+<path class="arrow" d="M227,255 L227,270" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="270" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="290" r="14"/><text class="badgeText" x="50" y="294">2</text>
+<text class="label" x="72" y="294">Wave 1: MicroLogix lockout</text>
+<text class="sub" x="42" y="318">26-27 July 2026, about 1,800 MicroLogix 1100/1400</text>
+<text class="sub" x="42" y="334">Stop, erase memory, change password and IP</text>
+<text class="sub" x="42" y="350">100+ US water utilities, at least 12 states</text>
+<text class="mono" x="42" y="376">Recovery: Rockwell SD1790</text>
+<text class="mono" x="42" y="394">T0858 / T0809 / T0892 / T0855</text>
+<path class="arrow" d="M227,405 L227,420" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="420" width="395" height="135"/>
+<circle class="badge" cx="50" cy="440" r="14"/><text class="badgeText" x="50" y="444">3</text>
+<text class="label" x="72" y="444">Target values prepared</text>
+<text class="sub" x="42" y="468">Controller list and value files written in advance</text>
+<text class="sub" x="42" y="484">Values guessed from tag names (moderate conf.)</text>
+<text class="sub" x="42" y="500">Possible LLM help with files and scripts (low)</text>
+<text class="mono" x="42" y="526">pylogix GetTagList: CIP 0x55 on class 0x6B</text>
+<text class="mono" x="42" y="544">T0861 / T1588.002 / T1059.006</text>
+<path class="arrow" d="M227,555 L227,570" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="570" width="395" height="135"/>
+<circle class="badge" cx="50" cy="590" r="14"/><text class="badgeText" x="50" y="594">4</text>
+<text class="label" x="72" y="594">Session and read</text>
+<text class="sub" x="42" y="618">RegisterSession, Forward Open, SendUnitData</text>
+<text class="sub" x="42" y="634">No credentials and no exploit needed</text>
+<text class="sub" x="42" y="650">Current tag values recorded before writing</text>
+<text class="mono" x="42" y="676">CIP Read Tag 0x4C / 0x52</text>
+<text class="mono" x="42" y="694">T0869 / T0888</text>
+<path class="arrow" d="M227,705 L227,720" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="720" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="740" r="14"/><text class="badgeText" x="50" y="744">5</text>
+<text class="label" x="72" y="744">Write new values</text>
+<text class="sub" x="42" y="768">Alarm and fault timers extended</text>
+<text class="sub" x="42" y="784">Bypass and shutdown bits forced, limits widened</text>
+<text class="sub" x="42" y="800">Equipment switched on, notifications off</text>
+<text class="mono" x="42" y="826">CIP Write Tag 0x4D / 0x53 / 0x4E</text>
+<text class="mono" x="42" y="844">T0855 / T0836 / T0838 / T0878</text>
+<path class="arrow" d="M227,855 L227,870" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="870" width="395" height="135"/>
+<circle class="badge" cx="50" cy="890" r="14"/><text class="badgeText" x="50" y="894">6</text>
+<text class="label" x="72" y="894">Read back to verify</text>
+<text class="sub" x="42" y="918">Reconnect and read the same tags again</text>
+<text class="sub" x="42" y="934">At least 21 operations, 28-31 July 2026</text>
+<text class="sub" x="42" y="950">About 97% of targets show an altered value</text>
+<text class="mono" x="42" y="976">300+ CompactLogix (5370 most affected)</text>
+<text class="mono" x="42" y="994">T0888</text>
+<path class="arrow" d="M227,1005 L227,1020" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="1020" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="1040" r="14"/><text class="badgeText" x="50" y="1044">7</text>
+<text class="label" x="72" y="1044">Physical effect</text>
+<text class="sub" x="42" y="1068">Wave 1: plant offline, pressure loss, boil water</text>
+<text class="sub" x="42" y="1084">Wave 2: controllers keep running on new values</text>
+<text class="sub" x="42" y="1100">Risk: tank overflow, pressure, trips (Dragos)</text>
+<text class="mono" x="42" y="1126">No lockout, so no obvious alarm</text>
+<text class="mono" x="42" y="1144">T0831 / T0827 / T0880</text>
+<rect class="op" x="460" y="125" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="145" r="14"/><text class="badgeText" x="480" y="149">A</text>
+<text class="label" x="502" y="149">Target selection by exposure</text>
+<text class="sub" x="472" y="173">STRUVITE tracked since March 2026</text>
+<text class="sub" x="472" y="189">Goes straight to reachable controllers</text>
+<text class="sub" x="472" y="205">Water, electric, oil and gas, manufacturing</text>
+<text class="sub" x="472" y="221">24+ countries, mostly United States</text>
+<text class="mono" x="472" y="251">No IT intrusion seen before OT</text>
+<text class="mono" x="472" y="269">Stage 2 of the ICS Cyber Kill Chain</text>
+<path class="arrowR" d="M657,280 L657,295" marker-end="url(#ah)"/>
+<rect class="opK" x="460" y="295" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="315" r="14"/><text class="badgeText" x="480" y="319">B</text>
+<text class="label" x="502" y="319">Wave 1 tooling</text>
+<text class="sub" x="472" y="343">Automated lockout of MicroLogix units</text>
+<text class="sub" x="472" y="359">Probably based on EtherSploit/IP</text>
+<text class="sub" x="472" y="375">Tool not recovered; session logs verified</text>
+<text class="sub" x="472" y="391">pylogix cannot talk to MicroLogix</text>
+<text class="mono" x="472" y="421">Different tool from TURNTAG</text>
+<text class="mono" x="472" y="439">Confidence: medium (same actor)</text>
+<path class="arrowR" d="M657,450 L657,465" marker-end="url(#ah)"/>
+<rect class="opK" x="460" y="465" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="485" r="14"/><text class="badgeText" x="480" y="489">C</text>
+<text class="label" x="502" y="489">TURNTAG scripts</text>
+<text class="sub" x="472" y="513">Small Python tool built on pylogix</text>
+<text class="sub" x="472" y="529">No adaptive logic, reads value files</text>
+<text class="sub" x="472" y="545">Record, write, verify loop</text>
+<text class="sub" x="472" y="561">Dragos: tenth known ICS malware</text>
+<text class="mono" x="472" y="591">Python + pylogix over EtherNet/IP</text>
+<text class="mono" x="472" y="609">Sigma 02 / KQL k1, k3 / YARA rule 2</text>
+<path class="arrowR" d="M657,620 L657,635" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="635" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="655" r="14"/><text class="badgeText" x="480" y="659">D</text>
+<text class="label" x="502" y="659">pylogix default fingerprints</text>
+<text class="sub" x="472" y="683">Forward Open vendor 0x1337, serial 42</text>
+<text class="sub" x="472" y="699">RegisterSession context = library version</text>
+<text class="sub" x="472" y="715">ListIdentity context HiMom</text>
+<text class="sub" x="472" y="731">Match any pylogix client, not only TURNTAG</text>
+<text class="mono" x="472" y="761">37 13 2A 00 00 00 03</text>
+<text class="mono" x="472" y="779">Suricata 902780002-902780005</text>
+<path class="arrowR" d="M657,790 L657,805" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="805" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="825" r="14"/><text class="badgeText" x="480" y="829">E</text>
+<text class="label" x="502" y="829">What stops it</text>
+<text class="sub" x="472" y="853">CIP Security: TURNTAG fails when enabled</text>
+<text class="sub" x="472" y="869">Not supported on CompactLogix 5370</text>
+<text class="sub" x="472" y="885">External Access Read Only or None on tags</text>
+<text class="sub" x="472" y="901">No CVE: patching does not help</text>
+<text class="mono" x="472" y="931">Segment 5370, remove port forwards</text>
+<text class="mono" x="472" y="949">Sigma 04 / KQL k2 / Suricata 902780001</text>
+<path class="arrowR" d="M657,960 L657,975" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="975" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="995" r="14"/><text class="badgeText" x="480" y="999">F</text>
+<text class="label" x="502" y="999">Leak and attribution</text>
+<text class="sub" x="472" y="1023">The American Reckoning released material</text>
+<text class="sub" x="472" y="1039">Dragos found TURNTAG in November 2026</text>
+<text class="sub" x="472" y="1055">No state attribution by Dragos</text>
+<text class="sub" x="472" y="1071">No corroborated BAUXITE link</text>
+<text class="mono" x="472" y="1101">No public hashes, IPs or domains</text>
+<text class="mono" x="472" y="1119">Hunts H1, H2, H3</text>
+<path class="arrowX" d="M425,187 L460,202" marker-end="url(#ah)"/>
+<path class="arrowX" d="M425,337 L460,372" marker-end="url(#ah)"/>
+<path class="arrowX" d="M425,637 L460,542" marker-end="url(#ah)"/>
+<path class="arrowX" d="M425,787 L460,712" marker-end="url(#ah)"/>
+<rect class="footer" x="20" y="1175" width="840" height="95"/>
+<text class="footerH" x="32" y="1196">Detection anchors</text>
+<text class="footerT" x="32" y="1216">CIP writes 0x4D/0x53/0x4E from non-engineering hosts (Suricata 902780006, Hunt H1) · python.exe to TCP 44818 (Sigma 02, KQL k1)</text>
+<text class="footerT" x="32" y="1234">pylogix Forward Open identity 0x1337/42 and sender contexts (Suricata 902780002-5, YARA pcap rule) · internet to 44818/2222 (Sigma 04, KQL k2)</text>
+<text class="footerT" x="32" y="1252">Live tag values versus offline baseline (Hunt H2) · fix = remove exposure, External Access Read Only, CIP Security or segmentation for 5370</text>
+</svg>

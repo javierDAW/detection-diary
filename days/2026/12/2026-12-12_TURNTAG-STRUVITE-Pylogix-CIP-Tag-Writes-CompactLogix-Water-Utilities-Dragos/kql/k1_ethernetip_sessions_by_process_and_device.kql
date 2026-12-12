@@ -1,0 +1,27 @@
+// Title: EtherNet/IP sessions (TCP 44818 / 2222) per device and initiating process, scripted CIP clients flagged (TURNTAG / STRUVITE hunting)
+// Id: 00753bdb-32ce-4c73-9051-8f6d452c7936
+// MITRE: ICS T0855 (Unauthorized Command Message), ICS T0869 (Standard Application Layer Protocol), Enterprise T1059.006 (Python)
+// Reference: https://www.dragos.com/blog/turntag-ics-malware-struvite (Dragos, 2026-12-09)
+//            https://industrialcyber.co/industrial-cyber-attacks/dragos-links-struvite-hackers-to-turntag-malware-campaign-manipulating-exposed-industrial-controllers/
+// Author: Jarmi
+// Date: 2026-12-12
+// Tested on: not tested. Written for Microsoft Defender XDR advanced hunting (DeviceNetworkEvents).
+// Confidence: medium. TURNTAG ran from attacker infrastructure over the internet; this query finds the same technique from inside
+//             the estate (any onboarded host that talks CIP to controllers and is not engineering software).
+// FP notes: historians, OPC/MES collectors and inventory tools poll controllers; add them to the allow-lists after review.
+let lookback = 30d;
+let engineeringProcs = dynamic(["rslinx.exe", "rslinxng.exe", "logixdesigner.exe", "rslogix5000.exe", "displayclient.exe", "rockwell.ftlinx.controllerservice.exe"]);
+let engineeringHosts = dynamic(["<add_known_engineering_workstations>"]);
+let scriptedClients = dynamic(["python.exe", "pythonw.exe", "python3.exe", "powershell.exe", "pwsh.exe", "node.exe"]);
+DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("ConnectionSuccess", "ConnectionAttempt", "ConnectionRequest")
+| where RemotePort in (44818, 2222)
+| extend Proc = tolower(InitiatingProcessFileName)
+| where Proc !in (engineeringProcs) and DeviceName !in (engineeringHosts)
+| summarize Sessions = count(), Controllers = dcount(RemoteIP), ControllerList = make_set(RemoteIP, 50),
+            FirstSeen = min(Timestamp), LastSeen = max(Timestamp), CommandLines = make_set(InitiatingProcessCommandLine, 10)
+            by DeviceName, Proc, InitiatingProcessAccountName
+| extend ScriptedClient = Proc in (scriptedClients)
+| extend Score = iff(ScriptedClient, 2, 0) + iff(Controllers > 5, 2, 0) + iff(FirstSeen > ago(7d), 1, 0)
+| order by Score desc, Controllers desc

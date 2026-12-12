@@ -136,6 +136,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [STA1](./sta1/) | 1 |
 | [STA2](./sta2/) | 1 |
 | [STAC6405 (Sophos)](./stac6405-sophos/) | 1 |
+| [STRUVITE](./struvite/) | 1 |
 | [Sandworm overlap](./sandworm-overlap/) | 1 |
 | [Shahid Kaveh Group](./shahid-kaveh-group/) | 1 |
 | [Shai-Hulud](./shai-hulud/) | 1 |

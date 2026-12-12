@@ -1,0 +1,21 @@
+// Title: Allowed connections from public sources to EtherNet/IP (TCP/UDP 44818, 2222) in firewall and cellular router logs (STRUVITE exposure path)
+// Id: 1fb65a48-e53f-4940-aa1c-db768c5a7263
+// MITRE: ICS T0883 (Internet Accessible Device), ICS T0886 (Remote Services), Enterprise T1595.002 (Vulnerability Scanning)
+// Reference: https://www.dragos.com/threat/struvite (Dragos, STRUVITE profile)
+//            https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/
+// Author: Jarmi
+// Date: 2026-12-12
+// Tested on: not tested. Written for Microsoft Sentinel CommonSecurityLog (CEF from firewalls / routers).
+// Confidence: high as an exposure finding; any row is a controller reachable from the internet.
+// FP notes: vendor remote support published through a port forward is still an exposure; replace with VPN or jump host.
+let lookback = 180d;
+CommonSecurityLog
+| where TimeGenerated > ago(lookback)
+| where DestinationPort in (44818, 2222)
+| where isnotempty(SourceIP) and not(ipv4_is_private(SourceIP))
+| where DeviceAction in~ ("allow", "accept", "accepted", "permit", "permitted", "pass")
+| summarize Connections = count(), Sources = dcount(SourceIP), SourceSample = make_set(SourceIP, 25),
+            FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+            by DestinationIP, DestinationPort, DeviceVendor, DeviceProduct
+| extend InCampaignWindow = FirstSeen <= datetime(2026-07-31) and LastSeen >= datetime(2026-07-26)
+| order by InCampaignWindow desc, Sources desc

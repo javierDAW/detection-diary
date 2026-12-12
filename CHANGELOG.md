@@ -1,3 +1,20 @@
+## 2026.12.12 — Day 172 — TURNTAG: STRUVITE's pylogix tool rewrites tag values on internet-exposed CompactLogix controllers
+
+### Added
+- `days/2026/12/2026-12-12_TURNTAG-STRUVITE-Pylogix-CIP-Tag-Writes-CompactLogix-Water-Utilities-Dragos/` — Dragos (2026-12-09) names TURNTAG, the tenth known ICS malware, and STRUVITE. Python scripts on pylogix ran at least 21 operations (2026-07-28 to 2026-07-31) against 300+ exposed CompactLogix controllers, rewriting alarm timers, bypass bits and limits with CIP tag writes; no exploit, no credentials. Follow-up to the 2026-08-16 MicroLogix lockout case (wave 1). No state attribution; no CVE.
+- Sigma (4): `01`-`04`; non-engineering host to TCP 44818/2222; python.exe opening EtherNet/IP; pylogix files on disk; firewall allowing internet to 44818/2222.
+- KQL (3): EtherNet/IP sessions by process and device; internet sources allowed by firewalls; pylogix installs and scripts.
+- YARA (1 file, 3 rules): pylogix default identity constants (medium); bulk tag-write script heuristic (low); pcap with pylogix Forward Open (medium; tested on a synthetic capture).
+- Suricata (1 file, 7 sids): 902780001-902780007; internet to 44818, pylogix ListIdentity / RegisterSession / Forward Open / SendUnitData defaults, CIP writes and tag enumeration from non-engineering hosts.
+- PEAK hunts (3): CIP writes from unexpected sources; live tag values versus offline baseline; exposure and External Access settings.
+- `iocs.csv` (24 entries) — ports, CIP services, pylogix byte fingerprints verified against pylogix 1.1.8, campaign notes. No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, `acc-ot-ics` accent, exposed controller versus STRUVITE tooling.
+
+### Pedagogy
+- An unauthenticated engineering protocol on the internet is the vulnerability; there is nothing to patch.
+- Back up tag values, not only programs: a program compare does not show a changed setpoint.
+- Library defaults are detections: pylogix leaves a fixed vendor ID, serial and sender context on a cleartext protocol.
+
 ## 2026.12.11 — Day 171 — LawfulRAT: Rust macOS RAT drives the victim's signed-in browser from a hidden virtual display
 
 ### Added

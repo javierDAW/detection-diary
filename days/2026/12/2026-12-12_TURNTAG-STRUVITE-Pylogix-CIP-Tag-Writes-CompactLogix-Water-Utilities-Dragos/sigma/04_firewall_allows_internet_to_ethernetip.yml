@@ -1,0 +1,42 @@
+title: Firewall Allows a Public Source to EtherNet/IP (TCP/UDP 44818 or 2222) - STRUVITE Exposure Path
+id: 7156c263-420e-49c2-95af-6b1438255029
+status: experimental
+description: |
+  Exposure rule. STRUVITE selects controllers by internet reachability and has not been seen intruding into IT first (Dragos, 2026-12-09).
+  Both July 2026 waves (MicroLogix lockout on 2026-07-26/27 and TURNTAG tag writes on CompactLogix on 2026-07-28 to 2026-07-31) needed only
+  a reachable EtherNet/IP port. Dragos recommends disabling port forwarding for TCP 44818 and UDP/TCP 2222. The rule fires when a
+  firewall or cellular router logs an allowed connection from a non-private source to those ports. Any hit is a reportable exposure.
+references:
+  - https://industrialcyber.co/industrial-cyber-attacks/dragos-links-struvite-hackers-to-turntag-malware-campaign-manipulating-exposed-industrial-controllers/
+  - https://www.dragos.com/threat/struvite
+author: Jarmi
+date: 2026/12/12
+tags:
+  - attack.initial-access
+  - attack.t0883
+  - attack.t0886
+logsource:
+  category: firewall
+detection:
+  selection_port:
+    dst_port:
+      - 44818
+      - 2222
+  selection_action:
+    action:
+      - 'allow'
+      - 'accept'
+      - 'pass'
+  filter_private:
+    src_ip|cidr:
+      - '10.0.0.0/8'
+      - '172.16.0.0/12'
+      - '192.168.0.0/16'
+      - '127.0.0.0/8'
+      - '100.64.0.0/10'
+  condition: selection_port and selection_action and not filter_private
+falsepositives:
+  - Vendor remote support through a published port (should be replaced by a VPN or jump host)
+  - Carrier-grade NAT ranges outside the filtered list
+
+level: high

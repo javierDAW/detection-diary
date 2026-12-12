@@ -1,0 +1,48 @@
+title: EtherNet/IP Session to TCP 44818 or 2222 from a Windows Host That Is Not Engineering Software (TURNTAG / STRUVITE Hunting)
+id: e093c1b4-1ef9-4c6d-a1f2-4be2a94eb21b
+status: experimental
+description: |
+  Hunting rule for unexpected EtherNet/IP clients. Dragos (2026-12-09) reports that TURNTAG, the tool STRUVITE used against more than
+  300 internet-exposed CompactLogix controllers between 2026-07-28 and 2026-07-31, is a Python tool built on pylogix that reads and writes
+  controller tags over EtherNet/IP on TCP 44818 with no exploit and no credentials. TURNTAG ran from attacker infrastructure over the
+  internet, so this rule will not see that campaign directly; it covers the same technique launched from inside (a compromised IT host,
+  a jump box, a contractor laptop). Fires when a Windows host opens TCP 44818 or 2222 and the process is not known Rockwell engineering
+  or HMI software and the source is not in the engineering allow-list. Replace the placeholder CIDR. Confidence: medium.
+references:
+  - https://www.dragos.com/blog/turntag-ics-malware-struvite
+  - https://industrialcyber.co/industrial-cyber-attacks/dragos-links-struvite-hackers-to-turntag-malware-campaign-manipulating-exposed-industrial-controllers/
+author: Jarmi
+date: 2026/12/12
+tags:
+  - attack.t0855
+  - attack.t0869
+  - attack.t0836
+  - attack.execution
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Initiated: 'true'
+    DestinationPort:
+      - 44818
+      - 2222
+  filter_engineering_software:
+    Image|endswith:
+      - '\RSLinx.exe'
+      - '\RSLinxNG.exe'
+      - '\LogixDesigner.exe'
+      - '\RSLogix5000.exe'
+      - '\FactoryTalk Linx\RSLinxNG.exe'
+      - '\DisplayClient.exe'
+      - '\Rockwell.FTLinx.ControllerService.exe'
+  filter_engineering_hosts:
+    SourceIp|cidr:
+      - '192.0.2.0/24'   # placeholder: replace with the engineering workstation and HMI range
+  condition: selection and not filter_engineering_software and not filter_engineering_hosts
+falsepositives:
+  - Historians, OPC servers, MES or data collectors that poll controllers and are not in the allow-list
+  - Asset-inventory tools that send ListIdentity or read tags
+  - Integrator laptops during commissioning
+
+level: medium

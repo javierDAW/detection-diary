@@ -1,0 +1,25 @@
+type,value,context,confidence,source
+string,tcp/44818,"EtherNet/IP explicit messaging port used by TURNTAG for CIP tag reads and writes",high,Dragos via Industrial Cyber 2026-12-09
+string,udp/2222,"EtherNet/IP implicit I/O; Dragos recommends disabling port forwarding for TCP 44818 and UDP/TCP 2222",high,Dragos via Industrial Cyber 2026-12-09
+string,udp/44818,"EtherNet/IP ListIdentity discovery used for fleet enumeration",medium,EtherNet/IP specification (background)
+string,pylogix,"Open-source Python library TURNTAG is built on; supports CompactLogix ControlLogix Micro8xx but not MicroLogix",high,Dragos via Industrial Cyber 2026-12-09
+string,CIP service 0x4D Write Tag,"Single tag write issued by pylogix Write()",high,pylogix 1.1.8 source
+string,CIP service 0x53 Write Tag Fragmented,"Large value write issued by pylogix",high,pylogix 1.1.8 source
+string,CIP service 0x4E Read-Modify-Write Tag,"Bit write issued by pylogix",high,pylogix 1.1.8 source
+string,CIP service 0x55 class 0x6B,"pylogix GetTagList tag enumeration (Get Instance Attribute List on Symbol object)",high,pylogix 1.1.8 source
+string,37 13 2A 00 00 00 03,"pylogix default Forward Open bytes: originator vendor 0x1337 serial 42 multiplier 3 (any pylogix client)",medium,pylogix 1.1.8 source and synthetic capture
+string,02 20 06 24 01 0A 0E 02 00 00 20,"pylogix Forward Open path priority ticks and fixed O->T connection id 0x20000002",medium,pylogix 1.1.8 source and synthetic capture
+string,FA 00 48 69 4D 6F 6D 00,"pylogix ListIdentity sender context (HiMom) at encapsulation offset 12",medium,pylogix 1.1.8 source and synthetic capture
+string,57 65 27 72 65 00 00 00,"pylogix first SendUnitData sender context at encapsulation offset 12",medium,pylogix 1.1.8 source
+string,"RegisterSession sender context = pylogix version string","For example 1.1.8 padded with spaces to 8 bytes",medium,pylogix 1.1.8 source
+string,CompactLogix 5370,"Most affected family in wave 2; does not support CIP Security",high,SecurityWeek / Industrial Cyber 2026-12-09
+string,MicroLogix 1100 / 1400,"Wave 1 lockout targets (about 1800 controllers)",high,Dragos blog / BleepingComputer 2026-12-10
+string,EtherSploit/IP,"Probable basis of the wave-1 lockout tool; Dragos could not obtain the tool",low,SecurityWeek 2026-12-10
+string,The American Reckoning,"Persona that released material tied to the July attacks in November 2026; source of Dragos' TURNTAG discovery",medium,SecurityWeek / BleepingComputer
+note,Wave 2 ran 2026-07-28 to 2026-07-31,"At least 21 TURNTAG operations against more than 300 CompactLogix controllers in water wastewater oil and gas manufacturing",high,Dragos via SecurityWeek
+note,About 97 percent of targeted controllers show a value-altering write,"Values: extended alarm and fault timers, forced bypass and shutdown bits, limits out of range, equipment on, notifications off",high,Dragos blog 2026-12-09
+note,Wave 1 ran 2026-07-26 to 2026-07-27,"Stop, erase memory, change password and IP on MicroLogix; more than 100 US water utilities in at least 12 states",high,Dragos blog / BleepingComputer
+note,TURNTAG fails against controllers with CIP Security enabled,"Enable on CompactLogix 5380 and ControlLogix 5580; segment 5370",high,Dragos via Industrial Cyber
+note,No CVE involved,"No exploit and no credentials; patching alone does not stop TURNTAG",high,Dragos via Industrial Cyber
+note,No public hashes IPs or domains,"Full technical analysis limited to Dragos customers",high,Industrial Cyber 2026-12-09
+note,STRUVITE unattributed,"No state attribution; no corroborated link to CyberAv3ngers or BAUXITE",high,Dragos blog / SecurityWeek
