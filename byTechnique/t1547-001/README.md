@@ -4,11 +4,12 @@
 
 # Techniques: T1547.001
 
-16 day(s) covering this technique.
+17 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-13 | Inside an exposed RMM malware panel: Native AOT agent, hidden RDP and a Phone Link locker that hands over MFA codes | Unattributed studiogalaktika RMM operator | [`2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/`](../../days/2026/12/2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/) |
 | 2026-12-08 | SnowSoul, QingLong and United Legion: four coexisting lockers whose file handling can destroy data before recovery is possible | SnowSoul | [`2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/`](../../days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/) |
 | 2026-11-17 | SCKit: mass rogue ScreenConnect client installs and a session-cookie relay against MSP panels | Unattributed (SCKit operator) | [`2026-11-17_SCKit-Worm-Rogue-ScreenConnect-RMM-Plus-CVE-2026-84869-RelayTrap-Huntress/`](../../days/2026/11/2026-11-17_SCKit-Worm-Rogue-ScreenConnect-RMM-Plus-CVE-2026-84869-RelayTrap-Huntress/) |
 | 2026-11-16 | CopperDragon's Sparrow framework: three China-nexus clusters (SilentDelivery, OceanGate, DarkWire) share one toolset against telecom, government and research targets | CopperDragon | [`2026-11-16_CopperDragon-Sparrow-Framework-SilentDelivery-OceanGate-DarkWire-China-Nexus-Check-Point/`](../../days/2026/11/2026-11-16_CopperDragon-Sparrow-Framework-SilentDelivery-OceanGate-DarkWire-China-Nexus-Check-Point/) |

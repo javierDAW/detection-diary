@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">Exposed RMM malware panel kill chain</title>
+<desc id="d">Two-lane kill chain. Left lane, one infected Windows host: an rmm_update zip in TEMP, panel-generated PowerShell that installs WindowsServiceHost.exe in ProgramData WinServiceCache with Defender exclusions, HKCU Run persistence and a single-instance mutex, sandbox and security checks, registration and heartbeat to studiogalaktika.com API paths, hidden RDP with termsrv.dll patch or RDP Wrapper plus other remote tools, and keylogging with a Phone Link screen locker that exposes SMS codes and mirrored prompts. Right lane, what the exposed panel revealed: the domain and weak panel authentication, panel features, the Native AOT agent build, the command set, real scale of about 200 hosts versus 30,000 registered agents, and attribution limits. Detection anchors are the WinServiceCache path, Run key rewrite, API paths, the hidden RDP bundle and DisableTaskMgr.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent — header bar / pill only; lanes & stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-malware-re" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">Exposed RMM malware panel: hidden RDP and a Phone Link MFA trap</text>
+<text class="meta" x="20" y="58">Vendor: Cyderes Howler Cell · Date: 2026-12-09 · Cluster: Unattributed (studiogalaktika) · Day 173</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080"/>
+<rect class="laneR" x="450" y="85" width="410" height="1080"/>
+<text class="laneLabelL" x="30" y="108">INFECTED WINDOWS HOST</text>
+<text class="laneLabelR" x="460" y="108">WHAT THE EXPOSED PANEL REVEALED</text>
+<rect class="stage" x="30" y="120" width="395" height="135"/>
+<circle class="badge" cx="50" cy="140" r="14"/><text class="badgeText" x="50" y="144">1</text>
+<text class="label" x="72" y="144">Foothold: update archive</text>
+<text class="sub" x="42" y="168">rmm_update_&lt;hex&gt;.zip found in %TEMP%</text>
+<text class="sub" x="42" y="184">Delivery method not recovered</text>
+<text class="sub" x="42" y="200">Archive holds WindowsServiceHost.exe and console</text>
+<text class="mono" x="42" y="226">sha256 baa5ac1a35a173ea...9658d1</text>
+<text class="mono" x="42" y="244">initial access unknown</text>
+<path class="arrow" d="M227,255 L227,270" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="270" width="395" height="135"/>
+<circle class="badge" cx="50" cy="290" r="14"/><text class="badgeText" x="50" y="294">2</text>
+<text class="label" x="72" y="294">Install from panel script</text>
+<text class="sub" x="42" y="318">Panel PowerShell downloads agent.zip</text>
+<text class="sub" x="42" y="334">Extracts to ProgramData\WinServiceCache</text>
+<text class="sub" x="42" y="350">Adds Defender exclusion, starts agent hidden</text>
+<text class="mono" x="42" y="376">WindowsServiceHost.exe --silent</text>
+<text class="mono" x="42" y="394">T1059.001 / T1105 / T1036.005 / T1562.001</text>
+<path class="arrow" d="M227,405 L227,420" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="420" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="440" r="14"/><text class="badgeText" x="50" y="444">3</text>
+<text class="label" x="72" y="444">Persistence</text>
+<text class="sub" x="42" y="468">HKCU Run values rewritten to the agent</text>
+<text class="sub" x="42" y="484">Watchdog restarts on missed heartbeats</text>
+<text class="sub" x="42" y="500">Single-instance mutex</text>
+<text class="mono" x="42" y="526">Global\RMMAgentSingleInstance</text>
+<text class="mono" x="42" y="544">T1547.001</text>
+<path class="arrow" d="M227,555 L227,570" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="570" width="395" height="135"/>
+<circle class="badge" cx="50" cy="590" r="14"/><text class="badgeText" x="50" y="594">4</text>
+<text class="label" x="72" y="594">Host and sandbox checks</text>
+<text class="sub" x="42" y="618">VM vendor strings, Defender and Tamper Prot.</text>
+<text class="sub" x="42" y="634">HVCI, Smart App Control, AV via WMIC</text>
+<text class="sub" x="42" y="650">Lock screen off, SetThreadExecutionState</text>
+<text class="mono" x="42" y="676">checks did not stop sandbox registrations</text>
+<text class="mono" x="42" y="694">T1497.001 / T1082 / T1518.001</text>
+<path class="arrow" d="M227,705 L227,720" marker-end="url(#ah)"/>
+<rect class="stage" x="30" y="720" width="395" height="135"/>
+<circle class="badge" cx="50" cy="740" r="14"/><text class="badgeText" x="50" y="744">5</text>
+<text class="label" x="72" y="744">Register and heartbeat</text>
+<text class="sub" x="42" y="768">Host details sent on first run</text>
+<text class="sub" x="42" y="784">Heartbeat returns tasking</text>
+<text class="sub" x="42" y="800">Version check returned 4.5.4</text>
+<text class="mono" x="42" y="826">/api/agents/register  /api/agents/heartbeat</text>
+<text class="mono" x="42" y="844">T1071.001</text>
+<path class="arrow" d="M227,855 L227,870" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="870" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="890" r="14"/><text class="badgeText" x="50" y="894">6</text>
+<text class="label" x="72" y="894">Hidden RDP and remote tools</text>
+<text class="sub" x="42" y="918">hrdp_full: RDP on, concurrent sessions, user</text>
+<text class="sub" x="42" y="934">termsrv.dll patch or RDP Wrapper profiles</text>
+<text class="sub" x="42" y="950">TightVNC, AnyDesk, Splashtop, RustDesk, HVNC</text>
+<text class="mono" x="42" y="976">cmdkey + mstsc.exe over TCP 3389</text>
+<text class="mono" x="42" y="994">T1219 / T1021.001 / T1136.001</text>
+<path class="arrow" d="M227,1005 L227,1020" marker-end="url(#ah)"/>
+<rect class="stageK" x="30" y="1020" width="395" height="135"/>
+<circle class="badgeK" cx="50" cy="1040" r="14"/><text class="badgeText" x="50" y="1044">7</text>
+<text class="label" x="72" y="1044">Keylogger and Phone Link trap</text>
+<text class="sub" x="42" y="1068">KEYLOG_JSON_V1, clipboard, browser creds</text>
+<text class="sub" x="42" y="1084">Fake Phone Link error, Task Manager blocked</text>
+<text class="sub" x="42" y="1100">Real Phone Link on top: SMS and prompts</text>
+<text class="mono" x="42" y="1126">PhoneLinkSyncNotice.exe  DisableTaskMgr</text>
+<text class="mono" x="42" y="1144">T1056.001 / T1555.003 / T1112 / T1111</text>
+<rect class="opK" x="460" y="125" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="145" r="14"/><text class="badgeText" x="480" y="149">A</text>
+<text class="label" x="502" y="149">Panel domain, weak auth</text>
+<text class="sub" x="472" y="173">studiogalaktika.com: panel, C2, payloads</text>
+<text class="sub" x="472" y="189">Weak login let researchers see the console</text>
+<text class="sub" x="472" y="205">No IPs or user agent published</text>
+<text class="sub" x="472" y="221">Fallback C2 path studiogalaktika.com/api</text>
+<text class="mono" x="472" y="251">studiogalaktika[.]com</text>
+<text class="mono" x="472" y="269">Suricata 902790001-902790002 (DNS, SNI)</text>
+<path class="arrowR" d="M657,280 L657,295" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="295" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="315" r="14"/><text class="badgeText" x="480" y="319">B</text>
+<text class="label" x="502" y="319">Panel features</text>
+<text class="sub" x="472" y="343">Host grouping, tagging, operator notes</text>
+<text class="sub" x="472" y="359">Remote shell, file and process manager</text>
+<text class="sub" x="472" y="375">Command history and polling</text>
+<text class="sub" x="472" y="391">Automated agent and persistence recovery</text>
+<text class="mono" x="472" y="421">Agent Installation Commands page</text>
+<text class="mono" x="472" y="439">Generates the PowerShell installer</text>
+<path class="arrowR" d="M657,450 L657,465" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="465" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="485" r="14"/><text class="badgeText" x="480" y="489">C</text>
+<text class="label" x="502" y="489">Agent build</text>
+<text class="sub" x="472" y="513">.NET Native AOT: metadata stripped</text>
+<text class="sub" x="472" y="529">Strings hydrated at runtime</text>
+<text class="sub" x="472" y="545">Rebuilt with Binary Ninja WARP signatures</text>
+<text class="sub" x="472" y="561">appsettings.json: AgentKey, ServerUrl</text>
+<text class="mono" x="472" y="591">WindowsServiceHost.exe bd0593a0...43edc</text>
+<text class="mono" x="472" y="609">YARA: hashes + side files</text>
+<path class="arrowR" d="M657,620 L657,635" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="635" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="655" r="14"/><text class="badgeText" x="480" y="659">D</text>
+<text class="label" x="502" y="659">Command set</text>
+<text class="sub" x="472" y="683">hrdp_full, rdp_diagnostics, fix_rdp_user</text>
+<text class="sub" x="472" y="699">rdp_wrapper_update, vnc_setup</text>
+<text class="sub" x="472" y="715">anydesk_autoaccept, install_splashtop</text>
+<text class="sub" x="472" y="731">keylog_start, AV Exclusions, Tunnel</text>
+<text class="mono" x="472" y="761">TermService / RDPWService changes</text>
+<text class="mono" x="472" y="779">KQL k3, Sigma 05, Hunt H2</text>
+<path class="arrowR" d="M657,790 L657,805" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="805" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="825" r="14"/><text class="badgeText" x="480" y="829">E</text>
+<text class="label" x="502" y="829">Real scale</text>
+<text class="sub" x="472" y="853">30,000+ registered agents in the panel</text>
+<text class="sub" x="472" y="869">Most are sandbox detonations</text>
+<text class="sub" x="472" y="885">About 200 real infected Windows hosts</text>
+<text class="sub" x="472" y="901">Several countries, none named</text>
+<text class="mono" x="472" y="931">Panel count is not a victim count</text>
+<text class="mono" x="472" y="949">CTI lesson: filter sandbox noise</text>
+<path class="arrowR" d="M657,960 L657,975" marker-end="url(#ah)"/>
+<rect class="op" x="460" y="975" width="395" height="155"/>
+<circle class="badgeR" cx="480" cy="995" r="14"/><text class="badgeText" x="480" y="999">F</text>
+<text class="label" x="502" y="999">Attribution and timeline</text>
+<text class="sub" x="472" y="1023">Russian-language strings in the agent</text>
+<text class="sub" x="472" y="1039">Cyderes: Russian-speaking builders likely</text>
+<text class="sub" x="472" y="1055">No named group</text>
+<text class="sub" x="472" y="1071">AVAR 2026 talk, blog 2026-12-09</text>
+<text class="mono" x="472" y="1101">Confidence: low for actor</text>
+<text class="mono" x="472" y="1119">Hunts H1, H2, H3</text>
+<path class="arrowX" d="M425,187 L460,202" marker-end="url(#ah)"/>
+<path class="arrowX" d="M425,337 L460,372" marker-end="url(#ah)"/>
+<path class="arrowX" d="M425,637 L460,542" marker-end="url(#ah)"/>
+<path class="arrowX" d="M425,787 L460,712" marker-end="url(#ah)"/>
+<rect class="footer" x="20" y="1175" width="840" height="95"/>
+<text class="footerH" x="32" y="1196">Detection anchors</text>
+<text class="footerT" x="32" y="1216">ProgramData\WinServiceCache + WindowsServiceHost.exe --silent (Sigma 01, KQL k1) · HKCU Run rewrite and Defender exclusion (Sigma 02, 03)</text>
+<text class="footerT" x="32" y="1234">studiogalaktika.com DNS/SNI and /api/agents/register, /heartbeat, /api/agent/download (Suricata 902790001-6, KQL k2)</text>
+<text class="footerT" x="32" y="1252">Hidden RDP bundle: termsrv.dll / rdpwrap.ini / new RDP user (Sigma 05, KQL k3) · DisableTaskMgr by user process + Phone Link (Sigma 04, Hunt H3)</text>
+</svg>

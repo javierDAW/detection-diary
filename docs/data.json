@@ -1,5 +1,55 @@
 [
  {
+  "date": "2026-12-13",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes",
+  "title": "Inside an exposed RMM malware panel: Native AOT agent, hidden RDP and a Phone Link locker that hands over MFA codes",
+  "clusters": [
+   "Unattributed studiogalaktika RMM operator"
+  ],
+  "country": "Unattributed (Cyderes assesses Russian-speaking developers or operators)",
+  "platforms": [
+   "windows"
+  ],
+  "sectors": [
+   "cross-sector"
+  ],
+  "techniques": [
+   "T1059.001",
+   "T1105",
+   "T1036.005",
+   "T1547.001",
+   "T1562.001",
+   "T1497.001",
+   "T1082",
+   "T1518.001",
+   "T1071.001",
+   "T1219",
+   "T1021.001",
+   "T1136.001",
+   "T1112",
+   "T1056.001",
+   "T1115",
+   "T1113",
+   "T1125",
+   "T1555.003",
+   "T1111"
+  ],
+  "tech_count": 19,
+  "tldr": "On 2026-12-09 Cyderes Howler Cell published how weak authentication on an operator domain, `studiogalaktika[.]com`, let its researchers look inside a live remote-management malware panel. The panel listed more than 30,000 registered agents, but Cyderes counts only about 200 real infected Windows hosts in several countries; the rest were sandbox runs. The agent (`WindowsServiceHost.exe`, version 4.",
+  "thumb": "thumbs/2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes.svg",
+  "case_rel": "../days/2026/12/2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/",
+  "category": "malware-re",
+  "cat_label": "Malware / RE",
+  "cat_color": "#556070",
+  "actor": "Unattributed studiogalaktika RMM operator",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "inside an exposed rmm malware panel: native aot agent, hidden rdp and a phone link locker that hands over mfa codes unattributed studiogalaktika rmm operator unattributed (cyderes assesses russian-speaking developers or operators) windows cross-sector t1059.001 t1105 t1036.005 t1547.001 t1562.001 t1497.001 t1082 t1518.001 t1071.001 t1219 t1021.001 t1136.001 t1112 t1056.001 t1115 t1113 t1125 t1555.003 t1111 malware / re "
+ },
+ {
   "date": "2026-12-12",
   "year": "2026",
   "month": "2026-12",

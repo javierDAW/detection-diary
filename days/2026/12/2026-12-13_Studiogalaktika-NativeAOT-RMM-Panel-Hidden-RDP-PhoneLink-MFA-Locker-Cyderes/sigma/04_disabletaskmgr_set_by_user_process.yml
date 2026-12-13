@@ -1,0 +1,34 @@
+title: DisableTaskMgr Policy Set Under HKCU by a Non-Administrative Process (Phone Link Locker Behaviour)
+id: f65ec57b-842b-4f84-8935-50ce1f3ae3b8
+status: experimental
+description: |
+  PhoneLinkSyncNotice.exe, the user-mode .NET screen locker shipped with the custom RMM malware documented by Cyderes Howler Cell
+  (2026-12-09), sets the DisableTaskMgr policy under HKCU and kills Taskmgr every 800 ms while it shows a fake Phone Link sync error.
+  Lockers, scareware and some ransomware notes do the same, so this is a generic but high-signal behaviour on managed endpoints, where the
+  policy is normally pushed by Group Policy (gpsvc inside svchost.exe), not written by a user process. Confidence: medium.
+references:
+  - https://www.cyderes.com/howler-cell/exposed-rmm-malware-infrastructure
+  - https://brandefense.io/blog/native-aot-rmm-malware-phone-link-mfa/
+author: Jarmi
+date: 2026/12/13
+tags:
+  - attack.defense-evasion
+  - attack.t1112
+  - attack.impact
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith: '\Software\Microsoft\Windows\CurrentVersion\Policies\System\DisableTaskMgr'
+    Details: 'DWORD (0x00000001)'
+  filter_gpo:
+    Image|endswith:
+      - '\svchost.exe'
+      - '\gpupdate.exe'
+  condition: selection and not filter_gpo
+falsepositives:
+  - Kiosk or exam software that locks the desktop
+  - Parental-control tools
+
+level: medium

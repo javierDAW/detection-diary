@@ -1,0 +1,28 @@
+// Title: studiogalaktika RMM C2 - DNS, connections and the four agent API paths in endpoint and proxy telemetry
+// Id: 18cb8ca5-99ef-43ef-97ef-0fc337e3c06e
+// MITRE: T1071.001 (Web Protocols), T1105 (Ingress Tool Transfer), T1219 (Remote Access Tools)
+// Reference: https://www.cyderes.com/howler-cell/exposed-rmm-malware-infrastructure (Cyderes Howler Cell, 2026-12-09)
+// Author: Jarmi
+// Date: 2026-12-13
+// Tested on: not tested. DeviceNetworkEvents / DeviceEvents (Defender XDR) and CommonSecurityLog (Sentinel, proxy CEF with RequestURL).
+// FP notes: none expected for the domain; the API paths alone are generic and are only scored together with the domain or WinServiceCache.
+let lookback = 30d;
+let c2 = "studiogalaktika.com";
+let apiPaths = dynamic(["/api/agents/register", "/api/agents/heartbeat", "/api/agent/version", "/api/agent/download"]);
+let net = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where RemoteUrl has c2 or (InitiatingProcessFolderPath has @"\ProgramData\WinServiceCache")
+| project Timestamp, DeviceName, Evidence = strcat("net ", RemoteUrl, " ", RemoteIP, " by ", InitiatingProcessFileName);
+let dns = DeviceEvents
+| where Timestamp > ago(lookback)
+| where ActionType == "DnsQueryResponse"
+| extend Q = tostring(parse_json(AdditionalFields).DnsQueryString)
+| where Q has c2
+| project Timestamp, DeviceName, Evidence = strcat("dns ", Q, " by ", InitiatingProcessFileName);
+let proxy = CommonSecurityLog
+| where TimeGenerated > ago(lookback)
+| where RequestURL has c2 or (RequestURL has_any (apiPaths) and RequestURL has "v=4.5.4")
+| project Timestamp = TimeGenerated, DeviceName = SourceHostName, Evidence = strcat("proxy ", SourceIP, " ", RequestURL);
+union net, dns, proxy
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Hits = count(), Evidence = make_set(Evidence, 20) by DeviceName
+| order by FirstSeen asc

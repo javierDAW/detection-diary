@@ -1,0 +1,35 @@
+title: termsrv.dll Modified or RDP Wrapper rdpwrap.ini Written (Concurrent RDP Sessions for Hidden Access)
+id: 7390a87d-d22c-4d96-a82e-74180297d23a
+status: experimental
+description: |
+  The custom RMM malware documented by Cyderes Howler Cell (2026-12-09) offers hrdp_full and rdp_wrapper_update commands: enable RDP,
+  allow concurrent sessions by patching termsrv.dll or by deploying RDP Wrapper INI profiles, and create an RDP user. Outside servicing,
+  termsrv.dll should only be replaced by TrustedInstaller or the servicing stack. rdpwrap.ini is RDP Wrapper's configuration and is also
+  used by other access tooling. Confidence: medium.
+references:
+  - https://www.cyderes.com/howler-cell/exposed-rmm-malware-infrastructure
+author: Jarmi
+date: 2026/12/13
+tags:
+  - attack.persistence
+  - attack.lateral-movement
+  - attack.t1021.001
+  - attack.t1112
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_termsrv:
+    TargetFilename|endswith: '\System32\termsrv.dll'
+  filter_servicing:
+    Image|endswith:
+      - '\TrustedInstaller.exe'
+      - '\TiWorker.exe'
+      - '\poqexec.exe'
+  selection_rdpwrap:
+    TargetFilename|endswith: '\rdpwrap.ini'
+  condition: (selection_termsrv and not filter_servicing) or selection_rdpwrap
+falsepositives:
+  - Administrators who deliberately use RDP Wrapper on workstations (policy violation in most estates)
+
+level: medium

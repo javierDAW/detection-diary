@@ -1,3 +1,20 @@
+## 2026.12.13 — Day 173 — Inside an exposed RMM malware panel: Native AOT agent, hidden RDP and a Phone Link MFA locker
+
+### Added
+- `days/2026/12/2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/` — Cyderes Howler Cell (2026-12-09, AVAR 2026) got into the weakly protected panel on studiogalaktika[.]com: 30,000+ registered agents but about 200 real Windows victims. Native AOT agent in `C:\ProgramData\WinServiceCache`, hidden RDP and stacked remote tools, keylogger, and a Phone Link screen locker that exposes SMS codes and mirrored prompts. Unattributed (Russian-language strings); no CVE.
+- Sigma (5): `01`-`05`; agent start from WinServiceCache; HKCU Run rewrite; Defender exclusion; DisableTaskMgr by a user process; termsrv.dll or rdpwrap.ini written.
+- KQL (3): hash, path, Run-key and locker sweep; domain and agent API paths; hidden RDP bundle with remote tools.
+- YARA (1 file, 4 rules): four published hashes (high); config and crash-log side files (high); KEYLOG_JSON_V1 output (medium); locker heuristic (low).
+- Suricata (1 file, 6 sids): 902790001-902790006; DNS, SNI, register / heartbeat / version / download paths, generic heartbeat path.
+- PEAK hunts (3): WinServiceCache persistence and exclusions; hidden RDP and stacked remote tools; Phone Link locker and MFA interception.
+- `iocs.csv` (30 entries) — domain, API URLs, 4 SHA-256, paths, mutex, registry keys, panel commands. No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, `acc-malware-re` accent, infected host versus what the exposed panel revealed.
+
+### Pedagogy
+- Panel counts are not victim counts: separate sandbox registrations from real hosts.
+- Native AOT moves detection to side files, paths and protocol paths.
+- MFA mirrored to a PC is only as safe as that PC.
+
 ## 2026.12.12 — Day 172 — TURNTAG: STRUVITE's pylogix tool rewrites tag values on internet-exposed CompactLogix controllers
 
 ### Added

@@ -1,0 +1,31 @@
+title: HKCU Run Value Points to WinServiceCache Agent or PhoneLinkSyncNotice Locker
+id: 616a13b6-7100-4233-92d7-3a47a8d128e3
+status: experimental
+description: |
+  Persistence of the custom RMM malware described by Cyderes Howler Cell (2026-12-09). The agent rewrites existing HKCU Run values (for
+  example RMM.Agent.Console) so they launch C:\ProgramData\WinServiceCache\WindowsServiceHost.exe. The PhoneLinkSyncNotice.exe screen locker,
+  which hides the desktop behind a fake Phone Link error while the real Phone Link window stays on top, also persists through an HKCU Run
+  value. Confidence: high.
+references:
+  - https://www.cyderes.com/howler-cell/exposed-rmm-malware-infrastructure
+author: Jarmi
+date: 2026/12/13
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains: '\Software\Microsoft\Windows\CurrentVersion\Run\'
+  selection_data:
+    Details|contains:
+      - '\WinServiceCache\'
+      - 'WindowsServiceHost.exe'
+      - 'PhoneLinkSyncNotice'
+  condition: selection_key and selection_data
+falsepositives:
+  - None expected
+
+level: high

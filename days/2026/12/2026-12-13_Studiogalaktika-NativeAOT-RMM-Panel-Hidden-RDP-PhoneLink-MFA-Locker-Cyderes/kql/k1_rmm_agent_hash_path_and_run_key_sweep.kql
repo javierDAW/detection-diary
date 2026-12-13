@@ -1,0 +1,32 @@
+// Title: Exposed RMM malware panel (studiogalaktika) - hash, install path, Run-key and locker sweep across files, processes and registry
+// Id: 3fe863ba-9a97-40e1-8c97-9504cb024ad3
+// MITRE: T1036.005 (Match Legitimate Name or Location), T1547.001 (Registry Run Keys), T1562.001 (Impair Defenses), T1219 (Remote Access Tools)
+// Reference: https://www.cyderes.com/howler-cell/exposed-rmm-malware-infrastructure (Cyderes Howler Cell, 2026-12-09)
+// Author: Jarmi
+// Date: 2026-12-13
+// Tested on: not tested. Written for Microsoft Defender XDR advanced hunting.
+// FP notes: none expected for hashes and the WinServiceCache path; review DisableTaskMgr hits for kiosk software.
+let lookback = 30d;
+let hashes = dynamic(["baa5ac1a35a173ead70b522377a9809285036483305b3514371024466b9658d1",
+                      "bd0593a07f3452242dcebd72e61088dfcc0befc1d8446e3ead45486febd43edc",
+                      "ac2245413ba4b97c38aba472a0dfa31236aa13aeca3295581a068badf287c1dd",
+                      "481fd55b229b858aeb0569152019b764f0726c7436939f22f5f4d59bc674a089"]);
+let names = dynamic(["WindowsServiceHost.exe", "RMM.Agent.Console.exe", "PhoneLinkSyncNotice.exe"]);
+let f = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where SHA256 in (hashes) or FolderPath has @"\ProgramData\WinServiceCache" or FileName startswith "rmm_update_" or FileName =~ "rmm_agent_crash.log"
+| project Timestamp, DeviceName, Source = "file", Detail = strcat(FolderPath, " ", SHA256);
+let p = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where SHA256 in (hashes) or FileName in~ (names) or ProcessCommandLine has "WinServiceCache"
+| project Timestamp, DeviceName, Source = "process", Detail = ProcessCommandLine;
+let r = DeviceRegistryEvents
+| where Timestamp > ago(lookback)
+| where (RegistryKey has @"\CurrentVersion\Run" and RegistryValueData has_any ("WinServiceCache", "WindowsServiceHost.exe", "PhoneLinkSyncNotice"))
+     or (RegistryKey has @"Windows Defender\Exclusions\Paths" and RegistryValueName has "WinServiceCache")
+     or (RegistryValueName =~ "DisableTaskMgr" and RegistryValueData == "1" and InitiatingProcessFileName !in~ ("svchost.exe", "gpupdate.exe"))
+| project Timestamp, DeviceName, Source = "registry", Detail = strcat(RegistryKey, "\\", RegistryValueName, " = ", RegistryValueData, " by ", InitiatingProcessFileName);
+union f, p, r
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Sources = make_set(Source), Evidence = make_set(Detail, 25) by DeviceName
+| extend Signals = array_length(Sources)
+| order by Signals desc, FirstSeen asc

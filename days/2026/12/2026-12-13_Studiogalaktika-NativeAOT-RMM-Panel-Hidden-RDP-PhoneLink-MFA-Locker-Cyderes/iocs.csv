@@ -1,0 +1,31 @@
+type,value,context,confidence,source
+domain,studiogalaktika[.]com,"Operator panel, C2 and payload delivery of the custom RMM malware",high,Cyderes Howler Cell 2026-12-09
+url,hxxps://studiogalaktika[.]com/api,"Default C2 fallback",high,Cyderes Howler Cell 2026-12-09
+url,hxxps://studiogalaktika[.]com/api/agents/register,"Agent registration with host details",high,Cyderes Howler Cell 2026-12-09
+url,hxxps://studiogalaktika[.]com/api/agents/heartbeat,"Heartbeat and command delivery",high,Cyderes Howler Cell 2026-12-09
+url,hxxps://studiogalaktika[.]com/api/agent/version,"Update check; returned 4.5.4",high,Cyderes Howler Cell 2026-12-09
+url,hxxps://studiogalaktika[.]com/api/agent/download?v=4.5.4,"Delivers agent.zip",high,Cyderes Howler Cell 2026-12-09
+sha256,baa5ac1a35a173ead70b522377a9809285036483305b3514371024466b9658d1,"rmm_update_27cf700c6b0d4d45873f47be7d9eaddd.zip found in %TEMP%",high,Cyderes Howler Cell 2026-12-09
+sha256,bd0593a07f3452242dcebd72e61088dfcc0befc1d8446e3ead45486febd43edc,"WindowsServiceHost.exe main agent (.NET Native AOT)",high,Cyderes Howler Cell 2026-12-09
+sha256,ac2245413ba4b97c38aba472a0dfa31236aa13aeca3295581a068badf287c1dd,"RMM.Agent.Console.exe (.NET Native AOT)",high,Cyderes Howler Cell 2026-12-09
+sha256,481fd55b229b858aeb0569152019b764f0726c7436939f22f5f4d59bc674a089,"PhoneLinkSyncNotice.exe user-mode screen locker",high,Cyderes Howler Cell 2026-12-09
+path,C:\ProgramData\WinServiceCache,"Agent install folder and Defender exclusion target",high,Cyderes Howler Cell 2026-12-09
+path,%TEMP%\rmm_update_*.zip,"Initial archive naming pattern",high,Cyderes Howler Cell 2026-12-09
+path,appsettings.json,"Agent config in the base folder; keys Remote:AgentKey and ServerUrl",high,Cyderes Howler Cell 2026-12-09
+path,rmm_agent_crash.log,"Agent crash log",high,Cyderes Howler Cell 2026-12-09
+mutex,Global\RMMAgentSingleInstance,"Single-instance mutex of the agent",high,Cyderes Howler Cell 2026-12-09
+regkey,HKCU\Software\Microsoft\Windows\CurrentVersion\Run,"Values rewritten to launch WindowsServiceHost.exe; also used by PhoneLinkSyncNotice",high,Cyderes Howler Cell 2026-12-09
+regkey,HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System\DisableTaskMgr,"Set by the Phone Link locker",high,Cyderes Howler Cell 2026-12-09
+string,--silent,"Agent launch switch",high,Cyderes Howler Cell 2026-12-09
+string,force_start_ignoring_existing_instance,"Override of the single-instance check (--force)",high,Cyderes Howler Cell 2026-12-09
+string,KEYLOG_JSON_V1,"Keylogger JSON output tag",high,Cyderes Howler Cell 2026-12-09
+string,hrdp_full,"Panel command: enable RDP, concurrent sessions, RDP user, termsrv.dll patch",high,Cyderes Howler Cell 2026-12-09
+string,rdp_wrapper_update,"Panel command: RDP Wrapper INI profiles",high,Cyderes Howler Cell 2026-12-09
+string,anydesk_autoaccept,"Panel command: AnyDesk with auto-accept",high,Cyderes Howler Cell 2026-12-09
+string,vnc_setup,"Panel command: TightVNC",high,Cyderes Howler Cell 2026-12-09
+string,install_splashtop,"Panel command: Splashtop",high,Cyderes Howler Cell 2026-12-09
+string,fix_rdp_user,"Panel command: repair the RDP user",high,Cyderes Howler Cell 2026-12-09
+string,4.5.4,"Agent version during the research",medium,Cyderes Howler Cell 2026-12-09
+note,30000+ registered agents but about 200 real hosts,"Most panel entries are sandbox runs",high,Cyderes Howler Cell 2026-12-09
+note,Russian-language strings in the agent,"Cyderes assesses Russian-speaking developers or operators; no named actor",low,Cyderes Howler Cell 2026-12-09
+note,Initial access not described,"Investigation started from the archive in %TEMP%",high,Cyderes Howler Cell 2026-12-09

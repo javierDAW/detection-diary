@@ -1,0 +1,36 @@
+title: RMM Malware Agent WindowsServiceHost.exe Started from ProgramData\WinServiceCache
+id: ff8a4d6e-ea5e-489a-8867-7e5a4b06e74c
+status: experimental
+description: |
+  Detects the custom RMM malware agent documented by Cyderes Howler Cell (2026-12-09) after its panel on studiogalaktika[.]com was
+  exposed. The panel-generated PowerShell extracts agent.zip to C:\ProgramData\WinServiceCache and starts WindowsServiceHost.exe hidden
+  with --silent. The agent is a .NET Native AOT build (version 4.5.4 during the research). Also fires on RMM.Agent.Console.exe and on a
+  process named WindowsServiceHost.exe anywhere outside System32, since the name imitates a Windows component. Confidence: high for the path.
+references:
+  - https://www.cyderes.com/howler-cell/exposed-rmm-malware-infrastructure
+author: Jarmi
+date: 2026/12/13
+tags:
+  - attack.execution
+  - attack.defense-evasion
+  - attack.t1036.005
+  - attack.t1219
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_path:
+    Image|contains: '\ProgramData\WinServiceCache\'
+  selection_names:
+    Image|endswith:
+      - '\WindowsServiceHost.exe'
+      - '\RMM.Agent.Console.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'WinServiceCache'
+      - '--silent'
+  condition: selection_path or selection_names or selection_cli
+falsepositives:
+  - Unlikely; no Windows component is called WindowsServiceHost.exe
+
+level: high

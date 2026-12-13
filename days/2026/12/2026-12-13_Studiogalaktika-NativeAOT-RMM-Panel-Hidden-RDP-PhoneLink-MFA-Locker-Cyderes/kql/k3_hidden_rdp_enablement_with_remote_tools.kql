@@ -1,0 +1,31 @@
+// Title: Hidden RDP bundle - RDP enabled, concurrent sessions, RDP Wrapper or termsrv.dll change, new local user, plus extra remote tools on one host
+// Id: 7a1d8f55-bff3-4200-b142-e57a8d6240b8
+// MITRE: T1021.001 (Remote Desktop Protocol), T1136.001 (Local Account), T1112 (Modify Registry), T1219 (Remote Access Tools)
+// Reference: https://www.cyderes.com/howler-cell/exposed-rmm-malware-infrastructure (hrdp_full, rdp_wrapper_update, vnc_setup, anydesk_autoaccept, install_splashtop)
+// Author: Jarmi
+// Date: 2026-12-13
+// Tested on: not tested. Written for Microsoft Defender XDR advanced hunting.
+// Confidence: medium. Single signals are common in IT; three or more distinct signals on one workstation within 24 hours are not.
+// FP notes: helpdesk onboarding scripts; exclude managed RMM deployments by signer or device group.
+let lookback = 14d;
+let reg = DeviceRegistryEvents
+| where Timestamp > ago(lookback)
+| where (RegistryKey has @"Control\Terminal Server" and RegistryValueName in~ ("fDenyTSConnections", "fSingleSessionPerUser") and RegistryValueData == "0")
+     or RegistryKey has @"Services\RDPWrap" or RegistryKey has @"Services\RDPWService"
+| project Timestamp, DeviceName, Signal = iff(RegistryKey has "RDPW", "reg:rdpwrap_service", strcat("reg:", RegistryValueName));
+let files = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where FileName =~ "rdpwrap.ini" or (FileName =~ "termsrv.dll" and InitiatingProcessFileName !in~ ("TrustedInstaller.exe", "TiWorker.exe", "poqexec.exe"))
+| project Timestamp, DeviceName, Signal = strcat("file:", FileName);
+let users = DeviceEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("UserAccountCreated", "UserAccountAddedToLocalGroup")
+| project Timestamp, DeviceName, Signal = strcat("user:", ActionType);
+let tools = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where FileName in~ ("tvnserver.exe", "AnyDesk.exe", "SRServer.exe", "SRManager.exe", "rustdesk.exe") or ProcessCommandLine has_any ("cmdkey /add", "--set-password", "tvnserver -install")
+| project Timestamp, DeviceName, Signal = strcat("tool:", tolower(FileName));
+union reg, files, users, tools
+| summarize Signals = make_set(Signal), SignalCount = dcount(Signal), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, bin(Timestamp, 1d)
+| where SignalCount >= 3
+| order by SignalCount desc
