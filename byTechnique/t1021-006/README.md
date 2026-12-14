@@ -4,10 +4,11 @@
 
 # Techniques: T1021.006
 
-2 day(s) covering this technique.
+3 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-14 | PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and the memory-only COLDSTART framework | PLUME CASTLE | [`2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/`](../../days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/) |
 | 2026-05-15 | EtherRAT + TukTuk → The Gentlemen Ransomware — blockchain C2 meets AI-generated framework in an enterprise intrusion | The Gentlemen RaaS · EtherRAT (DPRK-linked, UNC5342 toolchain overlap) · TukTuk (AI-generated framework) | [`2026-05-15_EtherRAT-TukTuk-Gentlemen/`](../../days/2026/05/2026-05-15_EtherRAT-TukTuk-Gentlemen/) |
 | 2026-04-28 | The Gentlemen RaaS + SystemBC: GPO-weaponized domain-wide encryption behind an RC4 SOCKS5 tunnel | The Gentlemen RaaS | [`2026-04-28_TheGentlemen-SystemBC/`](../../days/2026/04/2026-04-28_TheGentlemen-SystemBC/) |

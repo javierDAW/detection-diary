@@ -4,11 +4,12 @@
 
 # Techniques: T1078.002
 
-7 day(s) covering this technique.
+8 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-14 | PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and the memory-only COLDSTART framework | PLUME CASTLE | [`2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/`](../../days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/) |
 | 2026-08-02 | Certighost: AD CS chase abuse turns any domain user into a Domain Controller (CVE-2026-54121) | Certighost (CVE-2026-54121) | [`2026-08-02_Certighost-ADCS-DC-Impersonation-CVE-2026-54121/`](../../days/2026/08/2026-08-02_Certighost-ADCS-DC-Impersonation-CVE-2026-54121/) |
 | 2026-07-28 | Akhter Insider Case: Post-Termination Deletion of ~96 U.S. Government Databases | Akhter twins (convicted insiders) | [`2026-07-28_Akhter-Insider-Federal-Database-Deletion-EDVA-Conviction/`](../../days/2026/07/2026-07-28_Akhter-Insider-Federal-Database-Deletion-EDVA-Conviction/) |
 | 2026-05-29 | MiniPlasma — CVE-2020-17103 silent regression weaponized to SYSTEM on fully patched Windows 11 via cldflt.sys race + WER QueueReporting hijack | Chaotic Eclipse / Nightmare-Eclipse | [`2026-05-29_MiniPlasma-CVE-2020-17103-Silent-Regression-NightmareEclipse/`](../../days/2026/05/2026-05-29_MiniPlasma-CVE-2020-17103-Silent-Regression-NightmareEclipse/) |

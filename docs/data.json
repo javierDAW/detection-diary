@@ -1,5 +1,74 @@
 [
  {
+  "date": "2026-12-14",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG",
+  "title": "PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and the memory-only COLDSTART framework",
+  "clusters": [
+   "PLUME CASTLE"
+  ],
+  "country": "China-nexus (suspected)",
+  "platforms": [
+   "network-edge",
+   "windows"
+  ],
+  "sectors": [
+   "telecommunications",
+   "aerospace"
+  ],
+  "techniques": [
+   "T1190",
+   "T1542.003",
+   "T1036.005",
+   "T1505.003",
+   "T1505.004",
+   "T1556",
+   "T1552.004",
+   "T1620",
+   "T1562.001",
+   "T1027",
+   "T1003.001",
+   "T1021.006",
+   "T1021.002",
+   "T1649",
+   "T1078.002",
+   "T1070",
+   "T1074.001",
+   "T1041",
+   "T1090.003",
+   "T1584.008"
+  ],
+  "tech_count": 20,
+  "tldr": "On 2026-12-10 Google Threat Intelligence Group and Mandiant published PLUME CASTLE (formerly UNC6851), a suspected China-nexus espionage cluster behind months-long intrusions at telecommunications, aerospace and other organizations in North America and Europe between July 2025 and July 2026. On Citrix NetScaler gateways it installed FLASHHILL, a FreeBSD bootkit that replaces `/flash/boot/loader` a",
+  "thumb": "thumbs/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG.svg",
+  "case_rel": "../days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/",
+  "category": "espionage",
+  "cat_label": "Espionage / APT",
+  "cat_color": "#2a4a6a",
+  "actor": "PLUME CASTLE",
+  "cve_count": 5,
+  "kev_count": 3,
+  "kev_cves": [
+   {
+    "cve": "CVE-2026-56164",
+    "due": "2026-07-17",
+    "ransom": false
+   },
+   {
+    "cve": "CVE-2026-50522",
+    "due": "2026-07-25",
+    "ransom": false
+   },
+   {
+    "cve": "CVE-2026-88771",
+    "due": "2026-09-30",
+    "ransom": false
+   }
+  ],
+  "q": "plume castle: flashhill bootkit on netscaler, sharepoint zero-day cve-2026-56164 and the memory-only coldstart framework plume castle china-nexus (suspected) network-edge windows telecommunications aerospace t1190 t1542.003 t1036.005 t1505.003 t1505.004 t1556 t1552.004 t1620 t1562.001 t1027 t1003.001 t1021.006 t1021.002 t1649 t1078.002 t1070 t1074.001 t1041 t1090.003 t1584.008 espionage / apt cve-2026-56164 cve-2026-50522 cve-2026-88771"
+ },
+ {
   "date": "2026-12-13",
   "year": "2026",
   "month": "2026-12",

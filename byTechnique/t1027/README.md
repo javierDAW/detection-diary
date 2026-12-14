@@ -4,11 +4,12 @@
 
 # Techniques: T1027
 
-50 day(s) covering this technique.
+51 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-14 | PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and the memory-only COLDSTART framework | PLUME CASTLE | [`2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/`](../../days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/) |
 | 2026-12-10 | HashiCorp CI compromise: two hijacked bot accounts push secret-stealing workflows to 12 repos and release-signing credentials are reported exposed | Unattributed (HashiCorp CI machine-user compromise) | [`2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/`](../../days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/) |
 | 2026-12-07 | Patchwork exposed workspaces: BADNEWS and Protego via password-protected RAR, LNK and DLL side-loading against Pakistan | Patchwork | [`2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/`](../../days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/) |
 | 2026-11-27 | PavinLoader: MSBuild UsingTask loader with a trojanized phone-number library and a custom virtual machine | PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis) | [`2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/`](../../days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/) |

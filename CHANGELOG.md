@@ -1,3 +1,20 @@
+## 2026.12.14 — Day 174 — PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and memory-only COLDSTART
+
+### Added
+- `days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/` — GTIG and Mandiant (2026-12-10) describe PLUME CASTLE (formerly UNC6851, overlaps Storm-2562), a suspected China-nexus cluster in telecom and aerospace networks in North America and Europe (July 2025 - July 2026). FLASHHILL replaces the NetScaler boot loader and SMOKEHILL carries it through upgrades; CVE-2026-56164 was a SharePoint zero-day from May 2026; PEATWIRE and FLOATWIRE steal ASP.NET machine keys; COLDSTART runs only in `w3wp.exe` and `wsmprovhost.exe`.
+- Sigma (4): `01`-`04`; IIS or WinRM host reading LSASS; `w3wp.exe` to 445/5985/5986/135; Event ID 1316 code 4009; new `App_global` / `App_Web_signout` assemblies.
+- KQL (3): COLDSTART behaviour of web and WinRM hosts; 18 obfuscation-network IPs; SharePoint and StoreFront trigger requests in IIS logs.
+- YARA (1 file, 5 rules): FLASHHILL, SMOKEHILL, WINDHILL, PEATWIRE, COLDSTART ICE/OPAL, built from strings GTIG published.
+- Suricata (1 file, 8 sids): 902800001-902800008; `Sec-Fetch-VpnAuth` / `Sec-Fetch-Vpnmfa`, FLOATWIRE / PHASEWIRE / PEATWIRE triggers, `_HPVN` cookie, `AddGallery.aspx` from the internet, IP list.
+- PEAK hunts (3): NetScaler boot chain and config integrity; machine-key theft and ViewState forgery; web and WinRM hosts as lateral-movement engines.
+- `iocs.csv` (48 entries) — CVE, 18 IPs, NetScaler and Windows paths, header names, YARA strings. `kev.md` — CVE-2026-56164 on CISA KEV (added 2026-07-14); analyst note on NemesIIS and context CVEs.
+- `kill_chain.svg` — template A, canonical palette, `acc-espionage` accent, edge-to-domain lane versus PLUME CASTLE toolset.
+
+### Pedagogy
+- A bootkit that survives upgrades changes recovery from patching to rebuilding.
+- Machine keys are credentials: rotate twice and watch Event ID 1316 (also for NemesIIS).
+- Capture `w3wp.exe` memory before recycling; COLDSTART leaves little on disk.
+
 ## 2026.12.13 — Day 173 — Inside an exposed RMM malware panel: Native AOT agent, hidden RDP and a Phone Link MFA locker
 
 ### Added
