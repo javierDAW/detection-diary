@@ -4,11 +4,12 @@
 
 # Techniques: T1090.003
 
-12 day(s) covering this technique.
+13 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-15 | Contracon: an exposed staging server shows 238 FortiGate firewalls with a self-restoring forticloud-sync admin and ESXi lockers | Contracon affiliate (unattributed) | [`2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/`](../../days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/) |
 | 2026-12-14 | PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and the memory-only COLDSTART framework | PLUME CASTLE | [`2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/`](../../days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/) |
 | 2026-11-11 | Agentic AI tooling harvests GitHub-exposed application secrets and pivots through Entra service principals into Azure Key Vault, Run Command and AI resources | Unattributed (agentic AI offensive framework) | [`2026-11-11_Microsoft-Agentic-AI-GitHub-Exposed-App-Secrets-Entra-Service-Principal-Key-Vault/`](../../days/2026/11/2026-11-11_Microsoft-Agentic-AI-GitHub-Exposed-App-Secrets-Entra-Service-Principal-Key-Vault/) |
 | 2026-10-28 | Huntress: a ten-week Microsoft 365 token spray and replay campaign from 1337 Services hosts ends in rogue Entra devices, wiped MFA and BEC inbox rules | Unattributed (1337 Services GmbH infrastructure) | [`2026-10-28_Huntress-M365-Token-Spray-and-Replay-1337-Services-Rogue-Entra-Devices-MFA-Wipe-BEC-Inbox-Rules/`](../../days/2026/10/2026-10-28_Huntress-M365-Token-Spray-and-Replay-1337-Services-Rogue-Entra-Devices-MFA-Wipe-BEC-Inbox-Rules/) |

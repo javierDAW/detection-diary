@@ -1,5 +1,87 @@
 [
  {
+  "date": "2026-12-15",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar",
+  "title": "Contracon: an exposed staging server shows 238 FortiGate firewalls with a self-restoring forticloud-sync admin and ESXi lockers",
+  "clusters": [
+   "Contracon affiliate (unattributed)"
+  ],
+  "country": "Unknown (financially motivated; targets mostly in Asia)",
+  "platforms": [
+   "network-edge",
+   "windows",
+   "linux",
+   "cloud-multi"
+  ],
+  "sectors": [
+   "manufacturing",
+   "retail",
+   "transportation",
+   "technology",
+   "business-services"
+  ],
+  "techniques": [
+   "T1078",
+   "T1133",
+   "T1136.001",
+   "T1098",
+   "T1053.003",
+   "T1053.005",
+   "T1547.001",
+   "T1555",
+   "T1021.004",
+   "T1040",
+   "T1562.001",
+   "T1068",
+   "T1070.001",
+   "T1041",
+   "T1090.003",
+   "T1486",
+   "T1490",
+   "T1657"
+  ],
+  "tech_count": 18,
+  "tldr": "On 2026-12-10 SOCRadar (Faruk Sener) reported an unauthenticated Python `http.server` on 185.103.164.75 that exposed the working directory of a ransomware affiliate: 316 admin session cookie jars for 238 FortiGate devices in 27 countries (about 87% in Asia), 60 exported configurations, a set of vCenter, ESXi and Veeam scripts, and previously unreported \"Contracon\" encryptors for Windows and ESXi. ",
+  "thumb": "thumbs/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar.svg",
+  "case_rel": "../days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/",
+  "category": "ransomware",
+  "cat_label": "Ransomware / e-crime",
+  "cat_color": "#b03030",
+  "actor": "Contracon affiliate (unattributed)",
+  "cve_count": 6,
+  "kev_count": 5,
+  "kev_cves": [
+   {
+    "cve": "CVE-2023-20867",
+    "due": "2023-07-14",
+    "ransom": false
+   },
+   {
+    "cve": "CVE-2023-27532",
+    "due": "2023-09-12",
+    "ransom": true
+   },
+   {
+    "cve": "CVE-2024-40711",
+    "due": "2024-11-07",
+    "ransom": true
+   },
+   {
+    "cve": "CVE-2024-55591",
+    "due": "2025-01-21",
+    "ransom": true
+   },
+   {
+    "cve": "CVE-2025-24472",
+    "due": "2025-04-08",
+    "ransom": true
+   }
+  ],
+  "q": "contracon: an exposed staging server shows 238 fortigate firewalls with a self-restoring forticloud-sync admin and esxi lockers contracon affiliate (unattributed) unknown (financially motivated; targets mostly in asia) network-edge windows linux cloud-multi manufacturing retail transportation technology business-services t1078 t1133 t1136.001 t1098 t1053.003 t1053.005 t1547.001 t1555 t1021.004 t1040 t1562.001 t1068 t1070.001 t1041 t1090.003 t1486 t1490 t1657 ransomware / e-crime cve-2023-20867 cve-2023-27532 cve-2024-40711 cve-2024-55591 cve-2025-24472"
+ },
+ {
   "date": "2026-12-14",
   "year": "2026",
   "month": "2026-12",

@@ -1,0 +1,37 @@
+title: Krybit Exfiltration Client kry.exe Launched With Published Batch Upload Flags
+id: cb462855-a776-47aa-bcea-bf558b929491
+status: experimental
+description: |
+  Detects the Krybit exfiltration client (kry.exe, 32-bit MinGW-w64 PE, SHA256 d99b72010c75b7cd1d90faee08c330d84364e9a846cc9f6232941cef4162c288;
+  SOCRadar, 2026-12-10) by its published command-line flags. The vendor example is: kry.exe --dir D:\ --parallel 5 --batch 10 --max-batch-mb 5.
+  Selection A requires all four flags --dir, --parallel, --batch and --max-batch-mb in one command line (medium-high confidence; the
+  binary can be renamed, so the image name is not required). Selection B matches the image name kry.exe with --dir (medium; image name
+  alone is weak). Note: the client also has a no-argument mode that hides the console and self-deletes via ping and del, which this
+  rule does NOT catch; hunt it through the cmd.exe ping/del child pattern and the network rules (suricata, kql/k3).
+references:
+  - https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/
+author: Jarmi
+date: 2026/12/15
+tags:
+  - attack.exfiltration
+  - attack.t1041
+  - attack.t1048
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_flags:
+    CommandLine|contains|all:
+      - '--dir'
+      - '--parallel'
+      - '--batch'
+      - '--max-batch-mb'
+  selection_img:
+    Image|endswith: '\kry.exe'
+  selection_img_dir:
+    CommandLine|contains: '--dir'
+  condition: selection_flags or (selection_img and selection_img_dir)
+falsepositives:
+  - Backup or sync utilities that happen to expose a similar flag set (verify signer, destination and parent process)
+
+level: high

@@ -4,11 +4,12 @@
 
 # Techniques: T1657
 
-19 day(s) covering this technique.
+20 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-15 | Contracon: an exposed staging server shows 238 FortiGate firewalls with a self-restoring forticloud-sync admin and ESXi lockers | Contracon affiliate (unattributed) | [`2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/`](../../days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/) |
 | 2026-12-08 | SnowSoul, QingLong and United Legion: four coexisting lockers whose file handling can destroy data before recovery is possible | SnowSoul | [`2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/`](../../days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/) |
 | 2026-11-25 | O-UNC-053 and the INCEPTION leak site: legal-themed SSO vishing against Okta and NetIQ sign-in pages | O-UNC-053 (Okta); possible ShinyHunters rebrand to INCEPTION | [`2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/`](../../days/2026/11/2026-11-25_O-UNC-053-INCEPTION-Legal-Themed-SSO-Vishing-Okta-NetIQ-Lookalike-Domains/) |
 | 2026-11-24 | Chaos ransomware affiliates arrested in Ukraine: AI-voice vishing as IT support, VPN-lookalike phishing and 40.5M USD in ransoms | Chaos ransomware affiliates (ex-Conti network, lineage Royal and BlackSuit per press) | [`2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/`](../../days/2026/11/2026-11-24_Chaos-Ransomware-Affiliates-Ukraine-FBI-Arrests-AI-Voice-Vishing-IT-Support-Conti-BlackSuit-Royal/) |

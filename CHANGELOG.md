@@ -1,3 +1,20 @@
+## 2026.12.15 — Day 175 — Contracon: exposed staging server reveals 238 FortiGate firewalls with a self-restoring forticloud-sync admin
+
+### Added
+- `days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/` — SOCRadar (2026-12-10) found an unauthenticated staging server of a ransomware affiliate holding 316 admin cookie jars for 238 FortiGate devices in 27 countries, a FortiOS Automation Stitch that recreates a `forticloud-sync` super_admin daily, vCenter/ESXi/Veeam scripts, Krybit exfiltration clients and Contracon (modified The Gentlemen) lockers. Initial access is unknown.
+- Sigma (5): `01`-`05`; Run values `GupdateS`/`GupdateU`; note and `.t3zkep` on Windows; PsExec in `C:\Temp` and locker flags; `/bin/.vmware-authd` and note on Linux/ESXi; Krybit client flags.
+- KQL (3): FortiGate account, stitch and trigger names; Windows locker, EDR-killer drivers and log clearing; staging, webhook and upload IPs, port 8443 and loopback 9050.
+- YARA (1 file, 4 rules): note contacts; six published hashes; staging script names (low); Krybit protocol strings (low-medium).
+- Suricata (1 file, 8 sids 915010001-915010008): staging VM, webhook `/exfil`, Krybit upload server and headers, onion DNS leak.
+- PEAK hunts (3): FortiGate persistence and config export audit; ESXi/vCenter staging; Windows locker, Krybit exfiltration and driver chain.
+- `iocs.csv` (36 entries) — 3 IPs, domain, onion, six hashes, paths, account and stitch names. `kev.md` — 5/6 CVEs on CISA KEV (cached catalog; live fetch unavailable).
+- `kill_chain.svg` — template A, canonical palette, `acc-ransomware` accent, victim estate versus affiliate infrastructure.
+
+### Pedagogy
+- Deleting a rogue admin is not remediation when an automation object recreates it; audit stitches, triggers and actions, then rebuild.
+- An exposed operator directory is strong evidence on tooling and silent on initial access; say "unknown".
+- Staging-server indicators age fast; hunt behavior and names, treat IPs as short-lived.
+
 ## 2026.12.14 — Day 174 — PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and memory-only COLDSTART
 
 ### Added

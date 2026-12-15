@@ -1,0 +1,36 @@
+title: Contracon ESXi Locker Artifacts - /bin/.vmware-authd, README-CONTRACON.txt or .t3zkep on Linux/ESXi
+id: a0628a5c-c20a-4a1e-92c2-7c3a6a7f9320
+status: experimental
+description: |
+  Detects file creation of artifacts published for the Contracon ESXi locker locker_esxi (SHA256 470d681572ffde9b13e680d069be86bbba37120e4855e64efadc7aeb7cdf699d;
+  36,488-byte stripped C ELF, X25519 + ChaCha20; code matching the published The Gentlemen ESXi sample; SOCRadar, 2026-12-10):
+  the persistence copy /bin/.vmware-authd (a hidden name imitating the VMware authd service), the ransom note README-CONTRACON.txt
+  (also copied into /etc/motd), and files renamed with the .t3zkep extension. The locker also persists through /etc/rc.local.d/local.sh
+  and an @reboot cron entry; those files change legitimately on ESXi, so they are left to the hunt (hunts/peak_h2) rather than this rule.
+  Telemetry caveat: stock ESXi does not run auditd or a Sysmon for Linux agent; this rule applies to Linux hosts and appliances with a
+  file_event source, and to ESXi only where a file-integrity feed is mapped to the generic file_event schema. Treat ESXi coverage as LOW.
+references:
+  - https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/
+author: Jarmi
+date: 2026/12/15
+tags:
+  - attack.defense-evasion
+  - attack.t1036.005
+  - attack.impact
+  - attack.t1486
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection_authd:
+    TargetFilename: '/bin/.vmware-authd'
+  selection_note:
+    TargetFilename|endswith: '/README-CONTRACON.txt'
+  selection_ext:
+    TargetFilename|endswith: '.t3zkep'
+  condition: selection_authd or selection_note or selection_ext
+falsepositives:
+  - IR evidence stores or sandboxes holding copies of the note or encrypted samples
+  - None expected for /bin/.vmware-authd on a healthy host
+
+level: critical

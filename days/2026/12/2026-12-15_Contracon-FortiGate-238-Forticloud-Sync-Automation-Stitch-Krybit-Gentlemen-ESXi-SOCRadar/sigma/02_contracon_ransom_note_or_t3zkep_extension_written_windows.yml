@@ -1,0 +1,29 @@
+title: Contracon Ransom Note README-CONTRACON.txt or .t3zkep Encrypted File Written on Windows
+id: 7f6d24c1-52ed-4f59-8843-41da57506f67
+status: experimental
+description: |
+  Detects creation of the Contracon ransom note README-CONTRACON.txt or of files carrying the .t3zkep encrypted-file extension on a
+  Windows host (SOCRadar, 2026-12-10). The .t3zkep extension is documented for the Contracon ESXi locker (code shared with the published
+  The Gentlemen ESXi sample); the Windows locker extension is assumed to match but this pairing is not explicitly confirmed by the source,
+  so the extension selection is medium confidence on Windows. The note name is high confidence. A single hit is enough to open an
+  incident; volume thresholds (many .t3zkep files per minute per process) belong in SIEM aggregation, not in this rule.
+references:
+  - https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/
+author: Jarmi
+date: 2026/12/15
+tags:
+  - attack.impact
+  - attack.t1486
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_note:
+    TargetFilename|endswith: '\README-CONTRACON.txt'
+  selection_ext:
+    TargetFilename|endswith: '.t3zkep'
+  condition: selection_note or selection_ext
+falsepositives:
+  - IR evidence shares, sandboxes or threat-intel tooling that store copies of the note or encrypted samples
+
+level: critical

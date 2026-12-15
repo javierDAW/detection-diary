@@ -1,0 +1,89 @@
+// Title: Contracon Windows locker / Krybit kry.exe / GentleKiller-class edr.exe - published hash sweep, scheduled tasks and Run values,
+//        drivers loaded from %TEMP%, event-log clearing and locker anti-forensics
+// Id: f494af8e-e1cf-4d1f-bf9b-c7ed3a4d0fde
+// MITRE: T1486 (Data Encrypted for Impact), T1053.005 (Scheduled Task), T1547.001 (Run Keys), T1068 (Exploitation for Privilege Escalation - BYOVD),
+//        T1562.001 (Impair Defenses: Disable or Modify Tools), T1070.001 (Clear Windows Event Logs), T1490 (Inhibit System Recovery), T1059.001 (PowerShell)
+// Reference: https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/ (SOCRadar, 2026-12-10)
+// Author: Jarmi
+// Date: 2026-12-15
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceFileEvents, DeviceProcessEvents, DeviceRegistryEvents, DeviceEvents). Not executed against live telemetry.
+// Confidence: Part A hashes high (all six published SHA-256 values are swept; the two ELF hashes only match on MDE for Linux / file shares).
+//             Part B task and Run value names high for contracon_system, GupdateS, GupdateU; medium for UpdateSystem / UpdateUser (generic).
+//             Part C driver names come from the six edr.exe drivers matching ESET GentleKiller names; vgk.sys is ALSO the legitimate Riot
+//             Vanguard anti-cheat driver, so the path (%TEMP%) is what makes it suspicious. Medium.
+//             Part D (log clearing, icacls Everyone, powercfg /h off, Out-Printer -Copies 666) are published behaviours, but the exact
+//             command lines are NOT published; matches are generic heuristics - LOW-medium individually, high when two or more co-occur on a host.
+// FP notes: vgk.sys from Program Files\Riot Vanguard is benign. Admin scripts sometimes run powercfg /h off or wevtutil cl on gold images.
+//           Exclude analysis hosts with <add_known_analysis_hosts>.
+let lookback = 30d;
+let analysisHosts = dynamic(["<add_known_analysis_hosts>"]);
+let badHashes = dynamic([
+    "bb626ee6b8d82368f9e4cf08903d2b61d386303aa2ccf979140ce1c79268aac8", // locker_phw8up.exe - Contracon Windows locker (Go, garble)
+    "d99b72010c75b7cd1d90faee08c330d84364e9a846cc9f6232941cef4162c288", // kry.exe - Krybit exfil client (PE32, MinGW-w64)
+    "14507130b07bba7199f96dc3da7aedfd230ec3bc3188378293cfb4c3314320c8", // edr.exe - EDR killer (Go 1.26.5, 60 embedded drivers)
+    "470d681572ffde9b13e680d069be86bbba37120e4855e64efadc7aeb7cdf699d", // locker_esxi - Contracon ESXi locker (ELF)
+    "51589e0248f8362f2e5a99911ec6038e2551f6d5edc41b111a497258da6fffd0", // krybit_x64 - Krybit Linux client
+    "caa02afea04053865a394aa270cb44fac77d4e054ae9d0dd85d01e73541e0f3a"  // krybit_arm - Krybit ARM client
+]);
+let killerDrivers = dynamic(["eb.sys", "nseckrnl.sys", "vgk.sys", "stpm_old.sys", "stpm_new.sys", "havoc.sys"]);
+// Part A - published hashes on disk or executed
+let hashFile = DeviceFileEvents
+    | where Timestamp > ago(lookback)
+    | where SHA256 in (badHashes)
+    | project Timestamp, DeviceName, Signal = "published_hash_on_disk", Confidence = "high", Detail = FolderPath, Actor = InitiatingProcessCommandLine;
+let hashProc = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where SHA256 in (badHashes) or InitiatingProcessSHA256 in (badHashes)
+    | project Timestamp, DeviceName, Signal = "published_hash_executed", Confidence = "high", Detail = ProcessCommandLine, Actor = InitiatingProcessCommandLine;
+// Part B - persistence: scheduled tasks and Run values
+let tasks = DeviceEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType in ("ScheduledTaskCreated", "ScheduledTaskUpdated")
+    | extend TaskName = tostring(parse_json(AdditionalFields).TaskName)
+    | where TaskName has_any ("contracon_system", "UpdateSystem", "UpdateUser")
+    | project Timestamp, DeviceName, Signal = strcat("scheduled_task:", TaskName),
+              Confidence = iff(TaskName has "contracon_system", "high", "medium"), Detail = tostring(AdditionalFields), Actor = InitiatingProcessCommandLine;
+let runVals = DeviceRegistryEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType == "RegistryValueSet"
+    | where RegistryKey has @"\Microsoft\Windows\CurrentVersion\Run"
+    | where RegistryValueName in~ ("GupdateS", "GupdateU")
+    | project Timestamp, DeviceName, Signal = strcat("run_value:", RegistryValueName), Confidence = "high",
+              Detail = strcat(RegistryKey, " = ", RegistryValueData), Actor = InitiatingProcessCommandLine;
+let psexecTemp = DeviceFileEvents
+    | where Timestamp > ago(lookback)
+    | where FolderPath =~ @"C:\Temp\psexec.exe"
+    | project Timestamp, DeviceName, Signal = "psexec_dropped_c_temp", Confidence = "high", Detail = FolderPath, Actor = InitiatingProcessCommandLine;
+// Part C - BYOVD: driver loads and kernel service ImagePath pointing into a Temp folder
+let drvLoad = DeviceEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType == "DriverLoad"
+    | where FolderPath has @"\Temp\" or FileName in~ (killerDrivers)
+    | extend Conf = iff(FolderPath has @"\Temp\" and FileName in~ (killerDrivers), "high", iff(FolderPath has @"\Temp\", "medium", "low"))
+    | where not(FileName =~ "vgk.sys" and FolderPath has @"\Riot Vanguard\")
+    | project Timestamp, DeviceName, Signal = strcat("driver_load:", FileName), Confidence = Conf, Detail = FolderPath, Actor = InitiatingProcessCommandLine;
+let drvSvc = DeviceRegistryEvents
+    | where Timestamp > ago(lookback)
+    | where RegistryKey has @"\SYSTEM\" and RegistryKey has @"\Services\" and RegistryValueName =~ "ImagePath"
+    | where RegistryValueData has @"\Temp\" and RegistryValueData endswith ".sys"
+    | project Timestamp, DeviceName, Signal = "kernel_service_imagepath_in_temp", Confidence = "medium",
+              Detail = strcat(RegistryKey, " = ", RegistryValueData), Actor = InitiatingProcessCommandLine;
+// Part D - anti-forensics and impact behaviours (generic heuristics; exact command lines not published)
+let antiForensics = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where (FileName =~ "wevtutil.exe" and ProcessCommandLine has " cl ")
+         or (ProcessCommandLine has_any ("Clear-EventLog", "Remove-EventLog"))
+         or (FileName =~ "icacls.exe" and ProcessCommandLine has_any ("*S-1-1-0", "Everyone") and ProcessCommandLine has_any (":F", "(F)"))
+         or (FileName =~ "powercfg.exe" and ProcessCommandLine has_all ("/h", "off"))
+         or (ProcessCommandLine has "Out-Printer" and ProcessCommandLine has "666")
+         or (FileName =~ "takeown.exe")
+    | project Timestamp, DeviceName, Signal = strcat("behaviour:", FileName), Confidence = iff(ProcessCommandLine has "666", "medium", "low"),
+              Detail = ProcessCommandLine, Actor = InitiatingProcessCommandLine;
+union hashFile, hashProc, tasks, runVals, psexecTemp, drvLoad, drvSvc, antiForensics
+| where DeviceName !in (analysisHosts)
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Signals = make_set(Signal), Confidence = make_set(Confidence),
+            Details = make_set(Detail, 15), Actors = make_set(Actor, 10) by DeviceName
+| extend SignalCount = array_length(Signals),
+         HasHigh = set_has_element(Confidence, "high")
+| where HasHigh or SignalCount >= 2
+| order by HasHigh desc, SignalCount desc, LastSeen desc

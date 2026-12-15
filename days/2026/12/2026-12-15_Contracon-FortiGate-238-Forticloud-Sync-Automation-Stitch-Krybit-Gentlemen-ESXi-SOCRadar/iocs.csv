@@ -1,0 +1,37 @@
+type,value,context,confidence,source
+ipv4,185.103.164.75,Operator staging VM (AlexHost AS200019); unauthenticated Python http.server on 8888 (Oct 3-6 2026) and 8080 (Oct 6-7); may be reassigned,medium,SOCRadar 2026-12-10
+ipv4,109.104.134.209,FortiGate automation webhook destination at /exfil on one victim device; also address object PENTEST_SRC on another,medium,SOCRadar 2026-12-10
+ipv4,65.108.233.211,Krybit upload server on TCP 8443,medium,SOCRadar 2026-12-10
+domain,dl.moldlab.xyz,Later resolved to the staging IP 185.103.164.75,low,SOCRadar 2026-12-10
+domain,xucvxdjqazzq4ek5x5msbaekbdimkkztqqwrdvzq3gh236b5ajxdxrid.onion,Krybit Tor upload endpoint on port 8443,medium,SOCRadar 2026-12-10
+url,http://65.108.233.211:8443/upload,Krybit upload endpoint (also /get_token /check /heartbeat); scheme not published,low,SOCRadar 2026-12-10
+email,contraconsu@proton.me,Contracon ransom note contact,high,SOCRadar 2026-12-10
+string,F7DE5EA69ED598A229C419FC68BF7C079316202076D96C2E5AC4B05ADC2A7214EA6B07FB8B7E,Tox ID in Contracon ransom note,high,SOCRadar 2026-12-10
+sha256,470d681572ffde9b13e680d069be86bbba37120e4855e64efadc7aeb7cdf699d,Contracon ESXi locker locker_esxi (36488-byte ELF),high,SOCRadar 2026-12-10
+sha256,bb626ee6b8d82368f9e4cf08903d2b61d386303aa2ccf979140ce1c79268aac8,Contracon Windows locker locker_phw8up.exe (Go garble),high,SOCRadar 2026-12-10
+sha256,d99b72010c75b7cd1d90faee08c330d84364e9a846cc9f6232941cef4162c288,Krybit exfiltration client kry.exe (Windows),high,SOCRadar 2026-12-10
+sha256,51589e0248f8362f2e5a99911ec6038e2551f6d5edc41b111a497258da6fffd0,Krybit client krybit_x64 (Linux x86-64),high,SOCRadar 2026-12-10
+sha256,caa02afea04053865a394aa270cb44fac77d4e054ae9d0dd85d01e73541e0f3a,Krybit client krybit_arm (Linux ARM),high,SOCRadar 2026-12-10
+sha256,14507130b07bba7199f96dc3da7aedfd230ec3bc3188378293cfb4c3314320c8,EDR killer edr.exe (Go; 60 embedded drivers),high,SOCRadar 2026-12-10
+path,/bin/.vmware-authd,Contracon ESXi locker persistence copy,high,SOCRadar 2026-12-10
+path,/etc/rc.local.d/local.sh,Contracon ESXi locker persistence (legitimate file; check contents),medium,SOCRadar 2026-12-10
+path,C:\Temp\psexec.exe,PsExec dropped by the Contracon Windows locker,high,SOCRadar 2026-12-10
+string,README-CONTRACON.txt,Ransom note name (also written to /etc/motd on ESXi),high,SOCRadar 2026-12-10
+string,.t3zkep,Encrypted file extension,high,SOCRadar 2026-12-10
+string,--marker--CONTRACON,File marker string,medium,SOCRadar 2026-12-10
+string,forticloud-sync,Rogue FortiGate super_admin account recreated by automation stitch,high,SOCRadar 2026-12-10; Forescout 2025
+string,Automatically Syncing,FortiOS automation stitch name,high,SOCRadar 2026-12-10
+string,Forticloud-Sync,FortiOS automation trigger name (scheduled daily 15:30),high,SOCRadar 2026-12-10
+string,fg_decrypt_74.py,FortiOS ENC value decryption script on staging server,medium,SOCRadar 2026-12-10
+string,esxi_patch.py,Overwrites ESXi root shadow hash inside a VMDK via datastore HTTP,medium,SOCRadar 2026-12-10
+string,stage_veeam.ps1,Veeam exploitation stager (37 ysoserial files; TCP 6170),medium,SOCRadar 2026-12-10
+string,YBRK,Krybit upload container magic bytes,medium,SOCRadar 2026-12-10
+string,X-Client-UID,Krybit upload HTTP header (also X-Token and X-Batch-ID),medium,SOCRadar 2026-12-10
+string,contracon_system,Scheduled task created by the Contracon Windows locker (also UpdateSystem and UpdateUser),high,SOCRadar 2026-12-10
+regkey,HKLM\Software\Microsoft\Windows\CurrentVersion\Run\GupdateS,Contracon Windows locker Run value (HKCU variant GupdateU),high,SOCRadar 2026-12-10
+cve,CVE-2024-40711,Veeam B&R targeted by stage_veeam.ps1; execution not confirmed,medium,SOCRadar 2026-12-10
+cve,CVE-2023-27532,Veeam B&R targeted by stage_veeam.ps1; execution not confirmed,medium,SOCRadar 2026-12-10
+cve,CVE-2024-55591,FortiOS auth bypass suspected by analogy with Mora_001 account names only; NOT confirmed for this operation,low,BleepingComputer 2026-12-10; Forescout 2025
+cve,CVE-2025-24472,FortiOS auth bypass suspected by analogy with Mora_001 account names only; NOT confirmed for this operation,low,BleepingComputer 2026-12-10; Forescout 2025
+note,Initial access to the 238 FortiGate devices is unknown; no exploit tooling was found on the server,high,SOCRadar 2026-12-10
+note,Indicators come from Oct 2026 staging data; IPs may have been reassigned - revalidate before blocking,high,Analyst note

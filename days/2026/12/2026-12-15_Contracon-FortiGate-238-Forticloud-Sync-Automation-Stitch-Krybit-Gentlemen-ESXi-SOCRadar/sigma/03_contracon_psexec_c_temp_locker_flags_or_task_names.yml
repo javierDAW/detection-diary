@@ -1,0 +1,49 @@
+title: Contracon Windows Locker PsExec Under C:\Temp, GPO/Spread Flags or contracon_system Task
+id: d60352e4-4e75-4b0d-8e48-015d09bee91b
+status: experimental
+description: |
+  Detects process creation tied to the Contracon Windows locker locker_phw8up.exe (Go, garble-obfuscated; SOCRadar, 2026-12-10):
+  (a) execution of PsExec from the exact drop path C:\Temp\psexec.exe published by the vendor (high confidence);
+  (b) a command line carrying the published locker flags --gpo together with --spread or --shares (high confidence for the flag pair;
+  the full invocation string is NOT published, so the rule matches flags only);
+  (c) a command line naming the scheduled task contracon_system (high), or schtasks.exe creating tasks named UpdateSystem or UpdateUser
+  (LOW-medium: generic names; the exact schtasks syntax used by the locker is NOT published, and the locker may create tasks through the
+  Task Scheduler API without spawning schtasks.exe, in which case use Security EID 4698 / TaskCache instead).
+references:
+  - https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/
+author: Jarmi
+date: 2026/12/15
+tags:
+  - attack.execution
+  - attack.lateral-movement
+  - attack.t1021.002
+  - attack.persistence
+  - attack.t1053.005
+  - attack.impact
+  - attack.t1486
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_psexec_path:
+    Image: 'C:\Temp\psexec.exe'
+  selection_flag_gpo:
+    CommandLine|contains: '--gpo'
+  selection_flag_spread:
+    CommandLine|contains:
+      - '--spread'
+      - '--shares'
+  selection_task_contracon:
+    CommandLine|contains: 'contracon_system'
+  selection_schtasks_img:
+    Image|endswith: '\schtasks.exe'
+  selection_schtasks_names:
+    CommandLine|contains:
+      - 'UpdateSystem'
+      - 'UpdateUser'
+  condition: selection_psexec_path or (selection_flag_gpo and selection_flag_spread) or selection_task_contracon or (selection_schtasks_img and selection_schtasks_names)
+falsepositives:
+  - Administrators who keep a PsExec copy in C:\Temp (baseline and exclude by signer plus parent)
+  - Legitimate scheduled tasks named UpdateSystem or UpdateUser created by software deployment tooling
+
+level: high

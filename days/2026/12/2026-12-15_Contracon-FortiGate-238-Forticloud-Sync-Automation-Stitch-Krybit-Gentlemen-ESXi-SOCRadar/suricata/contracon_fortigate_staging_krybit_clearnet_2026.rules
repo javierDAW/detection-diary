@@ -1,0 +1,27 @@
+# Title: Contracon ransomware affiliate (SOCRadar, 2026-12-10) - staging VM, FortiGate automation webhook destination, Krybit upload server and Krybit protocol, clearnet traces only
+# Author: Jarmi
+# Date: 2026-12-15
+# Reference: https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/
+# Variables: $HOME_NET internal address space (INCLUDE the FortiGate management/WAN interfaces if the sensor sees them, because the
+#            webhook to 109.104.134.209 originates from the firewall itself); $EXTERNAL_NET everything else. No custom variables.
+# Context: 185.103.164.75 (AlexHost AS200019) ran an unauthenticated Python http.server exposing /tmp, on 8888 (2026-10-03..06) then 8080
+#          (2026-10-06..07). 109.104.134.209 was the destination of a FortiGate automation webhook (path /exfil) on one victim device.
+#          65.108.233.211 hosts the Krybit upload server on TCP 8443 (endpoints /get_token /check /upload /heartbeat; headers X-Client-UID,
+#          X-Token, X-Batch-ID, X-Total-Batches, X-File-Count ...). Krybit also uses a Tor onion on 8443; Tor traffic is invisible, so only
+#          a clearnet DNS leak of the onion label is covered.
+# Confidence: IP indicators were observed in October 2026 and may have been reassigned - MEDIUM at best, LOW after the first quarter of 2027.
+#             Header/URI rules (sids 915010006, 915010007) only fire if the traffic is plain HTTP; whether Krybit uses TLS on 8443 is NOT published.
+#             The webhook request method and body format are NOT published; sid 915010004 assumes POST (LOW-medium).
+# Scope: 915010001 any IP traffic to the staging VM (medium); 915010002 HTTP to the staging VM on 8888/8080 (medium);
+#        915010003 any IP traffic to the webhook host (medium); 915010004 HTTP POST /exfil to the webhook host (medium);
+#        915010005 TCP SYN to the Krybit upload server on 8443 (medium); 915010006 Krybit /get_token or /upload with X-Client-UID (medium);
+#        915010007 Krybit batch upload headers X-Batch-ID + X-Total-Batches + X-File-Count on any destination (low-medium);
+#        915010008 DNS query leaking the Krybit onion label (medium).
+alert ip $HOME_NET any -> 185.103.164.75 any (msg:"JARMI Contracon - traffic to affiliate staging VM 185.103.164.75 (AlexHost, Oct 2026, may be reassigned)"; reference:url,socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/; classtype:trojan-activity; sid:915010001; rev:1; metadata:created_at 2026_12_15, confidence medium;)
+alert http $HOME_NET any -> 185.103.164.75 [8080,8888] (msg:"JARMI Contracon - HTTP to staging VM Python http.server on 8888/8080 (tool download from exposed /tmp)"; flow:established,to_server; http.method; content:"GET"; reference:url,socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/; classtype:trojan-activity; sid:915010002; rev:1; metadata:created_at 2026_12_15, confidence medium;)
+alert ip $HOME_NET any -> 109.104.134.209 any (msg:"JARMI Contracon - traffic to FortiGate automation webhook destination 109.104.134.209 (Oct 2026, may be reassigned)"; reference:url,socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/; classtype:trojan-activity; sid:915010003; rev:1; metadata:created_at 2026_12_15, confidence medium;)
+alert http $HOME_NET any -> 109.104.134.209 any (msg:"JARMI Contracon - HTTP POST /exfil to FortiGate webhook destination (config exfiltration via automation stitch)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/exfil"; startswith; reference:url,socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/; classtype:trojan-activity; sid:915010004; rev:1; metadata:created_at 2026_12_15, confidence medium;)
+alert tcp $HOME_NET any -> 65.108.233.211 8443 (msg:"JARMI Contracon - TCP connection attempt to Krybit upload server 65.108.233.211:8443"; flow:to_server; flags:S,12; reference:url,socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/; classtype:trojan-activity; sid:915010005; rev:1; metadata:created_at 2026_12_15, confidence medium;)
+alert http $HOME_NET any -> $EXTERNAL_NET 8443 (msg:"JARMI Contracon - Krybit exfil client /get_token or /upload request with X-Client-UID header (cleartext only)"; flow:established,to_server; http.header; content:"X-Client-UID|3a|"; nocase; http.uri; pcre:"/^\/(?:get_token|upload)(?:[?\/]|$)/"; reference:url,socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/; classtype:trojan-activity; sid:915010006; rev:1; metadata:created_at 2026_12_15, confidence medium;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI Contracon - Krybit batch upload headers X-Batch-ID X-Total-Batches X-File-Count (cleartext only)"; flow:established,to_server; http.header; content:"X-Batch-ID|3a|"; nocase; content:"X-Total-Batches|3a|"; nocase; content:"X-File-Count|3a|"; nocase; reference:url,socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/; classtype:trojan-activity; sid:915010007; rev:1; metadata:created_at 2026_12_15, confidence low-medium;)
+alert dns $HOME_NET any -> any any (msg:"JARMI Contracon - DNS query leaking the Krybit upload onion label"; dns.query; content:"xucvxdjqazzq4ek5x5msbaekbdimkkztqqwrdvzq3gh236b5ajxdxrid"; nocase; reference:url,socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/; classtype:trojan-activity; sid:915010008; rev:1; metadata:created_at 2026_12_15, confidence medium;)

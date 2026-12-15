@@ -1,0 +1,60 @@
+// Title: Contracon affiliate / Krybit - network contact with the staging VM, FortiGate webhook destination, Krybit upload server, and local Tor SOCKS (127.0.0.1:9050)
+// Id: 99cbcd0a-2f43-42d5-8443-da36967566dd
+// MITRE: T1041 (Exfiltration Over C2 Channel), T1048 (Exfiltration Over Alternative Protocol), T1090.003 (Multi-hop Proxy - Tor), T1105 (Ingress Tool Transfer)
+// Reference: https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/ (SOCRadar, 2026-12-10)
+// Author: Jarmi
+// Date: 2026-12-15
+// Tested on: Microsoft Defender XDR advanced hunting (DeviceNetworkEvents) and Microsoft Sentinel (CommonSecurityLog). Not executed against live telemetry.
+// Indicators (published, observed October 2026 - may be stale or reassigned; medium confidence for anything after November 2026):
+//   185.103.164.75   staging VM (AlexHost AS200019), Python http.server on 8888 (2026-10-03..06) then 8080 (2026-10-06..07)
+//   109.104.134.209  FortiGate automation webhook destination, path /exfil (one victim device); also an address object PENTEST_SRC elsewhere
+//   65.108.233.211   Krybit upload server, TCP 8443 (endpoints /get_token /check /upload /heartbeat)
+//   127.0.0.1:9050   local Tor SOCKS port used by the Krybit client for its onion upload path (hunt hint from the vendor)
+// Krybit headers (X-Client-UID, X-Client-Name, X-Client-Domain, X-Token, X-Batch-ID, X-Total-Batches, X-Group, X-File-Count) are only visible
+// where HTTP is inspected in clear text; Part D uses DeviceNetworkEvents HttpConnectionInspected as a best-effort, LOW-coverage source.
+// Whether 8443 traffic is TLS or plain HTTP is NOT published.
+// FP notes: AlexHost and Hetzner-range addresses are shared hosting; after reassignment benign services may live there. Loopback 9050 is
+//           legitimate for Tor Browser users - exclude with <add_known_tor_users>.
+let lookback = 90d;
+let stagingIp = "185.103.164.75";
+let webhookIp = "109.104.134.209";
+let krybitIp  = "65.108.233.211";
+let torUsers = dynamic(["<add_known_tor_users>"]);
+let krybitHeaders = dynamic(["X-Client-UID", "X-Client-Name", "X-Client-Domain", "X-Token", "X-Batch-ID", "X-Total-Batches", "X-Group", "X-File-Count"]);
+// Part A - endpoint connections to the three published IPs
+let epIps = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where RemoteIP in (stagingIp, webhookIp, krybitIp)
+    | extend Signal = case(RemoteIP == stagingIp and RemotePort in (8888, 8080), "staging_http_server_port",
+                           RemoteIP == stagingIp, "staging_vm_other_port",
+                           RemoteIP == webhookIp, "fortigate_webhook_destination",
+                           RemoteIP == krybitIp and RemotePort == 8443, "krybit_upload_8443",
+                           "krybit_ip_other_port")
+    | project Timestamp, Source = DeviceName, Signal, Confidence = "medium", Remote = strcat(RemoteIP, ":", RemotePort),
+              Detail = InitiatingProcessCommandLine, Process = InitiatingProcessFileName;
+// Part B - loopback Tor SOCKS from non-Tor processes
+let torLoop = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where RemoteIP == "127.0.0.1" and RemotePort == 9050
+    | where InitiatingProcessFileName !in~ ("tor.exe", "firefox.exe") and DeviceName !in (torUsers)
+    | project Timestamp, Source = DeviceName, Signal = "loopback_tor_socks_9050", Confidence = "low", Remote = "127.0.0.1:9050",
+              Detail = InitiatingProcessCommandLine, Process = InitiatingProcessFileName;
+// Part C - perimeter view (FortiGate / any CEF firewall): includes the FortiGate itself as the webhook source
+let fwIps = CommonSecurityLog
+    | where TimeGenerated > ago(lookback)
+    | where DestinationIP in (stagingIp, webhookIp, krybitIp) or SourceIP in (stagingIp, webhookIp, krybitIp)
+    | project Timestamp = TimeGenerated, Source = strcat(DeviceVendor, "/", DeviceName, " ", SourceIP), Signal = "perimeter_published_ip",
+              Confidence = "medium", Remote = strcat(DestinationIP, ":", DestinationPort), Detail = strcat(Activity, " ", RequestURL), Process = DeviceProduct;
+// Part D - best effort: cleartext HTTP inspected by Defender carrying Krybit headers or /exfil
+let httpInspect = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType == "HttpConnectionInspected"
+    | extend AF = tostring(AdditionalFields)
+    | where AF has_any (krybitHeaders) or (RemoteIP == webhookIp and AF has "/exfil")
+         or (AF has_any ("/get_token", "/upload", "/heartbeat") and RemotePort == 8443)
+    | project Timestamp, Source = DeviceName, Signal = "http_inspected_krybit_or_exfil", Confidence = "medium", Remote = strcat(RemoteIP, ":", RemotePort),
+              Detail = AF, Process = InitiatingProcessFileName;
+union epIps, torLoop, fwIps, httpInspect
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(), Signals = make_set(Signal),
+            Remotes = make_set(Remote, 20), Processes = make_set(Process, 10), Sample = take_any(Detail) by Source
+| order by LastSeen desc

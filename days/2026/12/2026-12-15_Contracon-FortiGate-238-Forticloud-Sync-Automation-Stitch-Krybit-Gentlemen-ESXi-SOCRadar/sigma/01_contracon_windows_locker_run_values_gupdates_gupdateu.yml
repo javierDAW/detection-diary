@@ -1,0 +1,37 @@
+title: Contracon Windows Locker Run Value GupdateS (HKLM) or GupdateU (HKCU)
+id: cb40a103-defc-481d-b60d-d9698fe2182a
+status: experimental
+description: |
+  Detects a Run value named GupdateS (machine hive) or GupdateU (user hive) under SOFTWARE\Microsoft\Windows\CurrentVersion\Run,
+  the registry persistence reported for the Contracon Windows locker locker_phw8up.exe (SOCRadar, 2026-12-10). The value names are
+  published; the data (executable path) written into them is NOT published, so the rule keys on the value name only. The hive-to-name
+  pairing (GupdateS in HKLM, GupdateU in HKCU) is enforced. The same locker also creates scheduled tasks contracon_system, UpdateSystem
+  and UpdateUser (see sigma/03 and kql/k2). Medium-high confidence: the names imitate Google updater naming but are not used by it.
+references:
+  - https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/
+author: Jarmi
+date: 2026/12/15
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains: '\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\'
+  selection_hklm_gupdates:
+    TargetObject|startswith: 'HKLM\'
+    TargetObject|endswith: '\CurrentVersion\Run\GupdateS'
+  selection_hkcu_gupdateu:
+    TargetObject|startswith:
+      - 'HKU\'
+      - 'HKCU\'
+    TargetObject|endswith: '\CurrentVersion\Run\GupdateU'
+  condition: selection_key and (selection_hklm_gupdates or selection_hkcu_gupdateu)
+falsepositives:
+  - Third-party software that registers a Run value with exactly these names (verify the data path, signer and writing process)
+  - Lab replays or detection tests writing the published value names
+
+level: high

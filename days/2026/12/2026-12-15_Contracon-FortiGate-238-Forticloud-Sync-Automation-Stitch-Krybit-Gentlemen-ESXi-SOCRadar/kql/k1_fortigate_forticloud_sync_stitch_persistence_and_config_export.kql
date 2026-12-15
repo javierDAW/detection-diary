@@ -1,0 +1,65 @@
+// Title: Contracon affiliate - FortiGate persistence via Automation Stitch "Automatically Syncing" / trigger "Forticloud-Sync" / super_admin "forticloud-sync", plus config export and webhook exfil
+// Id: 0842e8be-e06c-428f-868f-d1b1ceb3b734
+// MITRE: T1136.001 (Create Account: Local Account), T1098 (Account Manipulation), T1078 (Valid Accounts), T1133 (External Remote Services),
+//        T1555 (Credentials from Password Stores - config ENC secrets), T1041 (Exfiltration Over C2 Channel - webhook /exfil)
+// Reference: https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/ (SOCRadar, 2026-12-10); Forescout Mora_001 report (2025-03) for the earlier forticloud-sync pattern
+// Author: Jarmi
+// Date: 2026-12-15
+// Tested on: Microsoft Sentinel (CommonSecurityLog, Syslog). Not executed against live telemetry.
+// Confidence: the NAMES (stitch "Automatically Syncing", trigger "Forticloud-Sync", account "forticloud-sync", stitches "exfil-config" and
+//             "add-admin-user", address object "PENTEST_SRC", webhook host 109.104.134.209 path /exfil, Mora_001 accounts forticloud-tech,
+//             fortigate-firewall, adnimistrator) are published by SOCRadar / Forescout - high confidence when they appear in FortiGate logs.
+//             FIELD MAPPING IS AN ASSUMPTION (LOW confidence): FortiOS event logs carry key=value pairs such as logid, type, subtype, action,
+//             user, ui, srcip, cfgpath and msg, but how they land in Sentinel depends on the connector (CEF via AMA puts many of them in
+//             AdditionalExtensions with an FTNTFGT prefix; raw syslog keeps them in SyslogMessage). This query therefore matches the
+//             published names as free text across the whole raw record, and only uses key names in a secondary, clearly-marked block.
+//             The exact FortiOS CLI the actor used to build the stitch is NOT published.
+// FP notes: Fortinet support documentation and real FortiCloud features use similar wording; a legitimate admin account named exactly
+//           "forticloud-sync" should not exist. Config backups pulled by your own FortiManager/backup jobs will appear in Part B - baseline
+//           them with <add_known_backup_admins> and <add_known_mgmt_ips>.
+let lookback = 90d;
+let knownBackupAdmins = dynamic(["<add_known_backup_admins>"]);
+let knownMgmtIps = dynamic(["<add_known_mgmt_ips>"]);
+let publishedNames = dynamic(["forticloud-sync", "Automatically Syncing", "Forticloud-Sync", "exfil-config", "add-admin-user",
+                              "PENTEST_SRC", "forticloud-tech", "fortigate-firewall", "adnimistrator", "109.104.134.209"]);
+// Part A - published persistence names anywhere in FortiGate records (CEF ingest)
+let cefNames = CommonSecurityLog
+    | where TimeGenerated > ago(lookback)
+    | where DeviceVendor =~ "Fortinet"
+    | extend Raw = strcat(Activity, " ", Message, " ", AdditionalExtensions, " ", SourceUserName, " ", DestinationUserName, " ", RequestURL)
+    | where Raw has_any (publishedNames)
+    | project TimeGenerated, Device = DeviceName, Signal = "published_persistence_name", Confidence = "high", SourceIP, Raw;
+// Part A - same, raw syslog ingest
+let sysNames = Syslog
+    | where TimeGenerated > ago(lookback)
+    | where SyslogMessage has "devid=" and SyslogMessage has "logid="   // assumption: FortiGate key=value syslog format
+    | where SyslogMessage has_any (publishedNames)
+    | project TimeGenerated, Device = HostName, Signal = "published_persistence_name", Confidence = "high", SourceIP = HostIP, Raw = SyslogMessage;
+// Part B - generic heuristic (LOW-medium): configuration changes touching admins or automation objects, and configuration backups.
+// Key names cfgpath / action / user / ui are assumed standard FortiOS event-log fields; adjust the extraction to your connector.
+let sysCfg = Syslog
+    | where TimeGenerated > ago(lookback)
+    | where SyslogMessage has "logid="
+    | extend cfgpath = extract(@'cfgpath="?([^" ]+)', 1, SyslogMessage),
+             action  = extract(@'action="?([^" ]+)', 1, SyslogMessage),
+             fgUser  = extract(@'user="?([^"]+)"?', 1, SyslogMessage),
+             fgUi    = extract(@'ui="?([^"]+)"?', 1, SyslogMessage),
+             fgSrc   = extract(@'srcip=([0-9\.]+)', 1, SyslogMessage)
+    | where cfgpath in~ ("system.admin", "system.automation-stitch", "system.automation-trigger", "system.automation-action")
+         or SyslogMessage has_any ("backup", "<add_config_backup_logid>")
+    | where fgUser !in (knownBackupAdmins) and fgSrc !in (knownMgmtIps)
+    | project TimeGenerated, Device = HostName, Signal = strcat("cfg_change:", cfgpath, ":", action), Confidence = "low",
+              SourceIP = fgSrc, Raw = strcat("user=", fgUser, " ui=", fgUi, " | ", SyslogMessage);
+// Part C - admin GUI logins (vendor advice: hunt logins via /logincheck) from addresses outside the management baseline
+let cefLogins = CommonSecurityLog
+    | where TimeGenerated > ago(lookback)
+    | where DeviceVendor =~ "Fortinet"
+    | where RequestURL has "/logincheck" or (Activity has "login" and AdditionalExtensions has_any ("ui=https", "ui=GUI", "<add_admin_login_logid>"))
+    | where SourceIP !in (knownMgmtIps)
+    | project TimeGenerated, Device = DeviceName, Signal = "admin_login_outside_mgmt_baseline", Confidence = "low", SourceIP,
+              Raw = strcat(Activity, " ", SourceUserName, " ", AdditionalExtensions);
+union cefNames, sysNames, sysCfg, cefLogins
+| summarize FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated), Events = count(), Signals = make_set(Signal),
+            Confidence = make_set(Confidence), Sources = make_set(SourceIP, 20), Sample = take_any(Raw) by Device
+| extend PublishedNameHit = set_has_element(Signals, "published_persistence_name")
+| order by PublishedNameHit desc, LastSeen desc
