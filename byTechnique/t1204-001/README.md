@@ -4,11 +4,12 @@
 
 # Techniques: T1204.001
 
-11 day(s) covering this technique.
+12 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-16 | Hostile Harbor: AiTM kit scripts Microsoft 365 takeover and registers its own NO_DEVICE authenticator within seconds | Unattributed (Hostile Harbor AiTM kit, RedLogin variant) | [`2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/`](../../days/2026/12/2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/) |
 | 2026-12-07 | Patchwork exposed workspaces: BADNEWS and Protego via password-protected RAR, LNK and DLL side-loading against Pakistan | Patchwork | [`2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/`](../../days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/) |
 | 2026-10-05 | TA419 impersonates AI policy experts: a reply-first lure and a Frameless BitB adversary-in-the-middle page that steals Microsoft sessions | TA419 | [`2026-10-05_TA419-AI-Policy-Experts-Frameless-BitB-AitM-Microsoft-Phishing/`](../../days/2026/10/2026-10-05_TA419-AI-Policy-Experts-Frameless-BitB-AitM-Microsoft-Phishing/) |
 | 2026-08-12 | Payroll Pirates: AiTM Microsoft 365 takeover with Graph reconnaissance and coordinated mailbox collection (Storm-2755 overlap) | Payroll Pirates | [`2026-08-12_PayrollPirates-Storm2755-AiTM-M365-Graph-Mailbox-Collection/`](../../days/2026/08/2026-08-12_PayrollPirates-Storm2755-AiTM-M365-Graph-Mailbox-Collection/) |

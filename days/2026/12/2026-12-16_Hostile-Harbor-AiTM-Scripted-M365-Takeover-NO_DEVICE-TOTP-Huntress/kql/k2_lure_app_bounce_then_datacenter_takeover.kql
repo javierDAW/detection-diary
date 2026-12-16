@@ -1,0 +1,47 @@
+// Title: Lure-app prompt=none bounce (AADSTS7000229 / 50058, unseen app ID) followed by a sign-in from a different IP - Hostile Harbor AiTM
+// Id: 8e41b7d2-2a6c-4c19-bf53-0d7a9e35c612
+// MITRE: T1566.002 (Spearphishing Link), T1204.001 (Malicious Link), T1608.005 (Link Target), T1557 (Adversary-in-the-Middle), T1078.004 (Cloud Accounts)
+// Reference: https://www.huntress.com/blog/hostile-harbor-phishing-kit (Huntress, 2026-12-14)
+// Author: Jarmi
+// Date: 2026-12-16
+// Tested on: not executed. Written for Microsoft Sentinel (SigninLogs, AADNonInteractiveUserSignInLogs).
+//            Huntress: the click is logged as a failed sign-in (UserLoginFailed, 7000229; AADSTS7000229 with an active session,
+//            AADSTS50058 without) for an app ID the tenant has never seen, from the user's usual IP and browser, 1 to 7 minutes before
+//            the takeover sign-ins. Password stage is relayed via residential proxies near the victim (MFA wait errors 50074, 500121,
+//            50203 when not approved); MFA stage and takeover come from datacenter hosting. Only 8-char lure-app prefixes are public.
+// FP notes: 50058 alone is common (silent SSO with no session). The filter keeps only app IDs with a published prefix OR never seen
+//           in the baseline window. Hosting-provider detection needs an ASN/IP enrichment watchlist: <add_hosting_asn_watchlist>.
+let lookback = 7d;
+let baseline = 30d;
+let followWindow = 15m;
+let lurePrefix = @"^(9579c895|5d441f36|28e2122d|3b85114c|71489ddd|4b121d9e|801b82e7|db2d8342|0c017aa1|3957808d|b427f22f)";
+let hostingAsns = dynamic(["<add_hosting_asn_watchlist>"]);
+let allSignins = union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
+| extend UPN = tolower(UserPrincipalName), RT = tostring(ResultType), ASN = tostring(AutonomousSystemNumber);
+let seenApps = allSignins
+| where TimeGenerated between (ago(baseline + lookback) .. ago(lookback))
+| distinct AppId;
+let bounce = allSignins
+| where TimeGenerated > ago(lookback)
+| where RT in ("7000229", "50058")
+| extend LurePrefix = AppId matches regex lurePrefix
+| join kind=leftanti seenApps on AppId
+| union (allSignins | where TimeGenerated > ago(lookback) | where AppId matches regex lurePrefix | extend LurePrefix = true)
+| project BounceTime = TimeGenerated, UPN, BounceIp = IPAddress, BounceApp = AppId, BounceRT = RT, BounceUA = UserAgent, LurePrefix;
+let follow = allSignins
+| where TimeGenerated > ago(lookback)
+| where RT in ("0", "50074", "500121", "50203")
+| project FollowTime = TimeGenerated, UPN, FollowIp = IPAddress, FollowRT = RT, FollowApp = AppDisplayName, FollowUA = UserAgent, ASN;
+bounce
+| join kind=inner follow on UPN
+| where FollowTime between (BounceTime .. (BounceTime + followWindow))
+| where FollowIp != BounceIp
+| extend MfaWait = FollowRT in ("50074", "500121", "50203"), Success = FollowRT == "0", HostingAsn = ASN in (hostingAsns)
+| summarize FollowIps = make_set(FollowIp, 20), FollowRTs = make_set(FollowRT, 10), FollowApps = make_set(FollowApp, 10),
+            AnyMfaWait = max(toint(MfaWait)), AnySuccess = max(toint(Success)), AnyHosting = max(toint(HostingAsn)),
+            FirstFollow = min(FollowTime)
+            by BounceTime, UPN, BounceIp, BounceApp, BounceRT, BounceUA, LurePrefix
+| extend MinutesToFollow = datetime_diff("minute", FirstFollow, BounceTime)
+| extend Score = toint(LurePrefix) * 4 + AnySuccess * 2 + AnyMfaWait * 1 + AnyHosting * 2 + toint(MinutesToFollow between (1 .. 7)) * 1
+| where Score >= 3
+| order by Score desc, BounceTime desc

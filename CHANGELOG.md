@@ -1,3 +1,20 @@
+## 2026.12.16 — Day 176 — Hostile Harbor: AiTM kit registers its own NO_DEVICE authenticator on Microsoft 365 accounts
+
+### Added
+- `days/2026/12/2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/` — Huntress (2026-12-14) describes a scripted AiTM takeover kit (RedLogin variant, unattributed actor) tied to 286 identities in 265 organizations.
+- Sigma (4): `NO_DEVICE` registration; lure-app ID prefixes; punctuation-only inbox rules; campaign DNS.
+- KQL (3): sign-in then method registration; lure-app bounce then takeover; one IP across identities.
+- YARA (1 file, 2 rules): landing page strings; `prompt=none` lure links.
+- Suricata (1 file, 6 sids 9176000001-9176000006): DNS, TLS SNI and decrypted HTTP.
+- PEAK hunts (3): authenticator persistence; prompt=none bounce; shared IP and inbox rules.
+- `iocs.csv` (53 entries). No CVEs, no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, `acc-identity-cloud` accent.
+
+### Pedagogy
+- A password reset does not remove an authenticator the attacker registered.
+- A Microsoft-hosted first hop can still be hostile: a failed silent sign-in redirects too.
+- Aggregate rare actions by source IP across users.
+
 ## 2026.12.15 — Day 175 — Contracon: exposed staging server reveals 238 FortiGate firewalls with a self-restoring forticloud-sync admin
 
 ### Added

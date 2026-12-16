@@ -4,11 +4,12 @@
 
 # Techniques: T1497.001
 
-15 day(s) covering this technique.
+16 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-16 | Hostile Harbor: AiTM kit scripts Microsoft 365 takeover and registers its own NO_DEVICE authenticator within seconds | Unattributed (Hostile Harbor AiTM kit, RedLogin variant) | [`2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/`](../../days/2026/12/2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/) |
 | 2026-12-13 | Inside an exposed RMM malware panel: Native AOT agent, hidden RDP and a Phone Link locker that hands over MFA codes | Unattributed studiogalaktika RMM operator | [`2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/`](../../days/2026/12/2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/) |
 | 2026-11-27 | PavinLoader: MSBuild UsingTask loader with a trojanized phone-number library and a custom virtual machine | PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis) | [`2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/`](../../days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/) |
 | 2026-09-24 | MacSync: a six-stage macOS dropper chain that hides its commands in a public iCloud calendar and ends in a Finder-disguised backdoor | MacSync operator (malware-as-a-service, unattributed) | [`2026-09-24_MacSync-iCloud-Calendar-Dropper-Chain-Swift-Backdoor/`](../../days/2026/09/2026-09-24_MacSync-iCloud-Calendar-Dropper-Chain-Swift-Backdoor/) |

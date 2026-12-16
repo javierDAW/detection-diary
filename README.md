@@ -13,20 +13,20 @@
 ## Gallery
 
 <!-- AUTOGEN:GALLERY:START -->
-**175 cases** · **240 actors/clusters** · **439 ATT&CK techniques** · **17 platforms** · **110 sectors** · 2026-04-28 -> 2026-12-15
+**176 cases** · **241 actors/clusters** · **439 ATT&CK techniques** · **17 platforms** · **110 sectors** · 2026-04-28 -> 2026-12-16
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/"><img src="days/2026/12/2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/kill_chain.svg" alt="2026-12-16 kill chain" width="240"></a><br><sub><b>2026-12-16</b><br>Unattributed (Hostile Harbor AiTM kit, RedLogin variant)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/"><img src="days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/kill_chain.svg" alt="2026-12-15 kill chain" width="240"></a><br><sub><b>2026-12-15</b><br>Contracon affiliate (unattributed)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/"><img src="days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/kill_chain.svg" alt="2026-12-14 kill chain" width="240"></a><br><sub><b>2026-12-14</b><br>PLUME CASTLE</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/"><img src="days/2026/12/2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/kill_chain.svg" alt="2026-12-13 kill chain" width="240"></a><br><sub><b>2026-12-13</b><br>Unattributed studiogalaktika RMM operator</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/"><img src="days/2026/12/2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/kill_chain.svg" alt="2026-12-13 kill chain" width="240"></a><br><sub><b>2026-12-13</b><br>Unattributed studiogalaktika RMM operator</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-12_TURNTAG-STRUVITE-Pylogix-CIP-Tag-Writes-CompactLogix-Water-Utilities-Dragos/"><img src="days/2026/12/2026-12-12_TURNTAG-STRUVITE-Pylogix-CIP-Tag-Writes-CompactLogix-Water-Utilities-Dragos/kill_chain.svg" alt="2026-12-12 kill chain" width="240"></a><br><sub><b>2026-12-12</b><br>STRUVITE</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/"><img src="days/2026/12/2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/kill_chain.svg" alt="2026-12-11 kill chain" width="240"></a><br><sub><b>2026-12-11</b><br>Unattributed (LawfulRAT operator)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/"><img src="days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/kill_chain.svg" alt="2026-12-10 kill chain" width="240"></a><br><sub><b>2026-12-10</b><br>Unattributed (HashiCorp CI machine-user compromise)</sub></td>
 </tr>
 </table>
 <!-- AUTOGEN:GALLERY:END -->

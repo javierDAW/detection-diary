@@ -1,0 +1,25 @@
+# Title: Hostile Harbor AiTM phishing kit (Huntress, 2026-12-14) - landing, lure, relay and S3 reply-page infrastructure
+# Author: Jarmi
+# Date: 2026-12-16
+# Reference: https://www.huntress.com/blog/hostile-harbor-phishing-kit
+# Variables: $HOME_NET internal address space; $EXTERNAL_NET everything else (standard suricata.yaml address-groups). No custom variables.
+# Scope:
+#   sid 9176000001 DNS query for current or retired landing / lure domains;
+#   sid 9176000002 DNS query for relay backends deck-luck.com (active) and manlivep.org (historical);
+#   sid 9176000003 DNS query for historical landing domains;
+#   sid 9176000004 TLS SNI for any landing, lure or relay domain above;
+#   sid 9176000005 HTTP request to the likely compromised redirector path marutizeolite.com/css/jsc/load/folder/ (requires TLS decryption);
+#   sid 9176000006 HTTP request to oauth2/v2.0/authorize with prompt=none and a published lure-app client ID prefix (requires TLS decryption).
+# Caveats - READ BEFORE DEPLOYING:
+#   Indicators decay: gqitipysyn.xavofflence.com retired Dec 3, grupocapp.com retired Dec 8; use them for retro-hunting.
+#   marutizeolite.com is matched only on the published path, never on the domain, because it is likely a compromised legitimate site.
+#   Takeover, password-relay and session-replay IPs connect to Microsoft, not to your network; they are not alerted here
+#   (use the identity plane: sigma/ and kql/). The Proxy-Seller gateway is shared vendor infrastructure and deliberately omitted.
+#   The #devtools-detected fragment of the href.li redirect is client-side only and never crosses the wire.
+#   sids 9176000005 and 9176000006 only fire behind a break-and-inspect proxy; login.microsoftonline.com is HTTPS-only.
+alert dns $HOME_NET any -> any any (msg:"JARMI Hostile Harbor AiTM kit - DNS query for landing or lure domain"; dns.query; pcre:"/^(?:yjmssdxcsi\.jacobsncompany\.com|gqitipysyn\.xavofflence\.com|pvfzfufzek\.plandekl\.pl|thdferjgfq\.zimageeditor\.com|1cb1532c\.doc-expired\.pages\.dev|(?:[a-z0-9-]+\.)*shelngroup\.com|(?:[a-z0-9-]+\.)*grupocapp\.com)$/i"; reference:url,www.huntress.com/blog/hostile-harbor-phishing-kit; classtype:trojan-activity; sid:9176000001; rev:1; metadata:created_at 2026_12_16, confidence medium;)
+alert dns $HOME_NET any -> any any (msg:"JARMI Hostile Harbor AiTM kit - DNS query for relay backend domain"; dns.query; pcre:"/^(?:[a-z0-9-]+\.)*(?:deck-luck\.com|manlivep\.org)$/i"; reference:url,www.huntress.com/blog/hostile-harbor-phishing-kit; classtype:trojan-activity; sid:9176000002; rev:1; metadata:created_at 2026_12_16, confidence medium;)
+alert dns $HOME_NET any -> any any (msg:"JARMI Hostile Harbor AiTM kit - DNS query for historical landing domain (retro-hunt)"; dns.query; pcre:"/^(?:[a-z0-9-]+\.)*(?:fenimoraxu\.com|samoaworshipcentre\.shop|knjigovodstvo-actormm\.com|kvmfindr\.xyz)$/i"; reference:url,www.huntress.com/blog/hostile-harbor-phishing-kit; classtype:trojan-activity; sid:9176000003; rev:1; metadata:created_at 2026_12_16, confidence low;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI Hostile Harbor AiTM kit - TLS SNI for landing, lure or relay domain"; flow:established,to_server; tls.sni; pcre:"/^(?:yjmssdxcsi\.jacobsncompany\.com|gqitipysyn\.xavofflence\.com|pvfzfufzek\.plandekl\.pl|thdferjgfq\.zimageeditor\.com|1cb1532c\.doc-expired\.pages\.dev|(?:[a-z0-9-]+\.)*(?:shelngroup\.com|grupocapp\.com|deck-luck\.com|manlivep\.org|fenimoraxu\.com|samoaworshipcentre\.shop|knjigovodstvo-actormm\.com|kvmfindr\.xyz))$/i"; reference:url,www.huntress.com/blog/hostile-harbor-phishing-kit; classtype:trojan-activity; sid:9176000004; rev:1; metadata:created_at 2026_12_16, confidence medium;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI Hostile Harbor AiTM kit - request to likely compromised redirector path on marutizeolite.com (requires TLS decryption)"; flow:established,to_server; http.host; content:"marutizeolite.com"; endswith; http.uri; content:"/css/jsc/load/folder/"; fast_pattern; reference:url,www.huntress.com/blog/hostile-harbor-phishing-kit; classtype:trojan-activity; sid:9176000005; rev:1; metadata:created_at 2026_12_16, confidence medium;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI Hostile Harbor AiTM kit - authorize request with prompt=none for published lure-app client ID prefix (requires TLS decryption)"; flow:established,to_server; http.host; content:"login.microsoftonline.com"; endswith; http.uri; content:"/oauth2/v2.0/authorize"; content:"prompt=none"; nocase; pcre:"/[?&]client_id=(?:9579c895|5d441f36|28e2122d|3b85114c|71489ddd|4b121d9e|801b82e7|db2d8342|0c017aa1|3957808d|b427f22f)/i"; reference:url,www.huntress.com/blog/hostile-harbor-phishing-kit; classtype:trojan-activity; sid:9176000006; rev:1; metadata:created_at 2026_12_16, confidence medium;)

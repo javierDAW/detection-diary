@@ -1,0 +1,40 @@
+// Title: Successful sign-in followed within minutes by security info (authenticator) registration - Hostile Harbor NO_DEVICE TOTP persistence
+// Id: 3c0e8a51-7d2b-4f6e-9a14-6b2f1d8e4c70
+// MITRE: T1098.005 (Account Manipulation: Device Registration), T1557 (Adversary-in-the-Middle), T1550.001 (Application Access Token), T1078.004 (Cloud Accounts)
+// Reference: https://www.huntress.com/blog/hostile-harbor-phishing-kit (Huntress, 2026-12-14)
+// Author: Jarmi
+// Date: 2026-12-16
+// Tested on: not executed. Written for Microsoft Sentinel (AuditLogs + SigninLogs).
+//            Huntress: the kit registers a software TOTP authenticator named NO_DEVICE (type 2, SoftwareTokenActivated) via
+//            My Sign-Ins / Account Controls V2 as little as 18 s after the first sign-in (median 3.5 min to reuse by a separate system).
+//            The exact property holding the authenticator name varies by operation; the query searches the serialized JSON.
+// FP notes: Legitimate first-time MFA enrollment right after onboarding sign-in looks the same in timing; the NO_DEVICE name,
+//           a sign-in IP outside <add_known_egress_ips> and a registration IP different from the user's usual IP are the discriminators.
+let lookback = 14d;
+let window = 30m;
+let knownEgress = dynamic(["<add_known_egress_ips>"]);
+let reg = AuditLogs
+| where TimeGenerated > ago(lookback)
+| where OperationName in ("User registered security info", "User registered all required security info", "User changed default security info", "Update user")
+| extend Raw = strcat(tostring(TargetResources), " ", tostring(AdditionalDetails))
+| where Raw has_any ("NO_DEVICE", "SoftwareTokenActivated", "Authenticator", "software OATH", "StrongAuthenticationPhoneAppDetail")
+| extend UPN = tolower(coalesce(tostring(TargetResources[0].userPrincipalName), tostring(InitiatedBy.user.userPrincipalName)))
+| extend RegIp = tostring(InitiatedBy.user.ipAddress)
+| extend NoDevice = Raw has "NO_DEVICE"
+| project RegTime = TimeGenerated, UPN, OperationName, RegIp, NoDevice, Raw, CorrelationId;
+let signin = SigninLogs
+| where TimeGenerated > ago(lookback)
+| where ResultType == "0"
+| extend UPN = tolower(UserPrincipalName)
+| project SignInTime = TimeGenerated, UPN, SignInIp = IPAddress, AppDisplayName, AppId, UserAgent, ASN = tostring(AutonomousSystemNumber),
+          Country = tostring(LocationDetails.countryOrRegion);
+reg
+| join kind=inner signin on UPN
+| where RegTime between (SignInTime .. (SignInTime + window))
+| extend DeltaSec = datetime_diff("second", RegTime, SignInTime)
+| summarize FirstSignIn = min(SignInTime), MinDeltaSec = min(DeltaSec), SignInIps = make_set(SignInIp, 10), Apps = make_set(AppDisplayName, 10),
+            UAs = make_set(UserAgent, 5), ASNs = make_set(ASN, 5) by RegTime, UPN, OperationName, RegIp, NoDevice, CorrelationId
+| extend RegIpKnown = RegIp in (knownEgress)
+| extend Score = toint(NoDevice) * 5 + toint(MinDeltaSec <= 300) * 2 + toint(not(RegIpKnown)) * 1 + toint(array_length(SignInIps) > 1) * 1
+| where NoDevice or Score >= 3
+| order by Score desc, RegTime desc

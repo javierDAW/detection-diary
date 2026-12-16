@@ -1,0 +1,44 @@
+// Title: One IP completing MFA into My Sign-Ins / Account Controls V2 for several identities in a day, plus punctuation-only inbox rules
+// Id: b2f7c1e9-54d8-4a3b-8e06-91c4d7a2f385
+// MITRE: T1098.005 (Device Registration), T1078.004 (Cloud Accounts), T1564.008 (Email Hiding Rules), T1114.002 (Remote Email Collection)
+// Reference: https://www.huntress.com/blog/hostile-harbor-phishing-kit (Huntress, 2026-12-14)
+// Author: Jarmi
+// Date: 2026-12-16
+// Tested on: not executed. Written for Microsoft Sentinel (SigninLogs + OfficeActivity).
+//            Huntress hunting pointer: one datacenter address completing MFA into My Sign-Ins and Account Controls V2 for several
+//            identities in a day. Post-compromise the operator creates inbox rules named ".", ".." or "..." hiding mail from specific domains.
+//            Published takeover hosts are added as a literal list (aged IOCs, decay expected).
+// FP notes: Corporate NAT egress and VPN concentrators legitimately carry many users into My Sign-Ins (MFA enrollment campaigns);
+//           exclude them via <add_known_egress_ips>. App display names may differ slightly per tenant; extend the list if needed.
+let lookback = 14d;
+let minIdentities = 2;
+let knownEgress = dynamic(["<add_known_egress_ips>"]);
+let publishedTakeover = dynamic(["2a02:4780:75:359a::1", "159.198.75.197", "128.254.195.93"]);
+let secInfo = SigninLogs
+| where TimeGenerated > ago(lookback)
+| where ResultType == "0"
+| where AppDisplayName in~ ("My Signins", "My Sign-Ins", "Account Controls V2")
+| where not(IPAddress in (knownEgress))
+| summarize Identities = dcount(tolower(UserPrincipalName)), Users = make_set(tolower(UserPrincipalName), 50),
+            Apps = make_set(AppDisplayName, 5), UAs = make_set(UserAgent, 5), First = min(TimeGenerated), Last = max(TimeGenerated)
+            by IPAddress, Day = bin(TimeGenerated, 1d)
+| where Identities >= minIdentities or IPAddress in (publishedTakeover);
+let dotRules = OfficeActivity
+| where TimeGenerated > ago(lookback)
+| where Operation in ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules")
+| mv-expand P = todynamic(Parameters)
+| where tostring(P.Name) == "Name"
+| extend RuleName = tostring(P.Value)
+| where RuleName in (".", "..", "...")
+| extend RuleIp = case(ClientIP startswith "[", extract(@"^\[([^\]]+)\]", 1, ClientIP),
+                       countof(ClientIP, ":") == 1, tostring(split(ClientIP, ":")[0]),
+                       ClientIP)
+| summarize RuleUsers = make_set(tolower(UserId), 50), RuleNames = make_set(RuleName, 5), RuleCount = count() by RuleIp, Day = bin(TimeGenerated, 1d);
+secInfo
+| join kind=fullouter dotRules on $left.IPAddress == $right.RuleIp, Day
+| extend Ip = coalesce(IPAddress, RuleIp), Day = coalesce(Day, Day1)
+| extend Published = Ip in (publishedTakeover)
+| extend Score = toint(Identities >= minIdentities) * 3 + toint(isnotempty(RuleIp)) * 3 + toint(Published) * 3 + toint(isnotempty(IPAddress) and isnotempty(RuleIp)) * 2
+| where Score >= 3
+| project Day, Ip, Score, Published, Identities, Users, Apps, UAs, First, Last, RuleCount, RuleNames, RuleUsers
+| order by Score desc, Day desc

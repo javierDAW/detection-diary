@@ -1,0 +1,39 @@
+title: M365 Inbox Rule Created or Modified With a Punctuation-Only Name (".", "..", "...")
+id: 07eca4c5-8afd-418a-b0ff-2fa6fcdadf3c
+status: experimental
+description: |
+  Detects Exchange Online inbox rule creation or modification where the rule name is ".", ".." or "...". Huntress
+  (2026-12-14) reports that after a Hostile Harbor AiTM takeover the operator created inbox rules with these names to
+  hide mail from specific domains (T1564.008), alongside mailbox access, SharePoint access and M365 admin access.
+  The Unified Audit Log stores cmdlet parameters as a list of Name/Value objects; the rule matches the serialized form
+  {"Name":"Name","Value":"."} as written by Sentinel OfficeActivity. If your pipeline flattens or re-orders the JSON,
+  adjust the strings (Purview exports keep the same shape). Confidence: medium; punctuation-only names are a known
+  BEC tradecraft, not unique to this kit.
+references:
+  - https://www.huntress.com/blog/hostile-harbor-phishing-kit
+author: Jarmi
+date: 2026/12/16
+tags:
+  - attack.defense-evasion
+  - attack.t1564.008
+  - attack.collection
+  - attack.t1114.002
+logsource:
+  product: m365
+  service: exchange
+detection:
+  selection_op:
+    Operation:
+      - 'New-InboxRule'
+      - 'Set-InboxRule'
+      - 'UpdateInboxRules'
+  selection_name:
+    Parameters|contains:
+      - '{"Name":"Name","Value":"."}'
+      - '{"Name":"Name","Value":".."}'
+      - '{"Name":"Name","Value":"..."}'
+  condition: selection_op and selection_name
+falsepositives:
+  - Users who name personal rules with a single punctuation mark (rare; confirm with the mailbox owner and check the sign-in IP of the session that created the rule)
+
+level: high

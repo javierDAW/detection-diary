@@ -1,0 +1,40 @@
+title: Entra ID Security Info Registration of a Software TOTP Authenticator Named NO_DEVICE (Hostile Harbor AiTM Kit)
+id: 5a520923-48a3-424b-900b-9dcde205490f
+status: experimental
+description: |
+  Detects an Entra ID audit event that registers or updates authentication methods where the serialized record
+  carries the authenticator name NO_DEVICE. Huntress (2026-12-14) reports that the Hostile Harbor adversary-in-the-middle
+  kit (assessed moderate-to-high as a RedLogin variant; 2,890+ successful logins, 286 identities, 265 organizations)
+  registers its own software TOTP authenticator named NO_DEVICE (type 2, SoftwareTokenActivated) through My Sign-Ins /
+  Account Controls V2 as little as 18 seconds after the first takeover sign-in (median 3.5 minutes). The method survives
+  a password reset, so a hit means the account must have its MFA methods cleaned, not only its password changed.
+  Field names follow the Sentinel AuditLogs schema; the authenticator name sits inside TargetResources modifiedProperties
+  (for example StrongAuthenticationPhoneAppDetail) or AdditionalDetails depending on the operation, so a contains match
+  on the serialized fields is used. Confidence: high for the literal NO_DEVICE name.
+references:
+  - https://www.huntress.com/blog/hostile-harbor-phishing-kit
+author: Jarmi
+date: 2026/12/16
+tags:
+  - attack.persistence
+  - attack.t1098.005
+  - attack.credential-access
+  - attack.t1557
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection_op:
+    OperationName:
+      - 'User registered security info'
+      - 'User registered all required security info'
+      - 'User changed default security info'
+      - 'Update user'
+  selection_name:
+    - TargetResources|contains: 'NO_DEVICE'
+    - AdditionalDetails|contains: 'NO_DEVICE'
+  condition: selection_op and selection_name
+falsepositives:
+  - Unlikely; a third-party TOTP app or provisioning script that writes the literal device name NO_DEVICE (verify with the user and the helpdesk)
+
+level: high

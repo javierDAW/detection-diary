@@ -1,0 +1,64 @@
+title: DNS Query to Hostile Harbor AiTM Kit Landing, Lure or Relay Domains
+id: ea4ed11f-c4e6-4b10-b2ed-4a0308233831
+status: experimental
+description: |
+  Detects endpoint DNS queries to landing, lure and relay-backend domains Huntress (2026-12-14) published for the Hostile
+  Harbor AiTM kit: active landing (yjmssdxcsi.jacobsncompany.com, pvfzfufzek.plandekl.pl, thdferjgfq.zimageeditor.com,
+  1cb1532c.doc-expired.pages.dev, shelngroup.com), retired (gqitipysyn.xavofflence.com retired Dec 3, grupocapp.com
+  retired Dec 8), relay backends (deck-luck.com active, manlivep.org historical) and historical landing (fenimoraxu.com,
+  samoaworshipcentre.shop, knjigovodstvo-actormm.com, kvmfindr.xyz). marutizeolite.com is deliberately excluded because
+  Huntress assesses it as a likely compromised redirector (domain-level match would hit the legitimate site).
+  Lure-app reply pages on S3 buckets (mujhjeet.mi in us-east-2, innerriver.clock.border, tower.content.quietforest) are
+  matched as virtual-hosted bucket names; path-style S3 URLs do not expose the bucket in DNS and will be missed.
+  Indicators decay quickly; retired domains are for retro-hunting. Confidence: medium.
+references:
+  - https://www.huntress.com/blog/hostile-harbor-phishing-kit
+author: Jarmi
+date: 2026/12/16
+tags:
+  - attack.initial-access
+  - attack.t1566.002
+  - attack.credential-access
+  - attack.t1557
+  - attack.resource-development
+  - attack.t1608.005
+logsource:
+  category: dns_query
+detection:
+  selection_fqdn:
+    QueryName:
+      - 'yjmssdxcsi.jacobsncompany.com'
+      - 'gqitipysyn.xavofflence.com'
+      - 'pvfzfufzek.plandekl.pl'
+      - 'thdferjgfq.zimageeditor.com'
+      - '1cb1532c.doc-expired.pages.dev'
+  selection_apex:
+    - QueryName:
+        - 'shelngroup.com'
+        - 'grupocapp.com'
+        - 'deck-luck.com'
+        - 'manlivep.org'
+        - 'fenimoraxu.com'
+        - 'samoaworshipcentre.shop'
+        - 'knjigovodstvo-actormm.com'
+        - 'kvmfindr.xyz'
+    - QueryName|endswith:
+        - '.shelngroup.com'
+        - '.grupocapp.com'
+        - '.deck-luck.com'
+        - '.manlivep.org'
+        - '.fenimoraxu.com'
+        - '.samoaworshipcentre.shop'
+        - '.knjigovodstvo-actormm.com'
+        - '.kvmfindr.xyz'
+  selection_s3:
+    QueryName|startswith:
+      - 'mujhjeet.mi.s3'
+      - 'innerriver.clock.border.s3'
+      - 'tower.content.quietforest.s3'
+  condition: selection_fqdn or selection_apex or selection_s3
+falsepositives:
+  - Security tooling or sandboxes resolving published IOCs
+  - Re-registration of a retired domain by an unrelated party (check the resolution date against the retirement dates)
+
+level: high

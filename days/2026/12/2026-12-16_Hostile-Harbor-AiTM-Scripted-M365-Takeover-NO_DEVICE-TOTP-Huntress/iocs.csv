@@ -1,0 +1,54 @@
+type,value,context,confidence,source
+string,NO_DEVICE,Attacker-registered software authenticator name,high,Huntress 2026-12-14
+ipv6,2a02:4780:75:359a::1,"Takeover host (Hostinger), current at publication",high,Huntress 2026-12-14
+ipv4,159.198.75.197,"Earlier takeover host, quiet since 2026-11-14",medium,Huntress 2026-12-14
+ipv4,203.161.62.196,"Password-stage relay, quiet since 2026-11-23",low,Huntress 2026-12-14
+ipv4,199.192.16.96,"Password-stage relay, quiet since 2026-11-23",low,Huntress 2026-12-14
+ipv4,209.74.64.63,"Password-stage relay, quiet since 2026-11-23",low,Huntress 2026-12-14
+ipv4,203.161.52.116,"Password-stage relay, quiet since 2026-11-23",low,Huntress 2026-12-14
+ipv4,203.161.44.206,"Password-stage relay, quiet since 2026-11-23",low,Huntress 2026-12-14
+ipv4,104.207.65.209,"Password-stage relay, quiet since 2026-11-23",low,Huntress 2026-12-14
+ipv4,128.254.195.93,"Follow-on session replay, seven victims",high,Huntress 2026-12-14
+ipv4,108.181.18.45,Replay exit on hijacked sessions,low,Huntress 2026-12-14
+ipv4,108.181.142.30,Replay exit on hijacked sessions,low,Huntress 2026-12-14
+ipv4,108.181.97.83,Replay exit on hijacked sessions,low,Huntress 2026-12-14
+ipv4,108.181.12.207,Replay exit on hijacked sessions,low,Huntress 2026-12-14
+ipv4,108.181.12.82,Replay exit on hijacked sessions,low,Huntress 2026-12-14
+ipv4,108.181.62.181,Replay exit on hijacked sessions,low,Huntress 2026-12-14
+ipv4,151.240.91.115,Replay exit on hijacked sessions,low,Huntress 2026-12-14
+ipv4,45.133.7.5,Replay exit on hijacked sessions,low,Huntress 2026-12-14
+ipv4,209.87.167.215,Replay exit on hijacked sessions,low,Huntress 2026-12-14
+ipv4,81.2.176.147,Replay exit on hijacked sessions,low,Huntress 2026-12-14
+ipv6,2a12:bec4:19a2:385::,Replay exit on hijacked sessions,low,Huntress 2026-12-14
+ipv4,103.152.136.28,Residential proxy vendor gateway (shared infrastructure),low,Huntress 2026-12-14
+domain,yjmssdxcsi.jacobsncompany.com,Landing page,high,Huntress 2026-12-14
+domain,gqitipysyn.xavofflence.com,"Landing page, retired 2026-12-03",medium,Huntress 2026-12-14
+domain,pvfzfufzek.plandekl.pl,Landing page,high,Huntress 2026-12-14
+domain,thdferjgfq.zimageeditor.com,Landing page,high,Huntress 2026-12-14
+domain,1cb1532c.doc-expired.pages.dev,Fake expired-document page,medium,Huntress 2026-12-14
+domain,shelngroup.com,Lure page,medium,Huntress 2026-12-14
+domain,deck-luck.com,Active Socket.IO relay backend,high,Huntress 2026-12-14
+domain,manlivep.org,Earlier relay backend,medium,Huntress 2026-12-14
+domain,fenimoraxu.com,Historical landing domain,low,Huntress 2026-12-14
+domain,samoaworshipcentre.shop,Historical landing domain,low,Huntress 2026-12-14
+domain,knjigovodstvo-actormm.com,Historical landing domain,low,Huntress 2026-12-14
+domain,kvmfindr.xyz,Historical landing domain,low,Huntress 2026-12-14
+url,hxxps://grupocapp[.]com/sharedDir,"First-hop lure page, retired 2026-12-08",medium,Huntress 2026-12-14
+url,hxxps://marutizeolite[.]com/css/jsc/load/folder/,Redirector path on a likely compromised site,medium,Huntress 2026-12-14
+string,mujhjeet.mi,S3 bucket (us-east-2) hosting lure app reply page,medium,Huntress 2026-12-14
+string,innerriver.clock.border,"S3 bucket for reply page, removed",low,Huntress 2026-12-14
+string,tower.content.quietforest,"S3 bucket for reply page, removed",low,Huntress 2026-12-14
+string,0x4AAAAAAGc1gJnWBL7SJbiQ,Current Turnstile sitekey,medium,Huntress 2026-12-14
+string,0x4AAAAAAGITpg_VPGvwV4G9,Earlier Turnstile sitekey,low,Huntress 2026-12-14
+string,9579c895,Lure app client ID prefix (full GUID not published),medium,Huntress 2026-12-14
+string,5d441f36,Lure app client ID prefix (full GUID not published),medium,Huntress 2026-12-14
+string,28e2122d,Lure app client ID prefix (full GUID not published),medium,Huntress 2026-12-14
+string,3b85114c,Lure app client ID prefix (full GUID not published),medium,Huntress 2026-12-14
+string,71489ddd,Lure app client ID prefix (full GUID not published),medium,Huntress 2026-12-14
+string,4b121d9e,Lure app client ID prefix (full GUID not published),medium,Huntress 2026-12-14
+string,801b82e7,Lure app client ID prefix (full GUID not published),medium,Huntress 2026-12-14
+string,db2d8342,Lure app client ID prefix (full GUID not published),medium,Huntress 2026-12-14
+string,0c017aa1,Lure app client ID prefix (full GUID not published),medium,Huntress 2026-12-14
+string,3957808d,Lure app client ID prefix (full GUID not published),medium,Huntress 2026-12-14
+string,b427f22f,Lure app client ID prefix (full GUID not published),medium,Huntress 2026-12-14
+note,Indicators decay,Several hosts were quiet or retired at publication; re-validate before blocking,high,Huntress 2026-12-14

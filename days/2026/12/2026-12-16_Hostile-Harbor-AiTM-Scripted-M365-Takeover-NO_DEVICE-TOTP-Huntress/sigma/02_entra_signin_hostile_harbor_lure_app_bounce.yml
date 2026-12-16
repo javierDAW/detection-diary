@@ -1,0 +1,47 @@
+title: Entra ID Sign-In Attempt Against a Hostile Harbor Lure Application Client ID Prefix (prompt=none Bounce)
+id: d4ff23be-b018-424f-b77e-8a513775e13a
+status: experimental
+description: |
+  Detects Entra ID sign-in records whose application ID starts with one of the eleven lure-app client ID prefixes
+  Huntress (2026-12-14) published for the Hostile Harbor AiTM kit. Some lures link to the real Microsoft endpoint
+  oauth2/v2.0/authorize with prompt=none for a disposable app in an attacker tenant; the failure redirect sends the
+  browser to the attacker landing page and the victim email travels in the state parameter. In the victim tenant the
+  click is logged as a failed sign-in (UserLoginFailed, error 7000229; AADSTS7000229 with an active session, AADSTS50058
+  without) for an app ID the tenant has never seen, from the usual IP and browser of the user, 1 to 7 minutes before the
+  takeover sign-ins. Only the 8-character prefixes are public, hence startswith. Result codes are deliberately not
+  part of the condition because Microsoft may log other codes for the same bounce; use ResultType 7000229 / 50058 in triage.
+  Confidence: medium (prefix collision with an unrelated app is possible but rare). Feed both interactive and
+  non-interactive sign-in tables.
+references:
+  - https://www.huntress.com/blog/hostile-harbor-phishing-kit
+author: Jarmi
+date: 2026/12/16
+tags:
+  - attack.initial-access
+  - attack.t1566.002
+  - attack.execution
+  - attack.t1204.001
+  - attack.resource-development
+  - attack.t1608.005
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  selection_app:
+    AppId|startswith:
+      - '9579c895'
+      - '5d441f36'
+      - '28e2122d'
+      - '3b85114c'
+      - '71489ddd'
+      - '4b121d9e'
+      - '801b82e7'
+      - 'db2d8342'
+      - '0c017aa1'
+      - '3957808d'
+      - 'b427f22f'
+  condition: selection_app
+falsepositives:
+  - A legitimate multi-tenant application whose client ID happens to share one of the 8-character prefixes (check the full GUID and the publisher tenant before acting)
+
+level: high
