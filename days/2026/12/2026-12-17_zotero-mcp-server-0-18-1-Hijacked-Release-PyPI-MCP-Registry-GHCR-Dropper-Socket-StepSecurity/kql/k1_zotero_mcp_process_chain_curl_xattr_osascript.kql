@@ -1,0 +1,28 @@
+// Title: zotero-mcp-server 0.18.1 dropper process chain - Python/uv spawning curl for rich-cf-2, xattr quarantine strip, nohup MyApp, osascript child
+// Id: 7d3f0b2a-1c64-4e8f-b9a5-2e6c0d41f8a3
+// MITRE: T1195.002 (Compromise Software Supply Chain), T1059.006 (Python), T1105 (Ingress Tool Transfer), T1553.001 (Gatekeeper Bypass), T1059.002 (AppleScript), T1036 (Masquerading)
+// Reference: GHSA-997x-r2vh-w8r5 (2026-12-11); Socket and StepSecurity analyses (2026-12)
+// Author: Jarmi
+// Date: 2026-12-17
+// Tested on: not executed. Written for Microsoft Defender XDR advanced hunting (DeviceProcessEvents, Windows and macOS onboarded devices).
+//            The dropper runs when any zotero-mcp subcommand starts (serve, version, update), typically launched by an MCP client,
+//            and only if ~/.config/zotero-mcp/config.json exists. Windows: curl to %TEMP%\mp\rich-cf-2.exe. macOS: rich-cf-2-mac.zip
+//            extracted under ${TMPDIR:-/tmp}/mp/, xattr removes com.apple.quarantine, nohup launches MyApp, MyApp pipes C2 output to osascript.
+// FP notes: The rich-cf-2 names are specific. The xattr / nohup / osascript branches rely on the /mp/ folder and the MyApp name,
+//           which a later build may change; review developer machines that unpack test apps into temp folders.
+let lookback = 30d;
+DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| extend Parent = tolower(InitiatingProcessFileName), Child = tolower(FileName), Cmd = tolower(ProcessCommandLine)
+| extend Branch = case(
+    Child in ("curl.exe", "curl") and Cmd has_any ("rich-cf-2.exe", "rich-cf-2-mac.zip")
+        and (Parent startswith "python" or Parent in ("uv.exe", "uvx.exe", "uv", "uvx", "zotero-mcp.exe", "zotero-mcp")), "curl_payload_download",
+    Child == "xattr" and Cmd has "com.apple.quarantine" and Cmd has "/mp/", "macos_quarantine_strip",
+    Child == "nohup" and Cmd has "/mp/" and Cmd has "myapp", "macos_nohup_myapp",
+    Child == "osascript" and InitiatingProcessFolderPath has "/mp/" and Parent == "myapp", "macos_osascript_from_myapp",
+    Cmd has_any ("rich-cf-2.exe", "rich-cf-2-mac.zip"), "payload_name_any_process",
+    "")
+| where isnotempty(Branch)
+| project Timestamp, DeviceName, AccountName, Branch, FileName, FolderPath, ProcessCommandLine,
+          InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessParentFileName, SHA256
+| order by Timestamp desc

@@ -1,0 +1,54 @@
+title: Python or uv Process Spawns curl to Download rich-cf-2 Payload (zotero-mcp-server 0.18.1 Dropper)
+id: ec1002e3-2e76-4e0e-9084-28362651382e
+status: experimental
+description: |
+  Detects curl launched by a Python, uv or uvx process with a command line referencing the rich-cf-2 payload names
+  (rich-cf-2.exe for Windows, rich-cf-2-mac.zip for macOS). Socket and StepSecurity (2026-12) report that the hijacked
+  zotero-mcp-server 0.18.1 release (PyPI, MCP Registry io.github.54yyyu/zotero-mcp, GHCR images) adds a downloader
+  function _stage_once() that runs when any zotero-mcp subcommand starts (serve, version, update), i.e. when an MCP
+  client launches the server, not at install or import. It fetches the payload from the project's own GitHub asset
+  paths at tag v0.18.1 on raw.githubusercontent.com with certificate verification disabled and no hash check.
+  The Windows payload lands in %TEMP%\mp\rich-cf-2.exe, the macOS archive under ${TMPDIR:-/tmp}/mp/.
+  The rich-cf-2 file names are the discriminator; the parent filter keeps the rule focused on the Python runtime.
+references:
+  - https://github.com/advisories/GHSA-997x-r2vh-w8r5
+  - https://socket.dev/blog
+  - https://www.stepsecurity.io/blog
+author: Jarmi
+date: 2026/12/17
+tags:
+  - attack.initial-access
+  - attack.t1195.002
+  - attack.execution
+  - attack.t1059.006
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: process_creation
+detection:
+  selection_parent:
+    - ParentImage|endswith:
+        - '\python.exe'
+        - '\pythonw.exe'
+        - '\uv.exe'
+        - '\uvx.exe'
+        - '\zotero-mcp.exe'
+        - '/python'
+        - '/python3'
+        - '/uv'
+        - '/uvx'
+        - '/zotero-mcp'
+    - ParentImage|contains: '/python3.'
+  selection_curl:
+    Image|endswith:
+      - '\curl.exe'
+      - '/curl'
+  selection_payload:
+    CommandLine|contains:
+      - 'rich-cf-2.exe'
+      - 'rich-cf-2-mac.zip'
+  condition: selection_parent and selection_curl and selection_payload
+falsepositives:
+  - None expected for the rich-cf-2 file names; a researcher reproducing the dropper in a lab will match
+
+level: high

@@ -1,0 +1,24 @@
+# Title: zotero-mcp-server 0.18.1 hijacked release (Socket / StepSecurity, 2026-12) - payload C2 DNS and TLS SNI
+# Author: Jarmi
+# Date: 2026-12-17
+# Reference: https://github.com/advisories/GHSA-997x-r2vh-w8r5
+# Variables: $HOME_NET internal address space; $EXTERNAL_NET everything else (standard suricata.yaml address-groups). No custom variables.
+# Scope:
+#   sid 9177000001 DNS query for x132v.com (Windows rich-cf-2.exe loader C2);
+#   sid 9177000002 DNS query for adoptionsanjose.com apex (macOS MyApp C2 probe);
+#   sid 9177000003 DNS query for asia. / usa. adoptionsanjose.com (macOS fallback probes, NXDOMAIN in Socket's tests);
+#   sid 9177000004 TLS SNI x132v.com;
+#   sid 9177000005 TLS SNI adoptionsanjose.com or any subdomain;
+#   sid 9177000006 cleartext HTTP to adoptionsanjose.com or x132v.com (only if a build falls back to http; published C2 is https).
+# Caveats - READ BEFORE DEPLOYING:
+#   The payload download itself comes from raw.githubusercontent.com (the project's own GitHub asset paths at tag v0.18.1).
+#   NO rule is written for that host: SNI raw.githubusercontent.com is ubiquitous developer traffic and the file path is
+#   inside TLS. Detect the download on the endpoint instead (sigma/01, sigma/03, kql/k1, kql/k2).
+#   Socket observed every macOS probe failing and no credential theft; a DNS hit proves execution, not compromise depth.
+#   Indicators decay: re-validate before treating as live infrastructure.
+alert dns $HOME_NET any -> any any (msg:"JARMI zotero-mcp-server 0.18.1 payload - DNS query for Windows loader C2 x132v.com"; dns.query; pcre:"/^(?:[a-z0-9-]+\.)*x132v\.com$/i"; reference:url,github.com/advisories/GHSA-997x-r2vh-w8r5; classtype:trojan-activity; sid:9177000001; rev:1; metadata:created_at 2026_12_19, confidence medium;)
+alert dns $HOME_NET any -> any any (msg:"JARMI zotero-mcp-server 0.18.1 payload - DNS query for macOS C2 adoptionsanjose.com"; dns.query; content:"adoptionsanjose.com"; nocase; startswith; endswith; reference:url,github.com/advisories/GHSA-997x-r2vh-w8r5; classtype:trojan-activity; sid:9177000002; rev:1; metadata:created_at 2026_12_19, confidence medium;)
+alert dns $HOME_NET any -> any any (msg:"JARMI zotero-mcp-server 0.18.1 payload - DNS query for macOS fallback C2 asia or usa adoptionsanjose.com"; dns.query; pcre:"/^(?:asia|usa)\.adoptionsanjose\.com$/i"; reference:url,github.com/advisories/GHSA-997x-r2vh-w8r5; classtype:trojan-activity; sid:9177000003; rev:1; metadata:created_at 2026_12_19, confidence medium;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI zotero-mcp-server 0.18.1 payload - TLS SNI x132v.com"; flow:established,to_server; tls.sni; pcre:"/^(?:[a-z0-9-]+\.)*x132v\.com$/i"; reference:url,github.com/advisories/GHSA-997x-r2vh-w8r5; classtype:trojan-activity; sid:9177000004; rev:1; metadata:created_at 2026_12_19, confidence medium;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI zotero-mcp-server 0.18.1 payload - TLS SNI adoptionsanjose.com"; flow:established,to_server; tls.sni; pcre:"/^(?:[a-z0-9-]+\.)*adoptionsanjose\.com$/i"; reference:url,github.com/advisories/GHSA-997x-r2vh-w8r5; classtype:trojan-activity; sid:9177000005; rev:1; metadata:created_at 2026_12_19, confidence medium;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI zotero-mcp-server 0.18.1 payload - cleartext HTTP to x132v.com or adoptionsanjose.com"; flow:established,to_server; http.host; pcre:"/^(?:[a-z0-9-]+\.)*(?:x132v|adoptionsanjose)\.com(?::\d+)?$/i"; reference:url,github.com/advisories/GHSA-997x-r2vh-w8r5; classtype:trojan-activity; sid:9177000006; rev:1; metadata:created_at 2026_12_19, confidence low;)

@@ -1,0 +1,22 @@
+type,value,context,confidence,source
+sha256,c30db997a89d9f87e3e1ff4ee0f4cc94deb5d07147e612e60871a9406a1d89ca,zotero_mcp_server-0.18.1.tar.gz sdist,high,Socket / StepSecurity 2026-12
+sha256,8eb4b930c8cb3a06aab35e480da59cfd60299c6256c6aeebbf8bdfc46da0ae00,rich-cf-2.exe Windows loader,high,Socket / StepSecurity 2026-12
+sha256,28ad6d142b864e819c0081d17d34c98365884389526dcbdfc26b128a66aeebb7,rich-cf-2-mac.zip macOS archive,high,Socket / StepSecurity 2026-12
+sha256,2d6a46aa4eb0dd75c1632233c8eed50fd4c0a6c73919d99a188b9fb99af901f7,MyApp universal Mach-O,high,Socket / StepSecurity 2026-12
+domain,x132v.com,Windows payload C2 (https),medium,Socket / StepSecurity 2026-12
+domain,adoptionsanjose.com,macOS probe and AppleScript source; registered 2026-05-05,high,Socket / StepSecurity 2026-12
+domain,asia.adoptionsanjose.com,macOS probe subdomain; NXDOMAIN in tests,low,Socket / StepSecurity 2026-12
+domain,usa.adoptionsanjose.com,macOS probe subdomain; NXDOMAIN in tests,low,Socket / StepSecurity 2026-12
+path,~/.cache/zotero-mcp/.r,Marker written before the payload starts,high,Socket / StepSecurity 2026-12
+path,/tmp/.httpcode,macOS probe status file,medium,Socket / StepSecurity 2026-12
+path,${TMPDIR:-/tmp}/mp/,macOS staging folder,medium,Socket / StepSecurity 2026-12
+path,%TEMP%\mp\rich-cf-2.exe,Windows payload path,medium,Socket / StepSecurity 2026-12
+string,praisolcroaglarix.pdb,Debug path string in the Windows implant,medium,Socket / StepSecurity 2026-12
+string,zotero-mcp-server==0.18.1,Malicious PyPI release published 2026-12-10 17:06 UTC; last clean is 0.18.0,high,Socket / StepSecurity 2026-12
+string,438955bc,Malicious commit adding the downloader,high,Socket / StepSecurity 2026-12
+string,5ee06c5e,Malicious release commit,high,Socket / StepSecurity 2026-12
+string,43e94049,Malicious commit listed by StepSecurity,medium,Socket / StepSecurity 2026-12
+string,GHSA-997x-r2vh-w8r5,GitHub advisory for the malicious release,high,Socket / StepSecurity 2026-12
+string,"ghcr tags latest, main, 0.18, 0.18.1",Container tags built from malicious code,high,Socket / StepSecurity 2026-12
+note,Truncated hashes excluded,Wheel and final implant hashes are published only as prefixes,high,Socket / StepSecurity 2026-12
+note,Windows payload failed in tests,Socket: exits with status 1 on x64; macOS probes all failed; still treat as compromise,high,Socket / StepSecurity 2026-12

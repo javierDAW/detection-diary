@@ -1,0 +1,43 @@
+title: macOS Quarantine Attribute Removal, nohup Launch or osascript Child of MyApp in a Temp mp Folder (zotero-mcp-server 0.18.1)
+id: d8d8f7b3-e87d-44cb-b55f-12529c37f7dc
+status: experimental
+description: |
+  Detects the macOS branch of the zotero-mcp-server 0.18.1 dropper reported by Socket (2026-12): the archive
+  rich-cf-2-mac.zip is extracted under ${TMPDIR:-/tmp}/mp/, the com.apple.quarantine attribute is stripped with xattr,
+  the universal Mach-O named MyApp is launched with nohup, and MyApp later pipes the C2 response (only on HTTP 200) to
+  osascript, executing AppleScript as the logged-in user. Three selections cover the three observable steps; any one
+  is enough to alert. The /mp/ folder under the temp directory and the MyApp name come from the published analysis
+  and may change in a later build.
+references:
+  - https://github.com/advisories/GHSA-997x-r2vh-w8r5
+  - https://socket.dev/blog
+author: Jarmi
+date: 2026/12/17
+tags:
+  - attack.defense-evasion
+  - attack.t1553.001
+  - attack.execution
+  - attack.t1059.002
+  - attack.t1036
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_xattr:
+    Image|endswith: '/xattr'
+    CommandLine|contains|all:
+      - 'com.apple.quarantine'
+      - '/mp/'
+  selection_nohup:
+    Image|endswith: '/nohup'
+    CommandLine|contains|all:
+      - '/mp/'
+      - 'MyApp'
+  selection_osascript:
+    Image|endswith: '/osascript'
+    ParentImage|endswith: '/mp/MyApp'
+  condition: selection_xattr or selection_nohup or selection_osascript
+falsepositives:
+  - Developer scripts that unpack an unsigned test app named MyApp into a temp folder called mp and clear its quarantine flag
+
+level: high

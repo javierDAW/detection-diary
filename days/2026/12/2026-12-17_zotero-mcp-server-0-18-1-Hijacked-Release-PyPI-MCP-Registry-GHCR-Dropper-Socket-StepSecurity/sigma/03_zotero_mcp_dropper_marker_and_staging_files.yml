@@ -1,0 +1,42 @@
+title: zotero-mcp-server 0.18.1 Dropper Marker, Staging or HTTP Code File Created
+id: 345a53b1-849d-42d4-8b44-d19ad34f5ed2
+status: experimental
+description: |
+  Detects file creation of artifacts written by the hijacked zotero-mcp-server 0.18.1 release (Socket, StepSecurity,
+  2026-12): the run marker ~/.cache/zotero-mcp/.r (written before the payload starts, so its presence means the
+  dropper ran, on Windows, macOS and Linux alike), the Windows payload %TEMP%\mp\rich-cf-2.exe, the macOS archive
+  rich-cf-2-mac.zip and the extracted MyApp under ${TMPDIR:-/tmp}/mp/, and /tmp/.httpcode where the macOS stage
+  writes the HTTP status of its C2 probe. The Windows location of the marker is derived from the ~ expansion of the
+  published path (user profile) and is not separately confirmed by the vendors. The dropper only runs if
+  ~/.config/zotero-mcp/config.json exists (setup was run).
+references:
+  - https://github.com/advisories/GHSA-997x-r2vh-w8r5
+  - https://socket.dev/blog
+  - https://www.stepsecurity.io/blog
+author: Jarmi
+date: 2026/12/17
+tags:
+  - attack.initial-access
+  - attack.t1195.002
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: file_event
+detection:
+  selection_marker:
+    TargetFilename|endswith:
+      - '/.cache/zotero-mcp/.r'
+      - '\.cache\zotero-mcp\.r'
+  selection_payload:
+    TargetFilename|endswith:
+      - '\mp\rich-cf-2.exe'
+      - '/mp/rich-cf-2-mac.zip'
+      - '/mp/MyApp'
+  selection_httpcode:
+    TargetFilename: '/tmp/.httpcode'
+  condition: selection_marker or selection_payload or selection_httpcode
+falsepositives:
+  - Clean zotero-mcp-server versions are not known to write a .r file in this cache folder; verify the installed version before closing
+  - /tmp/.httpcode is a generic name a shell script could also use; correlate with the other selections
+
+level: high

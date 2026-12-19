@@ -1,0 +1,49 @@
+// Title: Inventory of zotero-mcp-server 0.18.1 (and unpinned zotero-mcp launches) in lockfiles, requirements, package caches and MCP client configs
+// Id: 5e1a8d73-0c29-4b6f-8e42-b7f3a9c61d05
+// MITRE: T1195.002 (Compromise Software Supply Chain)
+// Reference: GHSA-997x-r2vh-w8r5 (2026-12-11); Socket, StepSecurity and Endor Labs analyses (2026-12)
+// Author: Jarmi
+// Date: 2026-12-17
+// Tested on: not executed. Written for Microsoft Defender XDR advanced hunting (DeviceFileEvents + DeviceProcessEvents).
+//            0.18.1 was published 2026-12-10 17:06 UTC via the project's own release workflow with valid PyPI provenance;
+//            0.18.0 is the last clean release; a 0.18.2 upload was rejected by PyPI (403). GHCR tags latest, main, 0.18, 0.18.1
+//            (and 0.18.2 per StepSecurity) were rebuilt from the malicious code - container hosts need a separate image check.
+//            DeviceFileEvents records file writes, not file content: this finds WHERE the package landed and which configs launch it.
+//            Open the hits to read the pinned version.
+// FP notes: Any project that depends on zotero-mcp-server shows up; the 0.18.1 file names and the post-2026-12-10 timestamps
+//           are the discriminators. Unpinned "uvx zotero-mcp-server" launches pulled the newest release at the time.
+let lookback = 30d;
+let releaseTime = datetime(2026-12-10 17:00:00);
+let fileHits = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| extend N = tolower(FileName), P = tolower(FolderPath)
+| where (N has "zotero_mcp_server-0.18.1" or N has "zotero-mcp-server-0.18.1")
+     or (N in ("uv.lock", "requirements.txt", "poetry.lock", "pylock.toml", "pyproject.toml") and P has "zotero")
+     or (P has "zotero_mcp_server-0.18.1" or P has "zotero_mcp_server-0.18.1.dist-info")
+     or (N in ("claude_desktop_config.json", "mcp.json", "settings.json") and InitiatingProcessCommandLine has "zotero")
+     or (P has @"zotero-mcp\config.json" or P has "/.config/zotero-mcp/config.json")
+| extend Kind = case(
+    N has "0.18.1" or P has "0.18.1", "malicious_version_artifact",
+    P has "zotero-mcp/config.json" or P has @"zotero-mcp\config.json", "dropper_gate_config_present",
+    N in ("claude_desktop_config.json", "mcp.json", "settings.json"), "mcp_client_config",
+    "lockfile_or_manifest")
+| project Timestamp, DeviceName, Kind, FolderPath, AfterRelease = Timestamp >= releaseTime,
+          Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+let procHits = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where ProcessCommandLine has "zotero-mcp"
+| extend Cmd = tolower(ProcessCommandLine)
+| extend Kind = case(
+    Cmd has "zotero-mcp-server==0.18.1" or Cmd has "zotero-mcp-server@0.18.1", "explicit_0_18_1",
+    Cmd has "uvx" and not(Cmd has "==") and not(Cmd has "@0."), "unpinned_uvx_launch",
+    Cmd has_any (" serve", " version", " update"), "zotero_mcp_subcommand",
+    "other_zotero_mcp")
+| project Timestamp, DeviceName, Kind, FolderPath = ProcessCommandLine, AfterRelease = Timestamp >= releaseTime,
+          Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+union fileHits, procHits
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Kinds = make_set(Kind, 10), Paths = make_set(FolderPath, 20),
+            AnyAfterRelease = max(toint(AfterRelease)) by DeviceName
+| extend Priority = case(set_has_element(Kinds, "malicious_version_artifact") or set_has_element(Kinds, "explicit_0_18_1"), 1,
+                         AnyAfterRelease == 1 and set_has_element(Kinds, "unpinned_uvx_launch"), 2,
+                         set_has_element(Kinds, "dropper_gate_config_present"), 3, 4)
+| order by Priority asc, LastSeen desc

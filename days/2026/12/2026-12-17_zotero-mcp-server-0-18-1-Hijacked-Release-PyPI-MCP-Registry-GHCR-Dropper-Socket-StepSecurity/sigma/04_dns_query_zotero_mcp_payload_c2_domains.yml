@@ -1,0 +1,33 @@
+title: DNS Query for zotero-mcp-server 0.18.1 Payload C2 Domains (x132v.com, adoptionsanjose.com)
+id: ef95d763-8615-44f9-a7b2-f3c3153e8f2e
+status: experimental
+description: |
+  Detects DNS resolution of the command-and-control domains of the payloads dropped by the hijacked
+  zotero-mcp-server 0.18.1 release: x132v.com (Windows rich-cf-2.exe loader, StepSecurity / Socket) and
+  adoptionsanjose.com with its asia. and usa. subdomains (macOS MyApp, XOR 0xaa config; the subdomains returned
+  NXDOMAIN in Socket's tests). adoptionsanjose.com was registered 2026-05-05 via Unstoppable Domains with Cloudflare
+  nameservers. In Socket's tests all macOS probes failed, so a query is evidence of execution, not of success.
+references:
+  - https://github.com/advisories/GHSA-997x-r2vh-w8r5
+  - https://socket.dev/blog
+  - https://www.stepsecurity.io/blog
+author: Jarmi
+date: 2026/12/17
+tags:
+  - attack.command-and-control
+  - attack.t1071.001
+logsource:
+  category: dns_query
+detection:
+  selection:
+    - QueryName:
+        - 'x132v.com'
+        - 'adoptionsanjose.com'
+    - QueryName|endswith:
+        - '.x132v.com'
+        - '.adoptionsanjose.com'
+  condition: selection
+falsepositives:
+  - Security researchers and sandboxes resolving the domains during analysis
+
+level: high

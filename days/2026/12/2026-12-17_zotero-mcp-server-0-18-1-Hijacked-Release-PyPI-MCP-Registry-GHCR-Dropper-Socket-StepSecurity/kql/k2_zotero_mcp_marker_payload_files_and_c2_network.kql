@@ -1,0 +1,43 @@
+// Title: zotero-mcp-server 0.18.1 dropper artifacts - run marker, staged payloads, /tmp/.httpcode, known hashes and C2 connections
+// Id: 2b9e6c14-8f07-4a3d-a1c5-94e7d02b6f18
+// MITRE: T1195.002 (Compromise Software Supply Chain), T1105 (Ingress Tool Transfer), T1071.001 (Web Protocols)
+// Reference: GHSA-997x-r2vh-w8r5 (2026-12-11); Socket and StepSecurity analyses (2026-12)
+// Author: Jarmi
+// Date: 2026-12-17
+// Tested on: not executed. Written for Microsoft Defender XDR advanced hunting (DeviceFileEvents + DeviceNetworkEvents).
+//            Marker ~/.cache/zotero-mcp/.r is written BEFORE the payload starts: presence means the dropper ran (Linux included,
+//            where no native payload is launched). The Windows marker location is the user-profile expansion of ~ (inferred).
+//            Hashes are the full SHA-256 values published by Socket / StepSecurity; truncated prefixes are intentionally not used.
+// FP notes: Domain hits from sandboxes or researchers. /tmp/.httpcode alone is generic; weigh it with the other artifact types.
+let lookback = 30d;
+let badHashes = dynamic([
+  "c30db997a89d9f87e3e1ff4ee0f4cc94deb5d07147e612e60871a9406a1d89ca", // zotero_mcp_server-0.18.1.tar.gz
+  "8eb4b930c8cb3a06aab35e480da59cfd60299c6256c6aeebbf8bdfc46da0ae00", // rich-cf-2.exe
+  "28ad6d142b864e819c0081d17d34c98365884389526dcbdfc26b128a66aeebb7", // rich-cf-2-mac.zip
+  "2d6a46aa4eb0dd75c1632233c8eed50fd4c0a6c73919d99a188b9fb99af901f7"  // MyApp (universal Mach-O)
+]);
+let c2Domains = dynamic(["x132v.com", "adoptionsanjose.com"]);
+let files = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("FileCreated", "FileModified", "FileRenamed")
+| extend P = tolower(FolderPath)
+| extend Artifact = case(
+    SHA256 in (badHashes), "known_hash",
+    P endswith "/.cache/zotero-mcp/.r" or P endswith @"\.cache\zotero-mcp\.r", "run_marker",
+    P endswith @"\mp\rich-cf-2.exe" or P endswith "/mp/rich-cf-2-mac.zip" or P endswith "/mp/myapp", "staged_payload",
+    P == "/tmp/.httpcode" or P endswith "/.httpcode", "macos_httpcode",
+    "")
+| where isnotempty(Artifact)
+| project Timestamp, DeviceName, Source = "file", Artifact, Detail = FolderPath, SHA256,
+          Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+let net = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| extend U = tolower(RemoteUrl)
+| where U has_any (c2Domains)
+| project Timestamp, DeviceName, Source = "network", Artifact = "c2_domain", Detail = strcat(RemoteUrl, " ", RemoteIP, ":", tostring(RemotePort)),
+          SHA256 = InitiatingProcessSHA256, Actor = InitiatingProcessFileName, ActorCmd = InitiatingProcessCommandLine;
+union files, net
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Artifacts = make_set(Artifact, 10), Details = make_set(Detail, 20),
+            Actors = make_set(Actor, 10) by DeviceName
+| extend ArtifactKinds = array_length(Artifacts)
+| order by ArtifactKinds desc, LastSeen desc
