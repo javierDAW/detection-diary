@@ -4,11 +4,12 @@
 
 # Techniques: T1053.003
 
-7 day(s) covering this technique.
+8 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-19 | Barracuda ESG CVE-2026-151754: unauthenticated log injection gives command execution and root, and attackers erase the logs | Unattributed (exploitation of Barracuda ESG zero-day) | [`2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/`](../../days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/) |
 | 2026-12-15 | Contracon: an exposed staging server shows 238 FortiGate firewalls with a self-restoring forticloud-sync admin and ESXi lockers | Contracon affiliate (unattributed) | [`2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/`](../../days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/) |
 | 2026-10-22 | GhostAction Stage 2: a stealer hidden in a fake fa-solid-400.woff2 font, launched by a VS Code folderOpen task, with cron persistence | Unattributed GhostAction operator (Fake Font / PolinRider naming overlap) | [`2026-10-22_GhostAction-Stage2-Fake-Font-woff2-VSCode-folderOpen-Cron-Stealer/`](../../days/2026/10/2026-10-22_GhostAction-Stage2-Fake-Font-woff2-VSCode-folderOpen-Cron-Stealer/) |
 | 2026-07-31 | XMRig Covert Ops: fileless Monero miner abusing Linux PAM (pam_rootok) for a forensic smokescreen | V25 / Generation 26 XMRig botnet | [`2026-07-31_XMRig-Covert-PAM-Fileless-Monero-V25/`](../../days/2026/07/2026-07-31_XMRig-Covert-PAM-Fileless-Monero-V25/) |

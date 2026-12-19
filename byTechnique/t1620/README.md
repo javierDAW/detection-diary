@@ -4,11 +4,12 @@
 
 # Techniques: T1620
 
-16 day(s) covering this technique.
+17 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-17 | zotero-mcp-server 0.18.1: a hijacked release of a popular MCP server drops malware on Windows and macOS | Unattributed (zotero-mcp-server release hijack) | [`2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/`](../../days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/) |
 | 2026-12-14 | PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and the memory-only COLDSTART framework | PLUME CASTLE | [`2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/`](../../days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/) |
 | 2026-12-07 | Patchwork exposed workspaces: BADNEWS and Protego via password-protected RAR, LNK and DLL side-loading against Pakistan | Patchwork | [`2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/`](../../days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/) |
 | 2026-12-04 | CoughingDown's implant stack in Russia and Belarus: EAGERBEE HiveMind, ShadowRelay and a WebAssembly-loaded PhantomNet | CoughingDown | [`2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/`](../../days/2026/12/2026-12-04_EAGERBEE-ShadowRelay-PhantomNet-WasmLoader-CoughingDown-HiveMind-Russia-Belarus-Securelist/) |

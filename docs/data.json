@@ -1,5 +1,124 @@
 [
  {
+  "date": "2026-12-19",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant",
+  "title": "Barracuda ESG CVE-2026-151754: unauthenticated log injection gives command execution and root, and attackers erase the logs",
+  "clusters": [
+   "Unattributed (exploitation of Barracuda ESG zero-day)"
+  ],
+  "country": "Unattributed",
+  "platforms": [
+   "network-edge",
+   "linux"
+  ],
+  "sectors": [
+   "cross-sector",
+   "email infrastructure"
+  ],
+  "techniques": [
+   "T1190",
+   "T1059.004",
+   "T1070.002",
+   "T1053.003",
+   "T1036"
+  ],
+  "tech_count": 5,
+  "tldr": "On 2026-12-16 Barracuda disclosed CVE-2026-151754 (CVSS 4.0 9.2), an unauthenticated OS command injection in a mail-log-related web endpoint of its Email Security Gateway, reported by Mandiant, and said it had already seen exploitation against a limited number of unpatched appliances. In those intrusions attackers obtained root, installed persistent files and removed log entries; the root method, ",
+  "thumb": "thumbs/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant.svg",
+  "case_rel": "../days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/",
+  "category": "edge-network",
+  "cat_label": "Edge / Network",
+  "cat_color": "#1d7a8c",
+  "actor": "Unattributed (exploitation of Barracuda ESG zero-day)",
+  "cve_count": 1,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "barracuda esg cve-2026-151754: unauthenticated log injection gives command execution and root, and attackers erase the logs unattributed (exploitation of barracuda esg zero-day) unattributed network-edge linux cross-sector email infrastructure t1190 t1059.004 t1070.002 t1053.003 t1036 edge / network "
+ },
+ {
+  "date": "2026-12-18",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini",
+  "title": "Dirty Wrap: a Linux kTLS bug lets any local user overwrite the page cache of a read-only file and become root",
+  "clusters": [
+   "No actor (vulnerability research, public exploit)"
+  ],
+  "country": "N/A",
+  "platforms": [
+   "linux"
+  ],
+  "sectors": [
+   "cross-sector",
+   "cloud",
+   "containers"
+  ],
+  "techniques": [
+   "T1068",
+   "T1611",
+   "T1548.001",
+   "T1059.004"
+  ],
+  "tech_count": 4,
+  "tldr": "On 2026-12-16 researcher Juan Agustin Niccolini published CVE-2026-145930, \"Dirty Wrap\", with a write-up and a public exploit: a flaw in the Linux kernel's kTLS send path (net/tls/tls_sw.c, code from December 2018) that lets an unprivileged local user overwrite the in-memory page cache of a file they can only read. The public exploit corrupts the cached `/bin/su` so that the next `su` gives root, ",
+  "thumb": "thumbs/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini.svg",
+  "case_rel": "../days/2026/12/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/",
+  "category": "other",
+  "cat_label": "Other",
+  "cat_color": "#6a6a6a",
+  "actor": "No actor (vulnerability research, public exploit)",
+  "cve_count": 1,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "dirty wrap: a linux ktls bug lets any local user overwrite the page cache of a read-only file and become root no actor (vulnerability research, public exploit) n/a linux cross-sector cloud containers t1068 t1611 t1548.001 t1059.004 other "
+ },
+ {
+  "date": "2026-12-17",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity",
+  "title": "zotero-mcp-server 0.18.1: a hijacked release of a popular MCP server drops malware on Windows and macOS",
+  "clusters": [
+   "Unattributed (zotero-mcp-server release hijack)"
+  ],
+  "country": "Unattributed",
+  "platforms": [
+   "supply-chain",
+   "windows",
+   "macos"
+  ],
+  "sectors": [
+   "technology",
+   "research"
+  ],
+  "techniques": [
+   "T1195.002",
+   "T1059.006",
+   "T1059.002",
+   "T1105",
+   "T1553.001",
+   "T1620",
+   "T1115",
+   "T1555.003",
+   "T1071.001",
+   "T1036"
+  ],
+  "tech_count": 10,
+  "tldr": "On 2026-12-10 at 17:06 UTC version 0.18.1 of the PyPI package zotero-mcp-server (an MCP server that connects AI assistants to Zotero, over 10,000 downloads a week) was published through the project's own GitHub release workflow with valid provenance. It carried a downloader that runs when any `zotero-mcp` subcommand starts, for example when an MCP client launches the server, and fetches native pay",
+  "thumb": "thumbs/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity.svg",
+  "case_rel": "../days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/",
+  "category": "supply-chain",
+  "cat_label": "Supply chain",
+  "cat_color": "#b07a3a",
+  "actor": "Unattributed (zotero-mcp-server release hijack)",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "zotero-mcp-server 0.18.1: a hijacked release of a popular mcp server drops malware on windows and macos unattributed (zotero-mcp-server release hijack) unattributed supply-chain windows macos technology research t1195.002 t1059.006 t1059.002 t1105 t1553.001 t1620 t1115 t1555.003 t1071.001 t1036 supply chain "
+ },
+ {
   "date": "2026-12-16",
   "year": "2026",
   "month": "2026-12",

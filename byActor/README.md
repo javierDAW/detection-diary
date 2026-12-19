@@ -99,6 +99,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [NFCMultiPay](./nfcmultipay/) | 1 |
 | [Nexcorium](./nexcorium/) | 1 |
 | [Nexus Team](./nexus-team/) | 1 |
+| [No actor (vulnerability research, public exploit)](./no-actor-vulnerability-research-public-exploit/) | 1 |
 | [No threat actor (vulnerability research, Endor Labs)](./no-threat-actor-vulnerability-research-endor-labs/) | 1 |
 | [NoName057(16)](./noname057-16/) | 1 |
 | [O-UNC-045 (Okta Defensive Cyber Operations)](./o-unc-045-okta-defensive-cyber-operations/) | 1 |
@@ -217,12 +218,14 @@ Source of truth: each day's `README.md` frontmatter.
 | [Unattributed (agent-framework PyPI compromise)](./unattributed-agent-framework-pypi-compromise/) | 1 |
 | [Unattributed (agentic AI offensive framework)](./unattributed-agentic-ai-offensive-framework/) | 1 |
 | [Unattributed (device-code phishing with ROADtools / GraphSpy tradecraft)](./unattributed-device-code-phishing-with-roadtools-graphspy-tradecraft/) | 1 |
+| [Unattributed (exploitation of Barracuda ESG zero-day)](./unattributed-exploitation-of-barracuda-esg-zero-day/) | 1 |
 | [Unattributed (help desk impersonation operators)](./unattributed-help-desk-impersonation-operators/) | 1 |
 | [Unattributed (no adversary identified)](./unattributed-no-adversary-identified/) | 1 |
 | [Unattributed (no confirmed exploitation)](./unattributed-no-confirmed-exploitation/) | 1 |
 | [Unattributed (no exploitation reported)](./unattributed-no-exploitation-reported/) | 2 |
 | [Unattributed (opportunistic exploitation)](./unattributed-opportunistic-exploitation/) | 2 |
 | [Unattributed (opportunistic mass exploitation)](./unattributed-opportunistic-mass-exploitation/) | 1 |
+| [Unattributed (zotero-mcp-server release hijack)](./unattributed-zotero-mcp-server-release-hijack/) | 1 |
 | [Unattributed AhsayCBS exploitation (Huntress and Bitdefender reports)](./unattributed-ahsaycbs-exploitation-huntress-and-bitdefender-reports/) | 1 |
 | [Unattributed GhostAction operator (Fake Font / PolinRider naming overlap)](./unattributed-ghostaction-operator-fake-font-polinrider-naming-overlap/) | 1 |
 | [Unattributed IPI operator](./unattributed-ipi-operator/) | 1 |

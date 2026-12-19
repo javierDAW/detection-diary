@@ -4,11 +4,13 @@
 
 # Techniques: T1059.004
 
-26 day(s) covering this technique.
+28 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-19 | Barracuda ESG CVE-2026-151754: unauthenticated log injection gives command execution and root, and attackers erase the logs | Unattributed (exploitation of Barracuda ESG zero-day) | [`2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/`](../../days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/) |
+| 2026-12-18 | Dirty Wrap: a Linux kTLS bug lets any local user overwrite the page cache of a read-only file and become root | No actor (vulnerability research, public exploit) | [`2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/`](../../days/2026/12/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/) |
 | 2026-12-11 | LawfulRAT: a Rust macOS RAT and infostealer that drives the victim's signed-in browser from a hidden virtual display | Unattributed (LawfulRAT operator) | [`2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/`](../../days/2026/12/2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/) |
 | 2026-12-05 | PLC2Shell: pre-authentication code execution in the CODESYS Control runtime (CVE-2026-127148) | Unattributed (no exploitation reported) | [`2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/`](../../days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/) |
 | 2026-11-26 | Hex.pm CVE-2026-129514: unauthenticated Erlang-term struct deserialization RCE on the Elixir/Erlang package registry (6 servers hit) | Unattributed (Hex.pm intrusion) | [`2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/`](../../days/2026/11/2026-11-26_Hex-pm-CVE-2026-129514-Erlang-Term-Struct-Deserialization-RCE-Registry-6-Servers-Hex-Team/) |

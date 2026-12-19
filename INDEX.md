@@ -4,7 +4,7 @@
 
 # INDEX
 
-**176 cases** · **241 actors/clusters** · **439 ATT&CK techniques** · **17 platforms** · **110 sectors** · 2026-04-28 -> 2026-12-16
+**179 cases** · **244 actors/clusters** · **439 ATT&CK techniques** · **17 platforms** · **112 sectors** · 2026-04-28 -> 2026-12-19
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)**. Browse facets: [by actor](byActor/) · [by technique](byTechnique/) · [by platform](byPlatform/).
 
@@ -16,6 +16,11 @@
 ## Recent
 
 <table>
+<tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/"><img src="days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/kill_chain.svg" alt="2026-12-19 kill chain" width="240"></a><br><sub><b>2026-12-19</b><br>Unattributed (exploitation of Barracuda ESG zero-day)</sub></td>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/"><img src="days/2026/12/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/kill_chain.svg" alt="2026-12-18 kill chain" width="240"></a><br><sub><b>2026-12-18</b><br>No actor (vulnerability research, public exploit)</sub></td>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/"><img src="days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/kill_chain.svg" alt="2026-12-17 kill chain" width="240"></a><br><sub><b>2026-12-17</b><br>Unattributed (zotero-mcp-server release hijack)</sub></td>
+</tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/"><img src="days/2026/12/2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/kill_chain.svg" alt="2026-12-16 kill chain" width="240"></a><br><sub><b>2026-12-16</b><br>Unattributed (Hostile Harbor AiTM kit, RedLogin variant)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/"><img src="days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/kill_chain.svg" alt="2026-12-15 kill chain" width="240"></a><br><sub><b>2026-12-15</b><br>Contracon affiliate (unattributed)</sub></td>
@@ -31,21 +36,19 @@
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/"><img src="days/2026/12/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/kill_chain.svg" alt="2026-12-09 kill chain" width="240"></a><br><sub><b>2026-12-09</b><br>Unattributed (device-code phishing with ROADtools / GraphSpy tradecraft)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/"><img src="days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/kill_chain.svg" alt="2026-12-08 kill chain" width="240"></a><br><sub><b>2026-12-08</b><br>SnowSoul</sub></td>
 </tr>
-<tr>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/"><img src="days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/kill_chain.svg" alt="2026-12-07 kill chain" width="240"></a><br><sub><b>2026-12-07</b><br>Patchwork</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/"><img src="days/2026/12/2026-12-06_UltraMob-Robco-SpA-MySupport-iOS-Shortcut-Smart-Scan-Android-Osservatorio-Nessuno/kill_chain.svg" alt="2026-12-06 kill chain" width="240"></a><br><sub><b>2026-12-06</b><br>Robco SpA</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/"><img src="days/2026/12/2026-12-05_PLC2Shell-CVE-2026-127148-CODESYS-Control-Online-Services-PreAuth-RCE-Limes-Security/kill_chain.svg" alt="2026-12-05 kill chain" width="240"></a><br><sub><b>2026-12-05</b><br>Unattributed (no exploitation reported)</sub></td>
-</tr>
 </table>
 
 ---
 
 ## All cases by month
 
-<details><summary><b>2026-12</b> — 16 case(s)</summary>
+<details><summary><b>2026-12</b> — 19 case(s)</summary>
 
 | Date | Case | Clusters | Platforms |
 |---|---|---|---|
+| 2026-12-19 | [Barracuda ESG CVE-2026-151754: unauthenticated log injection gives command execution and root, and attackers erase the logs](days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/) | Unattributed (exploitation of Barracuda ESG zero-day) | network-edge, linux |
+| 2026-12-18 | [Dirty Wrap: a Linux kTLS bug lets any local user overwrite the page cache of a read-only file and become root](days/2026/12/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/) | No actor (vulnerability research, public exploit) | linux |
+| 2026-12-17 | [zotero-mcp-server 0.18.1: a hijacked release of a popular MCP server drops malware on Windows and macOS](days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/) | Unattributed (zotero-mcp-server release hijack) | supply-chain, windows, macos |
 | 2026-12-16 | [Hostile Harbor: AiTM kit scripts Microsoft 365 takeover and registers its own NO_DEVICE authenticator within seconds](days/2026/12/2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/) | Unattributed (Hostile Harbor AiTM kit, RedLogin variant) | cloud-multi |
 | 2026-12-15 | [Contracon: an exposed staging server shows 238 FortiGate firewalls with a self-restoring forticloud-sync admin and ESXi lockers](days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/) | Contracon affiliate (unattributed) | network-edge, windows, linux, cloud-multi |
 | 2026-12-14 | [PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and the memory-only COLDSTART framework](days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/) | PLUME CASTLE | network-edge, windows |

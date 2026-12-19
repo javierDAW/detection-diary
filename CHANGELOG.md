@@ -1,3 +1,54 @@
+## 2026.12.19 — Day 179 — Barracuda ESG CVE-2026-151754: unauthenticated log injection to root with log removal
+
+### Added
+- `days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/` — Barracuda and Mandiant (2026-12-16) disclose an exploited unauthenticated command injection in the Email Security Gateway; attackers got root, left persistent files and removed logs. No indicators public, actor not named.
+- Sigma (4): `01`-`04`; admin access from outside management, web worker spawning shells, new cron or executables, appliance egress.
+- KQL (3): syslog source gap; admin interface access; egress and firmware inventory.
+- YARA (1 file, 2 rules): generic dropper and log-wiping patterns (low confidence).
+- Suricata (1 file, 5 sids 9179000001-9179000005): policy rules for admin access and appliance egress.
+- PEAK hunts (3): exposure review; compromise assessment; patch and credential scoping.
+- `iocs.csv` (7 entries). `kev.md` — 0/1 CVEs on the cached KEV catalog; analyst note that press reports a 2026-12-17 KEV addition (unverified).
+- `kill_chain.svg` — template A, canonical palette, `acc-edge-network` accent.
+
+### Pedagogy
+- A patch does not remove what an attacker already left on the appliance.
+- When logs are deleted, the forwarded copy is the evidence.
+- With no indicators, policy rules on exposure, egress and silence are the detections available.
+
+## 2026.12.18 — Day 178 — Dirty Wrap: Linux kTLS page-cache write gives local root
+
+### Added
+- `days/2026/12/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/` — public exploit and write-up (2026-12-16) for a kTLS flaw that lets an unprivileged user overwrite the page cache of a read-only file; root and a Docker escape variant. No in-the-wild use reported.
+- Sigma (4): `tls` module load, setuid helper root shell, auditd kTLS enable, drop_caches.
+- KQL (3): module inventory; root shell without PAM record; kernel exposure and container hosts.
+- YARA (1 file, 2 rules): bug-name and generic source patterns (low confidence).
+- Suricata (1 file, 0 rules): header only, local bug.
+- PEAK hunts (3): kTLS inventory; setuid anomalies and page-cache integrity; container hosts.
+- `iocs.csv` (7 entries, no exploit IOCs). `kev.md` — 0/1 CVEs on the cached KEV catalog (analyst note).
+- `kill_chain.svg` — template A, canonical palette, `acc-other` accent.
+
+### Pedagogy
+- A page-cache write changes what runs, not what the disk holds.
+- Each bug in a class needs its own mitigation.
+- Without indicators, detect the precondition and the outcome.
+
+## 2026.12.17 — Day 177 — zotero-mcp-server 0.18.1: hijacked release of an MCP server drops malware
+
+### Added
+- `days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/` — Socket and StepSecurity (2026-12-10 to 12-15): a release published by the project's own workflow runs a downloader when any CLI subcommand starts; payloads for Windows and macOS failed in Socket's tests.
+- Sigma (4): `01`-`04`; curl download chain, quarantine strip and osascript, marker and staging files, C2 DNS.
+- KQL (3): process chain; files, hashes and network; lockfile and MCP config inventory.
+- YARA (1 file, 2 rules): Python dropper module; PE and Mach-O payload strings.
+- Suricata (1 file, 6 sids 9177000001-9177000006): DNS, TLS SNI and cleartext HTTP to the C2 domains.
+- PEAK hunts (3): dropper marker and process chain; MCP client and unpinned launcher inventory; credential rotation scoping.
+- `iocs.csv` (21 entries). No CVE, no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, `acc-supply-chain` accent.
+
+### Pedagogy
+- Provenance proves where a package was built, not that it is safe.
+- MCP servers are code that AI clients start on developer machines: pin them.
+- The attacker's own anti-repeat marker file is a detection.
+
 ## 2026.12.16 — Day 176 — Hostile Harbor: AiTM kit registers its own NO_DEVICE authenticator on Microsoft 365 accounts
 
 ### Added
