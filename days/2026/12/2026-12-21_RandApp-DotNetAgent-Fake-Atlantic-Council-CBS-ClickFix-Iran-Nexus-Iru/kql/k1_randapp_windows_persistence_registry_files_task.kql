@@ -1,0 +1,46 @@
+// Title: RandApp - Windows persistence artifacts (COM hijack, ProgramData DLLs, scheduled task, published hashes)
+// Id: 630391c1-9813-43be-85f0-f770639dfcda
+// MITRE: T1546.015 (Component Object Model Hijacking), T1053.005 (Scheduled Task), T1574.002 (DLL Side-Loading, suspected)
+// Reference: https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html (Iru, 2026-12-18)
+// Author: Jarmi
+// Date: 2026-12-21
+// Tested on: not executed (Microsoft Defender XDR advanced hunting schema)
+// Confidence: high for the CLSID override and hash rows, medium for file name rows, low for the task name alone.
+// FP notes: "Check System Updates" is a generic task name and does not confirm compromise by itself. File names are only matched inside
+//           ProgramData because files with the same names can exist legitimately elsewhere. Escalate when a device shows two or more signals.
+let lookback = 30d;
+let clsid = "58FB76B9-AC85-4E55-AC04-427593B1D060";
+let hashes = dynamic([
+    "27c6ce5b3dc4ebda91a54c067542bca3e030572f440dda9a0f28141fa43581e5",
+    "a161b00ecc60e4c53924921336d394f2fc44b2f8f5929738b3015e420ab0b03b",
+    "e1b8f23f390256f5e162c99a579c871cf2d215d932943fe4096e60c9e200a21f",
+    "27413dc144e9440717b59f5bd97d973addfb2a82ea6850067bd9f7a04a5bf4c5"]);
+let reg = DeviceRegistryEvents
+    | where Timestamp > ago(lookback)
+    | where RegistryKey contains clsid and RegistryKey contains "InprocServer32"
+    | where RegistryKey startswith "HKEY_CURRENT_USER" or RegistryKey startswith "HKEY_USERS" or RegistryValueData contains "ProgramData"
+    | project Timestamp, DeviceName, Signal = "com_hijack_clsid", Detail = strcat(RegistryKey, " = ", RegistryValueData),
+              Initiator = InitiatingProcessFileName, InitiatorCmd = InitiatingProcessCommandLine;
+let files = DeviceFileEvents
+    | where Timestamp > ago(lookback)
+    | where SHA256 in (hashes)
+        or (FileName in~ ("umpdc.dll", "comdll.dll", "DataExchangeHost.exe", "aa.xml") and FolderPath contains @":\ProgramData\")
+        or FileName =~ "file2.t"
+    | project Timestamp, DeviceName, Signal = iff(SHA256 in (hashes), "file_hash", "file_name"), Detail = strcat(FolderPath, " ", SHA256),
+              Initiator = InitiatingProcessFileName, InitiatorCmd = InitiatingProcessCommandLine;
+let task = DeviceEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType in ("ScheduledTaskCreated", "ScheduledTaskUpdated")
+    | where tostring(AdditionalFields) contains "Check System Updates" or tostring(AdditionalFields) contains "DataExchangeHost.exe"
+    | project Timestamp, DeviceName, Signal = "scheduled_task", Detail = tostring(AdditionalFields),
+              Initiator = InitiatingProcessFileName, InitiatorCmd = InitiatingProcessCommandLine;
+let proc = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where FileName =~ "DataExchangeHost.exe" and not(FolderPath contains @":\Windows\")
+    | project Timestamp, DeviceName, Signal = "host_exe_unusual_path", Detail = FolderPath,
+              Initiator = InitiatingProcessFileName, InitiatorCmd = InitiatingProcessCommandLine;
+union reg, files, task, proc
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Signals = make_set(Signal), Details = make_set(Detail, 20),
+            Initiators = make_set(Initiator, 10), InitiatorCmds = make_set(InitiatorCmd, 10) by DeviceName
+| extend SignalCount = array_length(Signals)
+| order by SignalCount desc, FirstSeen asc

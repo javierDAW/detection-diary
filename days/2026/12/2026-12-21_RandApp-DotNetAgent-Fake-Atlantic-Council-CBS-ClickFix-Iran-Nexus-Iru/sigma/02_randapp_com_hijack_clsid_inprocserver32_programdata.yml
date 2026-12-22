@@ -1,0 +1,34 @@
+title: RandApp COM Hijack of CLSID 58FB76B9 InprocServer32 to ProgramData
+id: eff33972-eb6e-4059-8fd0-239679aa13af
+status: experimental
+description: |
+  Detects the per-user COM hijack reported for the Windows branch of campaign RandApp (Iru, 2026-12-18): the InprocServer32 value of
+  CLSID {58FB76B9-AC85-4E55-AC04-427593B1D060} under HKCU\Software\Classes is set to C:\ProgramData\comdll.dll. The rule matches any
+  value in ProgramData for this CLSID, so a renamed DLL is still caught. The key is matched without its hive prefix because Sysmon
+  writes per-user class keys as HKU\<SID>_Classes\CLSID\... while other sensors use HKCU\Software\Classes\CLSID\...
+  High confidence on match.
+references:
+  - https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html
+  - https://attack.mitre.org/techniques/T1546/015/
+author: Jarmi
+date: 2026/12/21
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1546.015
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains: '\CLSID\{58FB76B9-AC85-4E55-AC04-427593B1D060}\InprocServer32'
+  selection_value:
+    Details|contains:
+      - '\ProgramData\'
+      - '%ProgramData%'
+      - '%ALLUSERSPROFILE%'
+  condition: selection_key and selection_value
+falsepositives:
+  - None known. A per-user override of this CLSID that points into ProgramData should always be explained
+
+level: high

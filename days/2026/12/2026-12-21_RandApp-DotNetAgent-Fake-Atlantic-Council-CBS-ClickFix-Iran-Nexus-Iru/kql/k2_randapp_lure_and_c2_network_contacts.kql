@@ -1,0 +1,41 @@
+// Title: RandApp - contact with lure domains, C2 domains, fallback names and published IP addresses
+// Id: afa611ac-2c8d-4255-b15f-0075861890c2
+// MITRE: T1071.001 (Web Protocols), T1583.001 (Acquire Infrastructure: Domains), T1204.004 (Malicious Copy and Paste)
+// Reference: https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html (Iru, 2026-12-18)
+// Author: Jarmi
+// Date: 2026-12-21
+// Tested on: not executed (Microsoft Defender XDR advanced hunting schema)
+// Confidence: high for domain rows, low for rows that match only an IP address.
+// FP notes: 89.117.0.134 is shared hosting and 185.53.179.146 is shared parking, so other sites resolve there. An IP match without a
+//           campaign domain is a lead, not a finding. A lure visit shows exposure, not execution - continue with k1 and k3.
+//           The first delivery dates to 2026-07-05; Defender XDR keeps 30 days, so use Sentinel or proxy archives for the older window.
+let lookback = 30d;
+let lure = @"(^|\.)(atlanticcouncil\.co|meet\.atlanticcouncil\.live|cbsnews\.date)$";
+let c2 = @"(^|\.)[a-d]?(politicsurvey\.com|politicrand\.org)$";
+let sharedIps = dynamic(["89.117.0.134", "185.53.179.146"]);
+let campaignIps = dynamic(["194.0.206.18", "95.164.93.127", "77.239.120.155"]);
+let net = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | extend Extra = parse_json(tostring(AdditionalFields))
+    | extend HostName = tolower(coalesce(tostring(Extra.query), extract(@"^(?:[A-Za-z]+:\/\/)?([^\/:?#]+)", 1, RemoteUrl)))
+    | project Timestamp, DeviceName, HostName, RemoteIP, RemotePort, RemoteUrl, ActionType,
+              Initiator = InitiatingProcessFileName, InitiatorPath = InitiatingProcessFolderPath, Account = InitiatingProcessAccountName;
+let dns = DeviceEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType == "DnsQueryResponse"
+    | extend HostName = tolower(tostring(parse_json(tostring(AdditionalFields)).DnsQueryString))
+    | project Timestamp, DeviceName, HostName, RemoteIP = "", RemotePort = int(null), RemoteUrl = "", ActionType,
+              Initiator = InitiatingProcessFileName, InitiatorPath = InitiatingProcessFolderPath, Account = InitiatingProcessAccountName;
+union net, dns
+| extend Match = case(
+    HostName matches regex c2, "c2_domain",
+    HostName matches regex lure, "lure_domain",
+    RemoteIP in (campaignIps), "ip_only_campaign",
+    RemoteIP in (sharedIps), "ip_only_shared_weak",
+    "none")
+| where Match != "none"
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(), Hosts = make_set(HostName, 20), IPs = make_set(RemoteIP, 20),
+            Ports = make_set(RemotePort, 10), Urls = make_set(RemoteUrl, 20), InitiatorPaths = make_set(InitiatorPath, 10)
+    by DeviceName, Account, Initiator, Match
+| extend Priority = case(Match == "c2_domain", 1, Match == "lure_domain", 2, Match == "ip_only_campaign", 3, 4)
+| order by Priority asc, FirstSeen asc

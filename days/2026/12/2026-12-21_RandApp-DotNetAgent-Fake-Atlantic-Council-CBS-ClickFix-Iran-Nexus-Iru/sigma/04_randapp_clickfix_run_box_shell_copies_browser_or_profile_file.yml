@@ -1,0 +1,54 @@
+title: RandApp ClickFix Style Shell From Explorer Using Browser Storage or User Profile File
+id: 5b7905f8-b267-4135-a20d-d52ff5839ca8
+status: experimental
+description: |
+  Hunting rule for the Windows ClickFix step of campaign RandApp (Iru, 2026-12-18). The fake meeting portal stores payloads (stager
+  file2.t) in browser private storage; the pasted command copies the file to the user profile and runs it as PowerShell. The exact
+  command is NOT published, so this rule matches the described behaviour: a shell started by explorer.exe (Run box) whose command line
+  names the stager, touches a browser profile directory, or combines a copy verb with a user profile path. Low-medium confidence:
+  explorer.exe is also the parent for desktop shortcuts. Confirm with the RunMRU registry key and with the visited web page.
+references:
+  - https://cybersecuritynews.com/fake-atlantic-council-meetings/
+  - https://attack.mitre.org/techniques/T1204/004/
+author: Jarmi
+date: 2026/12/21
+tags:
+  - attack.execution
+  - attack.t1204.004
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_shell:
+    ParentImage|endswith: '\explorer.exe'
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\cmd.exe'
+  selection_stager:
+    CommandLine|contains: 'file2.t'
+  filter_stager_txt:
+    CommandLine|contains: 'file2.txt'
+  selection_browser_store:
+    CommandLine|contains:
+      - '\Google\Chrome\User Data'
+      - '\Microsoft\Edge\User Data'
+      - '\Mozilla\Firefox\Profiles'
+  selection_copy:
+    CommandLine|contains:
+      - 'copy'
+      - 'cp '
+      - 'cpi '
+  selection_profile:
+    CommandLine|contains:
+      - '\Users\'
+      - '%USERPROFILE%'
+      - '$env:USERPROFILE'
+      - '$HOME'
+  condition: selection_shell and ((selection_stager and not filter_stager_txt) or selection_browser_store or (selection_copy and selection_profile))
+falsepositives:
+  - Desktop shortcuts and logon helpers that copy files to the user profile through cmd.exe or PowerShell
+  - Browser profile backup or migration scripts started by a user or by help desk staff
+
+level: medium

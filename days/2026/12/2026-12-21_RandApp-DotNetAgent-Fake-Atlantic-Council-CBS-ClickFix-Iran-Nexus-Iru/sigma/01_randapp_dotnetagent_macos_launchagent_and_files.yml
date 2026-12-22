@@ -1,0 +1,38 @@
+title: RandApp DotNetAgent macOS LaunchAgent and Support Files Written
+id: 3b467bc7-5a81-4504-a769-d881abf6ac9f
+status: experimental
+description: |
+  Detects the files that the macOS backdoor DotNetAgent (campaign RandApp, reported by Iru on 2026-12-18) leaves on disk: the
+  LaunchAgent com.updatechecker.myrandapp.plist (StartInterval 300 seconds), the installed copy under
+  ~/Library/Application Support/updatecheckerApp/ and the two log files in /tmp. High confidence on match because the names are
+  specific to the campaign, but trivially changed by the operator. The download path ~/app is deliberately NOT matched here because
+  the name is too generic; it is covered in kql/k3 and hunts/peak_h1. Needs a macOS file telemetry source mapped to file_event.
+  Campaign link to Iran is moderate confidence and no named group is published.
+references:
+  - https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html
+  - https://cybersecuritynews.com/fake-atlantic-council-meetings/
+author: Jarmi
+date: 2026/12/21
+tags:
+  - attack.persistence
+  - attack.defense-evasion
+  - attack.t1543.001
+  - attack.t1036.005
+logsource:
+  category: file_event
+  product: macos
+detection:
+  selection_plist:
+    TargetFilename|endswith: '/Library/LaunchAgents/com.updatechecker.myrandapp.plist'
+  selection_install:
+    TargetFilename|contains: '/Library/Application Support/updatecheckerApp/'
+  selection_logs:
+    TargetFilename|endswith:
+      - '/tmp/updatechecker.out'
+      - '/tmp/updatechecker.err'
+  condition: selection_plist or selection_install or selection_logs
+falsepositives:
+  - Security teams restoring or detonating the sample in a lab
+  - An unrelated in-house tool that uses the generic log name updatechecker in /tmp (selection_logs only)
+
+level: high

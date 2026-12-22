@@ -1,0 +1,21 @@
+# Title: RandApp campaign (DotNetAgent macOS backdoor and Windows backdoor) - lure domains, C2 domains and HTTP polling pattern
+# Author: Jarmi
+# Date: 2026-12-21
+# Reference: https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html (Iru, 2026-12-18)
+# Variables (standard suricata.yaml address groups):
+#   $HOME_NET      address group - internal clients; add the resolver addresses if DNS is only visible behind the resolver
+#   $EXTERNAL_NET  address group - everything outside the organization
+# Coverage:
+#   3181000001 DNS lure domains; 3181000002 DNS C2 domains plus the unregistered fallback names (prefix a, b, c, d)
+#   3181000003 HTTP polling by DotNetAgent: cookie xyt plus /edr/path[GCDU]/
+#   3181000004 TLS SNI for lure, C2 and fallback domains; 3181000005 HTTP request under /scf/api/ to a C2 domain
+# Notes: the HTTP rules (003, 005) only see cleartext or decrypted traffic; without TLS inspection rely on 001, 002 and 004.
+#        The User-Agent values are not published in full (Firefox-style on macOS, shortened Chrome-style on Windows), so they are not used.
+#        The IP addresses are left out on purpose: two are shared hosting or parking and weak on their own (see kql/k2).
+# Note: sids use the 3181000001-3181000005 range, which fits the 32-bit sid limit (4294967295).
+# Confidence: 001, 002, 004, 005 high for contact with campaign names (contact does not prove execution); 003 medium (no pcap reviewed).
+alert dns $HOME_NET any -> any any (msg:"JARMI RandApp - DNS query for fake Atlantic Council or CBS News lure domain"; dns.query; pcre:"/(^|\.)(atlanticcouncil\.co|meet\.atlanticcouncil\.live|cbsnews\.date)$/i"; reference:url,thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html; classtype:trojan-activity; sid:3181000001; rev:1; metadata:created_at 2026_12_21, confidence high;)
+alert dns $HOME_NET any -> any any (msg:"JARMI RandApp - DNS query for C2 or fallback C2 domain"; dns.query; content:"politic"; nocase; fast_pattern; pcre:"/(^|\.)[a-d]?(politicsurvey\.com|politicrand\.org)$/i"; reference:url,thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html; classtype:trojan-activity; sid:3181000002; rev:1; metadata:created_at 2026_12_21, confidence high;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI RandApp - DotNetAgent HTTP polling (cookie xyt and edr path)"; flow:established,to_server; http.uri; content:"/edr/path"; fast_pattern; pcre:"/\/edr\/path[GCDU](\/|$|\?)/"; http.cookie; content:"xyt"; startswith; reference:url,thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html; classtype:trojan-activity; sid:3181000003; rev:1; metadata:created_at 2026_12_21, confidence medium;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI RandApp - TLS SNI for lure, C2 or fallback C2 domain"; flow:established,to_server; tls.sni; pcre:"/(^|\.)(atlanticcouncil\.co|meet\.atlanticcouncil\.live|cbsnews\.date|[a-d]?politicsurvey\.com|[a-d]?politicrand\.org)$/i"; reference:url,thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html; classtype:trojan-activity; sid:3181000004; rev:1; metadata:created_at 2026_12_21, confidence high;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI RandApp - HTTP request under scf api path to C2 domain"; flow:established,to_server; http.uri; content:"/scf/api/"; fast_pattern; http.host; pcre:"/(^|\.)[a-d]?(politicsurvey\.com|politicrand\.org)$/"; reference:url,thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html; classtype:trojan-activity; sid:3181000005; rev:1; metadata:created_at 2026_12_21, confidence high;)

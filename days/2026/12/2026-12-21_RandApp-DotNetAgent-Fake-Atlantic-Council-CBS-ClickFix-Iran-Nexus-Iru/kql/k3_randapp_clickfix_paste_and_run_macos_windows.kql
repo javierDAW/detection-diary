@@ -1,0 +1,51 @@
+// Title: RandApp - ClickFix paste-and-run on macOS (Terminal) and Windows (Run box), plus DotNetAgent process traces
+// Id: 175b3d0f-75cf-4aa2-80c6-5a60c977c39e
+// MITRE: T1204.004 (Malicious Copy and Paste), T1059.004 (Unix Shell), T1059.001 (PowerShell), T1543.001 (Launch Agent)
+// Reference: https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html (Iru, 2026-12-18)
+// Author: Jarmi
+// Date: 2026-12-21
+// Tested on: not executed (Microsoft Defender XDR advanced hunting schema, macOS and Windows sensors)
+// Confidence: high for "macos_named_artifact", low-medium for the generic parts. The pasted command is NOT published, so the generic parts
+//             follow the described behaviour only: download from an interactive shell followed by launchctl, chmod or execution of ~/app.
+// FP notes: developers and package installers often run curl then chmod from Terminal. On Windows, desktop shortcuts also have explorer.exe as
+//           parent. Add known tooling to the allowlist and prioritize users in policy, press, research and executive roles.
+let lookback = 30d;
+let window = 10m;
+let allowedCmd = dynamic(["<add_known_installer_url_or_script>"]);
+let named = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where ProcessCommandLine has_any ("com.updatechecker.myrandapp", "updatecheckerApp", "myrandapp", "RandApp")
+        or FolderPath contains "/updatecheckerApp/"
+    | project Timestamp, DeviceName, AccountName, Signal = "macos_named_artifact", ProcessCommandLine, FolderPath,
+              Parent = InitiatingProcessFileName, ParentCmd = InitiatingProcessCommandLine;
+let macDownload = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where FileName in~ ("curl", "wget") and InitiatingProcessFileName in~ ("zsh", "bash", "sh", "Terminal")
+    | where not(ProcessCommandLine has_any (allowedCmd))
+    | project DownloadTime = Timestamp, DeviceName, AccountName, DownloadCmd = ProcessCommandLine;
+let macRun = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where FolderPath matches regex @"^/Users/[^/]+/app$"
+        or (FileName in~ ("chmod", "launchctl", "xattr") and ProcessCommandLine matches regex @"(/Users/[^/ ]+/app|~/app|LaunchAgents/)")
+    | project Timestamp, DeviceName, AccountName, ProcessCommandLine, FolderPath,
+              Parent = InitiatingProcessFileName, ParentCmd = InitiatingProcessCommandLine;
+let macChain = macDownload
+    | join kind=inner macRun on DeviceName, AccountName
+    | where Timestamp between (DownloadTime .. (DownloadTime + window))
+    | project Timestamp, DeviceName, AccountName, Signal = "macos_download_then_run", ProcessCommandLine = strcat(DownloadCmd, " => ", ProcessCommandLine),
+              FolderPath, Parent, ParentCmd;
+let winRun = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where InitiatingProcessFileName =~ "explorer.exe" and FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe")
+    | where not(ProcessCommandLine has_any (allowedCmd))
+    | extend Signal = case(
+        ProcessCommandLine matches regex @"(?i)file2\.t(\W|$)", "windows_stager_name",
+        ProcessCommandLine has_any (@"Chrome\User Data", @"Edge\User Data", @"Firefox\Profiles"), "windows_browser_storage_path",
+        ProcessCommandLine contains "copy" and ProcessCommandLine has_any ("USERPROFILE", "HOME", "Users"), "windows_copy_to_profile",
+        "none")
+    | where Signal != "none"
+    | project Timestamp, DeviceName, AccountName, Signal, ProcessCommandLine, FolderPath,
+              Parent = InitiatingProcessFileName, ParentCmd = InitiatingProcessCommandLine;
+union named, macChain, winRun
+| extend Priority = case(Signal in ("macos_named_artifact", "windows_stager_name"), 1, Signal in ("macos_download_then_run", "windows_browser_storage_path"), 2, 3)
+| order by Priority asc, Timestamp desc

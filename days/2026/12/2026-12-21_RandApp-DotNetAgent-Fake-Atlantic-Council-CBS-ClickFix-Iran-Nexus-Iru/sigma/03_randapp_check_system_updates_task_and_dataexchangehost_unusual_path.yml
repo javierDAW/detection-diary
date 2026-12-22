@@ -1,0 +1,45 @@
+title: RandApp Scheduled Task Check System Updates or DataExchangeHost Outside System Directories
+id: 45d03cc6-7557-4824-bb33-075f393985fa
+status: experimental
+description: |
+  Detects the scheduled task persistence reported for campaign RandApp (Iru, 2026-12-18): a task named "Check System Updates" runs
+  DataExchangeHost.exe every 5 minutes from the folder that also holds the backdoor umpdc.dll (C:\ProgramData). DLL sideloading is
+  suspected by the reporting vendor but not confirmed. Branch 1 matches command lines that register the task by name. Branch 2 matches
+  DataExchangeHost.exe running outside the Windows system directories. The task may be created through an API or from an XML file, in
+  which case branch 1 stays silent and branch 2 is the anchor. The task name alone does NOT confirm compromise - medium confidence.
+references:
+  - https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Jarmi
+date: 2026/12/21
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.defense-evasion
+  - attack.t1053.005
+  - attack.t1574.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_task_tool:
+    Image|endswith:
+      - '\schtasks.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\cmd.exe'
+  selection_task_name:
+    CommandLine|contains: 'Check System Updates'
+  selection_host:
+    Image|endswith: '\DataExchangeHost.exe'
+  filter_system_dirs:
+    Image|contains:
+      - ':\Windows\System32\'
+      - ':\Windows\SysWOW64\'
+      - ':\Windows\WinSxS\'
+  condition: (selection_task_tool and selection_task_name) or (selection_host and not filter_system_dirs)
+falsepositives:
+  - In-house or third-party maintenance tasks that use the generic name Check System Updates
+  - Offline Windows images or backup sets from which DataExchangeHost.exe is executed (rare)
+
+level: high
