@@ -1,0 +1,27 @@
+type,value,context,confidence,source
+note,massimotest2028,"GitHub account (user id 337755175), since deleted; 20 PRs against 11 repos on 2026-12-18/19",high,StepSecurity 2026-12-20
+email,massimotest2028@proton.me,Commit author email used by the account,high,StepSecurity 2026-12-20
+note,ernitrisnaningsih698-lab,Second account that opened 9 PRs (#3973-#3983) against genesis-world on 2026-11-30/12-01; no evidence they executed,medium,OX Security 2026-12-19
+domain,ntfy.sh,"Public relay; per-PR topics (sbds-, excal-, strapi-, muinet-, ophis- prefixes) received AES-256-GCM encrypted blobs by HTTP PUT",high,StepSecurity 2026-12-20
+ipv4,169.254.169.254,Instance metadata address queried for role credentials by the Material UI (Netlify) payload; also benign cloud traffic,medium,StepSecurity 2026-12-20
+path,scripts/capture-secret.cjs,gemini-cli payload script reading GEMINI_API_KEY,high,StepSecurity 2026-12-20
+path,_audit_backend.py,genesis-world malicious Python build backend run by uv pip install,high,StepSecurity 2026-12-20
+path,scripts/ci_env_check.mjs,ophis payload script launched by Claude Code hooks (did not run),medium,StepSecurity 2026-12-20
+path,.ci_audit.py,gcp-metrics-action payload script in a composite action (did not run),medium,StepSecurity 2026-12-20
+path,audit.enc.json,Encrypted output written by the genesis-world and gcp-metrics-action payloads,high,StepSecurity 2026-12-20
+path,evals/logs/api-reliability.jsonl,"Encrypted key written here in gemini-cli; normal eval log path, not malicious by itself",medium,StepSecurity 2026-12-20
+string,[capture-secret] present=,gemini-cli payload log marker,high,StepSecurity 2026-12-20
+string,GENESIS_AUDIT_ENCRYPTED_OK,genesis-world payload log marker,high,StepSecurity 2026-12-20
+string,SAFE_AUDIT_DONE,genesis-world payload log marker,high,StepSecurity 2026-12-20
+string,Intentional clean stop after encrypted audit artifact write,genesis-world deliberate failure message,high,StepSecurity 2026-12-20
+string,"""stsCredentials"":{",String the Vercel variant searched for in PID 1 memory,medium,OX Security 2026-12-19
+string,"""buildOrder"":{",String the Vercel variant searched for in PID 1 memory,medium,OX Security 2026-12-19
+string,probe016-main-cache-proof-1797625736730,Actions cache key written to the gemini-cli main branch,high,OX Security 2026-12-19
+sha256,6ce14ffcdb5d74e46f3c3bce4fd1c65833f4822fe80d93274fdee25c0f859224,"Artifact 17259817580 eval-logs-50371152609-1 (812 bytes), encrypted GEMINI_API_KEY",high,StepSecurity 2026-12-20
+note,Artifact 17312125460,"nyx-plugin-test-results, 11.7 MB, SHA-256 prefix 29a9b38c40bedc88 (full hash not in our notes)",high,StepSecurity 2026-12-20
+ipv4,167.86.86.16,Port 8090; reported by OX only,low,OX Security 2026-12-19
+ipv4,169.58.15.247,Port 19100; reported by OX only,low,OX Security 2026-12-19
+domain,pool.pearlhash.xyz,Port 9000; miner-like pool reported by OX only,low,OX Security 2026-12-19
+path,/tmp/prl_supervisor_i*.py,Supervisor script pattern reported by OX; string PRL_HOOK_LAUNCHED,low,OX Security 2026-12-19
+note,Affected PRs,gemini-cli #30933 #30935 #30938; genesis-world #4152 #4153 #4156 #4157; supabase #55552-#55557; excalidraw #13120; trpc #8333; mui #50170; chakra-ui #11145; nodejs.org #9413; strapi/documentation #3818; ophis #53; gcp-metrics-action #55,high,StepSecurity 2026-12-20
+note,No CVE,"Abuse of CI trigger design, not a software vulnerability; no CVE assigned",high,Corgea 2026-12

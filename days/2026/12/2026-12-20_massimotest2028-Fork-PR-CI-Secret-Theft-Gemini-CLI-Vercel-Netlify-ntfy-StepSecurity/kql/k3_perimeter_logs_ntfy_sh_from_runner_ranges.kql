@@ -1,0 +1,31 @@
+// Title: Proxy / firewall logs - ntfy.sh uploads and OX-reported infrastructure, flagged by runner subnet (massimotest2028 fork PR campaign)
+// Id: 219b14de-7303-484a-bb10-16a194f79cfb
+// MITRE: T1567 (Exfiltration Over Web Service)
+// Reference: https://corgea.com/research/massimotest2028-fork-pull-request-ci-preview-secret-theft-december-2026 ; https://www.ox.security/blog/fork-pull-requests-build-secrets-aws-credentials/
+// Author: Jarmi
+// Date: 2026-12-20
+// Tested on: not executed (Microsoft Sentinel CommonSecurityLog schema)
+// Confidence: medium when InRunnerRange is true, low otherwise.
+// FP notes: ntfy.sh is a legitimate service used for push notifications (receiving is GET, sending is PUT or POST). RequestMethod and
+//           RequestURL are only filled by proxies that decrypt TLS; without decryption judge by source range, time and SentBytes.
+//           Instance metadata traffic (169.254.169.254) is link-local: it normally never reaches a perimeter device, so the branch
+//           below only helps if an internal proxy or host firewall forwards to this table.
+let lookback = 30d;
+let runnerRanges = dynamic(["<add_runner_subnet_cidr_1>", "<add_runner_subnet_cidr_2>"]);
+CommonSecurityLog
+| where TimeGenerated > ago(lookback)
+| extend HostField = tolower(DestinationHostName), UrlField = tolower(RequestURL)
+| extend Reason = case(
+    HostField == "ntfy.sh" or HostField endswith ".ntfy.sh" or UrlField matches regex @"^([a-z]+:[/]{2})?([a-z0-9-]+\.)*ntfy\.sh([:/]|$)", "ntfy.sh relay",
+    HostField == "pool.pearlhash.xyz" or UrlField has "pool.pearlhash.xyz", "OX-reported pool host",
+    DestinationIP == "167.86.86.16" and DestinationPort == 8090, "OX-reported address",
+    DestinationIP == "169.58.15.247" and DestinationPort == 19100, "OX-reported address",
+    DestinationIP == "169.254.169.254", "instance metadata",
+    "")
+| where isnotempty(Reason)
+| extend InRunnerRange = coalesce(ipv4_is_in_any_range(SourceIP, runnerRanges), false)
+| extend IsUpload = RequestMethod in~ ("PUT", "POST")
+| summarize FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated), Events = count(), Uploads = countif(IsUpload),
+    TotalSentBytes = sum(SentBytes), Urls = make_set(RequestURL, 20), Actions = make_set(DeviceAction, 5)
+    by SourceIP, InRunnerRange, Reason, DestinationIP, DestinationPort, DeviceVendor
+| order by InRunnerRange desc, Uploads desc, FirstSeen asc

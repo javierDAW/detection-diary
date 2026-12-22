@@ -1,0 +1,40 @@
+title: Command Line References PID 1 Memory or Encrypts With openssl pkeyutl on a Build Host
+id: 7b81d05f-7ec4-4f64-9413-4dcb0c70d885
+status: experimental
+description: |
+  Detects two behaviours reported for the massimotest2028 campaign. (1) The final Vercel variant read the memory of PID 1
+  (/proc/1/mem) to find AWS STS credentials held by the build platform. (2) The genesis-world build backend encrypted collected data
+  in 190-byte chunks with openssl pkeyutl before it was uploaded as an Actions artifact.
+  Low-medium confidence. The rule is built from the reported behaviour, not from the full command lines, so the openssl branch matches
+  any pkeyutl encryption. A script that opens /proc/1/mem with file APIs leaves nothing on the command line:
+  for that case use file-open auditing (auditd watch on /proc/1/mem) or EDR ptrace / proc access events.
+  Scope to CI runners and build hosts.
+references:
+  - https://www.ox.security/blog/fork-pull-requests-build-secrets-aws-credentials/
+  - https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack
+author: Jarmi
+date: 2026/12/20
+tags:
+  - attack.credential-access
+  - attack.collection
+  - attack.t1003.007
+  - attack.t1560.001
+logsource:
+  category: process_creation
+detection:
+  selection_pid1_mem:
+    CommandLine|contains: '/proc/1/mem'
+  selection_openssl_image:
+    Image|endswith:
+      - '/openssl'
+      - '\openssl.exe'
+  selection_openssl_args:
+    CommandLine|contains|all:
+      - 'pkeyutl'
+      - '-encrypt'
+  condition: selection_pid1_mem or (selection_openssl_image and selection_openssl_args)
+falsepositives:
+  - Release or deployment jobs that wrap a key with openssl pkeyutl on purpose
+  - Debugging or forensic tools that dump process memory inside containers
+
+level: medium

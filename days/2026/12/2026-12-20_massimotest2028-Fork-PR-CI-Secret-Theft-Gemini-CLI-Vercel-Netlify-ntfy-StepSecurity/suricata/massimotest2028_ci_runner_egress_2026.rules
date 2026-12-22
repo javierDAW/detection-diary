@@ -1,0 +1,19 @@
+# Title: massimotest2028 fork pull request campaign - CI runner egress to ntfy.sh and OX-reported infrastructure
+# Author: Jarmi
+# Date: 2026-12-20
+# Reference: https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack
+#            https://www.ox.security/blog/fork-pull-requests-build-secrets-aws-credentials/
+# Custom variables (define in suricata.yaml vars.address-groups before loading this file):
+#   $CI_RUNNER_NET    address group - subnets of self-hosted CI runners and build hosts (include their NAT address if the sensor is outside)
+#   $EXTERNAL_NET     address group - standard Suricata variable
+# Context: preview-build payloads sent encrypted data with HTTP PUT to per-pull-request topics on the public service ntfy.sh. The service is
+#          legitimate, so the source range carries the meaning: keep $CI_RUNNER_NET narrow. The gemini-cli and genesis-world payloads left
+#          through public Actions artifacts and are NOT visible on the network. Vercel / Netlify build containers are outside your sensors.
+# Confidence: 3180000001..3180000003 medium on runner networks. 3180000003 needs cleartext HTTP or TLS decryption before the sensor.
+#             3180000004..3180000005 low: addresses and pool host reported by OX only, and IP indicators age quickly.
+#             If runners use an internal resolver, 3180000001 and 3180000005 must see the runner-to-resolver traffic (destination is any).
+alert dns $CI_RUNNER_NET any -> any any (msg:"JARMI CI runner DNS query for ntfy.sh public relay (fork PR secret theft pattern)"; dns.query; dotprefix; content:".ntfy.sh"; nocase; endswith; threshold:type limit, track by_src, count 1, seconds 600; reference:url,www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack; classtype:policy-violation; sid:3180000001; rev:1; metadata:created_at 2026_12_20, confidence medium;)
+alert tls $CI_RUNNER_NET any -> $EXTERNAL_NET any (msg:"JARMI CI runner TLS connection to ntfy.sh public relay (fork PR secret theft pattern)"; flow:established,to_server; tls.sni; dotprefix; content:".ntfy.sh"; nocase; endswith; reference:url,www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack; classtype:policy-violation; sid:3180000002; rev:1; metadata:created_at 2026_12_20, confidence medium;)
+alert http $CI_RUNNER_NET any -> $EXTERNAL_NET any (msg:"JARMI CI runner HTTP PUT to ntfy.sh topic (possible encrypted secret upload)"; flow:established,to_server; http.method; content:"PUT"; http.host; dotprefix; content:".ntfy.sh"; endswith; reference:url,www.ox.security/blog/fork-pull-requests-build-secrets-aws-credentials/; classtype:trojan-activity; sid:3180000003; rev:1; metadata:created_at 2026_12_20, confidence medium;)
+alert tcp $CI_RUNNER_NET any -> [167.86.86.16,169.58.15.247] [8090,19100] (msg:"JARMI CI runner TCP connection to OX-reported infrastructure (low confidence, single source)"; flow:to_server; flags:S,12; threshold:type limit, track by_src, count 1, seconds 600; reference:url,www.ox.security/blog/fork-pull-requests-build-secrets-aws-credentials/; classtype:trojan-activity; sid:3180000004; rev:1; metadata:created_at 2026_12_20, confidence low;)
+alert dns $CI_RUNNER_NET any -> any any (msg:"JARMI CI runner DNS query for pool.pearlhash.xyz (OX-reported pool host, low confidence)"; dns.query; content:"pool.pearlhash.xyz"; nocase; endswith; reference:url,www.ox.security/blog/fork-pull-requests-build-secrets-aws-credentials/; classtype:trojan-activity; sid:3180000005; rev:1; metadata:created_at 2026_12_20, confidence low;)

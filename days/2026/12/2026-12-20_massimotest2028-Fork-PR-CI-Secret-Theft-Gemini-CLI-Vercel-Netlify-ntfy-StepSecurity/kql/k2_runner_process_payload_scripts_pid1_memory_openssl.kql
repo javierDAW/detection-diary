@@ -1,0 +1,29 @@
+// Title: Payload script names, PID 1 memory access and openssl pkeyutl encryption on build hosts (massimotest2028 fork PR campaign)
+// Id: 0395fbc9-fcb9-478e-9aa1-10d9b3258958
+// MITRE: T1677 (Poisoned Pipeline Execution), T1003.007 (Proc Filesystem), T1560.001 (Archive via Utility), T1552.005 (Cloud Instance Metadata API)
+// Reference: https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack ; https://www.ox.security/blog/fork-pull-requests-build-secrets-aws-credentials/
+// Author: Jarmi
+// Date: 2026-12-20
+// Tested on: not executed (Defender XDR DeviceProcessEvents schema)
+// Confidence: medium for exact script names, low for the *_check.mjs / *_probe.mjs pattern, openssl and metadata branches.
+//             A script that opens /proc/1/mem or calls the metadata service through its own code leaves no trace on the command line.
+// FP notes: build_check.mjs and similar names are generic. Compare the file with the default branch and check whether the job ran for
+//           a fork pull request. IsRunner is informational so hits on developer machines (who may have run the PR locally) stay visible.
+let lookback = 30d;
+let runnerHosts = dynamic(["<add_runner_hostname_1>", "<add_runner_hostname_2>"]);
+DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| extend Cmd = tolower(ProcessCommandLine)
+| extend Reason = case(
+    Cmd contains "capture-secret.cjs" or Cmd contains "ci_env_check.mjs" or Cmd contains ".ci_audit.py"
+        or Cmd contains "build_check.mjs" or Cmd contains "site_check.mjs" or Cmd contains "/tmp/prl_supervisor_i", "reported script name",
+    Cmd contains "/proc/1/mem", "PID 1 memory on command line",
+    FileName in~ ("openssl", "openssl.exe") and Cmd contains "pkeyutl" and Cmd contains "-encrypt", "openssl pkeyutl encryption",
+    Cmd contains "169.254.169.254" and (Cmd contains "/latest/api/token" or Cmd contains "/iam/security-credentials"), "metadata role credentials",
+    FileName in~ ("node", "node.exe") and Cmd matches regex @"_(check|probe)\.mjs", "script naming pattern",
+    "")
+| where isnotempty(Reason)
+| extend IsRunner = DeviceName has_any (runnerHosts)
+| project Timestamp, DeviceName, IsRunner, Reason, FileName, ProcessCommandLine, FolderPath, AccountName,
+    InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessParentFileName
+| order by IsRunner desc, Timestamp asc

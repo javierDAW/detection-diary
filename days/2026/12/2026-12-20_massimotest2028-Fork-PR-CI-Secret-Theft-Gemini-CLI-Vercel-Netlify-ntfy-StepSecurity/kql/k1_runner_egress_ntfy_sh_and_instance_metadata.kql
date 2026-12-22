@@ -1,0 +1,31 @@
+// Title: Self-hosted runner egress to ntfy.sh, reported infrastructure or the instance metadata service (massimotest2028 fork PR campaign)
+// Id: 988aef63-b7a0-46fe-a039-19267816a3d9
+// MITRE: T1567 (Exfiltration Over Web Service), T1552.005 (Cloud Instance Metadata API)
+// Reference: https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack ; https://www.ox.security/blog/fork-pull-requests-build-secrets-aws-credentials/
+// Author: Jarmi
+// Date: 2026-12-20
+// Tested on: not executed (Defender XDR DeviceNetworkEvents schema)
+// Confidence: medium for ntfy.sh on a runner; medium for the OX-reported addresses (single source); low for metadata access.
+//             Works only on machines with Defender for Endpoint: self-hosted runners and build hosts. GitHub-hosted runners and
+//             Vercel / Netlify build containers are not visible here.
+// FP notes: ntfy.sh is a legitimate notification service; cloud agents query instance metadata all the time. The metadata branch is
+//           therefore limited to scripting runtimes and HTTP clients. Fill runnerHosts; without it the query returns nothing.
+let lookback = 30d;
+let runnerHosts = dynamic(["<add_runner_hostname_1>", "<add_runner_hostname_2>"]);
+let toolNames = dynamic(["node", "node.exe", "bun", "deno", "curl", "curl.exe", "wget", "uv", "openssl"]);
+DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where DeviceName has_any (runnerHosts)
+| extend Host = tolower(RemoteUrl)
+| extend Reason = case(
+    Host matches regex @"(^|[/.])ntfy\.sh([:/]|$)", "ntfy.sh relay",
+    Host has "pool.pearlhash.xyz", "OX-reported pool host",
+    RemoteIP == "167.86.86.16" and RemotePort == 8090, "OX-reported address",
+    RemoteIP == "169.58.15.247" and RemotePort == 19100, "OX-reported address",
+    RemoteIP == "169.254.169.254" and (InitiatingProcessFileName in~ (toolNames) or InitiatingProcessFileName startswith "python"), "instance metadata from build tool",
+    "")
+| where isnotempty(Reason)
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Connections = count(),
+    CommandLines = make_set(InitiatingProcessCommandLine, 10)
+    by DeviceName, Reason, RemoteUrl, RemoteIP, RemotePort, InitiatingProcessFileName, InitiatingProcessParentFileName, InitiatingProcessAccountName
+| order by Reason asc, FirstSeen asc

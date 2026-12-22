@@ -1,0 +1,48 @@
+title: Build Runtime or Download Tool Connects to ntfy.sh Public Relay
+id: cf0a9767-a089-47dd-b1a5-9e9d41b8559f
+status: experimental
+description: |
+  Detects a scripting runtime or HTTP client connecting to ntfy.sh, the public notification service that the preview-build payloads of
+  the massimotest2028 campaign used as a relay: encrypted data was sent with HTTP PUT to one topic per pull request.
+  ntfy.sh is a legitimate service. The rule becomes strong only when scoped to CI runners and build hosts: restrict it in the SIEM to
+  that asset group. On developer workstations expect benign hits.
+  Coverage limit: DestinationHostname is often empty in Linux network telemetry; use DNS or proxy logs as well (suricata/ and kql/k3).
+  Vercel and Netlify build containers are outside customer telemetry. The gemini-cli and genesis-world payloads did not use ntfy.sh;
+  they left through public Actions artifacts, which this rule cannot see.
+references:
+  - https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack
+  - https://corgea.com/research/massimotest2028-fork-pull-request-ci-preview-secret-theft-december-2026
+author: Jarmi
+date: 2026/12/20
+tags:
+  - attack.exfiltration
+  - attack.t1567
+logsource:
+  category: network_connection
+detection:
+  selection_apex:
+    DestinationHostname: 'ntfy.sh'
+  selection_subdomain:
+    DestinationHostname|endswith: '.ntfy.sh'
+  selection_runtime:
+    Image|endswith:
+      - '/node'
+      - '/bun'
+      - '/deno'
+      - '/curl'
+      - '/wget'
+      - '\node.exe'
+      - '\bun.exe'
+      - '\deno.exe'
+      - '\python.exe'
+      - '\curl.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_python_linux:
+    Image|contains: '/python'
+  condition: (selection_apex or selection_subdomain) and (selection_runtime or selection_python_linux)
+falsepositives:
+  - Pipelines or cron jobs that send build notifications through ntfy.sh on purpose (allowlist the host and the job)
+  - Developers and home-lab scripts using ntfy.sh for push notifications
+
+level: medium

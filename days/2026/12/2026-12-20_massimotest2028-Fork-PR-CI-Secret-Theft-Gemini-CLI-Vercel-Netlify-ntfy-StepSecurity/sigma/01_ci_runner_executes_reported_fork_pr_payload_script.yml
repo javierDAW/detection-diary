@@ -1,0 +1,49 @@
+title: CI Runner Executes Script Name Reported in the massimotest2028 Fork Pull Request Campaign
+id: 925bdf05-d53f-4e30-bebd-2a0182577cb6
+status: experimental
+description: |
+  Detects node, python or a shell launching one of the script file names published for the massimotest2028 campaign (18-19 December
+  2026): capture-secret.cjs (gemini-cli), ci_env_check.mjs (ophis, did not run), .ci_audit.py (gcp-metrics-action, did not run),
+  build_check.mjs and site_check.mjs (preview builds), and the OX-reported /tmp/prl_supervisor_i*.py. A second, weaker branch matches
+  the *_check.mjs / *_probe.mjs naming pattern when the interpreter is node.
+  Medium confidence for the exact names, low confidence for the naming pattern: file names are trivial to change.
+  Coverage limit: needs process telemetry on the build host, so it applies to self-hosted runners. GitHub-hosted runners and the
+  Vercel / Netlify build containers normally give the customer none. The genesis-world build backend (_audit_backend.py) is loaded
+  by the Python build frontend and may not appear on a command line; use the YARA rules in this folder for it.
+references:
+  - https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack
+  - https://www.ox.security/blog/fork-pull-requests-build-secrets-aws-credentials/
+author: Jarmi
+date: 2026/12/20
+tags:
+  - attack.initial-access
+  - attack.execution
+  - attack.t1195
+  - attack.t1677
+  - attack.t1059.006
+  - attack.t1059.007
+logsource:
+  category: process_creation
+detection:
+  selection_named:
+    CommandLine|contains:
+      - 'capture-secret.cjs'
+      - 'ci_env_check.mjs'
+      - '.ci_audit.py'
+      - 'build_check.mjs'
+      - 'site_check.mjs'
+      - '/tmp/prl_supervisor_i'
+  selection_node:
+    Image|endswith:
+      - '/node'
+      - '\node.exe'
+  selection_pattern:
+    CommandLine|contains:
+      - '_check.mjs'
+      - '_probe.mjs'
+  condition: selection_named or (selection_node and selection_pattern)
+falsepositives:
+  - Legitimate project scripts that use the same generic names (build_check.mjs, site_check.mjs, any *_check.mjs); compare with the default branch
+  - Analysts searching for or opening these file names from a shell
+
+level: medium
