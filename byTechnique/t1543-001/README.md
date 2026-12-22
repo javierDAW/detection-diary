@@ -4,11 +4,12 @@
 
 # Techniques: T1543.001
 
-5 day(s) covering this technique.
+6 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-21 | RandApp: suspected Iran-nexus espionage uses fake Atlantic Council and CBS News pages to deliver DotNetAgent and a Windows backdoor | Unnamed suspected Iran-nexus cluster (RandApp) | [`2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/`](../../days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/) |
 | 2026-12-11 | LawfulRAT: a Rust macOS RAT and infostealer that drives the victim's signed-in browser from a hidden virtual display | Unattributed (LawfulRAT operator) | [`2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/`](../../days/2026/12/2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/) |
 | 2026-11-12 | Ethersphere bee-js 13.3.0 and Swarm Desktop 0.56.2: trusted-publishing supply chain compromise with an Ethereum dead-drop backdoor | Unattributed (SleepyDuck-linked infrastructure) | [`2026-11-12_Ethersphere-bee-js-13-3-0-Swarm-Desktop-0-56-2-SleepyDuck-Ethereum-Dead-Drop-Backdoor/`](../../days/2026/11/2026-11-12_Ethersphere-bee-js-13-3-0-Swarm-Desktop-0-56-2-SleepyDuck-Ethereum-Dead-Drop-Backdoor/) |
 | 2026-09-24 | MacSync: a six-stage macOS dropper chain that hides its commands in a public iCloud calendar and ends in a Finder-disguised backdoor | MacSync operator (malware-as-a-service, unattributed) | [`2026-09-24_MacSync-iCloud-Calendar-Dropper-Chain-Swift-Backdoor/`](../../days/2026/09/2026-09-24_MacSync-iCloud-Calendar-Dropper-Chain-Swift-Backdoor/) |

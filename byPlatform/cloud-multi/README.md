@@ -4,11 +4,12 @@
 
 # Platforms: cloud-multi
 
-56 day(s) covering this platform.
+57 day(s) covering this platform.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-20 | massimotest2028: one account, 20 fork pull requests, secrets stolen from Gemini CLI CI and preview builds of 11 open-source projects | massimotest2028 (single GitHub account, unattributed) | [`2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/`](../../days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/) |
 | 2026-12-16 | Hostile Harbor: AiTM kit scripts Microsoft 365 takeover and registers its own NO_DEVICE authenticator within seconds | Unattributed (Hostile Harbor AiTM kit, RedLogin variant) | [`2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/`](../../days/2026/12/2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/) |
 | 2026-12-15 | Contracon: an exposed staging server shows 238 FortiGate firewalls with a self-restoring forticloud-sync admin and ESXi lockers | Contracon affiliate (unattributed) | [`2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/`](../../days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/) |
 | 2026-12-10 | HashiCorp CI compromise: two hijacked bot accounts push secret-stealing workflows to 12 repos and release-signing credentials are reported exposed | Unattributed (HashiCorp CI machine-user compromise) | [`2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/`](../../days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/) |

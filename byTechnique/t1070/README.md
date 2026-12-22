@@ -4,11 +4,12 @@
 
 # Techniques: T1070
 
-9 day(s) covering this technique.
+10 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-22 | WhiteArmor ransomware: affiliate panel exposes per-victim Rust encryptors, a pxscan.sys BYOVD driver and destructive Linux preparation | WhiteArmor (new ransomware brand) | [`2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/`](../../days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/) |
 | 2026-12-14 | PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and the memory-only COLDSTART framework | PLUME CASTLE | [`2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/`](../../days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/) |
 | 2026-12-10 | HashiCorp CI compromise: two hijacked bot accounts push secret-stealing workflows to 12 repos and release-signing credentials are reported exposed | Unattributed (HashiCorp CI machine-user compromise) | [`2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/`](../../days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/) |
 | 2026-11-30 | PolinRider: North Korea-linked worm poisons 7,600+ GitHub repositories and resolves its C2 from an Ethereum dead drop | PolinRider (North Korea-linked, Contagious Interview sub-cluster) | [`2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/`](../../days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/) |

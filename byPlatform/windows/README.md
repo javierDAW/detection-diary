@@ -4,11 +4,13 @@
 
 # Platforms: windows
 
-101 day(s) covering this platform.
+103 day(s) covering this platform.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-22 | WhiteArmor ransomware: affiliate panel exposes per-victim Rust encryptors, a pxscan.sys BYOVD driver and destructive Linux preparation | WhiteArmor (new ransomware brand) | [`2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/`](../../days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/) |
+| 2026-12-21 | RandApp: suspected Iran-nexus espionage uses fake Atlantic Council and CBS News pages to deliver DotNetAgent and a Windows backdoor | Unnamed suspected Iran-nexus cluster (RandApp) | [`2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/`](../../days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/) |
 | 2026-12-17 | zotero-mcp-server 0.18.1: a hijacked release of a popular MCP server drops malware on Windows and macOS | Unattributed (zotero-mcp-server release hijack) | [`2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/`](../../days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/) |
 | 2026-12-15 | Contracon: an exposed staging server shows 238 FortiGate firewalls with a self-restoring forticloud-sync admin and ESXi lockers | Contracon affiliate (unattributed) | [`2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/`](../../days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/) |
 | 2026-12-14 | PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and the memory-only COLDSTART framework | PLUME CASTLE | [`2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/`](../../days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/) |

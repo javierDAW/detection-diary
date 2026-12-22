@@ -4,11 +4,12 @@
 
 # Techniques: T1059.007
 
-20 day(s) covering this technique.
+21 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-20 | massimotest2028: one account, 20 fork pull requests, secrets stolen from Gemini CLI CI and preview builds of 11 open-source projects | massimotest2028 (single GitHub account, unattributed) | [`2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/`](../../days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/) |
 | 2026-11-30 | PolinRider: North Korea-linked worm poisons 7,600+ GitHub repositories and resolves its C2 from an Ethereum dead drop | PolinRider (North Korea-linked, Contagious Interview sub-cluster) | [`2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/`](../../days/2026/11/2026-11-30_PolinRider-DPRK-GitHub-Repo-Poisoning-Ethereum-Dead-Drop-NullReceiver-Apiiro-SafeDep/) |
 | 2026-11-13 | Teams help desk impersonation and Quick Assist lead to AD CS abuse: ESC1 certificates for privileged accounts, DCSync and Rclone SFTP exfiltration, and an ESC8 PetitPotam relay | Unattributed (help desk impersonation operators) | [`2026-11-13_Teams-Help-Desk-Impersonation-Quick-Assist-AD-CS-ESC1-ESC8-DCSync-Rclone-Microsoft/`](../../days/2026/11/2026-11-13_Teams-Help-Desk-Impersonation-Quick-Assist-AD-CS-ESC1-ESC8-DCSync-Rclone-Microsoft/) |
 | 2026-11-12 | Ethersphere bee-js 13.3.0 and Swarm Desktop 0.56.2: trusted-publishing supply chain compromise with an Ethereum dead-drop backdoor | Unattributed (SleepyDuck-linked infrastructure) | [`2026-11-12_Ethersphere-bee-js-13-3-0-Swarm-Desktop-0-56-2-SleepyDuck-Ethereum-Dead-Drop-Backdoor/`](../../days/2026/11/2026-11-12_Ethersphere-bee-js-13-3-0-Swarm-Desktop-0-56-2-SleepyDuck-Ethereum-Dead-Drop-Backdoor/) |

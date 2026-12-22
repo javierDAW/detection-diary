@@ -4,11 +4,12 @@
 
 # Techniques: T1204.004
 
-4 day(s) covering this technique.
+5 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-21 | RandApp: suspected Iran-nexus espionage uses fake Atlantic Council and CBS News pages to deliver DotNetAgent and a Windows backdoor | Unnamed suspected Iran-nexus cluster (RandApp) | [`2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/`](../../days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/) |
 | 2026-11-27 | PavinLoader: MSBuild UsingTask loader with a trojanized phone-number library and a custom virtual machine | PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis) | [`2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/`](../../days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/) |
 | 2026-08-10 | CaptiveCrunch: Midnight Blizzard (Storm-2945) turns hotel captive portals into an AitM malware and credential-theft channel | Storm-2945 | [`2026-08-10_CaptiveCrunch-MidnightBlizzard-CaptivePortal-AitM/`](../../days/2026/08/2026-08-10_CaptiveCrunch-MidnightBlizzard-CaptivePortal-AitM/) |
 | 2026-08-07 | Cloaked ClickFix: a macOS AMOS/MacSync campaign hides behind a server-side browser-fingerprinting gate | Unattributed macOS ClickFix TDS operator | [`2026-08-07_macOS-ClickFix-TDS-Fingerprinting-Gate-AMOS/`](../../days/2026/08/2026-08-07_macOS-ClickFix-TDS-Fingerprinting-Gate-AMOS/) |

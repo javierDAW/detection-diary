@@ -245,6 +245,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Unattributed — coordinated vulnerability disclosure (no observed campaign)](./unattributed-coordinated-vulnerability-disclosure-no-observed-campaign/) | 1 |
 | [Unattributed-LLM-assisted-operator](./unattributed-llm-assisted-operator/) | 1 |
 | [Unnamed China-nexus operator (Cairn framework)](./unnamed-china-nexus-operator-cairn-framework/) | 1 |
+| [Unnamed suspected Iran-nexus cluster (RandApp)](./unnamed-suspected-iran-nexus-cluster-randapp/) | 1 |
 | [V25 / Generation 26 XMRig botnet](./v25-generation-26-xmrig-botnet/) | 1 |
 | [VECT](./vect/) | 1 |
 | [VENOMOUS#HELPER (Securonix)](./venomous-helper-securonix/) | 1 |
@@ -252,6 +253,8 @@ Source of truth: each day's `README.md` frontmatter.
 | [Void Arachne](./void-arachne/) | 1 |
 | [Warlock](./warlock/) | 1 |
 | [Warp Panda (Armory Castle, ex-UNC5221, Clay Typhoon, VerdantBamboo)](./warp-panda-armory-castle-ex-unc5221-clay-typhoon-verdantbamboo/) | 1 |
+| [WhiteArmor (new ransomware brand)](./whitearmor-new-ransomware-brand/) | 1 |
 | [Woodgnat](./woodgnat/) | 1 |
 | [input_24 phishing kit operator (PoisonSeeds-adjacent)](./input-24-phishing-kit-operator-poisonseeds-adjacent/) | 1 |
+| [massimotest2028 (single GitHub account, unattributed)](./massimotest2028-single-github-account-unattributed/) | 1 |
 | [namikazesarada010206](./namikazesarada010206/) | 1 |

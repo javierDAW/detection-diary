@@ -1,3 +1,57 @@
+## 2026.12.22 — Day 182 — WhiteArmor ransomware: Rust encryptors, pxscan.sys BYOVD and destructive Linux preparation
+
+### Added
+- `days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/` — CloudSEK (2026-12-17) analysis of a new ransomware brand whose affiliate panel it reached: per-victim Rust encryptors, a vulnerable Prevx driver against Bitdefender, recovery destruction on Windows and Linux, `.wa` encryption. Unattributed beyond the brand.
+- Sigma (4): `pxscan` driver staging; Run value and task persistence; ransom note, keyfile and `.wa`; Linux GRUB `init=/bin/false` and `system-update` units.
+- KQL (3): Windows artifacts; published infrastructure; Linux EDR freeze, snapshot, GRUB and log wipe.
+- YARA (1 file, 3 rules): PE and ELF strings (low confidence), exact driver SHA-256.
+- Suricata (1 file, 5 sids 3182000001-3182000005): `whitearmor.cc`, published IPs, `/drv-` URL, onion name in DNS.
+- PEAK hunts (3): BYOVD staging; pre-encryption sequence; Linux preparation and legacy exposure.
+- `iocs.csv` (26 entries). `kev.md` — 0/1 CVEs on the cached KEV catalog (not verified against the live catalog).
+- `kill_chain.svg` — template A, canonical palette, `acc-ransomware` accent.
+
+### Pedagogy
+- Hunt the pre-encryption sequence, not the first encrypted file.
+- BYOVD is stopped by a driver deny list, not after the fact.
+- On Linux, `init=/bin/false` in GRUB is a delayed failure that appears at the next regeneration.
+
+### Maintenance
+- Suricata sids in the 31xx range from today: Suricata 7 rejects sids above 4294967295, and earlier days use 91xx sids that exceed it (47 of 230 sids in 2026/11-12 per a check on 2026-12-21). Earlier days were not changed.
+
+## 2026.12.21 — Day 181 — RandApp: suspected Iran-nexus espionage with fake Atlantic Council and CBS News pages
+
+### Added
+- `days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/` — Iru (reported 2026-12-18) describes a ClickFix campaign against think-tank experts delivering the macOS backdoor DotNetAgent and a Windows C++ backdoor with a scheduled task and COM hijack. Moderate confidence Iranian state link, no named group.
+- Sigma (4): macOS LaunchAgent and files; CLSID InprocServer32 hijack; `Check System Updates` task and `DataExchangeHost.exe`; ClickFix-style shell from Explorer.
+- KQL (3): Windows persistence; lure and C2 contacts; paste-and-run on macOS and Windows.
+- YARA (1 file, 3 rules): plist, Mach-O strings, Windows script or task (low confidence, no sample reviewed).
+- Suricata (1 file, 5 sids 3181000001-3181000005): lure and C2 DNS, SNI, polling cookie and paths.
+- PEAK hunts (3): ClickFix; persistence; lookalike domains and beacon interval.
+- `iocs.csv` (39 entries). No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, `acc-espionage` accent.
+
+### Pedagogy
+- ClickFix makes the user the exploit; no vulnerability is needed.
+- A lookalike domain can end with the real name (`politicrand.org` and `rand.org`).
+- When hashes score 0 of 59, persistence artifacts and beacon cadence are the durable detections.
+
+## 2026.12.20 — Day 180 — massimotest2028: fork pull requests steal secrets from Gemini CLI CI and preview builds
+
+### Added
+- `days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/` — StepSecurity (2026-12-20), OX and SafeDep: one account opened 20 PRs against 11 public repos on 2026-12-18/19; privileged `workflow_run` jobs and Vercel or Netlify preview builds ran fork build hooks and exfiltrated encrypted secrets through public artifacts or `ntfy.sh`. Unattributed.
+- Sigma (4): payload script names; `ntfy.sh` connections; `/proc/1/mem` and `openssl pkeyutl`; instance metadata credential requests (low confidence).
+- KQL (3): runner egress; payload processes; perimeter logs for `ntfy.sh`.
+- YARA (1 file, 3 rules): payload markers, preview-build stealer strings, OX-reported supervisor.
+- Suricata (1 file, 5 sids 3180000001-3180000005): `ntfy.sh` DNS, SNI and PUT; OX-reported hosts (low confidence).
+- PEAK hunts (3): privileged workflows and previews; fork PRs changing build entry points; `ntfy.sh` egress and rotation scope.
+- `iocs.csv` (26 entries). No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, `acc-supply-chain` accent.
+
+### Pedagogy
+- A trusted job that runs untrusted code is code execution for anyone who can open a PR.
+- Package scripts, build backends and platform config are code; reviewing the workflow file is not enough.
+- Public relays and public artifacts are exfiltration channels that need no attacker infrastructure.
+
 ## 2026.12.19 — Day 179 — Barracuda ESG CVE-2026-151754: unauthenticated log injection to root with log removal
 
 ### Added

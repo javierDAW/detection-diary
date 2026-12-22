@@ -4,11 +4,12 @@
 
 # Platforms: supply-chain
 
-34 day(s) covering this platform.
+35 day(s) covering this platform.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-20 | massimotest2028: one account, 20 fork pull requests, secrets stolen from Gemini CLI CI and preview builds of 11 open-source projects | massimotest2028 (single GitHub account, unattributed) | [`2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/`](../../days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/) |
 | 2026-12-17 | zotero-mcp-server 0.18.1: a hijacked release of a popular MCP server drops malware on Windows and macOS | Unattributed (zotero-mcp-server release hijack) | [`2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/`](../../days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/) |
 | 2026-12-10 | HashiCorp CI compromise: two hijacked bot accounts push secret-stealing workflows to 12 repos and release-signing credentials are reported exposed | Unattributed (HashiCorp CI machine-user compromise) | [`2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/`](../../days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/) |
 | 2026-12-02 | Docker Sandboxes CVE-2026-136998: an approved credential binding is reused by a swapped kit version | No threat actor (vulnerability research, Endor Labs) | [`2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/`](../../days/2026/12/2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/) |

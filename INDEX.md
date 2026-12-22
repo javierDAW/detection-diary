@@ -4,7 +4,7 @@
 
 # INDEX
 
-**179 cases** · **244 actors/clusters** · **439 ATT&CK techniques** · **17 platforms** · **112 sectors** · 2026-04-28 -> 2026-12-19
+**182 cases** · **247 actors/clusters** · **443 ATT&CK techniques** · **17 platforms** · **116 sectors** · 2026-04-28 -> 2026-12-22
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)**. Browse facets: [by actor](byActor/) · [by technique](byTechnique/) · [by platform](byPlatform/).
 
@@ -16,6 +16,11 @@
 ## Recent
 
 <table>
+<tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/"><img src="days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/kill_chain.svg" alt="2026-12-22 kill chain" width="240"></a><br><sub><b>2026-12-22</b><br>WhiteArmor (new ransomware brand)</sub></td>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/"><img src="days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/kill_chain.svg" alt="2026-12-21 kill chain" width="240"></a><br><sub><b>2026-12-21</b><br>Unnamed suspected Iran-nexus cluster (RandApp)</sub></td>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/"><img src="days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/kill_chain.svg" alt="2026-12-20 kill chain" width="240"></a><br><sub><b>2026-12-20</b><br>massimotest2028 (single GitHub account, unattributed)</sub></td>
+</tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/"><img src="days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/kill_chain.svg" alt="2026-12-19 kill chain" width="240"></a><br><sub><b>2026-12-19</b><br>Unattributed (exploitation of Barracuda ESG zero-day)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/"><img src="days/2026/12/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/kill_chain.svg" alt="2026-12-18 kill chain" width="240"></a><br><sub><b>2026-12-18</b><br>No actor (vulnerability research, public exploit)</sub></td>
@@ -31,21 +36,19 @@
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-12_TURNTAG-STRUVITE-Pylogix-CIP-Tag-Writes-CompactLogix-Water-Utilities-Dragos/"><img src="days/2026/12/2026-12-12_TURNTAG-STRUVITE-Pylogix-CIP-Tag-Writes-CompactLogix-Water-Utilities-Dragos/kill_chain.svg" alt="2026-12-12 kill chain" width="240"></a><br><sub><b>2026-12-12</b><br>STRUVITE</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/"><img src="days/2026/12/2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/kill_chain.svg" alt="2026-12-11 kill chain" width="240"></a><br><sub><b>2026-12-11</b><br>Unattributed (LawfulRAT operator)</sub></td>
 </tr>
-<tr>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/"><img src="days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/kill_chain.svg" alt="2026-12-10 kill chain" width="240"></a><br><sub><b>2026-12-10</b><br>Unattributed (HashiCorp CI machine-user compromise)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/"><img src="days/2026/12/2026-12-09_Huntress-Device-Code-Phishing-MH-Rogue-Entra-Devices-ROADtools-PRT-305-Orgs/kill_chain.svg" alt="2026-12-09 kill chain" width="240"></a><br><sub><b>2026-12-09</b><br>Unattributed (device-code phishing with ROADtools / GraphSpy tradecraft)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/"><img src="days/2026/12/2026-12-08_SnowSoul-QingLong-United-Legion-Prince-Derived-Lockers-Destructive-Encryption-Check-Point/kill_chain.svg" alt="2026-12-08 kill chain" width="240"></a><br><sub><b>2026-12-08</b><br>SnowSoul</sub></td>
-</tr>
 </table>
 
 ---
 
 ## All cases by month
 
-<details><summary><b>2026-12</b> — 19 case(s)</summary>
+<details><summary><b>2026-12</b> — 22 case(s)</summary>
 
 | Date | Case | Clusters | Platforms |
 |---|---|---|---|
+| 2026-12-22 | [WhiteArmor ransomware: affiliate panel exposes per-victim Rust encryptors, a pxscan.sys BYOVD driver and destructive Linux preparation](days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/) | WhiteArmor (new ransomware brand) | windows, linux |
+| 2026-12-21 | [RandApp: suspected Iran-nexus espionage uses fake Atlantic Council and CBS News pages to deliver DotNetAgent and a Windows backdoor](days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/) | Unnamed suspected Iran-nexus cluster (RandApp) | macos, windows |
+| 2026-12-20 | [massimotest2028: one account, 20 fork pull requests, secrets stolen from Gemini CLI CI and preview builds of 11 open-source projects](days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/) | massimotest2028 (single GitHub account, unattributed) | supply-chain, cloud-multi, linux |
 | 2026-12-19 | [Barracuda ESG CVE-2026-151754: unauthenticated log injection gives command execution and root, and attackers erase the logs](days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/) | Unattributed (exploitation of Barracuda ESG zero-day) | network-edge, linux |
 | 2026-12-18 | [Dirty Wrap: a Linux kTLS bug lets any local user overwrite the page cache of a read-only file and become root](days/2026/12/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/) | No actor (vulnerability research, public exploit) | linux |
 | 2026-12-17 | [zotero-mcp-server 0.18.1: a hijacked release of a popular MCP server drops malware on Windows and macOS](days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/) | Unattributed (zotero-mcp-server release hijack) | supply-chain, windows, macos |

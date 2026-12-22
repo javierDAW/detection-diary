@@ -13,20 +13,20 @@
 ## Gallery
 
 <!-- AUTOGEN:GALLERY:START -->
-**179 cases** · **244 actors/clusters** · **439 ATT&CK techniques** · **17 platforms** · **112 sectors** · 2026-04-28 -> 2026-12-19
+**182 cases** · **247 actors/clusters** · **443 ATT&CK techniques** · **17 platforms** · **116 sectors** · 2026-04-28 -> 2026-12-22
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/"><img src="days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/kill_chain.svg" alt="2026-12-22 kill chain" width="240"></a><br><sub><b>2026-12-22</b><br>WhiteArmor (new ransomware brand)</sub></td>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/"><img src="days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/kill_chain.svg" alt="2026-12-21 kill chain" width="240"></a><br><sub><b>2026-12-21</b><br>Unnamed suspected Iran-nexus cluster (RandApp)</sub></td>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/"><img src="days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/kill_chain.svg" alt="2026-12-20 kill chain" width="240"></a><br><sub><b>2026-12-20</b><br>massimotest2028 (single GitHub account, unattributed)</sub></td>
+</tr>
+<tr>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/"><img src="days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/kill_chain.svg" alt="2026-12-19 kill chain" width="240"></a><br><sub><b>2026-12-19</b><br>Unattributed (exploitation of Barracuda ESG zero-day)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/"><img src="days/2026/12/2026-12-18_Dirty-Wrap-CVE-2026-145930-kTLS-Page-Cache-Write-Root-Docker-Escape-Niccolini/kill_chain.svg" alt="2026-12-18 kill chain" width="240"></a><br><sub><b>2026-12-18</b><br>No actor (vulnerability research, public exploit)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/"><img src="days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/kill_chain.svg" alt="2026-12-17 kill chain" width="240"></a><br><sub><b>2026-12-17</b><br>Unattributed (zotero-mcp-server release hijack)</sub></td>
-</tr>
-<tr>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/"><img src="days/2026/12/2026-12-16_Hostile-Harbor-AiTM-Scripted-M365-Takeover-NO_DEVICE-TOTP-Huntress/kill_chain.svg" alt="2026-12-16 kill chain" width="240"></a><br><sub><b>2026-12-16</b><br>Unattributed (Hostile Harbor AiTM kit, RedLogin variant)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/"><img src="days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/kill_chain.svg" alt="2026-12-15 kill chain" width="240"></a><br><sub><b>2026-12-15</b><br>Contracon affiliate (unattributed)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/"><img src="days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/kill_chain.svg" alt="2026-12-14 kill chain" width="240"></a><br><sub><b>2026-12-14</b><br>PLUME CASTLE</sub></td>
 </tr>
 </table>
 <!-- AUTOGEN:GALLERY:END -->

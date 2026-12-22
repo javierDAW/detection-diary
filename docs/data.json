@@ -1,5 +1,143 @@
 [
  {
+  "date": "2026-12-22",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK",
+  "title": "WhiteArmor ransomware: affiliate panel exposes per-victim Rust encryptors, a pxscan.sys BYOVD driver and destructive Linux preparation",
+  "clusters": [
+   "WhiteArmor (new ransomware brand)"
+  ],
+  "country": "Unattributed",
+  "platforms": [
+   "windows",
+   "linux"
+  ],
+  "sectors": [
+   "logistics",
+   "manufacturing",
+   "government",
+   "gambling",
+   "cross-sector"
+  ],
+  "techniques": [
+   "T1078",
+   "T1068",
+   "T1562.001",
+   "T1490",
+   "T1070",
+   "T1547.001",
+   "T1053",
+   "T1543",
+   "T1486",
+   "T1485",
+   "T1489",
+   "T1048.003",
+   "T1135",
+   "T1480"
+  ],
+  "tech_count": 14,
+  "tldr": "CloudSEK published on 2026-12-17 an analysis of WhiteArmor, a ransomware brand that appeared in late October 2026 and claimed more than two dozen victims by early December (including Maersk and Foxconn, with demands up to USD 20 million), after the researchers gained access to its private affiliate panel. Each victim gets a Rust encryptor compiled by the panel's build server for Windows and Linux;",
+  "thumb": "thumbs/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK.svg",
+  "case_rel": "../days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/",
+  "category": "ransomware",
+  "cat_label": "Ransomware / e-crime",
+  "cat_color": "#b03030",
+  "actor": "WhiteArmor (new ransomware brand)",
+  "cve_count": 1,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "whitearmor ransomware: affiliate panel exposes per-victim rust encryptors, a pxscan.sys byovd driver and destructive linux preparation whitearmor (new ransomware brand) unattributed windows linux logistics manufacturing government gambling cross-sector t1078 t1068 t1562.001 t1490 t1070 t1547.001 t1053 t1543 t1486 t1485 t1489 t1048.003 t1135 t1480 ransomware / e-crime "
+ },
+ {
+  "date": "2026-12-21",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru",
+  "title": "RandApp: suspected Iran-nexus espionage uses fake Atlantic Council and CBS News pages to deliver DotNetAgent and a Windows backdoor",
+  "clusters": [
+   "Unnamed suspected Iran-nexus cluster (RandApp)"
+  ],
+  "country": "Iran (suspected, moderate confidence)",
+  "platforms": [
+   "macos",
+   "windows"
+  ],
+  "sectors": [
+   "think-tank",
+   "government",
+   "academia",
+   "media"
+  ],
+  "techniques": [
+   "T1566.002",
+   "T1204.004",
+   "T1059.001",
+   "T1059.004",
+   "T1543.001",
+   "T1053.005",
+   "T1546.015",
+   "T1071.001",
+   "T1105",
+   "T1036"
+  ],
+  "tech_count": 10,
+  "tldr": "Iru reported (The Hacker News, 2026-12-18) a suspected Iranian espionage campaign, named RandApp, that lures think-tank fellows, former officials and outside experts with lookalike Atlantic Council meeting pages and a CBS News guest-invitation form. A fake Cloudflare check tells the visitor to paste a command into Terminal (macOS) or the Run box (Windows); the Mac side installs the .NET Native AOT",
+  "thumb": "thumbs/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru.svg",
+  "case_rel": "../days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/",
+  "category": "espionage",
+  "cat_label": "Espionage / APT",
+  "cat_color": "#2a4a6a",
+  "actor": "Unnamed suspected Iran-nexus cluster (RandApp)",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "randapp: suspected iran-nexus espionage uses fake atlantic council and cbs news pages to deliver dotnetagent and a windows backdoor unnamed suspected iran-nexus cluster (randapp) iran (suspected, moderate confidence) macos windows think-tank government academia media t1566.002 t1204.004 t1059.001 t1059.004 t1543.001 t1053.005 t1546.015 t1071.001 t1105 t1036 espionage / apt "
+ },
+ {
+  "date": "2026-12-20",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity",
+  "title": "massimotest2028: one account, 20 fork pull requests, secrets stolen from Gemini CLI CI and preview builds of 11 open-source projects",
+  "clusters": [
+   "massimotest2028 (single GitHub account, unattributed)"
+  ],
+  "country": "Unattributed",
+  "platforms": [
+   "supply-chain",
+   "cloud-multi",
+   "linux"
+  ],
+  "sectors": [
+   "software",
+   "open-source",
+   "cloud"
+  ],
+  "techniques": [
+   "T1195",
+   "T1677",
+   "T1059.006",
+   "T1059.007",
+   "T1003.007",
+   "T1552.005",
+   "T1560.001",
+   "T1567"
+  ],
+  "tech_count": 8,
+  "tldr": "On 2026-12-18 and 2026-12-19 a single GitHub account, `massimotest2028`, opened 20 pull requests against 11 public repositories in about 23 hours. In `google-gemini/gemini-cli` and `Genesis-Embodied-AI/genesis-world` the attacker's code ran inside privileged GitHub Actions `workflow_run` jobs and left RSA-encrypted secrets in public workflow artifacts; in seven more projects the Vercel or Netlify ",
+  "thumb": "thumbs/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity.svg",
+  "case_rel": "../days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/",
+  "category": "supply-chain",
+  "cat_label": "Supply chain",
+  "cat_color": "#b07a3a",
+  "actor": "massimotest2028 (single GitHub account, unattributed)",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "massimotest2028: one account, 20 fork pull requests, secrets stolen from gemini cli ci and preview builds of 11 open-source projects massimotest2028 (single github account, unattributed) unattributed supply-chain cloud-multi linux software open-source cloud t1195 t1677 t1059.006 t1059.007 t1003.007 t1552.005 t1560.001 t1567 supply chain "
+ },
+ {
   "date": "2026-12-19",
   "year": "2026",
   "month": "2026-12",
