@@ -1,0 +1,49 @@
+title: M365 Mailbox Rule or Forwarding Change to Review After AiTM Sign-in
+id: 148dafb0-c127-4025-a732-01022f5049b1
+status: experimental
+description: |
+  Low confidence behavior rule. ZeroBEC recommends reviewing new inbox rules and forwarding changes after a Demon Cookies compromise,
+  but publishes no rule name, folder or recipient used by the operators, so nothing here is specific to the kit.
+  Detects creation or change of inbox rules that hide, delete or forward mail, and mailbox level forwarding.
+  The rule cannot see the earlier sign-in. Correlate in the SIEM with sigma/03 or an identity risk alert for the same user (suggested
+  window 24 hours), or run kql/k3, which does this. Rules made by Outlook desktop are logged as UpdateInboxRules with another field
+  layout and are not covered.
+references:
+  - https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+author: Jarmi
+date: 2026/12/23
+tags:
+  - attack.collection
+  - attack.persistence
+  - attack.defense-evasion
+  - attack.t1114.003
+  - attack.t1564.008
+logsource:
+  product: m365
+  service: audit
+detection:
+  selection_rule_op:
+    Operation:
+      - 'New-InboxRule'
+      - 'Set-InboxRule'
+  selection_rule_action:
+    Parameters|contains:
+      - 'DeleteMessage'
+      - 'SoftDeleteMessage'
+      - 'MoveToFolder'
+      - 'MarkAsRead'
+      - 'ForwardTo'
+      - 'ForwardAsAttachmentTo'
+      - 'RedirectTo'
+  selection_mailbox_op:
+    Operation: 'Set-Mailbox'
+  selection_mailbox_forward:
+    Parameters|contains:
+      - 'ForwardingSmtpAddress'
+      - 'ForwardingAddress'
+  condition: (selection_rule_op and selection_rule_action) or (selection_mailbox_op and selection_mailbox_forward)
+falsepositives:
+  - Users who sort newsletters or project mail with ordinary inbox rules (very common)
+  - Helpdesk or migration work that sets or clears mailbox forwarding
+
+level: low

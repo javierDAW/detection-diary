@@ -1,0 +1,44 @@
+// Title: Demon Cookies - lure email, document URL and calendar or PDF attachment
+// Id: 9f395baf-5abb-40e5-9e42-05661f8e1c0d
+// MITRE: T1566.001, T1566.002
+// Reference: https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+// Author: Jarmi
+// Date: 2026-12-23
+// Tested on: not executed (Microsoft Defender XDR advanced hunting schema)
+// Confidence: high for hash or full path; medium for host only; the signal name says which one matched
+// FP notes: host-only hits may be unrelated content on the same host. The published SHA256 of the email itself is included only for the
+//           case where the message was forwarded as an attached .eml file; EmailEvents does not store a message hash.
+//           The calendar CONFERENCE link is folded across two lines, so URL extraction may miss it. No URL hit is not a clean result.
+//           Advanced hunting keeps 30 days: the first lure (2026-12-11) ages out in January 2027.
+let lookback = 30d;
+let lureHashes = dynamic([
+    "5d458ce6c1bb54d4fea00641225726a680273d578e561d6cf1f5d14a04bfb0ca",
+    "20b0b0c3e13f6807414372286e662b5fc0f72a222d182f0c514f54f30c457f53",
+    "4795cd1745272f428b342210562532a9a6e46b61fbeea5cfb4d7731677f43171"]);
+let hashHits = EmailAttachmentInfo
+    | where Timestamp > ago(lookback)
+    | where SHA256 in~ (lureHashes)
+    | project NetworkMessageId, RecipientEmailAddress, Signal = "1-published-hash", Detail = strcat(FileName, " ", SHA256);
+let urlHits = EmailUrlInfo
+    | where Timestamp > ago(lookback)
+    | where Url has "/dev/assets/hgh/esign" or Url has "secureshare.html"
+        or UrlDomain =~ "noacss.pk" or UrlDomain endswith ".noacss.pk"
+        or UrlDomain =~ "f1maimigp.com" or UrlDomain endswith ".f1maimigp.com"
+    | extend Signal = iff(Url has "/dev/assets/hgh/esign", "2-full-document-path", "3-host-or-page-name")
+    | project NetworkMessageId, Signal, Detail = strcat(UrlLocation, " ", Url);
+let calendarFiles = EmailAttachmentInfo
+    | where Timestamp > ago(lookback)
+    | where FileName endswith ".ics"
+    | summarize CalendarFiles = make_set(FileName, 10) by NetworkMessageId, RecipientEmailAddress;
+let messages = EmailEvents
+    | where Timestamp > ago(lookback)
+    | project Timestamp, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, SenderIPv4, Subject, DeliveryAction,
+              DeliveryLocation, LatestDeliveryLocation;
+union
+    (hashHits | join kind=inner messages on NetworkMessageId, RecipientEmailAddress),
+    (urlHits | join kind=inner messages on NetworkMessageId)
+| join kind=leftouter calendarFiles on NetworkMessageId, RecipientEmailAddress
+| summarize Signals = make_set(Signal), Details = make_set(Detail, 20), CalendarFiles = take_any(CalendarFiles)
+    by Timestamp, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, SenderIPv4, Subject, DeliveryAction, DeliveryLocation, LatestDeliveryLocation
+| extend CheckCalendar = isnotnull(CalendarFiles) and array_length(CalendarFiles) > 0
+| order by Timestamp desc

@@ -1,0 +1,43 @@
+// Title: Demon Cookies - mailbox rules, forwarding, sent mail and calendar traces after a suspect sign-in
+// Id: 9caec9ef-d95c-46fc-bb75-eae651da7f44
+// MITRE: T1114.003, T1564.008, T1114.002, T1534
+// Reference: https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+// Author: Jarmi
+// Date: 2026-12-23
+// Tested on: not executed (needs a workspace or unified portal where the Sentinel tables and CloudAppEvents are both available)
+// Confidence: medium for mailbox activity tied to a published IP; low for the calendar branch
+// FP notes: the 72 hour window after a suspect sign-in also contains the real user's own activity; compare ClientIp and ask the owner.
+//           Calendar branch: audit records often omit event bodies and links, so an empty result does not prove a clean calendar.
+//           If CloudAppEvents is not available, delete the calendarTraces block and its line in the final union.
+let lookback = 30d;
+let followUp = 72h;
+let panelIps = dynamic(["94.154.32.198", "94.154.32.108", "31.57.219.136", "217.217.97.251", "37.120.247.238", "31.57.38.101", "104.239.66.6"]);
+let suspectUsers = union
+        (SigninLogs | where TimeGenerated > ago(lookback) | where IPAddress in (panelIps) | where tostring(ResultType) == "0"
+            | project SigninTime = TimeGenerated, User = tolower(UserPrincipalName)),
+        (AADNonInteractiveUserSignInLogs | where TimeGenerated > ago(lookback) | where IPAddress in (panelIps) | where tostring(ResultType) == "0"
+            | project SigninTime = TimeGenerated, User = tolower(UserPrincipalName))
+    | summarize FirstSuspectSignin = min(SigninTime), LastSuspectSignin = max(SigninTime) by User;
+let mailboxActivity = OfficeActivity
+    | where TimeGenerated > ago(lookback)
+    | where OfficeWorkload =~ "Exchange"
+    | extend User = tolower(UserId), ClientIpOnly = extract(@"(\d{1,3}(?:\.\d{1,3}){3})", 1, coalesce(ClientIP, Client_IPAddress))
+    | join kind=inner suspectUsers on User
+    | where TimeGenerated between (FirstSuspectSignin .. (LastSuspectSignin + followUp))
+    | extend Signal = case(
+        Operation in~ ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules"), "1-inbox-rule",
+        Operation =~ "Set-Mailbox" and Parameters has_any ("ForwardingSmtpAddress", "ForwardingAddress"), "2-mailbox-forwarding",
+        Operation in~ ("Send", "SendAs", "SendOnBehalf"), "3-mail-sent",
+        Operation =~ "MailItemsAccessed" and ClientIpOnly in (panelIps), "4-mail-read-from-panel-ip",
+        "")
+    | where isnotempty(Signal)
+    | project EventTime = TimeGenerated, Signal, User, Operation, ClientIp = ClientIpOnly, FromPanelIp = ClientIpOnly in (panelIps),
+              FirstSuspectSignin, Detail = tostring(Parameters);
+let calendarTraces = CloudAppEvents
+    | where Timestamp > ago(lookback)
+    | extend Raw = tostring(RawEventData)
+    | where Raw has "noacss.pk" or Raw has "/dev/assets/hgh/esign" or Raw has "f1maimigp.com"
+    | project EventTime = Timestamp, Signal = "5-link-in-cloud-app-event", User = tolower(tostring(RawEventData.UserId)), Operation = ActionType,
+              ClientIp = IPAddress, FromPanelIp = IPAddress in (panelIps), FirstSuspectSignin = datetime(null), Detail = substring(Raw, 0, 1000);
+union mailboxActivity, calendarTraces
+| order by User asc, EventTime asc

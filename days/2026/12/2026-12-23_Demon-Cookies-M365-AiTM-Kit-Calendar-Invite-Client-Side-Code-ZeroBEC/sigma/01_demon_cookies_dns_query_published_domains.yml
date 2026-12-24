@@ -1,0 +1,47 @@
+title: Demon Cookies AiTM Kit - DNS Query for Published Phishing or Panel Domains
+id: c7d972bc-04fc-42ac-b61d-8e571ba82d6c
+status: experimental
+description: |
+  Detects DNS queries for domains ZeroBEC published for the Demon Cookies Microsoft 365 AiTM kit. noacss.pk served the fake Adobe Sign
+  style page, f1maimigp.com (any subdomain) the Microsoft 365 lookalike. The remaining names were seen as certificate common names on
+  related servers, so a lookup of them is a weaker lead and is not proof that a user was phished.
+  Medium confidence. The source advises hunting on the full document URL rather than the host: confirm with sigma/02 and kql/k1.
+  The two dpdns.org entries are full host names on purpose, because dpdns.org is a shared parent domain.
+references:
+  - https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+  - https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html
+author: Jarmi
+date: 2026/12/23
+tags:
+  - attack.initial-access
+  - attack.credential-access
+  - attack.t1566.002
+  - attack.t1557
+logsource:
+  category: dns
+detection:
+  selection_exact:
+    query:
+      - 'noacss.pk'
+      - 'f1maimigp.com'
+      - 'idxaccesauthenskjdf23409872314.dpdns.org'
+      - 'dem0npanelauth754u5gt87f8yh4u5.dpdns.org'
+      - 'authuserdjry7832365971j2ycloud365.com'
+      - 'viewmylogs.vip'
+      - 'viewmylogs.top'
+  selection_subdomain:
+    query|endswith:
+      - '.noacss.pk'
+      - '.f1maimigp.com'
+      - '.idxaccesauthenskjdf23409872314.dpdns.org'
+      - '.dem0npanelauth754u5gt87f8yh4u5.dpdns.org'
+      - '.authuserdjry7832365971j2ycloud365.com'
+      - '.viewmylogs.vip'
+      - '.viewmylogs.top'
+  condition: selection_exact or selection_subdomain
+falsepositives:
+  - Mail security gateways, sandboxes and URL rewriting services that resolve links on behalf of users
+  - Threat intelligence staff or scanners checking the published indicators
+  - Visits to unrelated content on the noacss.pk host
+
+level: medium

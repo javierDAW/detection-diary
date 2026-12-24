@@ -1,0 +1,40 @@
+title: Demon Cookies AiTM Kit - Fake e-Sign Page and office_poll.php Requests
+id: 0d5a7eb1-1ba7-40bc-8df3-e41e438f8ee0
+status: experimental
+description: |
+  Detects proxy requests for the published Demon Cookies document path /dev/assets/hgh/esign, for the page name secureshare.html, or a
+  POST to office_poll.php whose referrer points to the fake e-sign page. office_poll.php alone is deliberately not enough: ZeroBEC saw
+  a DocuSign themed variant that calls the same file name but redirects to a different kit.
+  High confidence for the full path, low to medium for the page name alone. Needs URL visibility (TLS inspection or an endpoint
+  proxy). The referrer branch often fails because browsers may trim or omit the referrer. The code is made in the browser when the
+  POST fails, so a missing or failed office_poll.php request does not mean the user stopped there.
+references:
+  - https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+  - https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html
+author: Jarmi
+date: 2026/12/23
+tags:
+  - attack.initial-access
+  - attack.credential-access
+  - attack.t1566.002
+  - attack.t1557
+logsource:
+  category: proxy
+detection:
+  selection_path:
+    c-uri|contains: '/dev/assets/hgh/esign'
+  selection_page:
+    c-uri|contains: '/secureshare.html'
+  selection_poll:
+    cs-method: 'POST'
+    c-uri|contains: '/office_poll.php'
+  selection_poll_referrer:
+    cs-referer|contains:
+      - '/esign/'
+      - 'secureshare'
+  condition: selection_path or selection_page or (selection_poll and selection_poll_referrer)
+falsepositives:
+  - Legitimate document sharing sites that use a page named secureshare.html (check the host and the rest of the path)
+  - Mail security gateways and sandboxes that open links on behalf of users
+
+level: high

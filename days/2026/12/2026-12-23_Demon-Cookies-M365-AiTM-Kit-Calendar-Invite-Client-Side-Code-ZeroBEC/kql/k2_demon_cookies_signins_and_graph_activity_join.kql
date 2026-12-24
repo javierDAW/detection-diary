@@ -1,0 +1,38 @@
+// Title: Demon Cookies - Entra sign-ins from published IPs joined to Microsoft Graph activity
+// Id: a0c1a86c-8bb0-4740-9aaf-2892d0a4a954
+// MITRE: T1078.004, T1539, T1550.004, T1114.002
+// Reference: https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+// Author: Jarmi
+// Date: 2026-12-23
+// Tested on: not executed (Microsoft Sentinel schema; needs SigninLogs, AADNonInteractiveUserSignInLogs, MicrosoftGraphActivityLogs)
+// Confidence: high for 94.154.32.198 (published victim sign-in source); medium for the six related panel addresses
+// FP notes: reassigned hosting addresses. A sign-in row with GraphCalls = 0 is still a finding: the operator may use Exchange or a
+//           browser session instead of Graph, or the Graph log may not be enabled. That log is off by default in diagnostic settings.
+let lookback = 30d;
+let panelIps = dynamic(["94.154.32.198", "94.154.32.108", "31.57.219.136", "217.217.97.251", "37.120.247.238", "31.57.38.101", "104.239.66.6"]);
+let interactive = SigninLogs
+    | where TimeGenerated > ago(lookback)
+    | where IPAddress in (panelIps)
+    | project SigninTime = TimeGenerated, LogSource = "interactive", UserPrincipalName, UserId, IPAddress, AppDisplayName, ResultType,
+              AuthenticationProtocol, UserAgent, SessionId, UniqueTokenIdentifier;
+let nonInteractive = AADNonInteractiveUserSignInLogs
+    | where TimeGenerated > ago(lookback)
+    | where IPAddress in (panelIps)
+    | project SigninTime = TimeGenerated, LogSource = "non-interactive", UserPrincipalName, UserId, IPAddress, AppDisplayName, ResultType,
+              AuthenticationProtocol, UserAgent, SessionId, UniqueTokenIdentifier;
+let suspectSignins = union interactive, nonInteractive;
+let graphByToken = MicrosoftGraphActivityLogs
+    | where TimeGenerated > ago(lookback)
+    | where isnotempty(SignInActivityId)
+    | join kind=inner (suspectSignins | where isnotempty(UniqueTokenIdentifier) | distinct UniqueTokenIdentifier)
+        on $left.SignInActivityId == $right.UniqueTokenIdentifier
+    | summarize GraphCalls = count(), FirstCall = min(TimeGenerated), LastCall = max(TimeGenerated),
+                GraphIps = make_set(IPAddress, 20), GraphAppIds = make_set(AppId, 20), Methods = make_set(RequestMethod, 10),
+                StatusCodes = make_set(ResponseStatusCode, 20), SampleUris = make_set(RequestUri, 25)
+        by UniqueTokenIdentifier;
+suspectSignins
+| join kind=leftouter graphByToken on UniqueTokenIdentifier
+| extend GraphCalls = coalesce(GraphCalls, 0), SignInSucceeded = tostring(ResultType) == "0"
+| project SigninTime, LogSource, UserPrincipalName, UserId, IPAddress, SignInSucceeded, ResultType, AppDisplayName, AuthenticationProtocol,
+          UserAgent, SessionId, UniqueTokenIdentifier, GraphCalls, FirstCall, LastCall, GraphIps, GraphAppIds, Methods, StatusCodes, SampleUris
+| order by SigninTime desc

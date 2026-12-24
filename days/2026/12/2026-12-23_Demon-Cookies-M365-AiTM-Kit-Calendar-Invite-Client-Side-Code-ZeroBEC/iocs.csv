@@ -1,0 +1,29 @@
+type,value,context,confidence,source
+domain,noacss.pk,Hosts the document lure path /dev/assets/hgh/esign,high,ZeroBEC 2026-12-22
+url,noacss.pk/dev/assets/hgh/esign,"Lure URL in PDF, calendar and email (8 occurrences); page /esign/secureshare.html",high,ZeroBEC 2026-12-22
+domain,f1maimigp.com,Parent of the fallback redirect and sign-in lookalike hosts,high,ZeroBEC 2026-12-22
+domain,av.f1maimigp.com,Fallback FINAL_REDIRECT_URL in secureshare.js,high,ZeroBEC 2026-12-22
+domain,98oiukjq.f1maimigp.com,Microsoft 365 lookalike sign-in page,high,ZeroBEC 2026-12-22
+ipv4,94.154.32.198,Operator panel DEMON v3.5.9 on port 8443 (France); second sign-in source,high,ZeroBEC 2026-12-22
+ipv4,94.154.32.108,Related IP published by ZeroBEC; no victim sign-ins reported,medium,ZeroBEC 2026-12-22
+ipv4,31.57.219.136,Related IP published by ZeroBEC; no victim sign-ins reported,medium,ZeroBEC 2026-12-22
+ipv4,217.217.97.251,Related IP published by ZeroBEC; no victim sign-ins reported,medium,ZeroBEC 2026-12-22
+ipv4,37.120.247.238,Related IP published by ZeroBEC; no victim sign-ins reported,medium,ZeroBEC 2026-12-22
+ipv4,31.57.38.101,Related IP published by ZeroBEC; no victim sign-ins reported,medium,ZeroBEC 2026-12-22
+ipv4,104.239.66.6,Related IP published by ZeroBEC; no victim sign-ins reported,medium,ZeroBEC 2026-12-22
+domain,viewmylogs.vip,Related panel certificate CN,medium,ZeroBEC 2026-12-22
+domain,viewmylogs.top,Related panel certificate CN,medium,ZeroBEC 2026-12-22
+domain,idxaccesauthenskjdf23409872314.dpdns.org,Related panel certificate CN,medium,ZeroBEC 2026-12-22
+domain,authuserdjry7832365971j2ycloud365.com,Related panel certificate CN,medium,ZeroBEC 2026-12-22
+domain,dem0npanelauth754u5gt87f8yh4u5.dpdns.org,Related panel certificate CN,medium,ZeroBEC 2026-12-22
+sha256,5d458ce6c1bb54d4fea00641225726a680273d578e561d6cf1f5d14a04bfb0ca,Lure email,high,ZeroBEC 2026-12-22
+sha256,20b0b0c3e13f6807414372286e662b5fc0f72a222d182f0c514f54f30c457f53,Lure PDF,high,ZeroBEC 2026-12-22
+sha256,4795cd1745272f428b342210562532a9a6e46b61fbeea5cfb4d7731677f43171,Lure calendar invite,high,ZeroBEC 2026-12-22
+string,secureshare_active_sid,sessionStorage pointer key in secureshare.js,high,ZeroBEC 2026-12-22
+string,secureshare_client_,Prefix of the client-side session record key,high,ZeroBEC 2026-12-22
+string,generateCodeClientSide,Function that makes the code locally when the POST fails,high,ZeroBEC 2026-12-22
+string,verifyClientSide,Function that checks the code locally,high,ZeroBEC 2026-12-22
+string,office_poll.php,"API_BASE endpoint; also used by a DocuSign variant, weak alone",medium,ZeroBEC 2026-12-22
+string,DEMON v3.5.9 - Cookies Panel,Operator panel title,high,ZeroBEC 2026-12-22
+note,Entra join,Join MicrosoftGraphActivityLogs.SignInActivityId to UniqueTokenIdentifier (interactive and non-interactive sign-ins),high,ZeroBEC 2026-12-22
+note,No CVE,Phishing kit; no vulnerability involved,high,ZeroBEC 2026-12-22

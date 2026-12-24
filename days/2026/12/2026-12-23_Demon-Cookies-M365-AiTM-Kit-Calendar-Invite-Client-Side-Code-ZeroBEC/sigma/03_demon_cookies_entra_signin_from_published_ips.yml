@@ -1,0 +1,40 @@
+title: Demon Cookies AiTM Kit - Entra ID Sign-in From Published Operator IP Addresses
+id: de91299c-b51b-4ea2-a505-4cb7bc8741b9
+status: experimental
+description: |
+  Detects Entra ID sign-ins from the operator panel address 94.154.32.198, where ZeroBEC saw the second of two closely spaced sign-ins
+  for the same account, or from six related panel addresses. For those six the source reports a panel, not a victim sign-in.
+  Apply the same logic to the non-interactive sign-in log, because a replayed session may appear only there (kql/k2 covers both).
+  No device code request is expected in the logs: the nine character code is generated and checked in the victim browser.
+  IP addresses decay. Re-validate ownership before acting on a hit long after December 2026.
+references:
+  - https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit
+  - https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html
+author: Jarmi
+date: 2026/12/23
+tags:
+  - attack.initial-access
+  - attack.credential-access
+  - attack.defense-evasion
+  - attack.t1078.004
+  - attack.t1539
+  - attack.t1550.004
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  selection:
+    IPAddress|cidr:
+      - '94.154.32.198/32'
+      - '94.154.32.108/32'
+      - '31.57.219.136/32'
+      - '217.217.97.251/32'
+      - '37.120.247.238/32'
+      - '31.57.38.101/32'
+      - '104.239.66.6/32'
+  condition: selection
+falsepositives:
+  - Hosting or VPN customers who receive one of these addresses after the operator releases it
+  - Authorised testing from the same hosting ranges
+
+level: high
