@@ -1,0 +1,35 @@
+// Title: PyMilvus supply chain - malicious versions in inventory, install commands and published file hashes
+// Id: ef5d7958-fbfa-4fbf-8da4-b0882f172b79
+// MITRE: T1195.002 (Compromise Software Supply Chain)
+// Reference: https://stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer
+// Author: Jarmi
+// Date: 2026-12-24
+// Tested on: not executed (Defender XDR DeviceTvmSoftwareInventory, DeviceProcessEvents and DeviceFileEvents schemas)
+// Confidence: high for a hash match, medium for version or command matches, low for the unpinned-window signal.
+// FP notes: DeviceTvmSoftwareInventory may not list Python packages at all, so an empty result there is not a clean result. File events
+//           cover only onboarded devices and may lack SHA256. Short-lived CI runners and containers are usually absent; use hunts/peak_h1.
+//           Signal 4 covers any pymilvus install in the PyPI exposure window (07:24-07:59 UTC); confirm the resolved version by hand.
+let badVersions = dynamic(["3.0.6", "3.1.0rc122"]);
+let badHashes = dynamic([
+    "4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef",
+    "cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d",
+    "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab"]);
+let inventory = DeviceTvmSoftwareInventory
+    | where SoftwareName has "pymilvus" and SoftwareVersion in (badVersions)
+    | project EventTime = datetime(null), Signal = "1-inventory-version", DeviceName, Account = "", Detail = strcat(SoftwareName, " ", SoftwareVersion), Hash = "";
+let commands = DeviceProcessEvents
+    | where Timestamp >= datetime(2026-12-22T06:59:00Z)
+    | where ProcessCommandLine has "pymilvus"
+    | where ProcessCommandLine contains "3.0.6" or ProcessCommandLine contains "3.1.0rc122"
+    | project EventTime = Timestamp, Signal = "2-version-on-command-line", DeviceName, Account = AccountName, Detail = ProcessCommandLine, Hash = "";
+let files = DeviceFileEvents
+    | where Timestamp >= datetime(2026-12-22T06:59:00Z)
+    | where SHA256 in (badHashes) or FolderPath contains "pymilvus-3.0.6" or FolderPath contains "pymilvus-3.1.0rc122"
+    | project EventTime = Timestamp, Signal = iff(SHA256 in (badHashes), "3-published-hash", "3-version-in-path"), DeviceName, Account = InitiatingProcessAccountName, Detail = FolderPath, Hash = SHA256;
+let windowInstalls = DeviceProcessEvents
+    | where Timestamp between (datetime(2026-12-22T07:24:00Z) .. datetime(2026-12-22T08:00:00Z))
+    | where ProcessCommandLine has "pymilvus" and ProcessCommandLine has_any ("install", "add", "sync", "update", "upgrade")
+    | project EventTime = Timestamp, Signal = "4-install-in-exposure-window", DeviceName, Account = AccountName, Detail = ProcessCommandLine, Hash = "";
+union inventory, commands, files, windowInstalls
+| summarize FirstSeen = min(EventTime), LastSeen = max(EventTime), Rows = count(), Accounts = make_set(Account, 10), Details = make_set(Detail, 20), Hashes = make_set(Hash, 5) by DeviceName, Signal
+| order by DeviceName asc, Signal asc

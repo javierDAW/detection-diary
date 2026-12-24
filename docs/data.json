@@ -1,5 +1,91 @@
 [
  {
+  "date": "2026-12-24",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity",
+  "title": "pymilvus 3.0.6: a credential stealer published to PyPI through the project's own trusted-publishing pipeline",
+  "clusters": [
+   "Unattributed (compromised sre-ci-robot automation account)"
+  ],
+  "country": "Unattributed",
+  "platforms": [
+   "supply-chain",
+   "linux",
+   "windows",
+   "macos"
+  ],
+  "sectors": [
+   "software",
+   "ai-ml",
+   "cloud",
+   "developers"
+  ],
+  "techniques": [
+   "T1195.002",
+   "T1078",
+   "T1199",
+   "T1059.006",
+   "T1552.001",
+   "T1552.004",
+   "T1552.005",
+   "T1005",
+   "T1041"
+  ],
+  "tech_count": 9,
+  "tldr": "On 2026-12-22 pymilvus 3.0.6, the official Python SDK for the Milvus vector database (about 3.3 million monthly downloads per SafeDep), was published to PyPI with a credential stealer in `pymilvus/__init__.py` and stayed up for roughly 30 minutes (from 07:24 UTC) before removal. No PyPI token was stolen: the project's automation account `sre-ci-robot` pushed an unsigned commit straight to `master`",
+  "thumb": "thumbs/2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity.svg",
+  "case_rel": "../days/2026/12/2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/",
+  "category": "supply-chain",
+  "cat_label": "Supply chain",
+  "cat_color": "#b07a3a",
+  "actor": "Unattributed (compromised sre-ci-robot automation account)",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "pymilvus 3.0.6: a credential stealer published to pypi through the project's own trusted-publishing pipeline unattributed (compromised sre-ci-robot automation account) unattributed supply-chain linux windows macos software ai-ml cloud developers t1195.002 t1078 t1199 t1059.006 t1552.001 t1552.004 t1552.005 t1005 t1041 supply chain "
+ },
+ {
+  "date": "2026-12-23",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-23_Demon-Cookies-M365-AiTM-Kit-Calendar-Invite-Client-Side-Code-ZeroBEC",
+  "title": "Demon Cookies: a Microsoft 365 AiTM kit that makes its verification code in the browser and keeps its link alive in calendar invites",
+  "clusters": [
+   "Demon Cookies kit (operators unattributed)"
+  ],
+  "country": "Unattributed",
+  "platforms": [
+   "cloud-multi"
+  ],
+  "sectors": [
+   "cross-sector",
+   "microsoft-365-tenants"
+  ],
+  "techniques": [
+   "T1566.001",
+   "T1566.002",
+   "T1557",
+   "T1539",
+   "T1550.004",
+   "T1114.003",
+   "T1098.002",
+   "T1036"
+  ],
+  "tech_count": 8,
+  "tldr": "ZeroBEC reported on 2026-12-22 a previously undocumented adversary-in-the-middle (AiTM) phishing kit for Microsoft 365, which it calls Demon Cookies, after a trail that began on 2026-12-11. The lure is an \"e-Sign Delivered\" email with a funding-agreement PDF and a calendar invite whose reminder resurfaces the link two days later; the page shows a nine-character \"verification code\" that the browser",
+  "thumb": "thumbs/2026-12-23_Demon-Cookies-M365-AiTM-Kit-Calendar-Invite-Client-Side-Code-ZeroBEC.svg",
+  "case_rel": "../days/2026/12/2026-12-23_Demon-Cookies-M365-AiTM-Kit-Calendar-Invite-Client-Side-Code-ZeroBEC/",
+  "category": "identity-cloud",
+  "cat_label": "Identity / Cloud / SaaS",
+  "cat_color": "#6a4ca6",
+  "actor": "Demon Cookies kit (operators unattributed)",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "demon cookies: a microsoft 365 aitm kit that makes its verification code in the browser and keeps its link alive in calendar invites demon cookies kit (operators unattributed) unattributed cloud-multi cross-sector microsoft-365-tenants t1566.001 t1566.002 t1557 t1539 t1550.004 t1114.003 t1098.002 t1036 identity / cloud / saas "
+ },
+ {
   "date": "2026-12-22",
   "year": "2026",
   "month": "2026-12",

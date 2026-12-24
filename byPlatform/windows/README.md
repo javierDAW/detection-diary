@@ -4,11 +4,12 @@
 
 # Platforms: windows
 
-103 day(s) covering this platform.
+104 day(s) covering this platform.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-24 | pymilvus 3.0.6: a credential stealer published to PyPI through the project's own trusted-publishing pipeline | Unattributed (compromised sre-ci-robot automation account) | [`2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/`](../../days/2026/12/2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/) |
 | 2026-12-22 | WhiteArmor ransomware: affiliate panel exposes per-victim Rust encryptors, a pxscan.sys BYOVD driver and destructive Linux preparation | WhiteArmor (new ransomware brand) | [`2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/`](../../days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/) |
 | 2026-12-21 | RandApp: suspected Iran-nexus espionage uses fake Atlantic Council and CBS News pages to deliver DotNetAgent and a Windows backdoor | Unnamed suspected Iran-nexus cluster (RandApp) | [`2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/`](../../days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/) |
 | 2026-12-17 | zotero-mcp-server 0.18.1: a hijacked release of a popular MCP server drops malware on Windows and macOS | Unattributed (zotero-mcp-server release hijack) | [`2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/`](../../days/2026/12/2026-12-17_zotero-mcp-server-0-18-1-Hijacked-Release-PyPI-MCP-Registry-GHCR-Dropper-Socket-StepSecurity/) |

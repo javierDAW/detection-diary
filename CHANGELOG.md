@@ -1,3 +1,37 @@
+## 2026.12.24 — Day 184 — pymilvus 3.0.6: credential stealer published through the project's own trusted-publishing pipeline
+
+### Added
+- `days/2026/12/2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/` — StepSecurity (2026-12-22) and six other vendors: the project's automation account pushed an unsigned commit to `master` and created a release, and trusted publishing uploaded 3.0.6 with a stealer that runs on import; two bugs stop exfiltration. Unattributed.
+- Sigma (4): connection to the collector; bad versions on a command line; Python reading credential files; GitHub audit automation-account push or release run (low confidence).
+- KQL (3): collector connections; inventory, install and hash; perimeter egress since 07:00 UTC.
+- YARA (1 file, 3 rules): marker and collector, generic credential collector, exact hashes.
+- Suricata (1 file, 5 sids 3184000001-3184000005): POST `/collect`, host header, port 8080, IP, urllib POST (low confidence).
+- PEAK hunts (3): bad versions in hosts, images and mirrors; egress and rotation scope; release pipeline hygiene.
+- `iocs.csv` (19 entries). No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, `acc-supply-chain` accent.
+
+### Pedagogy
+- Trusted publishing authenticates the build location, not the decision to release.
+- Automation accounts are identities: sign commits, protect the default branch, require publish approval.
+- Hash pinning plus a minimum release age turns a 30-minute window into a non-event.
+
+## 2026.12.23 — Day 183 — Demon Cookies: Microsoft 365 AiTM kit with a browser-made code and calendar-borne links
+
+### Added
+- `days/2026/12/2026-12-23_Demon-Cookies-M365-AiTM-Kit-Calendar-Invite-Client-Side-Code-ZeroBEC/` — ZeroBEC (2026-12-22): a new AiTM kit whose lure keeps its link alive in a calendar reminder and whose nine-character code is generated and checked in the browser, so Entra shows no device grant. Overlaps in code with DEBULL; no actor named.
+- Sigma (4): published domains in DNS; fake e-sign path in proxy; Entra sign-ins from published IPs; mailbox rule or forwarding after an AiTM sign-in (low confidence).
+- KQL (3): email URL and calendar attachment; sign-ins joined to Graph activity; post sign-in mailbox and calendar activity.
+- YARA (1 file, 3 rules): client-side code, calendar lure, operator panel page.
+- Suricata (1 file, 5 sids 3183000001-3183000005): DNS, SNI, URI path, published IPs, certificate subjects.
+- PEAK hunts (3): calendar link surviving email purge; client-side code and panel sign-ins; mailbox changes and revocation scope.
+- `iocs.csv` (27 entries). No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, `acc-identity-cloud` accent.
+
+### Pedagogy
+- No device-code grant in Entra does not mean no phishing.
+- Email remediation is incomplete while the calendar event holds the link.
+- Hunt the full URL, not the host.
+
 ## 2026.12.22 — Day 182 — WhiteArmor ransomware: Rust encryptors, pxscan.sys BYOVD and destructive Linux preparation
 
 ### Added

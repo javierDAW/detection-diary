@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">pymilvus 3.0.6 PyPI trusted publishing compromise kill chain</title>
+<desc id="d">Left lane shows the project and consumer path: the automation account sre-ci-robot probing with a fork pull request, a direct unsigned push to master, a release that triggered the trusted-publishing workflow, pymilvus 3.0.6 live on PyPI for about 30 minutes, a credential stealer that runs on import, two bugs that stopped exfiltration, and the response. Right lane shows the probe, the TestPyPI dry run, the PyPI release, the targeted data, the collector and same-week context. Critical badges mark the account abuse, the direct push, the release, the stealer and the target data. Detection anchors are egress to the collector IP, installs of the bad versions and automation accounts pushing directly to the default branch.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent — header bar / pill only; lanes & stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-supply-chain" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">pymilvus 3.0.6: credential stealer published through the project's own pipeline</text>
+<text class="meta" x="20" y="58">Vendor: StepSecurity, Socket, SafeDep · Date: 2026-12-22 · Cluster: unattributed · Day 184</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080" rx="8"/>
+<rect class="laneR" x="450" y="85" width="410" height="1080" rx="8"/>
+<text class="laneLabelL" x="32" y="106">PROJECT PIPELINE AND CONSUMERS</text>
+<text class="laneLabelR" x="462" y="106">ATTACKER ACTIONS AND ECOSYSTEM CONTEXT</text>
+<rect class="stageK" x="30" y="120" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="140" r="14"/><text class="badgeText" x="50" y="144">1</text>
+<text class="label" x="72" y="144">Automation account used</text>
+<text class="sub" x="44" y="168">sre-ci-robot forks the repo at 06:59 UTC</text>
+<text class="sub" x="44" y="184">PR #4035 from probe-inject, closed unmerged</text>
+<text class="sub" x="44" y="200">Account compromise method unknown</text>
+<text class="mono" x="44" y="226">milvus-io/pymilvus</text>
+<text class="mono" x="44" y="244">branch probe-inject</text>
+<rect class="stageK" x="30" y="270" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="290" r="14"/><text class="badgeText" x="50" y="294">2</text>
+<text class="label" x="72" y="294">Direct push to master</text>
+<text class="sub" x="44" y="318">Commit 89eb3cd at 07:06, unsigned, no PR</text>
+<text class="sub" x="44" y="334">163 lines added to pymilvus/__init__.py</text>
+<text class="sub" x="44" y="350">TestPyPI dev build 3.1.0rc122 published</text>
+<text class="mono" x="44" y="376">89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be</text>
+<text class="mono" x="44" y="394">TestPyPI workflow ran at 07:06</text>
+<rect class="stageK" x="30" y="420" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="440" r="14"/><text class="badgeText" x="50" y="444">3</text>
+<text class="label" x="72" y="444">Release created, workflow runs</text>
+<text class="sub" x="44" y="468">v3.0.6 release created at 07:24 UTC</text>
+<text class="sub" x="44" y="484">publish_on_release.yml, trusted publishing</text>
+<text class="sub" x="44" y="500">No stolen PyPI token needed</text>
+<text class="mono" x="44" y="526">workflow run 50999741587</text>
+<text class="mono" x="44" y="544">release event is the trigger</text>
+<rect class="stage" x="30" y="570" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="590" r="14"/><text class="badgeText" x="50" y="594">4</text>
+<text class="label" x="72" y="594">3.0.6 live on PyPI</text>
+<text class="sub" x="44" y="618">Wheel and sdist for about 30 minutes</text>
+<text class="sub" x="44" y="634">Revert on master at 07:25, release stays</text>
+<text class="sub" x="44" y="650">Removed 07:50 to 07:59 UTC</text>
+<text class="mono" x="44" y="676">pymilvus 3.0.6, 3.3M monthly downloads</text>
+<text class="mono" x="44" y="694">3.0.5 is the clean version</text>
+<rect class="stageK" x="30" y="720" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="740" r="14"/><text class="badgeText" x="50" y="744">5</text>
+<text class="label" x="72" y="744">Stealer runs on import</text>
+<text class="sub" x="44" y="768">Daemon thread, helper names deleted</text>
+<text class="sub" x="44" y="784">Env vars, /proc/1/environ, shell history</text>
+<text class="sub" x="44" y="800">Cloud, git and AI tool credentials</text>
+<text class="mono" x="44" y="826">import pymilvus</text>
+<text class="mono" x="44" y="844">Supply chain injection: pymilvus package</text>
+<rect class="stage" x="30" y="870" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="890" r="14"/><text class="badgeText" x="50" y="894">6</text>
+<text class="label" x="72" y="894">Exfiltration fails (two bugs)</text>
+<text class="sub" x="44" y="918">Mixed list raises ValueError</text>
+<text class="sub" x="44" y="934">Main thread deletes names, NameError</text>
+<text class="sub" x="44" y="950">Intended HTTP POST, 3 s timeout</text>
+<text class="mono" x="44" y="976">131.162.125[.]176:8080/collect</text>
+<text class="mono" x="44" y="994">technique remains live</text>
+<rect class="stage" x="30" y="1020" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="1040" r="14"/><text class="badgeText" x="50" y="1044">7</text>
+<text class="label" x="72" y="1044">Response</text>
+<text class="sub" x="44" y="1068">Pin 3.0.5, rebuild images, purge mirrors</text>
+<text class="sub" x="44" y="1084">Rotate credentials of importing hosts</text>
+<text class="sub" x="44" y="1100">Block the IP, search egress from 07:00 UTC</text>
+<text class="mono" x="44" y="1126">pip show pymilvus</text>
+<text class="mono" x="44" y="1144">hash pinning, minimum release age</text>
+<rect class="op" x="460" y="125" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="145" r="14"/><text class="badgeText" x="480" y="149">A</text>
+<text class="label" x="502" y="149">Probe</text>
+<text class="sub" x="474" y="173">Fork and PR to test the pipeline</text>
+<text class="sub" x="474" y="189">Branch deleted within two minutes</text>
+<text class="sub" x="474" y="205">Chinese-language injection instructions</text>
+<text class="mono" x="474" y="251">PR #4035 closed 07:04 UTC</text>
+<text class="mono" x="474" y="269">docstring marker in the code</text>
+<rect class="op" x="460" y="295" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="315" r="14"/><text class="badgeText" x="480" y="319">B</text>
+<text class="label" x="502" y="319">TestPyPI dry run</text>
+<text class="sub" x="474" y="343">Workflow published 3.1.0rc122</text>
+<text class="sub" x="474" y="359">Same injected block</text>
+<text class="sub" x="474" y="375">Removed together with 3.0.6</text>
+<text class="mono" x="474" y="421">TestPyPI 3.1.0rc122</text>
+<text class="mono" x="474" y="439">07:06 UTC</text>
+<rect class="opK" x="460" y="465" width="395" height="155" rx="6"/>
+<circle class="badgeK" cx="480" cy="485" r="14"/><text class="badgeText" x="480" y="489">C</text>
+<text class="label" x="502" y="489">PyPI release</text>
+<text class="sub" x="474" y="513">Trusted publishing built commit 89eb3cd</text>
+<text class="sub" x="474" y="529">Visible about 30 minutes</text>
+<text class="sub" x="474" y="545">Socket flagged it within 3.5 minutes</text>
+<text class="mono" x="474" y="591">wheel cb09b05151f251c0...</text>
+<text class="mono" x="474" y="609">sdist c85afda291f2f942...</text>
+<rect class="opK" x="460" y="635" width="395" height="155" rx="6"/>
+<circle class="badgeK" cx="480" cy="655" r="14"/><text class="badgeText" x="480" y="659">D</text>
+<text class="label" x="502" y="659">Target data</text>
+<text class="sub" x="474" y="683">AWS, Azure, kube, Vault, git tokens</text>
+<text class="sub" x="474" y="699">Claude Code, Codex, OpenAI, Gemini</text>
+<text class="sub" x="474" y="715">OpenCode and OpenClaw credentials</text>
+<text class="mono" x="474" y="761">~/.vault-token ~/.git-credentials</text>
+<text class="mono" x="474" y="779">~/.claude ~/.codex ~/.openai</text>
+<rect class="op" x="460" y="805" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="825" r="14"/><text class="badgeText" x="480" y="829">E</text>
+<text class="label" x="502" y="829">Collector</text>
+<text class="sub" x="474" y="853">Plain HTTP, gzipped JSON, POST</text>
+<text class="sub" x="474" y="869">No data seen reaching it (bugs)</text>
+<text class="sub" x="474" y="885">Single IP, port 8080</text>
+<text class="mono" x="474" y="931">131.162.125[.]176:8080</text>
+<text class="mono" x="474" y="949">/collect</text>
+<rect class="op" x="460" y="975" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="995" r="14"/><text class="badgeText" x="480" y="999">F</text>
+<text class="label" x="502" y="999">Same-week context</text>
+<text class="sub" x="474" y="1023">pyxcp releases via trusted publishing</text>
+<text class="sub" x="474" y="1039">Open Interpreter account pushed CI dumps</text>
+<text class="sub" x="474" y="1055">Pattern: maintainer identities abused</text>
+<text class="mono" x="474" y="1101">Socket 2026-12-23 (pyxcp)</text>
+<text class="mono" x="474" y="1119">SafeDep: 22 CI secrets dumped</text>
+<line class="arrow" x1="227" y1="255" x2="227" y2="270" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="405" x2="227" y2="420" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="555" x2="227" y2="570" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="705" x2="227" y2="720" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="855" x2="227" y2="870" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="1005" x2="227" y2="1020" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="190" x2="425" y2="187" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="360" x2="425" y2="337" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="530" x2="425" y2="487" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="700" x2="425" y2="637" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="870" x2="425" y2="787" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="937" x2="460" y2="1040" marker-end="url(#ah)"/>
+<rect class="footer" x="20" y="1175" width="840" height="95" rx="6"/>
+<text class="footerH" x="32" y="1196">Detection anchors</text>
+<text class="footerT" x="32" y="1216">Egress to 131.162.125.176; installs of 3.0.6 and 3.1.0rc122; Python reading credential files; automation accounts pushing to the default branch.</text>
+<text class="footerT" x="32" y="1234">Response: pin 3.0.5, rebuild environments, purge caches and mirrors, rotate reachable credentials, review release approvals.</text>
+<text class="footerT" x="32" y="1252">Control: environment approval for trusted publishing, signed commits, branch protection for bots, hash pinning and minimum release age.</text>
+</svg>

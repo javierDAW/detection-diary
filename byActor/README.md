@@ -56,6 +56,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Cyberkick Ltd. (RoboVPN)](./cyberkick-ltd-robovpn/) | 1 |
 | [DPRK-linked intrusion set (Quantstamp; Lazarus-cluster overlap, not definitively attributed)](./dprk-linked-intrusion-set-quantstamp-lazarus-cluster-overlap-not-definitively-attributed/) | 1 |
 | [Dadsec](./dadsec/) | 1 |
+| [Demon Cookies kit (operators unattributed)](./demon-cookies-kit-operators-unattributed/) | 1 |
 | [DevilNFC](./devilnfc/) | 1 |
 | [Dire Wolf (DireWolf) ransomware group](./dire-wolf-direwolf-ransomware-group/) | 1 |
 | [Discover-Tech](./discover-tech/) | 1 |
@@ -217,6 +218,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Unattributed (advisory-only, no actor)](./unattributed-advisory-only-no-actor/) | 1 |
 | [Unattributed (agent-framework PyPI compromise)](./unattributed-agent-framework-pypi-compromise/) | 1 |
 | [Unattributed (agentic AI offensive framework)](./unattributed-agentic-ai-offensive-framework/) | 1 |
+| [Unattributed (compromised sre-ci-robot automation account)](./unattributed-compromised-sre-ci-robot-automation-account/) | 1 |
 | [Unattributed (device-code phishing with ROADtools / GraphSpy tradecraft)](./unattributed-device-code-phishing-with-roadtools-graphspy-tradecraft/) | 1 |
 | [Unattributed (exploitation of Barracuda ESG zero-day)](./unattributed-exploitation-of-barracuda-esg-zero-day/) | 1 |
 | [Unattributed (help desk impersonation operators)](./unattributed-help-desk-impersonation-operators/) | 1 |

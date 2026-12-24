@@ -1,0 +1,23 @@
+// Title: PyMilvus 3.0.6 stealer - perimeter and syslog egress to 131.162.125.176 since 2026-12-22 07:00 UTC
+// Id: 3caccdfa-bee3-43b5-ae0a-3fc458ce3347
+// MITRE: T1048.003 (Exfiltration Over Unencrypted Non-C2 Protocol)
+// Reference: https://stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer
+// Author: Jarmi
+// Date: 2026-12-24
+// Tested on: not executed (Microsoft Sentinel CommonSecurityLog and Syslog schemas)
+// Confidence: high for the IP as an IOC. Covers build runners and containers with no endpoint agent, if their egress is logged.
+// FP notes: scanners, analysts and threat-intel lookups that write the IP into a log line; IP reassignment. A NAT address can hide many
+//           runners, so use the time and source port to find the job. SentBytes is empty when the device does not report it.
+let startTime = datetime(2026-12-22T07:00:00Z);
+let collector = "131.162.125.176";
+let perimeter = CommonSecurityLog
+    | where TimeGenerated >= startTime
+    | where DestinationIP == collector or DestinationHostName == collector or RequestURL has collector
+    | project EventTime = TimeGenerated, Origin = "CommonSecurityLog", Source = SourceIP, Port = tostring(DestinationPort), Action = DeviceAction, Detail = RequestURL, Bytes = tolong(SentBytes);
+let syslogHits = Syslog
+    | where TimeGenerated >= startTime
+    | where SyslogMessage has collector
+    | project EventTime = TimeGenerated, Origin = "Syslog", Source = Computer, Port = "", Action = ProcessName, Detail = SyslogMessage, Bytes = long(null);
+union perimeter, syslogHits
+| summarize FirstSeen = min(EventTime), LastSeen = max(EventTime), Events = count(), TotalSentBytes = sum(Bytes), Ports = make_set(Port, 10), Actions = make_set(Action, 10), Samples = make_set(Detail, 5) by Origin, Source
+| order by FirstSeen asc

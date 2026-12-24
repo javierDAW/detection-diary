@@ -13,18 +13,18 @@ Source of truth: each day's `README.md` frontmatter.
 |---|---|
 | [active-directory](./active-directory/) | 2 |
 | [android](./android/) | 6 |
-| [cloud-multi](./cloud-multi/) | 57 |
+| [cloud-multi](./cloud-multi/) | 58 |
 | [cryptocurrency](./cryptocurrency/) | 1 |
 | [ios](./ios/) | 1 |
 | [iot](./iot/) | 11 |
-| [linux](./linux/) | 79 |
-| [macos](./macos/) | 24 |
+| [linux](./linux/) | 80 |
+| [macos](./macos/) | 25 |
 | [microsoft-365](./microsoft-365/) | 1 |
 | [mobile](./mobile/) | 1 |
 | [network-edge](./network-edge/) | 51 |
 | [nutanix-ahv](./nutanix-ahv/) | 1 |
 | [ot-ics](./ot-ics/) | 14 |
 | [saas](./saas/) | 1 |
-| [supply-chain](./supply-chain/) | 35 |
+| [supply-chain](./supply-chain/) | 36 |
 | [vmware-esxi](./vmware-esxi/) | 2 |
-| [windows](./windows/) | 103 |
+| [windows](./windows/) | 104 |

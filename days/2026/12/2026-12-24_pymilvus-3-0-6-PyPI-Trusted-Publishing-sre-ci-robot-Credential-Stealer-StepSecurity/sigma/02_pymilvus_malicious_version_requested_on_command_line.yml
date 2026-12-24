@@ -1,0 +1,43 @@
+title: PyMilvus Supply Chain - Malicious Version 3.0.6 or 3.1.0rc122 Requested by Package Manager
+id: 2f82c1f2-c582-4ddd-a7d9-9bd7814be220
+status: experimental
+description: |
+  Detects a command line that names one of the two malicious pymilvus versions (3.0.6 on PyPI, 3.1.0rc122 on TestPyPI) together with
+  a Python package manager (pip, uv, poetry, conda, pdm, pipenv). Known gap - an unpinned "pip install pymilvus" or an install from a
+  requirements or lock file during the exposure window never shows the version here. Use the inventory queries in kql/k2 and
+  hunts/peak_h1 for those. Installing does not run the stealer; the first "import pymilvus" does.
+references:
+  - https://stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer
+author: Jarmi
+date: 2026/12/24
+tags:
+  - attack.initial-access
+  - attack.t1195.002
+  - attack.execution
+logsource:
+  category: process_creation
+detection:
+  selection_tool:
+    CommandLine|contains:
+      - 'pip'
+      - 'uv '
+      - 'poetry'
+      - 'conda'
+      - 'mamba'
+      - 'pdm '
+  selection_version:
+    CommandLine|contains:
+      - 'pymilvus==3.0.6'
+      - 'pymilvus@3.0.6'
+      - 'pymilvus=3.0.6'
+      - 'pymilvus-3.0.6'
+      - 'pymilvus==3.1.0rc122'
+      - 'pymilvus@3.1.0rc122'
+      - 'pymilvus=3.1.0rc122'
+      - 'pymilvus-3.1.0rc122'
+  condition: selection_tool and selection_version
+falsepositives:
+  - Responders downloading the package for analysis or purging it from a mirror
+  - Inventory scripts that search for the malicious version by name
+
+level: medium

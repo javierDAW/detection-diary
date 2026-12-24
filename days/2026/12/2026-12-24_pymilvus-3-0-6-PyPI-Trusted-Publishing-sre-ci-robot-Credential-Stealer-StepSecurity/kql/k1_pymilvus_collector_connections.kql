@@ -1,0 +1,16 @@
+// Title: PyMilvus 3.0.6 stealer - endpoint connections to the published collector 131.162.125.176
+// Id: 18a9bb78-36ba-4dc0-b21e-2c2849061f42
+// MITRE: T1048.003 (Exfiltration Over Unencrypted Non-C2 Protocol), T1071.001 (Web Protocols)
+// Reference: https://stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer
+// Author: Jarmi
+// Date: 2026-12-24
+// Tested on: not executed (Defender XDR DeviceNetworkEvents schema)
+// Confidence: high for the IP as an IOC. The published build has two bugs that stop exfiltration, so no rows does NOT mean no import.
+// FP notes: analysts and sandboxes; later reassignment of the IP. Failed connection attempts are kept on purpose.
+let collector = "131.162.125.176";
+DeviceNetworkEvents
+| where Timestamp >= datetime(2026-12-22T06:59:00Z)
+| where RemoteIP == collector or RemoteUrl has collector
+| extend ExpectedPort = RemotePort == 8080, ExpectedPath = RemoteUrl has "/collect", PythonProcess = InitiatingProcessFileName startswith "python"
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(), Actions = make_set(ActionType, 10), Ports = make_set(RemotePort, 10), Urls = make_set(RemoteUrl, 10), Commands = make_set(InitiatingProcessCommandLine, 10), AnyExpectedPort = max(toint(ExpectedPort)), AnyExpectedPath = max(toint(ExpectedPath)), AnyPython = max(toint(PythonProcess)) by DeviceId, DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName, InitiatingProcessParentFileName
+| order by FirstSeen asc

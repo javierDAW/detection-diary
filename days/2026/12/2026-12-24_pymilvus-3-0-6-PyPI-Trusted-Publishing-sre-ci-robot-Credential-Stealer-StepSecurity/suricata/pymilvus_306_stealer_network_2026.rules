@@ -1,0 +1,16 @@
+# Title: PyMilvus 3.0.6 credential stealer - published collector 131.162.125.176:8080 and generic import-time upload shape
+# Author: Jarmi
+# Date: 2026-12-24
+# Reference: https://stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer (StepSecurity, 2026-12-22)
+# Variables: $HOME_NET (standard suricata.yaml address group) - your internal networks, including CI runner and container ranges.
+#            No custom variables are required. If 8080 is not parsed as HTTP, rely on 3184000003 and 3184000004.
+# Limits: two bugs stop the published build from sending data, so no alert does not mean the package was never imported. The IP is an
+#         IOC that decays; re-validate before treating an old hit as this incident. A proxy between client and sensor hides the
+#         destination IP; 3184000002 still matches on the Host header in that case.
+#         3184000005 is LOW confidence and not an IOC: the article shows urllib is used, but the User-Agent is not published, so the
+#         default Python-urllib value is an assumption. Run it as a hunt on build networks, not as a paging alert.
+alert http $HOME_NET any -> 131.162.125.176 8080 (msg:"JARMI PyMilvus 3.0.6 stealer - HTTP POST to collector /collect"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/collect"; startswith; reference:url,stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer; classtype:trojan-activity; sid:3184000001; rev:1; metadata:created_at 2026_12_24, confidence high;)
+alert http $HOME_NET any -> any any (msg:"JARMI PyMilvus 3.0.6 stealer - HTTP Host header is collector IP 131.162.125.176"; flow:established,to_server; http.host; content:"131.162.125.176"; startswith; endswith; reference:url,stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer; classtype:trojan-activity; sid:3184000002; rev:1; metadata:created_at 2026_12_24, confidence high;)
+alert tcp $HOME_NET any -> 131.162.125.176 8080 (msg:"JARMI PyMilvus 3.0.6 stealer - TCP connection attempt to collector port 8080"; flow:to_server; flags:S,CE; threshold:type limit, track by_src, count 1, seconds 600; reference:url,stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer; classtype:trojan-activity; sid:3184000003; rev:1; metadata:created_at 2026_12_24, confidence high;)
+alert ip $HOME_NET any -> 131.162.125.176 any (msg:"JARMI PyMilvus 3.0.6 stealer - outbound traffic to collector IP on any port"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer; classtype:trojan-activity; sid:3184000004; rev:1; metadata:created_at 2026_12_24, confidence medium;)
+alert http $HOME_NET any -> any any (msg:"JARMI HUNT Python urllib POST to bare IPv4 host path /collect (low confidence)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/collect"; endswith; http.user_agent; content:"Python-urllib/"; startswith; http.host; pcre:"/^\d{1,3}(\.\d{1,3}){3}$/"; reference:url,stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer; classtype:policy-violation; sid:3184000005; rev:1; metadata:created_at 2026_12_24, confidence low;)

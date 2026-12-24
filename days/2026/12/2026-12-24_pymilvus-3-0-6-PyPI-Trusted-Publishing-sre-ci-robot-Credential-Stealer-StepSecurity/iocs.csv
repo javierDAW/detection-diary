@@ -1,0 +1,20 @@
+type,value,context,confidence,source
+note,pymilvus 3.0.6,"PyPI wheel and sdist, live about 30 minutes on 2026-12-22 (07:24 to about 07:56 UTC); clean version 3.0.5",high,StepSecurity 2026-12-22
+note,pymilvus 3.1.0rc122,TestPyPI development build with the same injected block,high,StepSecurity 2026-12-22
+ipv4,131.162.125.176,Intended collector; HTTP POST /collect on port 8080; exfiltration failed due to two bugs,high,StepSecurity 2026-12-22
+url,http://131.162.125.176:8080/collect,"Intended exfiltration endpoint, gzipped JSON, 3 s timeout",high,StepSecurity 2026-12-22
+string,Supply chain injection: pymilvus package,Docstring marker in the injected block,high,StepSecurity 2026-12-22
+string,89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be,"Malicious commit on master (milvus-io/pymilvus), 2026-12-22 07:06 UTC",high,StepSecurity 2026-12-22
+string,sre-ci-robot,Project automation account that pushed the commit and created the release,high,StepSecurity 2026-12-22
+string,probe-inject,Branch of the probe PR #4035 in sre-ci-robot/pymilvus,high,StepSecurity 2026-12-22
+sha256,4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef,Malicious pymilvus/__init__.py,high,StepSecurity 2026-12-22
+sha256,cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d,pymilvus 3.0.6 wheel (reported),medium,StepSecurity 2026-12-22
+sha256,c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab,pymilvus 3.0.6 sdist (reported),medium,StepSecurity 2026-12-22
+path,pymilvus/__init__.py,Top-of-file block runs on import pymilvus,high,StepSecurity 2026-12-22
+path,/proc/1/environ,Read by the stealer along with environment variables,high,StepSecurity 2026-12-22
+path,~/.vault-token,Targeted credential file,high,StepSecurity 2026-12-22
+path,~/.git-credentials,Targeted credential file,high,StepSecurity 2026-12-22
+path,~/.aws-vault,Targeted credential directory,high,StepSecurity 2026-12-22
+note,Targeted AI tools,"~/.claude, ~/.codex, ~/.openai, plus Gemini, OpenCode and OpenClaw credentials (exact paths not published)",high,StepSecurity 2026-12-22
+note,Workflow,"publish_on_release.yml, run 50999741587; PyPI trusted publishing triggered by release creation",high,StepSecurity 2026-12-22
+note,No CVE,Compromised release pipeline; no CVE assigned,high,The Hacker News 2026-12-23
