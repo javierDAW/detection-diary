@@ -1,0 +1,216 @@
+# Scripts for 22 to 25 October 2026
+
+@ 2026-10-25 | It wakes up before Windows
+e evil "APT41" 1,1
+b chip "Secure Boot" 2,1
+k key "Extra keys" 2,3
+u bug "Bootkit" 3,1
+w pc "Windows" 4,1
+s shield "Security agent" 5,1
+d cloud "Google Drive" 5,3
+f doc "Fake answer" 4,3
+> When a computer is turned on, somebody has to check that Windows is Windows. That is done by Secure Boot, before anything else.
+b>w ok
+b+ok
+w>s ok
+= Start-up checked. Everything is fine.
+> The attackers already had administrator rights. They bring an old piece from Microsoft, which is signed and has a known flaw.
+e>b pkg "old and signed"
+b>e ok
+? The flaw was corrected in 2022. Why does the old piece still work? | Nobody updated | *It is still signed, and nobody has cancelled that signature | It is a different flaw || Correcting it is publishing a new piece. But the old one still has a good signature until it goes on a list of forbidden pieces, and that has to be done by hand.
+> With that flaw, they add their own keys to the list of trusted ones. From now on, what they bring will be trusted.
+e>k key
+k>b key
+k+evil
+b+x
+> Their program starts before Windows, and puts a driver inside. When the security agent arrives, somebody was already there.
+b>u ok
+u>w bug
+u+evil
+w+evil
+= Windows, fully up to date.
+> The driver takes away the warnings from the agent. And if somebody tries to read the files of the intruder, it shows them the calculator.
+w>s bug
+s+zz
+s>f ask
+f>s file "calc.exe"
+f+mask
+= The file is calc.exe. Harmless.
+> The orders come from the cloud that everybody uses.
+w>d ask
+d>w cmd
+~ inst.exe in a folder called Intel, and a GoogleUpdate that is really another program. After that, the computer itself will lie to you.
+signal file | inst.exe appears in ProgramData, Intel | Processes and files | sigma/01, kql/k1 | It is the last moment in which Windows tells you the truth. After the restart, it no longer does.
+signal app | GoogleUpdate that says inside that it is another program | Processes | sigma/02, kql/k3 | The name outside can be changed. The original name is written inside, and almost nobody checks it.
+signal cert | A driver signed by a cancelled certificate | Drivers loaded | sigma/03, kql/k2 | The signature was good on the day that it was made. That is why Windows accepts it.
+signal lock | Somebody opens the start-up partition | Processes | sigma/05 | It is hidden, and is only touched by updates. If a script does it, ask why.
+blind Everything that the computer says about itself | With the driver inside, the answers may be false. You have to read the disk from another computer.
+blind The first door | It is not known how they became administrators. Closing the bootkit does not close that.
+first Do not restart. Isolate the computer from the network, and leave it on.
+first Copy the memory, and then the whole disk, start-up partition included, from outside.
+first Look on the other computers for the folder, the false GoogleUpdate and the certificate.
+first Consider the accounts used on that computer compromised.
+first Plan how to cancel the old signature in the company, with a test first.
+never Accept a clean scan made from the same computer.
+never Cancel the signature everywhere at once. Your old installation discs will stop starting.
+
+@ 2026-10-24 | The robot that obeys the drawing
+u usr "Any developer" 1,1
+r repo "Shared project" 2,1
+a bot "Argo CD" 3,1
+g cmd "git" 4,1
+s key "Its secrets" 4,3
+k crate "The cluster" 5,1
+p gate "Project limits" 5,3
+> In many companies nobody touches the servers. They write in a project what they want, and a robot builds it.
+u>r file
+r>a file
+a>k pkg
+k+ok
+= A deployment, one of a hundred.
+> The robot reads instructions written by others. One of them says where to fetch a piece from.
+r>a file "fetch from: ..."
+a>g ask
+$ git fetch https://example.org/base
+> Somebody writes an address that starts with a hyphen. And for git, what starts with a hyphen is not an address.
+u>r bug
+r>a file "fetch from: --..."
+a+alarm
+? What does git understand? | A wrong address | *An option, and one of its options runs a program | A subtraction || The robot copies the text and pastes it behind the order. Git cannot know whether you or a stranger wrote it. That is why there is a special mark, --, which means: no more options after this.
+> The program runs inside the robot. And the robot keeps the passwords of the projects.
+a>g cmd
+g+evil
+! git fetch --upload-pack=...
+g>s ask
+s>g key
+s+alarm
+a+evil
+> What came to be a line in a text can finish as an order to the whole cluster.
+a>k cmd
+k+evil
+> There is another flaw in the clean-up. The project had limits, but the task that runs when something is deleted did not look at them.
+a>p ask
+p+zz
+a>k cmd
+= The robot deleted an application. And created something.
+> Nobody has reported attacks. You have time, if you use it.
+u+eye
+~ git with the option --upload-pack inside the robot. Nobody writes that by hand.
+signal cmd | git with --upload-pack and a local path | Processes in the robot's container | sigma/01, kql/k1 | It is the flaw itself. For this you need an agent that looks inside containers.
+signal bug | A shell under kustomize, helm or git | Processes in the container | sigma/02, sigma/03, kql/k1 | These tools prepare text. They should not start anybody.
+signal link | Someone uploads files directly to the robot | Web log of Argo CD | sigma/04, kql/k2 | It is the way in for those who can only look. Learn who uses that entrance.
+signal key | The robot creates permissions for the whole cluster | Kubernetes audit log | sigma/05, kql/k3 | It does it when you install something new. On any other day, look at which application asked for it.
+blind Who could write | For the robot, any person with permission in the project is trusted. You can only see that by reviewing the list.
+blind The trap in the clean-up | It does nothing until somebody deletes the application. It can be waiting for months.
+first List your Argo CD instances and their version. The 2.x no longer receive fixes.
+first Check if the Helm option is turned on.
+first Review 30 days of processes in the container that reads the projects.
+first Review who can write in the projects, and who can look at the applications.
+first Before you delete an application, read its deletion tasks.
+never Delete applications to clean. You may fire the trap.
+never Rely on cutting the robot's internet. The trick does not need it.
+
+@ 2026-10-23 | A film night
+u usr "Home user" 5,1
+p srv "Plex server" 3,1
+e evil "Attacker" 1,1
+c box "Codecs folder" 3,3
+m chip "Miner" 5,3
+x tower "Proxy" 1,3
+> Somebody has a server at home with their films. To be able to watch them from anywhere, it answers on the internet.
+u>p ask
+p>u img
+= Port 32400, open to the world.
+> In October a researcher publishes how to break in with four flaws, one after another. The fix had been out for a month.
+e>p ask
+p+alarm
+n 1 day until the first attack
+> The first ones serve to make the server ask itself for things. Because the request comes from inside, it is trusted.
+e>p ask
+p>p key
+p+x
+= The server talks to itself.
+? Why does it trust itself more? | It is polite | *Internal doors are usually open, because "only we" use them | It is faster || Many programs check who comes from outside and relax with what comes from inside. If you manage to make them speak for you, you inherit that trust.
+> With that they write one file in the codecs folder. A codec is a small program that helps to play a video.
+e>p bug
+p>c bug
+c+evil
+> Nothing happens. Until somebody puts on a film, and Plex opens the folder and loads everything that is there.
+u>p ask "play"
+p>c ask
+c>p cmd
+p+evil
+= A film is playing.
+> The server now earns money for somebody else. And it lends its connection so that others can hide behind it.
+p>m cmd
+p>x& cmd
+m+evil
+x+evil
+m>e coin
+~ A new library in the codecs folder. And a server that goes at full speed when nobody is watching anything.
+signal cmd | Plex starts a shell or a download | Processes | sigma/01, sigma/02, kql/k1 | Plex starts its own programs, and they are few. A shell is not one of them.
+signal file | A new library in the codecs folder | Files on disk | sigma/03, kql/k2 | Plex downloads codecs, so there will be some legitimate ones. Look at the ones that arrive without an update.
+signal chip | myawesomeproxy, or a miner | Processes | sigma/04, kql/k3 | They did not even bother to hide the name. The temperature and the electricity bill also speak.
+signal wave | A visit to the proxy's domain | DNS | sigma/05, suricata/plex2shell | Your home address may be appearing in somebody else's attacks.
+blind It is in an employee's house | It is not in your inventory. But if that house enters by VPN, it is your problem too.
+blind The file that waits | Between writing it and playing a film, days can pass. The two things do not look related.
+first Find all the Plex servers that touch your network, also the domestic ones.
+first Turn off remote access, and close port 32400 in the router.
+first Update to 1.43.3.10861 or later.
+first Look at the codecs folder, the processes and the use of the processor.
+first Save the evidence, and then change the passwords that the server kept.
+never Leave a home server on the internet because it only has films.
+never Delete the miner and forget the file that brought it.
+
+@ 2026-10-22 | The font that was not a font
+e evil "GhostAction" 1,1
+u usr "Developer" 3,1
+g repo "Her project" 4,1
+v app "VS Code" 5,1
+f file "A font file" 5,2
+c clock "Every 5 min" 5,3
+s srv "Collector" 1,3
+x fake "my-github" 2,2
+> A warning arrives from GitHub: somebody has signed in from Moscow. The address says my-github.com.
+e>u mail "sign-in alert"
+u+alarm
+u>x key
+x>e key
+= A visit to a page that is almost GitHub.
+> The page does something more: it approves in her name a permit for a program. That permit works without a password.
+x>e cert "permit"
+e+mask
+> With it they write three files in her projects. A setting for the editor, a font and an automatic job.
+e>g bug
+g+evil
+= Three files more. One is a font.
+? Which of the three would you review the least? | The setting | *The font: nobody opens a font to read it | The automatic job || Reviewers skip the files that are not code. This one is called fa-solid-400.woff2, like the one that half of the internet uses.
+> A colleague opens the project. VS Code asks if she trusts the folder, and she says yes, as always.
+g>v file
+v+alarm
+$ .vscode/tasks.json   runOn: folderOpen
+> The setting says: when the folder opens, run the font. And the font runs, because inside there is a program.
+v>f cmd
+f+evil
+! node public/fonts/fa-solid-400.woff2
+= Node opened a file.
+> It leaves a job that repeats every five minutes, and takes the cloud, AI and SSH keys.
+f>c cmd
+c+evil
+c>s data
+c>s data
+n 94 repositories poisoned
+~ Node running a file that ends in .woff2. A font is not run, it is drawn.
+signal cmd | Node runs a font | Processes on developer computers | sigma/01, sigma/02, kql/k1 | There is no good reason. If you see it, you have the case.
+signal clock | Node creates a repeated job | Processes on Linux and Mac | sigma/03 | Programs that install themselves in cron without asking do not usually bring good things.
+signal app | A project arrives with a task for the editor, and Node starts | Files and processes | kql/k2 | These tasks are useful, and that is why nobody reviews them. Ten minutes between the two things.
+signal wave | A visit to my-github.com | DNS | sigma/04, kql/k3 | GitHub does not use that domain. Look for the visits of 9 October, which is when the message was sent.
+blind The permit | It does not appear in the list of passwords, and changing the password does not cancel it. You have to look at the authorized applications.
+blind The yes to "do you trust this folder?" | We all press it without reading. In the log, it is a normal opening.
+first From a clean computer, cancel permits and tokens, and close the sessions.
+first Look for the font and the folderOpen task in your projects and in their copies.
+first Isolate the computers where Node has run it, and look at cron.
+first Save the three files before you delete them.
+first Change all the keys that those computers and jobs could read.
+never Clean the project before you cancel the permit. They will write it again.
+never Open an unknown project in trusted mode to see what it has.
