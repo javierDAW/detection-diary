@@ -121,7 +121,7 @@ def main(argv) -> int:
         h = hooks.get(date, {})
         cases.append({
             "id": cid, "title": title, "name": h.get("name", head), "hook": h.get("hook", rest[:1].upper() + rest[1:]),
-            "tldr": plain(re.sub(r"\s+", " ", section(text, "TL;DR"))), "play": game.is_file(), "actor": (fm.get("clusters") or [""])[0], "cat": cat,
+            "tldr": plain(re.sub(r"\s+", " ", section(text, "TL;DR"))), "play": game.is_file() or (ROOT / "tools" / "games" / f"{cid}.js").is_file(), "actor": (fm.get("clusters") or [""])[0], "cat": cat,
             "path": folder.relative_to(ROOT).as_posix(), "stages": rows,
             "rules": [[e, t, f.relative_to(folder).as_posix()] for e, t, f, _ in rs],
             "yara": len(list(folder.glob("yara/*.yar"))), "suricata": len(list(folder.glob("suricata/*.rules"))),

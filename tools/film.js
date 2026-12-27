@@ -100,18 +100,21 @@ const wrap=s=>{const o=[''];for(const w of String(s).split(' ')){const l=o[o.len
 const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>x*x*(3-2*x),pop=q=>q*(1+.35*Math.sin(cl(q)*Math.PI));
 // width of a text, so that a long label is made smaller and a moving one stays inside the picture
 const cv=document.createElement('canvas').getContext('2d'),W0={},tw=(t,z)=>{cv.font='16px "Atkinson Hyperlegible",Arial,sans-serif';return(W0[t]??=cv.measureText(t).width)*z/16};document.fonts?.ready.then(()=>{for(const k in W0)delete W0[k]});
-window.ddFilm=(el,F)=>{
+// R=[first,last,title] plays only some steps, without the question and the clue. The marks of the steps before them are already there.
+window.ddFilm=(el,F,R)=>{
+ const pre=R?F.s.slice(0,R[0]-1).flatMap(s=>s.o):[];if(R)F={...F,t:R[2]||F.t,e:'',s:F.s.slice(R[0]-1,R[1]).map(s=>({c:s.c,o:s.o}))};
  if(!document.getElementById('fmcss')){const s=document.createElement('style');s.id='fmcss';s.textContent=css;document.head.append(s)}
  const n=F.s.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,has=z=>F.s.some(s=>s.o.some(o=>o[0]===z)),hasT=has('$'),hasL=has('='),hasN=has('n');
  el.className='fm';el.innerHTML=`<h3>${esc(F.t)}</h3><svg role="img" aria-label="${esc(F.s.map(s=>s.c).join(' '))}"></svg><p class="say" aria-live="polite"></p><div class="qz" hidden></div><div class="ct"><button class="pl"></button><button class="bk">Back</button><button class="nx">Next</button><span>${F.s.map(()=>'<i><b></b></i>').join('')}</span></div>${hasL?'<div class="lg" hidden><b>What the defender sees</b><span></span></div>':''}${hasT?'<pre class="tm" hidden></pre>':''}<div class="tell" hidden><b>The clue.</b> ${esc(F.e)}</div>`;
  const Q=s=>el.querySelector(s),svg=Q('svg'),pl=Q('.pl'),qz=Q('.qz'),bars=el.querySelectorAll('.ct i b');
  // positions and timing: the actions of a step run one after another
- const X=g=>[52+(g[0]-1)*94,54+(g[1]-1)*112],all=[...F.a.map(a=>[a[4],a[2]]),...F.s.flatMap(s=>s.o.filter(o=>o[0]==='+').map(o=>[o[5],o[3]]))],ym=Math.max(...all.map(a=>a[0]));
+ const X=g=>[52+(g[0]-1)*94,54+(g[1]-1)*112],all=[...F.a.map(a=>[a[4],a[2]]),...pre.filter(o=>o[0]==='+').map(o=>[o[5],o[3]]),...F.s.flatMap(s=>s.o.filter(o=>o[0]==='+').map(o=>[o[5],o[3]]))],ym=Math.max(...all.map(a=>a[0]));
  const deep=(Math.max(...all.filter(a=>a[0]===ym).map(a=>wrap(a[1]).length))-1)*16,W=480,HH=54+(ym-1)*112+56+deep+(hasN?26:0);svg.setAttribute('viewBox',`0 0 ${W} ${HH}`);
  const U={'>':1,'&':0,s:.35,'+':.45,l:.35,$:.7,'=':.4,n:.9,c:0};
  const TL=F.s.map(s=>{let t=0;const o=s.o.map(q=>{if(q[0]==='&')return{q,a:t-1,b:t};const a=t,u=U[q[0]];t+=u;return{q,a,b:a+Math.max(u,.35)}});const d=Math.max(4.4,s.c.split(' ').length*.33+1.4,t*1.15+1.2),k=(d-1)/Math.max(t,(d-1)/1.35);return{o:o.map(x=>({q:x.q,a:.25+x.a*k,b:.25+x.b*k})),d}});
  let i=0,t=calm?1e3:0,on=!calm,seen=false,last=0,ans={},wait=false,ci=-1;
  const state=()=>{const A={},tm=[],mv=[],act=[];let lg='',lj=0,num=null;F.a.forEach(a=>A[a[0]]={k:a[1],l:a[2],g:[a[3],a[4]],s:{},b:1});
+  pre.forEach(q=>{if(q[0]==='s')A[q[1]].s[q[2]]=q[3]?1:0;else if(q[0]==='+')A[q[1]]={k:q[2],l:q[3],g:[q[4],q[5]],s:{},b:1};else if(q[0]==='l')A[q[1]].l=q[2]});
   for(let j=0;j<=i;j++)for(const{q,a,b}of TL[j].o){const x=j<i?1:cl((t-a)/(b-a));if(x<=0)continue;const z=q[0],now=j===i;
    if(z==='>'||z==='&'){if(now){act.push(q[1],q[2]);if(t<b+.35)mv.push([q,x,cl((t-b)/.35)])}}
    else if(z==='s'){A[q[1]].s[q[2]]=q[3]?x:0;if(now)act.push(q[1])}
@@ -133,7 +136,7 @@ window.ddFilm=(el,F)=>{
   if(hasL){const g=Q('.lg');g.hidden=!S.lg;g.classList.toggle('old',S.lj<i);g.lastChild.textContent=S.lg}
   bars.forEach((b,j)=>b.style.width=(j<i?100:j>i?0:cl(t/TL[i].d)*100)+'%');
   if(ci!==i){ci=i;Q('.say').textContent=F.s[i].c}
-  Q('.tell').hidden=!(i===n-1&&t>=TL[i].d-.6)};
+  Q('.tell').hidden=!F.e||!(i===n-1&&t>=TL[i].d-.6)};
  const end=()=>i===n-1&&t>=TL[i].d,lab=()=>{pl.textContent=on?'Pause':end()?'Replay':'Play';pl.disabled=wait};
  const ask=()=>{const q=F.s[i].q;if(!q||ans[i])return false;wait=true;on=false;qz.hidden=false;qz.innerHTML=`<p>${esc(q.q)}</p>${q.o.map((o,j)=>`<button data-o="${j}">${esc(o)}</button>`).join('')}`;lab();return true};
  const run=w=>{if(!on||!seen||!el.isConnected)return;t+=Math.min(.1,(w-last)/1000);last=w;if(t>=TL[i].d){t=TL[i].d;paint();if(ask())return;if(i<n-1){i++;t=0}else{on=false;lab();return}}paint();requestAnimationFrame(run)};
