@@ -1,0 +1,331 @@
+# Scripts for 7 to 12 July 2026
+
+@ 2026-07-12 | An army that signs up by itself
+e crew "NoName057(16)" 1,1
+t talk "Telegram" 2,1
+a usr "Volunteer 1" 3,1
+b usr "Volunteer 2" 3,2
+c usr "Volunteer 3" 3,3
+l doc "Target list" 1,3
+s web "City website" 5,1
+v vic "Citizens" 5,3
+> Normally, to knock down a website you infect thousands of computers. This group asks for them politely.
+e>t talk
+t>a talk "join us"
+t>b& talk
+t>c& talk
+> Whoever signs up receives a program, a number and payment in cryptocurrency for each attack.
+e>a pkg
+e>b& pkg
+e>c& pkg
+a+evil
+b+evil
+c+evil
+$ client_id.txt   d_windows_x64.exe
+= An employee has downloaded a program at work.
+> The program asks for today's list. It changes with the news.
+a>l ask
+b>l& ask
+c>l& ask
+l>a doc
+l>b& doc
+l>c& doc
+! GET /client/get_targets
+> And all of them ask for the same page, at once. With a random number at the end.
+a>s ask
+b>s& ask
+c>s& ask
+a>s ask
+b>s& ask
+c>s& ask
+s+alarm
+$ /search?q=k3j9   /search?q=p0x7
+? What is the random number for? | To hide the volunteer | *So that the server has to make each page again | To win a prize || Websites keep a copy of what they have already answered. If each question is different, the copy is of no use.
+> The website stops answering. Nobody has got in, and nothing has been stolen. But it is not there.
+s+x
+v>s ask
+s>v no
+= Many visits to one single page.
+> On Telegram they hang up the picture: another one down.
+e>t img
+t>e coin
+~ A file called client_id.txt on a computer of your company. The attacker may be a colleague.
+signal web | One page receives a wave of visits from many places | Web log | kql/ddosia_victim | Look at which page. They look for the expensive ones: searches and forms.
+signal link | A computer of yours talks to /client/login | Proxy and network | kql/ddosia_c2, suricata/ddosia | It is not encrypted, so it can be seen clearly.
+signal file | The volunteer's kit on a disk | Files and processes | sigma/ddosia_client_id, sigma/ddosia_client_pro, kql/ddosia_kit | Before you ask the network team, ask the owner of the computer.
+signal data | One computer talks to very many at the same time | Network connections | kql/ddosia_host | It is what participating looks like, seen from inside.
+blind The reason | No log can tell a volunteer from somebody whose computer was used. You have to talk.
+blind What happens meanwhile | With the website down, everybody looks there. Somebody should look at the rest.
+first Decide which of the two you are: the target, or the house of a volunteer.
+first If you are the target, find out which page it is and limit it.
+first Call your protection provider.
+first If it is a volunteer, save the program and the number before you close it.
+first Ask for the current addresses. Those of last month are no longer of use.
+never Think that it is an intrusion because the website is down.
+never Pay to make it stop. They do not want your money.
+
+@ 2026-07-11 | The ship that jumps
+s ship "Cargo ship" 1,1
+t ship "Tanker" 1,2
+u ship "Ferry" 1,3
+g cloud "Satellites" 3,1
+f tower "False signal" 3,3
+m page "Sea map" 5,1
+c adm "Port control" 5,3
+> A ship knows where it is because it listens to satellites. Then it tells everybody else by radio.
+g>s wave
+s>m link "I am here"
+m>c ok
+m+ok
+= Ships on the map, each in its place.
+> The satellites are very far away and are heard very softly. From land, somebody shouts louder.
+f>s wave
+f>t& wave
+f>u& wave
+f+evil
+> The receiver is not broken. It believes the strongest voice, which says that it is at an airport.
+s+x
+t+x
+u+x
+s>m link "I am here"
+t>m& link
+u>m& link
+= Three ships at the same point, on land.
+? What gives it away on the map? | The colour of the ships | *Several ships at one point, and none can have got there so fast | The time || Each ship on its own could have a fault. Several at once, on the same spot, no.
+> There is another way to lie. The signal is fine, but the ship says that it is another one.
+t>m cert "false name"
+t+mask
+$ MMSI 000000000   name: TANKER
+m+alarm
+> For the port, the map is a list of things that others say about themselves. Nobody signs them.
+c>m ask
+c+eye
+~ A ship that covers fifty kilometres in one minute. The map draws it without complaining.
+signal ship | A ship jumps too far in too little time | Positions received by radio | sigma/ais_position, kql/ais_kinematic | It is a simple sum: distance between time. No cargo ship goes at a thousand knots.
+signal wave | Several ships fall on the same point | Positions received by radio | kql/ais_spoof | It is the proof that it is the signal, and not the ship.
+signal cert | A number of zeros, or a flag that does not match | Identity data of the ship | sigma/ais_placeholder, sigma/ais_static, kql/ais_identity | The first digits of the number say the country. Compare them with the flag.
+signal no | Your own receivers lose their fix at once | Logs of the receivers | kql/ais_gnss | If it happens to all of them in one area, do not change the antenna.
+blind A subtle lie | If they move the ship a little at a time, there is no jump. You need another source: radar or a satellite picture.
+blind The ship that goes quiet | Whoever turns off the radio does not appear in any rule. The gap is the only signal.
+first Decide which of the two it is: the signal of the area, or the identity of one ship.
+first Compare the position with the radar and with other sources.
+first On board, navigate by radar and by sight. Do not steer with a position that you do not believe.
+first Warn the area and the authorities.
+first Look at the history of the number of that ship.
+never Correct the position by hand in the system. You are deleting evidence.
+never Trust what another person says about themselves as if it were a measurement.
+
+@ 2026-07-10 | The help desk of the help desk
+e evil "Cavern" 1,1
+a srv "IT company A" 2,1
+b srv "IT company B" 3,1
+v pc "Ministry PC" 4,1
+w app "WinDirStat" 4,2
+u bug "uxtheme.dll" 5,2
+h web "Its web server" 5,1
+c srv "Hospital site" 1,3
+> The target is well protected. But it lets in the company that looks after its computers.
+b>v cmd
+v+ok
+= Updates from the usual supplier.
+> And that company, in its turn, has another one. The group starts there.
+e>a bug
+a+evil
+a>b key
+b+evil
+? Why take two steps back? | By mistake | *At each step they trust more and look less | It is nearer || You watch strangers. Your supplier a little less. And your supplier's supplier, nobody knows who it is.
+> From there they send an update of SysAid, the support program. Inside there are two files.
+b>v pkg "update"
+v>w pkg
+v>u& pkg
+= A SysAid update.
+> WinDirStat is a good program, for seeing what takes up space. It asks for a library of Windows, and finds this one first.
+w>u ask
+u>w bug
+w+evil
+v+evil
+$ WinDirStat.exe + uxtheme.dll
+> The spy brings its pieces one at a time, and forgets them when it finishes. In memory, there is almost never the whole of it.
+w>c ask
+c>w pkg
+w>w no
+w>c ask
+c>w pkg
+c+mask
+= Traffic to a page about hospitals.
+> If the network does not let files out, it prints them. On a printer that is somewhere else.
+w>h doc
+h+evil
+h>c data
+~ A program for looking at the disk that nobody opened, loading a Windows library from its own folder.
+signal imp | uxtheme.dll loaded from outside System32 | Loaded libraries | sigma/cavern_uxtheme, kql/cavern_uxtheme | It is a library that lives in only one place. It works for many other groups.
+signal app | WinDirStat opens from a strange folder, or is started by support | Processes | sigma/cavern_windir, kql/cavern_windir | Nobody uses it at night, from a temporary folder.
+signal file | A page called cac.aspx on the web server | Files on the server | sigma/cavern_iis, kql/cavern_iis | It is their relay. It lets them come back in without the support company.
+signal wave | A visit to their domains | Network | kql/cavern_c2, suricata/cavern | One of them talks about hospitals. They sound harmless on purpose.
+blind The two companies behind | The first two acts happen in other people's networks. You only see an update.
+blind The complete spy | Each piece is unloaded after use. If you copy the memory at another time, one will be missing.
+first Look for WinDirStat next to a uxtheme.dll.
+first Copy the memory of the process before you close it.
+first Ask which update SysAid sent, and when.
+first Look for cac.aspx, and for shells opened by the web server.
+first Cut your suppliers' access until you know what happened.
+never Close the process to stop it. You lose the pieces.
+never Warn the supplier by the same channel that they use to enter.
+
+@ 2026-07-09 | It goes on reading past the end
+e evil "Scanner" 1,1
+n srv "NetScaler" 3,1
+r eye "XML reader" 3,3
+m mem "Its memory" 4,1
+k cookie "Your session" 5,1
+a app "Company apps" 5,3
+> For the whole company to sign in only once, an appliance makes the entry tickets. It keeps many in its memory.
+a>n ask
+n>k cookie
+k+ok
+= Employees signing in.
+> To ask for a ticket, an application sends a small text. The appliance reads it, word by word.
+e>n doc
+n>r ask
+r+ok
+> In that text, a word should end with a quotation mark. Somebody leaves the quotation mark out, and only starts a new line.
+e>n doc "ID=<new line>"
+n>r ask
+r+alarm
+! <AuthnRequest ID=
+? Where does the reader stop? | At the new line | *It does not know that this is the end, and goes on through the memory | At the first word || Whoever wrote the reader thought of spaces and quotation marks. Nobody thought of the new line.
+> It goes on reading what was next to it. And there are the entry tickets of other people.
+r>m ask
+m>r data
+r+evil
+> The appliance answers politely, and puts in the answer everything that it has read.
+n>e cookie "NSC_TASS"
+= An answer with a cookie that is too long.
+> With a ticket that belongs to somebody else, you enter without a password and without a second factor.
+e>a cookie
+a>e ok
+e+mask
+k+x
+~ A sign-in request that is too short, and an answer that is too long.
+signal data | Very small requests to the sign-in page | Web log in front of the appliance | sigma/netscaler_saml_login_under, sigma/netscaler_saml_idp | A real request takes up quite a lot. These hardly say anything.
+signal no | The appliance restarts after those requests | Log of the appliance | kql/netscaler_nsppe, sigma/netscaler_saml_login_crash, kql/netscaler_saml_login | Another version of the same mistake knocks it down. The fall is the noise of the test.
+signal cert | The log says that it did not understand the request well | Log of the appliance | kql/netscaler_saml_authn | It writes down the pieces that it has read, and they make no sense.
+signal cookie | A session appears in another country | Entra sign-in log | kql/saml_session | It is the second half, and the one that hurts. It is useful for any stolen session.
+blind What came out | The appliance does not write down what it sent in the answer. You do not know whose session they took.
+blind The time before | If you do not keep the log outside, the appliance deletes it on its own in a few days.
+first Check whether your appliance does this job (SAML identity provider). If not, it cannot be exploited in this way.
+first Look at the version, and update it.
+first Look in the logs for those requests and for restarts.
+first If there is any doubt, close all the sessions of everybody.
+first Look for sessions that have changed country.
+never Update and leave the old sessions open. The stolen ones are still good.
+never Look only at the failed sign-ins. This one is successful.
+
+@ 2026-07-08 | The address that did not exist until yesterday
+a ai "AI assistant" 1,1
+u usr "Customer" 1,3
+b web "Real shop" 3,1
+x page "Nobody's name" 3,2
+e evil "Montana Empire" 5,1
+k fake "False shop" 3,3
+t talk "Telegram" 5,3
+> You ask an assistant for the page of a shop. Sometimes, it does not know it, and it makes up one that sounds right.
+u>a ask
+a>u link "shop-help.example"
+u>x ask
+x>u no
+= A page that does not exist. Nothing happens.
+> The curious thing is that it always makes up the same one. If you ask it a hundred times, it repeats itself.
+a>x link
+a>x link
+x+eye
+n 250000 invented names, free to buy
+? Somebody discovers this. What would you do in their place? | Report it | *Buy the name before anyone else, and wait | Teach the assistant || They do not need to send messages. The assistant itself will send them the visits, one after another.
+> For a few euros, the invented name now has an owner. The page is new, so nobody has reported it.
+e>x coin
+x+evil
+e>k file
+k+mask
+= A domain registered 20 days ago.
+> Another customer asks. The answer is the same as always, but this time somebody opens the door.
+u>a ask
+a>u link "shop-help.example"
+u>k ask
+k>u img
+u+alarm
+= A visit recommended by an assistant.
+> She enters her card. A person receives it on Telegram and approves the payment by hand, asking her for the code.
+u>k key "card"
+k>t data
+t>e sms
+e>t cmd "ask for the code"
+u>k sms "code"
+~ A very new page that you reached without any message, because an assistant told you.
+signal ai | An assistant or a code agent visits a very new page | DNS and network | sigma/phantom_ai, kql/phantom_ai | You need a list of new domains to compare. It is the only one that sees the trick itself.
+signal web | Pages of the kit: panel_track.php, verify_api.php | Proxy | sigma/phantom_kit_uri, kql/phantom_kit_uri | The names repeat themselves from one false shop to another.
+signal file | The kit in a zip file, on your server | Files and processes | sigma/phantom_kit_art, kql/phantom_kit_hash, kql/phantom_kit_brand | This is for whoever hosts websites. You may have the false shop at home.
+blind The invention | Nobody attacks the assistant. It makes a mistake, and somebody takes advantage of it.
+blind The reputation | A new page is neither good nor bad. Your filter does not know it, so it lets it pass.
+first Find out what the person typed: card, account, identity document or code.
+first Block the page. Nobody else will do it for you.
+first Cancel the card, and look for payments in progress.
+first Ask how they arrived. If it was an assistant, warn the others.
+first Look at which addresses the assistants invent for your brand, and buy the main ones.
+never Accept an address because an assistant says it with confidence.
+never Look for a guilty message in the mail. There was none.
+
+@ 2026-07-07 | Keys for sale
+e evil "Woodgnat" 1,1
+w web "Hacked blog" 2,1
+v vic "Employee" 3,1
+p pc "Her computer" 4,1
+m app "MpExtMs" 5,1
+b mem "Mistic" 5,2
+c srv "Their server" 5,3
+r crew "Ransomware" 1,3
+> A normal blog has been hacked. For some visitors, it shows a warning: your browser has failed, paste this to repair it.
+e>w bug
+w+mask
+v>w ask
+w>v img "paste this"
+v+alarm
+> She pastes a line in the Run box. It downloads an installer.
+v>p cmd
+p>w ask
+w>p pkg "MSI"
+p+x
+$ Win+R -> curl ... -> msiexec
+= Windows Installer working.
+> The installer leaves a piece of the antivirus, signed by Microsoft. And next to it, two libraries that are not.
+p>m pkg
+m+mask
+$ MpExtMs.exe + version.dll + EndpointDlp.dll
+? The first library deceives, and the second one attacks. Why two? | In case one fails | *The first one changes the answers of Windows, so that the second one looks good | To take up space || When somebody asks "is this library signed?", it is the first one that answers. And it says yes.
+> The back door works in memory, and deletes itself with an order.
+m>b bug
+b+evil
+b>c ask
+c>b cmd
+> It draws a lock screen that is not real. She types her password to go back in.
+b>v img "locked"
+v>b key
+b>c key
+= The screen was locked. It happens every day.
+> And now what is important: this group does not encrypt. It sells the key to others who do.
+r>e coin
+e>r key
+r+eye
+~ A piece of the antivirus that runs from outside its folder, with a library beside it that it should not have.
+signal imp | MpExtMs loads its library from a strange folder | Loaded libraries | sigma/01, kql/mistic_side | The antivirus does not travel. If it is outside its house, somebody has brought it.
+signal cmd | The Run box downloads an installer | Processes | sigma/02, kql/clickfix | It works for dozens of groups that use this same deception.
+signal clock | AnyDesk or Splashtop at startup, but it is Python | Windows registry | sigma/03, kql/modelorat | The name is of one program and the path is of another. Read both.
+signal wave | A call to its servers | Network | kql/mistic_wood, suricata/kongtuke | They change soon, but they serve to look back.
+blind The sale | Between the first entry and the ransomware there can be days of silence. And whoever comes afterwards does not look like the first one.
+blind The false lock | For Windows it is just one more window. She does not suspect, because it happens every day.
+first Isolate the computer from the network, but do not close anything.
+first Copy the memory. It deletes itself.
+first Look at what was pasted in the Run box. Windows remembers it.
+first Look at the startup keys with names of support tools.
+first Change her password, and look for it in other computers.
+never Close it as "one more infected computer". It is the first chapter of a ransomware.
+never Wait to see if they come back. They will be others, and with a key.
