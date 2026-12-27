@@ -38,6 +38,8 @@ def main(argv: list[str]) -> int:
         # the header of a KQL file is for the repository; here only the query is shown
         if hit and hit[0].endswith(".kql"):
             rule = re.sub(r"\A(?:\s*//[^\n]*\n|\s*\n)+", "", rule)
+        if hit and hit[0].endswith(".rules"):
+            rule = re.sub(r"(?m)^#.*\n?", "", rule).strip()
         steps = len(data[cid]["s"])
         for a, b in re.findall(r"\bfilm\((\d+),\s*(\d+)", text):
             if not 1 <= int(a) <= int(b) <= steps:
