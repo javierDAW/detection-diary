@@ -1,0 +1,335 @@
+# Scripts for 1 to 21 October 2026
+
+@ 2026-10-21 | The phone book of a whole country
+e evil "Hijacker" 1,1
+r srv "Registry of .gh" 3,1
+g doc "Phone book" 4,1
+u usr "A visitor" 5,1
+w web "Real Google" 5,3
+f fake "Their server" 1,3
+c cert "Certificates" 3,3
+> When you type an address, somebody has to say where it is. Each country has a company that keeps the book of its addresses.
+u>g ask "google.com.gh"
+g>u wave
+u>w ask
+w+ok
+= A visit to Google.
+> Somebody breaks into the companies that keep the books of Ghana, Sierra Leone and American Samoa. How they did it is not published.
+e>r bug
+r+evil
+> They change one line of the book. Google has not been touched, but its address now leads to another place.
+r>g cmd
+g+evil
+! google.com.gh  ->  their server
+? The page would be false. Would the browser give a warning? | Yes, always | *Not if the attacker gets a real certificate | Only on the phone || The padlock proves that you control the address. Whoever has written the book can prove it.
+> They ask for a certificate. The authority asks the book who is the owner, and the book answers: they are.
+f>c ask
+c>g ask
+g>c ok
+c>f cert
+f+mask
+= A valid certificate, issued by the rules.
+> But every certificate is written on a public list, and that cannot be avoided. There, somebody sees Google certificates that Google has not requested.
+c+eye
+c>w call
+w+alarm
+n 90 minutes for most of each batch
+> The browser blocks them. Nobody has shown that anybody was deceived, but for a few days it was possible.
+f+x
+~ A new certificate with your name, from a company that you do not use. It appears on a public list, and you can subscribe to it.
+signal cert | A certificate in your name that you have not requested | Public lists of certificates | hunts/peak_h1 | It is the only thing that the attacker cannot hide. There are free services that send you a message.
+signal wave | The address of your domain changes | DNS | kql/k3, kql/k2 | Compare it with the last 30 days. Large services change often, so watch only the domains that matter to you.
+signal ph | Somebody on your network visited the seven names in those days | DNS and network | sigma/01, sigma/02, kql/k1 | It does not say that they were deceived. It gives you the list of whom to ask.
+signal cmd | Somebody asks for certificates from a normal computer | Processes | sigma/04, sigma/03 | This is for your own house: the changes of address that you control.
+blind The registry | It is the company of another company. You have no logs from there, nor anyone to ask for them.
+blind The page with a padlock | For the user everything was correct: the name, the padlock and the page.
+first Make a list of all your domains, also the parked ones and those of old campaigns.
+first Look for certificates of the last 60 days that you did not request.
+first Compare the addresses that the registry gives with yours.
+first If something does not match, call the registry on the number in the contract.
+first Ask the certificate company to cancel the false one.
+never Think that a padlock means that you are in the right place.
+never Forget the domains that you do not use. Nobody is watching them.
+
+@ 2026-10-20 | There is no virus here
+b crew "Silent Ransom" 1,1
+m mail "An invoice" 2,1
+v vic "Lawyer" 3,1
+p pc "Office PC" 4,1
+f srv "Client files" 5,1
+a crew "The visitor" 3,3
+d drv "USB drive" 4,3
+c cloud "Their cloud" 1,3
+> A law firm receives an invoice for something that nobody has bought. To complain, there is a phone number.
+b>m file
+m>v mail
+v+alarm
+= A PDF. Without links and without viruses.
+? Why make the victim call? | It is cheaper | *Whoever calls trusts more, because it was their idea | To know their number || When you are called you are suspicious. When you call yourself, you have already decided that it is true.
+> A kind voice answers. To cancel, she has to share her screen with a tool that everybody knows.
+v>b call
+b>v talk "open Quick Assist"
+v>p ok
+p+x
+= A support session.
+> They do not encrypt anything. They look for the folders of the clients and copy them.
+b>p cmd
+p>f ask
+f>p data
+p>c data
+f+alarm
+= Files that go up to Google Drive.
+> And if the phone does not work, somebody goes. They arrive at the office, say that they are from IT, and sit down at the computer.
+b>a cmd
+a+mask
+a>v talk "I am from IT"
+> They can take the files on a USB drive. In front of everybody.
+a>d ask
+f>d data
+d+evil
+= A USB drive, connected in the office.
+> Then comes the letter: pay, or we publish the secrets of your clients. We know all this because their own chats were leaked.
+b>v mail
+b+eye
+n 5692 messages from the gang
+~ A remote support tool that is used for the first time by a partner of the firm. And behind it, a program that copies folders.
+signal eye | The first remote tool on an important person's computer | Processes | kql/k1, sigma/01, sigma/02 | Look at three months of history. Partners and directors do not usually try support tools.
+signal data | rclone or WinSCP copy folders to the outside | Processes and network | sigma/03, sigma/04, kql/k3 | They are good programs, used by technicians. Not by the legal team.
+signal drv | A USB drive, and a program that starts from it | Processes | kql/k2 | Half an hour between the two. It is the trace of the visit.
+signal mail | A sender that mixes your name with "IT" | Mail | kql/k4 | yourfirm-it.com. Buy the most obvious ones yourself, they are cheap.
+blind The visit | A person with a badge and confidence does not appear in any log. That is defended at the reception desk.
+blind The call | It was the victim who called. The phone log shows a normal outgoing call.
+first Ask the person to stop, take off the network and leave the computer on.
+first Write down the number, the time and everything that was said and approved.
+first Find out which tool it was, and when it started and ended.
+first Look at what was reached: files, mail and cloud.
+first Tell reception that nobody from IT comes without an appointment.
+never Wait for an antivirus alert. There is no virus.
+never Ask in a loud voice whose fault it was. The next one will hide it.
+
+@ 2026-10-19 | The help desk needs help
+e evil "ARMORY CASTLE" 1,1
+r srv "Remote support" 3,1
+w page "Hidden page" 3,2
+v bank "Vault" 3,3
+l log "Its log" 1,3
+a adm "Technician" 4,1
+p pc "Employees" 5,1
+t link "Their tunnel" 5,3
+> A company uses an appliance to help its employees. From it, a technician can enter any computer.
+a>r key
+r>p cmd
+p+ok
+= Support sessions, all day.
+> Somebody finds a flaw that nobody knew. Without a password, they manage to write a file in the appliance.
+e>r bug
+r+alarm
+= A strange request to a page.
+> The file is a hidden web page that obeys. They call it SAWFLY.
+r>w file
+w+evil
+e>w cmd
+r+evil
+> They make a copy of the system shell, give it a boring name, and leave it with root permission.
+$ cp /bin/sh /usr/bin/dbus-authd
+? Why copy the shell if they are already root? | As a backup | *So that they can be root again when the hole is closed | To make it faster || The file is always there and does not depend on the flaw. Any small access will be enough to go back up.
+> The appliance keeps the passwords of the company in a vault. They open it with the tool of the manufacturer itself.
+w>v ask
+v>e key
+v+evil
+! bt-secrets get ... vault
+= The product's own tool was used.
+> They delete the log, and give themselves permission in the console to enter the computers.
+e>l no
+l+x
+e>a cert
+a+mask
+a>p cmd
+p+evil
+= The technician opened a session.
+> At the end, they leave a tunnel that is hidden among the normal traffic.
+r>t wave
+t+evil
+~ A file called dbus-authd that is a copy of the shell. And a support account that gives itself more permissions.
+signal key | Someone opens the vault with the product's tool | System log of the appliance | sigma/03, sigma/04, kql/k1 | It is a tool for special days. If that day there was no work planned, it is not your team.
+signal adm | A support account raises its own permissions | Audit log of the console | sigma/09, kql/k3 | It is the step from the appliance to the computers. It is the one that hurts most.
+signal lock | A copy of the shell with another name | Files on the appliance | sigma/01, sigma/02 | Two files with the same content and different names. One of them has too many permissions.
+signal link | Requests to pages that do not exist in the product | Proxy or web log | sigma/08, kql/k2 | mangoapi.php and /uidchanarge. They are from this case, and they help you to look back.
+signal no | The appliance goes quiet | Central log server | kql/k4 | They delete inside. If you have a copy outside, the gap itself is the proof.
+blind An appliance that is closed | You cannot install anything on it. If you do not send its logs out, you only have what it wants to tell you.
+blind The session of the technician | It looks like the rest. You have to compare it with the calls that there were.
+first List your appliances and their version, also those in the cloud.
+first Consider suspicious any that was on the internet since the end of August.
+first Save memory, disk and logs before you update.
+first Review who has raised permissions and which computers they entered.
+first Change all the passwords in the vault, when the appliance is already clean.
+never Restart or update before you save the evidence.
+never Change the passwords while they are still inside. They will read the new ones.
+
+@ 2026-10-15 | The backup server earns money for others
+e evil "Attacker" 1,1
+g gate "Password check" 2,1
+s srv "Backup console" 3,1
+c box "Copy receiver" 3,3
+f app "False Edge" 5,1
+m chip "Miner" 5,2
+t eye "Task Manager" 5,3
+b srv "Their server" 1,3
+> The backup server knows all the servers of the company. It is powerful, and nobody visits it.
+s>c data
+s+ok
+= Backups done.
+> The console has a flaw in the check of the password: it accepts you without having one.
+e>g key "anything"
+g+x
+g>s ok
+s+x
+> And another in the place where a second server for copies is added. The name that you write becomes an order.
+e>s ask "new receiver"
+s>c cmd
+c+evil
+! /rps/api/json/UpdateReceivers.do
+? The program runs as SYSTEM. What does it mean for the attacker? | That it is slow | *That their order has all the permissions of the computer | That it needs a password || A program for backups needs to read everything, and that is why it is given the most powerful account. When it obeys somebody else, it lends them that power.
+> They download their tools and install a service with a name that nobody deletes.
+c>b ask
+b>s pkg
+s+evil
+s>f cmd
+f+mask
+$ service: MicrosoftEdgeUpdateSvc
+= An Edge update service.
+> Behind it there is a program that uses the processor to earn coins.
+f>m cmd
+m+evil
+m>b coin
+> Somebody notices that the server is slow, and opens the Task Manager. In that moment, the miner stops.
+t>m ask
+m+zz
+t+ok
+= Processor use: normal.
+> When they close it, it starts again.
+t+zz
+m-zz
+m>b coin
+n 5 organizations seen in the first day
+~ Edge running from a temporary folder on a server. And a server that is only slow when nobody is looking.
+signal cmd | The backup program starts a shell or a download | Processes | sigma/01, kql/k1 | It copies files. It is the first signal, and it does not depend on the name of anything.
+signal app | An Edge that does not live in Edge's folder | Processes and services | sigma/02, sigma/03, kql/k3 | Look at the folder and not at the name. It is useful for a hundred other cases.
+signal file | The console writes new web pages | Files on disk | sigma/07, kql/k4 | It is the other door, and it stays when you delete the miner.
+signal eye | A script that watches the Task Manager | PowerShell log | sigma/06 | Nobody honest needs to know if you are looking.
+signal key | An SSH server appears on the backup machine | Services and PowerShell | sigma/08, kql/k3 | In some cases, they wanted more than coins.
+blind The processor's graph | If you look by hand, it is normal. You need a history that is measured without opening the Task Manager.
+blind What they could have copied | It has not been reported that they took backups. But whoever was there could read them.
+first Find all your consoles, and read the exact version inside each one.
+first Close the administration to the internet today.
+first Save memory, logs and temporary folders before you touch anything.
+first Look for the service, the web pages and the SSH server.
+first Clean, and then change the passwords that the console kept.
+never Delete the miner and close the case.
+never Trust the first version announced as the fix. It was not enough.
+
+@ 2026-10-05 | The expert who only wanted to talk
+e evil "TA419" 1,1
+x usr "False expert" 2,1
+v vic "Researcher" 3,1
+f fake "A false window" 4,1
+r srv "The relay" 4,3
+m id "Microsoft" 5,1
+> A researcher receives an invitation. A well-known expert asks her to join a committee on artificial intelligence.
+e>x mail
+x>v mail "join us?"
+= A message without links and without attachments.
+? The message asks for nothing. Why send it? | By mistake | *To get an answer: after that, the link comes from somebody you already know | To practise || A first message with nothing bad passes every filter. And whoever has answered once, trusts more the second time.
+> She answers. Now the link arrives.
+v>x mail "of course"
+x>v link
+v+alarm
+= A reply in a conversation that she started.
+> The page shows a OneDrive folder and, on top, a Microsoft window. With its bar, its padlock and its address.
+v>f ask
+f+mask
+> But the window is a drawing. The address that she reads is also painted.
+f+evil
+$ [lock] login.microsoftonline.com   <- a drawing
+> What she types travels to the real Microsoft, and the second factor too. Everything works.
+f>r key
+r>m key
+m>v ask "approve?"
+v>m ok
+= A correct sign-in.
+> What comes back is an open session. A copy stays on the way.
+m>r cookie
+r>e cookie
+r+evil
+e+mask
+n 19 published domains
+~ An address bar that you cannot take out of the page. If you drag the window and it does not leave the browser, it is a drawing.
+signal cookie | The same session, from two networks | Entra sign-in log | kql/k3 | It lasts even if they change domains. The session has a number, and that number should not have two houses.
+signal mail | A well-known expert writes from a free account | Mail | kql/k4, kql/k1 | Make a list of the names that your people admire. It is what the attackers did.
+signal web | A page that is not Microsoft loads the kit's script | Proxy | sigma/03, sigma/02 | The false window is made with the same pieces each time.
+signal wave | A visit to one of the published domains | DNS | sigma/01, kql/k2 | The first click goes to a link shortener, so a clean DNS does not clear anybody.
+blind The first message | It has nothing to detect. The only defence is that the person asks by another route: is it you?
+blind The painted window | It exists only in her browser. Nobody else sees it.
+first Look for everybody who received a message from those senders, and who answered.
+first Look at the sign-ins since the moment of the click.
+first Close the sessions of whoever reached the page, without waiting for proof.
+first Change the password from a managed computer.
+first Tell the researcher that they used her work to choose her. It is not her fault.
+never Change the password and leave the session open.
+never Ask the "expert" in the same conversation whether it is real.
+
+@ 2026-10-01 | The log that obeys
+e evil "Attacker" 1,1
+n srv "NetScaler" 3,1
+l log "The log" 4,1
+r clock "Night script" 5,1
+s cmd "System shell" 5,3
+w page "404 page" 3,3
+i srv "Inside network" 1,3
+> A NetScaler appliance is the door for those who work from home. It writes in a log all those who knock.
+e>n ask
+n>l doc
+l+ok
+$ login failed: user=anna
+= A failed sign-in. One of many.
+> Every so often, a small script of the appliance reads that log to look for errors. It runs as root.
+r>l ask
+l>r doc
+> The attacker tries to enter with a very strange user name. They do not want to get in. They want it to be written down.
+e>n key "user=; order"
+n>l bug
+l+evil
+? Who will run that name? | The one who typed it | *The script that reads the log, because it does not separate the text from the orders | Nobody, it is a log || Everything that comes from outside is suspicious, even when it has already been saved. The log was filled by strangers.
+> The script arrives, reads the line, and obeys it. As root.
+r>l ask
+l>r bug
+r>s cmd
+s+evil
+n+evil
+= A task of the system itself.
+> They leave a hidden page. If you visit it, it answers "not found". But it is a not-found page that weighs too much.
+s>w file
+w+mask
+e>w ask
+w>e no "404"
+! 404 Not Found   (48,000 bytes)
+> Through that page they go into the internal network. And if the appliance is updated, the page stays there.
+e>w cmd
+w>i wave
+i+alarm
+n+ok
+~ A 404 that weighs as much as a book. And a log with lines that look like orders.
+signal no | "Not found" answers that are too big | Web log or proxy | sigma/05, kql/k3 | A page that does not exist weighs little and always the same. This one brings answers inside.
+signal log | Log lines that contain orders | Logs of the appliance | kql/k2, sigma/06 | Look for punctuation of the system shell in places where there should be a name.
+signal lock | The shell receives permission to be root | Files on the appliance | sigma/02 | /bin/sh with that permission is a master key hanging on the door.
+signal chip | Strange failures in the encryption, and then a crash | Logs of the appliance | kql/k1 | It is the other flaw of the case. Ten minutes between the two things.
+signal file | New files in the public folders | Files on the appliance | sigma/01, sigma/03 | A .php or .sig among the downloads for the client. They will not be there after a clean installation.
+blind Its filter does not protect | For one of the flaws, the traffic reaches the weak part before the appliance's own rules throw it away. You have to stop it before.
+blind The vendor's scanner | It needs old logs, and the vendor warns that it can miss things.
+first List your appliances, their version and whether DTLS is on.
+first Save the memory, the crashes and the logs before you restart.
+first Look for the strange files, the permissions of the shell and the large 404s.
+first If there is anything, isolate it and stop the copy to its partner.
+first Review what could be reached from it.
+never Restart it first. They use the restart to stay, and you lose the evidence.
+never Think that an updated appliance is a clean one.

@@ -1,0 +1,215 @@
+# Scripts for September 2026
+
+@ 2026-09-24 | An appointment every day
+e evil "MacSync" 1,1
+w fake "Toria wallet" 2,1
+v vic "Mac user" 3,1
+m mac "Her Mac" 4,1
+c cal "Public calendar" 5,1
+b app "False Finder" 4,3
+s srv "Collector" 1,3
+> A new wallet for coins is announced on social networks. It has a nice website and an application for Mac.
+e>w file
+w>v pkg
+v+alarm
+v>m cmd
+= A new application.
+> The first thing that the application does is to take off its own mark of "downloaded from the internet".
+m>m cmd
+m+x
+$ xattr -cr Toria.app
+> Now it needs orders. It does not call a strange server. It opens a public iCloud calendar.
+m>c ask
+c>m mail "an event"
+= Traffic to Apple.
+? What is inside the event? | A birthday | *The orders: the description is a script, and the Mac runs it | A password || To the network, it is a Mac that looks at a calendar. Nobody blocks Apple. And whoever writes in the calendar can change the orders whenever they like.
+> Each order brings another one, up to six. Some look at whether somebody is watching, and delete themselves.
+m>s ask
+s>m bug
+m+evil
+! DESCRIPTION: ... | zsh
+> A window asks for the password. It checks on the spot whether it is the good one.
+m>v ask "password?"
+v>m key
+> It takes the keychain, the wallets, the messages and the programming keys. In boxes of 90 megabytes.
+m>s data
+m>s data
+> And it leaves a guest who is called Finder, like the program with which you open folders.
+m>b pkg
+b+evil
+b>s wave
+n 6 stages
+~ A script that reads a calendar. People open calendars with the Calendar.
+signal cal | A program that is not the Calendar reads an iCloud calendar | Processes and network | sigma/01, kql/k2 | It is the most original piece of the case, and the easiest to see if you know what to look for.
+signal lock | An application takes off its own download mark | Processes on macOS | sigma/02 | macOS uses it to ask you before it opens something. Who takes it off does not want to be asked about.
+signal app | A Finder that starts from the user's folder | Files on macOS | sigma/04, kql/k1 | The real one is in the system. It does not need anybody to install it.
+signal no | Something kills the notices about new background programs | Processes on macOS | sigma/05 | macOS was going to tell the user. Somebody closed its mouth.
+signal file | Hidden files with a long name in /tmp | Files on macOS | sigma/03 | They last a short time. If you do not record files, you will not see them.
+blind What it leaves in memory | Several stages never become a file, and others delete themselves.
+blind The calendar | It is Apple, encrypted. Only the process gives it away.
+first Isolate the Mac from the network, and leave it on.
+first Find out what the person kept there: wallets, SSH, cloud, projects.
+first Write down processes and connections before they delete themselves.
+first Change everything in parallel, not only the password of the Mac.
+first If she uses a Ledger application, install it again from the manufacturer.
+never Block all of iCloud. Block the exact address.
+never Trust the clean hash. The program changes with each version.
+
+@ 2026-09-15 | A space that you do not see
+e evil "State actor" 1,1
+f usr "A friend" 2,1
+v vic "Journalist" 3,1
+p pc "Her computer" 4,1
+t cloud "Telegram" 5,1
+d doc "C:\Windows " 4,3
+m wave "Microphone" 5,3
+> A journalist in exile receives a message from someone she knows. It is about something in her life: some medical results.
+e>f mail
+f+mask
+f>v talk "the results"
+= A personal conversation. It is not yours.
+> She opens the file. The document appears, with her results. Behind it, something else has been installed.
+v>p file
+p+alarm
+? She has seen the document. What will she think? | That it is a virus | *That everything has gone well, because it did what it promised | That it is not hers || A good trap keeps its promise. If something fails, people ask. If it works, they forget it.
+> It hides in a folder called Windows. But after the name there is a space, and there are two.
+p>d bug
+d+evil
+$ C:\Windows \SysWOW64
+$ C:\Windows\SysWOW64
+= Two folders that look the same.
+> It asks the antivirus not to look in its folders.
+p>p lock
+p+evil
+> For its orders, it uses a Telegram bot. One for each victim.
+t>p cmd
+p>t img
+= Traffic to Telegram.
+> It takes pictures of the screen, turns on the microphone and records the calls. For a journalist, that is other people's lives too.
+p>m cmd
+m+evil
+m>t data
+~ A program in ProgramData that talks to Telegram. And a Windows folder with a space at the end.
+signal file | A program that runs from "Windows " with a space | Processes | sigma/01, kql/k1 | It is impossible by accident. There is not a single good reason.
+signal lock | Folders that the antivirus must not look at | Defender settings | sigma/03, kql/k1 | Review all the exceptions, and not only these. Each one is a dark room.
+signal link | A program in ProgramData talks to Telegram or to a file store | Network connections by process | sigma/05, kql/k2 | Telegram lives in its own folder. If somebody else uses it, it is not to chat.
+signal clock | A startup value with a known name | Windows registry | sigma/02, sigma/04, kql/k3 | The names have been published, so they may change soon.
+blind The first contact | It happens on her phone, in a private chat. Nobody from the company is there.
+blind Her own computer | If it does not work on the one from work, they try the one at home. You see nothing there.
+first Talk to the person, in person. It is a matter of safety, and not only of computers.
+first Look at the startup keys, and for a folder with a space at the end.
+first Look at the exceptions of the antivirus.
+first Look for programs in ProgramData that talk to Telegram.
+first Copy the memory, and isolate the computer.
+never Write to her through the channel that the attacker used.
+never Block Telegram for everybody. It is a real service, and this is about one process.
+
+@ 2026-09-09 | The page that is clean on disk
+e evil "Attacker" 1,1
+b srv "BIG-IP" 3,1
+d disk "Files on disk" 3,3
+h mem "Web server memory" 4,1
+u box "Update image" 5,3
+s cmd "System shell" 5,1
+a adm "Administrator" 1,3
+> An F5 appliance is the door for remote workers. In March, a flaw that seemed minor turned out to be serious.
+e>b bug
+b+evil
+= Somebody visits the portal.
+> The implant gets inside the web server, but it does not touch the pages. It waits for the server to load the part that reads them.
+b>h bug
+h+evil
+> When somebody asks for a page, the server reads the file from disk. In memory, it adds a hidden piece in front.
+d>h file
+h>h bug
+? The administrator checks the file on the disk. What do they find? | The hidden piece | *The original file, without a single change | Nothing, it is deleted || The page is only bad on the way between the disk and the visitor. The check looks at one end.
+> The administrator checks the files. All correct.
+a>d ask
+d>a ok
+a+ok
+= The files are intact.
+> The attacker visits that page and leaves orders. The answer says that it is a style sheet.
+e>h cmd
+h>s cmd
+h>e data
+! HTTP 201   Content-Type: text/css
+= A style sheet. With a strange code: 201.
+> And to survive, it also gets into the image that will be used for the next update.
+b>u bug
+u+evil
+n 795 exposed appliances
+~ An answer with code 201 from a page that only shows things. And a file /run/bigtlog.pipe.
+signal cmd | The web server of the appliance starts a shell | Processes on the appliance | sigma/01, kql/k1 | It is what it does in the end. There are few legitimate cases on an appliance like this.
+signal link | A 201 that says it is a style sheet | Web log | sigma/03, kql/k2, suricata/poisonedrefresh | 201 means "I have created something". A style sheet is delivered with a 200.
+signal file | Two files with a strange name in /run | Files on the appliance | sigma/02 | It is a quick check that you can do today, by hand.
+signal lock | Someone relaxes the system's protection | Processes on the appliance | sigma/04, kql/k1 | SELinux was in the way. An administrator who does this should be able to explain it.
+blind The hidden page | It is only in memory. Comparing files will always say that it is clean.
+blind The update | If the image is poisoned, updating puts it back.
+first List the appliances that have had an old version at any time since March.
+first Look for the two files in /run.
+first Save the memory and ask F5 for a review, before you restart anything.
+first Compare the web server and umount with a good copy.
+first If there is any sign, rebuild it from an image that you have just downloaded.
+never Restart the web service to see if it goes away. You lose the only proof.
+never Accept an up-to-date version as proof that it is clean.
+
+@ 2026-09-02 | A rumour among 33,000 machines
+o evil "SALTY SPIDER" 1,1
+a pc "Infected 1" 3,1
+b pc "Infected 2" 4,1
+c pc "Infected 3" 3,2
+d pc "Infected 4" 4,2
+s tower "Super peer" 2,2
+g shield "The defenders" 5,1
+l srv "Lighthouse" 5,3
+> Sality was born in 2003. It is a network of infected machines that has no centre, so there was nobody to arrest.
+a>b talk
+b>d& talk
+d>c talk
+c>a& talk
+= Small messages between computers.
+> Each machine keeps a list of neighbours, and asks from time to time if they are still alive. The orders pass from one to the next.
+o>s cmd
+s>a cmd
+s>c& cmd
+a>b cmd
+c>d& cmd
+n 40 minutes between checks
+> The orders are signed, so nobody can falsify them. But the lists of neighbours are not.
+o+ok
+s+eye
+? Which weak point would you use to dismantle it? | Break the signature | *Lie in the lists of neighbours | Turn off the internet || There was no need to give orders. It was enough for each machine to believe that its only neighbours were the defenders.
+> The defenders join the network, as one machine more. When somebody asks for neighbours, they give their own names.
+g>a talk "I am a neighbour"
+g>b& talk
+g>s bug
+s+x
+> The machines pass the rumour on by themselves. The old names stop answering, and are forgotten.
+a>c talk
+b>d& talk
+a+ok
+b+ok
+c+ok
+d+ok
+> One day, the operator looks for the network. It is not there. The machines are still infected, but nobody can talk to them.
+o>s ask
+o+x
+a>l wave
+b>l& wave
+c>l& wave
+d>l& wave
+= Computers that call the defenders' lighthouse.
+~ A computer of yours that talks to the lighthouse, 188.166.101[.]148. It is not an attack: it is the notice that it is infected.
+signal wave | A computer calls the defenders' lighthouse | Firewall and network | sigma/01, kql/k1 | It is the easiest case of the year. The machine itself confesses, and there are no false alarms.
+signal data | It talks to many different machines, every 40 minutes | Network connections by process | kql/k3 | It works for other networks of this type. Games and some calls also do it, so look at which program it is.
+signal link | It asks for one of the addresses of the last orders | Proxy | sigma/02, kql/k1 | They have been taken down, but the old machines keep on trying.
+signal lock | Somebody removes safe mode | Windows registry | sigma/04, sigma/03, kql/k2 | It was so that you could not clean. It is an old trick, and others still use it.
+blind The infected programs | The virus lives inside your legitimate programs. Cutting the communication does not cure them.
+blind A copied address | One of the tools changed the address of the wallet when copying it. It has nothing to do with the network, and people do not look.
+first Look for connections to the lighthouse since 31 August, and find the real computer behind each one.
+first Save the memory and the suspicious programs before you clean.
+first Check the signature of the programs. An infected one no longer matches.
+first Review the USB drives that have passed through that computer.
+first Ask whether anybody has sent coins to an address that they copied.
+never Block the lighthouse. It is what lets them warn you.
+never Think that it is solved because the network has fallen. The computer is still infected.
