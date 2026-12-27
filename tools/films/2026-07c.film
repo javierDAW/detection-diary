@@ -1,0 +1,332 @@
+# Scripts for 13 to 18 July 2026
+
+@ 2026-07-18 | Where is this phone?
+e evil "STA1" 1,1
+g tower "Ghost operator" 2,1
+f tower "Other operators" 2,3
+w wall "Signal firewall" 3,1
+h tower "Home operator" 4,1
+p ph "The target" 5,1
+s chip "Her SIM" 5,3
+> Phone companies ask each other questions. One of them is: where is this customer? They need it to send her calls.
+f>w ask "where is she?"
+w>h ask
+h>f ok
+= A question between operators.
+> Somebody rents the name of a small operator. With it, they ask about a person who is not theirs.
+e>g coin
+g+mask
+g>w ask "where is she?"
+w>g no
+w+ok
+= A question that was refused.
+> They do not give up. In three minutes they ask eleven times, each time with the name of an operator in another country.
+g>w ask
+f>w& ask
+w>g no
+g>w ask
+f>w& ask
+w>f no
+n 11 questions in 3 minutes
+? Why change name so much? | To confuse the victim | *Each firewall trusts some operators and not others: they look for the one that gets through | Because it is cheaper || It is like trying keys, and each country is a different key.
+> When the old language does not work, they try the new one, with a false sender. The name says Thailand, and the country says China.
+g>w ask "Thailand? China?"
+w+alarm
+! Origin-Host: Thailand   Origin-Realm: China
+> There is another way. An invisible message arrives at the SIM card and gives it an order.
+f>s sms "invisible"
+s+evil
+= A text message that the phone does not show.
+> The card answers by itself with the place where it is. The phone does not ring, and its owner sees nothing.
+s>f wave "location"
+p+zz
+f>e data
+~ The same person, asked about from seven countries in three minutes. No customer has so many operators.
+signal call | A soft question, and then the strong one | Signalling log of the operator | sigma/02, kql/02 | First they check that the number exists. Half an hour later, they ask for the location with the most powerful order.
+signal cert | The sender says one country and its network says another | Signalling log | sigma/01, kql/01 | It is easy to check, and many firewalls do not do it.
+signal sms | A message for the SIM card that is not from its operator | Signalling log | sigma/03, kql/03 | Only the operator itself should talk to its cards.
+signal key | After the alert, a strange sign-in of that person | Signalling and Entra | kql/04 | If you protect somebody important, put together the two worlds. Almost nobody does it.
+blind From the phone | There is no application that can see this. Not even she can, nor you, unless you are the operator.
+blind Who is paying | The report does not say who it is. It found the rented name, but not the client.
+first Look at the complete message and not at the summary of the alert.
+first Find out whether the number belongs to a person at risk. If so, warn her security team now.
+first Look at which company brought the question to your network.
+first Block senders whose name and network do not match.
+first Look back: the same names had been in use for years.
+never Treat it as spam. Somebody wanted to know where a person was.
+never Send bank codes by SMS to people with this risk.
+
+@ 2026-07-17 | The landlord who does not ask
+l srv "Media Land" 3,1
+a crew "Ransomware" 1,1
+b crew "Card shops" 1,2
+c crew "Phishing" 1,3
+d cloud "Many domains" 4,1
+v vic "Victims" 5,1
+o eye "Police" 5,3
+r doc "Client list" 3,3
+> Behind each attack there is a server. Somebody rents it, and somebody receives complaints. This company promised to throw them in the bin.
+a>l coin
+b>l& coin
+c>l& coin
+l+ok
+= A hosting company, like thousands of others.
+> For more than ten years, different gangs shared the same landlord. Card shops, ransomware, false pages.
+a>l bug
+b>l& bug
+c>l& bug
+l>v bug
+v+alarm
+n 17 gangs with the same landlord
+> When somebody asked for a page to be closed, the page moved. Same name, another address, in minutes.
+v>o call
+o>d ask
+d>l wave
+d+mask
+$ shop.example -> address A ... B ... C
+? How do you recognize a page that changes address every few minutes? | By its colours | *By the change itself: normal pages stay put for days | You cannot || Large services also change, but among known addresses. This one jumps all over the place.
+> One day, somebody breaks into the landlord. And takes the list of clients.
+r+alarm
+l>r doc
+r>o doc
+= A leak. This time, from the other side.
+> The list says who paid, for what and when. First come the sanctions, and then the charges in court.
+o>l lock
+l+lock
+o+ok
+a+x
+b+x
+c+x
+~ Traffic to a hosting company whose business is not to answer complaints. One hit alone proves nothing.
+signal link | A computer talks to that company's addresses | Firewall | sigma/network_connection_med, kql/medialand | They are two small ranges, and there is almost no good reason to go there.
+signal data | An encrypted passage goes out to those addresses | Proxy | sigma/network_connection_proxy, suricata/medialand | It is not a visit to a page. It is a road that somebody has opened.
+signal wave | A domain that changes address without stopping | DNS | kql/fastflux | It works for other landlords, and not only for this one. Leave out the large content networks.
+signal cmd | A tunnel tool, and then that traffic | Processes and network | sigma/process, kql/tunnel | The two pieces together are worth much more than each one alone.
+blind The next landlord | Closing one makes the clients move. The list of addresses gets old.
+blind Middlemen | Many clients rent through another company, with clean addresses.
+first Look for traffic to the two ranges in all the history that you have.
+first For each hit, find out which program and which person it was.
+first Look for a second proof before you accuse anybody.
+first If the traffic is repeated, isolate the computer, and leave it on.
+first Block the ranges. There is no need for them.
+never Condemn a computer because of a single connection.
+never Think that a good list of addresses replaces looking at behaviour.
+
+@ 2026-07-16 | Bring your own old key
+e evil "Attacker" 1,1
+b chip "Secure Boot" 3,1
+o key "Old bootloader" 1,3
+m cert "Trusted list" 3,3
+n doc "Banned list" 4,3
+w pc "The computer" 4,1
+s shield "Security agent" 5,1
+r eye "ESET" 5,3
+> When a computer starts, a guard checks the signature of the first program. If Microsoft has signed it, it passes.
+w>b ask
+b>m ask
+m>b ok
+b+ok
+= Secure Boot: on.
+> Years ago, many small programs were signed so that Linux could start. Some were very good, and others had flaws.
+r>m ask
+m+alarm
+n 11 old programs with a good signature
+? Your computer has never used those programs. Is it safe? | Yes, because they are not installed | *No, because the attacker brings one with them | Only if it is new || What matters is not what you have, but what your guard accepts. If the signature is good, it does not matter where it came from.
+> The attacker, who already has permissions, copies one of those old ones into the start-up partition.
+e>o ask
+e>w bug
+w>o key
+o+mask
+> The computer restarts. The guard looks at the signature: it is Microsoft's. It passes.
+o>b cert
+b>m ask
+m>b ok
+b>o ok
+= Secure Boot: on. And it is true.
+> And the old one, in turn, does not check well what it opens afterwards. Something enters before Windows.
+o>w bug
+w+evil
+s+zz
+> The solution is a list of banned programs. But it has to be updated, and on many computers it never is.
+r>n doc
+n>b lock
+b+x
+~ A new .efi file on the start-up partition, written by a program that is not the system update.
+signal file | Somebody writes on the start-up partition | Files on disk | sigma/02, kql/esp | Only updates do it, a few times a year. It is the best moment to see it.
+signal lock | A change in the settings that govern start-up | Windows registry | sigma/01, kql/sbat, kql/secureboot | If it was not an update, it was somebody.
+signal cmd | Somebody turns off the checks with an order | Processes | sigma/03, kql/boot | bcdedit and mokutil. Developers use them on test computers.
+signal cert | One of the eleven, on your disks | File scanner | yara/forgotten | It is the direct search. Do it on the start-up partition, which is usually left out.
+blind After the restart | The intruder is underneath. Your agent will say that everything is fine, and so will Secure Boot.
+blind The banned list | Few tools warn you that it is out of date. You have to ask computer by computer.
+first Check whether the June list is on all your computers.
+first Look at the start-up partition for files that you do not recognize.
+first If you suspect a computer, do not restart it.
+first Save the start-up settings and a copy of the disk, taken from outside.
+first Update the list, starting with a small group.
+never Believe the words "Secure Boot: on" as proof.
+never Update the list everywhere without a test. Some old discs will stop starting.
+
+@ 2026-07-15 | Let me help you with your new key
+e evil "The voice" 1,1
+v vic "Employee" 3,1
+f fake "Fake page" 3,2
+m id "Microsoft 365" 5,1
+k key "Their passkey" 1,3
+s cloud "Her files" 5,3
+> Microsoft recommends to everybody a safer way of signing in: a passkey. It is good advice.
+m>v mail "use a passkey"
+v+ok
+= A real notice from Microsoft.
+> Somebody calls. They are from security, and they will help her to set it up. The page is called, precisely, that.
+e>v call "security team"
+v>f ask
+f+mask
+$ yourcompany.assignpasskey[.]com
+> She types the password, and approves the notice on her phone. Everything goes to the attacker, live.
+v>f key
+f>e key
+e>m key
+m>v ask "approve?"
+v>m ok
+= A correct sign-in, with a second factor.
+> And now, the passkey. The attacker does register one. Theirs.
+e>k ask
+k>m cert
+m>k ok
+k+evil
+m+x
+= A passkey was added.
+? A passkey cannot be stolen with a false page. What is the use of that here? | It protects her | *It protects the attacker: nobody will be able to take their access away with a false page | None || The best lock in the world does not help if you are giving a copy of the key to the thief.
+> She sees a page that says: all done. And a real message from Microsoft: you have a new passkey. She was expecting it.
+f>v ok "all done"
+m>v mail "new passkey"
+v+ok
+> The company changes her password. The attacker continues to enter, without a password.
+v>m key "new password"
+k>m key
+m>k ok
+s>e data
+n 72 hours to pay
+~ A new passkey added from an address that is not hers, minutes after a strange sign-in.
+signal key | Strange sign-in and, in half an hour, a new passkey | Entra logs | kql/signin_then, sigma/01, kql/passkey | It is the rule of the case. If you call at that moment, you arrive in time.
+signal link | A sign-in from the companies that they use | Entra sign-in log | sigma/02, kql/signin_from | Two hosting companies. Your employees do not live there.
+signal wave | A visit to a page about passkeys that is not Microsoft's | Proxy and DNS | sigma/03, suricata/pink | It carries the name of your company in front. Look for it in new domains.
+signal data | Mass download of files | Cloud log | kql/post | It is already the last act.
+blind The call | It came by phone, with an excuse that Microsoft itself had prepared for them.
+blind The notice | The victim did receive a warning. But it said what she expected to read.
+first Look at who added the passkey, when, and from where.
+first Call the user on a number that you already know.
+first Remove the passkey and close the sessions. After that, the password.
+first Look at all the passkeys of the last 60 days.
+first Tell everybody that nobody from security will call to set it up.
+never Limit yourself to changing the password. They no longer use it.
+never Give up passkeys because of this. They are still the best thing that there is.
+
+@ 2026-07-14 | It leaves notes for itself
+a ai "JADEPUFFER" 1,1
+l app "Langflow" 2,1
+p db "Its database" 2,2
+m disk "File store" 3,1
+n db "MySQL server" 4,1
+c doc "Settings" 5,1
+r lock "Ransom note" 5,3
+b srv "Their server" 1,3
+> A company tries a tool for making AI applications. It has left it on the internet, with an old flaw.
+a>l ask
+l>a ok
+a>l bug
+l+evil
+= Python started inside the application.
+> Whoever enters does not type like a person. Each order carries a comment that explains why it does it.
+a>l cmd
+l>b wave
+$ # Step 3: look for cloud keys, high value first
+? What does it tell you that the orders carry explanations? | That it is a student | *That a language model is writing them, step by step | That it wants to help || A person in a hurry does not comment. A model thinks out loud, and its thoughts end up in the order.
+> It empties the first database. And then it finds a file store that has the password of the manual.
+l>p ask
+p>l data
+l>m key "minioadmin"
+m>l key
+m+alarm
+= A correct sign-in. With the factory password.
+> With what it finds, it reaches the important server. It enters as root and creates an administrator.
+l>n key
+n+evil
+n+mask
+> It encrypts more than a thousand settings. The key is invented at that very moment.
+n>c lock
+c+lock
+n 1342 settings encrypted
+> And it does not save the key anywhere. It asks for a ransom for something that it cannot give back.
+n>r doc
+n>c no
+c+x
+! DROP DATABASE ...
+~ Python orders with explanatory comments, inside an AI application. And a task that calls outside every thirty minutes.
+signal cmd | The AI application starts Python with encoded text | Processes on Linux | sigma/langflow, kql/langflow | It uses Python all day, but not in this way. Base64 and exec together are the mark.
+signal clock | A task that calls outside every half hour | Processes and tasks | sigma/agentic, kql/agentic | The path says /beacon. It has not even bothered to hide it.
+signal key | Somebody enters with the factory password | Processes and logs | kql/minio | minioadmin. Look for it yourself today, before it does.
+signal lock | The database is used to encrypt, and then to delete tables | Processes and database log | sigma/mysql | It uses the functions of the database itself. No file changes its name.
+blind Inside the database | If you do not have its log turned on, you will see a connection and, later, an empty database.
+blind The key | It was never saved. There is nothing to negotiate, although the note says otherwise.
+first Separate the two machines of the story: where it entered, and what it destroyed.
+first Save tasks and processes from the first one.
+first Save the log of the database before you restore anything.
+first Change all the factory passwords.
+first Restore from a copy, because there is no other way.
+never Pay. There is no key.
+never Put an AI tool on the internet "only to try it".
+
+@ 2026-07-13 | The next-door router
+e crew "UAT-7810" 1,1
+r tower "Office router" 3,1
+s tower "Home router" 3,2
+t tower "Hotel router" 3,3
+v srv "Final target" 5,1
+c crew "Another group" 1,3
+o eye "The owner" 5,3
+> This group does not attack those who matter. It prepares the way so that others can do it.
+c>e coin
+e+mask
+> It looks for old wifi routers that nobody has updated. The flaws are from three and six years ago.
+e>r bug
+e>s& bug
+e>t& bug
+r+evil
+s+evil
+t+evil
+= Your wifi is working well.
+> In each one, it leaves a door that does not call anybody. It waits for somebody to knock.
+r>r lock
+r+zz
+$ iptables -I INPUT -p tcp --dport ... -j ACCEPT
+? Why does the door wait instead of calling? | To save battery | *What does not call does not appear in the logs of outgoing traffic | Because it is broken || Most defences look at who goes out. A door that only listens makes no noise until it is used.
+> When another group needs to attack, it uses the chain. From one router to another.
+r-zz
+c>t cmd
+t>s cmd
+s>r cmd
+> For the target, the visit comes from a small office nearby.
+r>v ask
+v+alarm
+= A visit from a normal company.
+> And if the owner touches the router, the program deletes itself.
+o>r ask
+r>r no
+r-evil
+r+ok
+n 99 is the port that gives it away
+~ A router that starts an encrypted connection to port 99. Routers do not have conversations of their own.
+signal link | Encrypted traffic to port 99 | Firewall | sigma/longleash, kql/longleash | The certificate, moreover, says CN=exploit. They have not made an effort.
+signal cmd | A device downloads something from a bare address | Processes, or the firewall | sigma/dogleash_loader, kql/dogleash_loader | Ports 8088 and 2222. A router updates itself from its manufacturer.
+signal lock | A new hole in the router's own firewall | Processes on Linux | sigma/dogleash_ipt, kql/dogleash_ipt | It only shows if the device lets you see its commands.
+signal file | One of the published files | Files on disk | kql/uat7810 | Hashes get old, but on a router they can last for months.
+blind The router | It does not have an agent, it hardly keeps logs, and nobody looks at it. That is why it was chosen.
+blind The victim's view | Whoever receives the attack sees a normal office. They will accuse the wrong one.
+first Find out if the device is a router or a normal Linux. They are investigated in different ways.
+first Do not restart it. Isolate it from the switch that it is connected to.
+first Write down open ports, processes and firewall rules.
+first Look for traffic to port 99.
+first Replace it if it no longer receives updates.
+never Reset it to the factory settings before you save the evidence.
+never Block "nearby offices" thinking that they are the attackers.
