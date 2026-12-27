@@ -1,0 +1,313 @@
+# Scripts for 25 to 30 November 2026
+
+@ 2026-11-30 | The letter with a borrowed date
+e evil "PolinRider" 1,1
+r repo "Your project" 3,1
+u usr "Developer" 5,1
+m app "Code editor" 5,2
+c srv "Command server" 1,3
+b coin "Ethereum" 3,3
+g bot "Build machine" 1,2
+> It starts with a job offer. The recruiter is false, and the test they send steals the developer's GitHub access.
+e>u talk "job offer"
+u+alarm
+u>e key "GitHub access"
+> With that access, they do not add a new change to the project. They rewrite an old one.
+e>r bug
+r+evil
+= Yesterday's history, with yesterday's dates.
+? They keep the old author, message and date. Why? | GitHub demands it | *Nobody reviews a change from last month | To respect the author || The list of changes looks the same as yesterday. Reviewers look at what is new, and here nothing seems new.
+> Now it is enough to work as usual. Running the tests, or just opening the folder in the editor, wakes up the hidden code.
+r>m file
+m+evil
+$ node -i
+= An editor started Node.
+> The code does not carry the address of its server. It reads it in a payment on Ethereum, which nobody can delete.
+m>b ask "where?"
+b>m wave "an address"
+= A query to a public blockchain service.
+> With the address, it downloads the rest in pieces. On a build machine it goes quiet, because someone could be recording there.
+m>c ask
+c>m cmd
+! /0x/cls   /0x/ls
+g+zz
+> And it uses the stolen access to do the same in the developer's other projects.
+m>r bug
+r+alarm
+n 7609 poisoned repositories
+~ A node -i process that nobody typed, started by the editor or by the tests. And a history that changed without a new date.
+signal cmd | The editor or the tests start node -i | Processes on developer computers | sigma/01, kql/k1 | The -i opens an interactive session, for a person who is typing. When a test starts it by itself, there is no person.
+signal coin | A question to Ethereum, and then a bare address | Outgoing connections | kql/k2 | The two things together are rare for most teams. You have to fill in the list of blockchain services first, and adjust it if your company uses them.
+signal link | A download of /0x/cls or /0x/ls | Proxy | sigma/03, sigma/02, suricata/polinrider | The path is a better clue than the address. The group only needs a new payment to move its server.
+signal app | Other programs start to carry a passenger | Files of VS Code, Cursor, Discord and GitHub Desktop | kql/k3 | It writes in their folders so that it comes back each time you open them.
+blind The rewritten change | No rule of the case sees an old change being replaced. You would find it in the GitHub audit log, as a forced push.
+blind The first theft | The false interview happens in personal messages and mail, outside the company.
+first Isolate the developer's computer from the network, and leave it on.
+first Save the node processes, and who started them.
+first Revoke tokens, SSH keys and permissions given to applications.
+first Look for forced pushes and new tokens in GitHub.
+first Change the build secrets that the project could read, even if nothing strange ran there.
+never Delete the repository before you save it.
+never Trust the date of a change. The person who writes it chooses it.
+
+@ 2026-11-29 | The same door with another name
+e evil "Attacker" 1,1
+d gate "Service rules" 2,1
+g srv "GeoServer" 3,1
+f doc "Users file" 5,1
+k cert "Session cookie" 3,3
+a adm "Administrator" 1,3
+s app "System shell" 5,3
+> GeoServer publishes maps. Some of its services are open to everyone, and others are only for the administrator.
+e>d ask "WFS"
+d>e no
+d+lock
+= A request that was refused. All correct.
+> The attacker asks again for the same service, but writes an x and a slash in front of its name.
+e>d ask "x/WFS"
+d-lock
+d+x
+d>g ask
+! service=x/WFS
+? Why does it open now? | The x is a password | *The guard compares the exact name, and the server does not | The guard was asleep || Two parts of the program read the same text in different ways. The guard sees an unknown name, and the server cleans it and obeys.
+> That service has another flaw. If you ask for a map element with a special text inside, it brings you a file from the server.
+g>f ask
+f>g file
+g>e file "users"
+= A map request that is a little long.
+> The file has the administrator's password scrambled, so it cannot be used directly. But there is something else to do with it.
+e+eye
+$ "remember me" key = geoserver
+> The "remember me" cookie is made with that scrambled password and a key. And the key is the same in every installation.
+e>k key
+k+evil
+k="Forged cookie"
+> With the cookie made at home, the attacker enters as the administrator, without ever knowing the password.
+k>a cert
+a+mask
+a>g key
+= The administrator signed in.
+> And an administrator of GeoServer can load code. From there, the server is theirs.
+g>s cmd
+g+evil
+s+evil
+n 3000 servers on the internet
+~ A slash inside the name of the service. No normal map program writes that.
+signal link | A service name with a slash inside | Web log or proxy | sigma/01, kql/k1 | It is the trick itself, so there are few false alarms. Look for its encoded form too: %2f.
+signal data | A map request that carries XML in the wrong place | Web log or proxy | sigma/02, suricata/geoserver | The ID of a map element is short and simple. Quotes and angle brackets there are an attempt to ask for something else.
+signal file | A saved query that nobody created | Web log and GeoServer's folder | sigma/03, kql/k3 | The attack leaves one behind. If you find it, the file has already been read.
+signal cmd | The map server opens a shell | Processes | sigma/04, kql/k2 | This is the last step, and the clearest one. Drawing maps does not need a command line.
+blind The cookie made at home | When it arrives, it is a correct cookie. The log says that the administrator came in.
+blind The months before | The fix was published on 19 October without saying why. The details came on 23 November. Whoever read the change in the code had a month's advantage.
+first List your GeoServer servers and their version. Start with those on the internet.
+first Look in the web logs since August for service names with a slash.
+first Review the saved queries, and find the author of each one.
+first Assume that the users file was read. Change the passwords and the key of the cookie.
+first If you cannot update today, block those requests in the proxy.
+never Delete the strange query and close the case. The file has already left.
+
+@ 2026-11-28 | The enemy who calls from inside
+e evil "SilentAir" 1,1
+a tower "Operator abroad" 2,1
+w wall "Border firewall" 3,1
+h tower "Home operator" 4,1
+p ph "Target's phone" 5,1
+s srv "Core server" 2,3
+b bank "Bank" 5,3
+> When you travel, your phone company needs to know where to send your calls. The foreign operator tells it with a message.
+a>h talk "she is here"
+h+ok
+= A roaming message, one of millions.
+> This group broke into the internal servers of mobile operators. How they first got in is not published.
+e>s bug
+s+evil
+> The implant hides its orders inside the traffic that carries the data of the phones.
+e>a cmd
+a>s& data
+s+hide
+= Mobile data traffic, as always.
+> Now they send the same message as before, but the person has not travelled. She is at home.
+s>a talk
+a>w talk "she is here"
+w>h talk
+a+evil
+? Why does the border firewall let it pass? | It was switched off | *It comes from a real operator, with a normal message | It was encrypted || The network was built on trust between operators. The message is correct, and the one that sends it is who it says it is.
+> From then on, the calls and messages of that person go to the other operator.
+h+alarm
+b>h sms "bank code"
+h>a sms "bank code"
+p+zz
+= Messages delivered abroad.
+> The bank's code arrives where the group can read it. The phone does not ring, and its owner sees nothing.
+a>e sms
+b-alarm
+n 6 Asian countries used as a source
+~ A subscriber who appears in another country, minutes after being at home. The network knows both things, but somebody has to put them together.
+signal call | A subscriber "travels" without moving | Signalling log of the operator | kql/k1 | A message from a foreign operator places your customer there, and then come the SMS. Check it against the last place where the phone really was.
+signal sms | Bursts of invisible messages at office hours | Signalling log | kql/k2 | They are used to locate a phone without a sound. The hours of the burst speak of the working day of whoever sends them.
+signal data | A server speaks the language of mobile data without being part of it | Traffic of the core network | kql/k3, suricata/silentair | You need the list of the machines that should do it. All the others are worth a visit.
+signal eye | A process listens to all the traffic of the machine | Audit of the Linux servers | sigma/02, sigma/03 | Capture tools do it, and there are few of them. This implant does it too, to find its orders.
+blind Outside the operator | If you are the bank or the company of the victim, you cannot see any of this. The code was sent, and somebody used it.
+blind The way in | It has not been published, so you cannot close the exact door.
+first Stop the changes on the signalling servers, and do not restart them.
+first Review the signalling of the people most at risk in the last 24 hours.
+first List the processes that listen to the whole network, and compare them with the approved tools.
+first Compare the machines that exchange mobile data with your inventory.
+first Warn the person in charge of the signalling firewall, and the authorities if it is your duty.
+never Clean the server before you copy its memory.
+never Say that you are clean because no file has the published hash.
+
+@ 2026-11-27 | Microsoft's own tool
+v vic "User" 1,1
+i crate "False installer" 2,1
+m app "MSBuild" 3,1
+l doc "Phone library" 3,2
+d cloud "Encrypted DNS" 5,1
+c srv "Command server" 5,2
+o crew "The operator" 5,3
+> Someone looks for a program and finds an installer that seems right. It says that it helps a hard disk.
+v>i cmd
+i+mask
+= NVMe Driver Helper Setup
+> The installer leaves three files in the user's folder. One of them is MSBuild, a real Microsoft tool, with another name.
+i>m pkg
+i>l& pkg
+m+mask
+= A program signed by Microsoft.
+? Why bring a tool from Microsoft? | It is faster | *It is signed, and it can run other people's code | The license requires it || MSBuild builds programs from instructions in a file. If you write the instructions, a trusted program does your work.
+> The second file is a list of instructions. It tells MSBuild to load the third one, a library for phone numbers.
+m>l ask
+l+evil
+! <UsingTask AssemblyFile="PhoneNumbers.dll">
+> It is a real library with something added. Inside there is an invented computer, with its own language, so that analysts take longer to read it.
+l>m bug
+m+evil
+> It looks for its server with encrypted DNS. Your DNS log does not see the question.
+m>d ask
+d>m wave
+= HTTPS to a public DNS service.
+> The server does not send the final program yet. First it wants to know which computer this is.
+m>c data "screen, keyboard, BIOS"
+c>o data
+> A person looks at the answer. If it smells of a laboratory, nothing more will ever arrive.
+o+eye
+c+zz
+~ MSBuild with another name, running from the user's folder. The domains change with each version, but this structure does not.
+signal cmd | MSBuild runs with another name, or from the user's folder | Processes | sigma/01, kql/k1 | The file keeps its original name inside, even if someone changes it outside. Developers run it from its real folder.
+signal data | Three files that arrive together | Files on disk | sigma/02, kql/k3 | A project file, a library and a program, all in LocalAppData. Later the folder deletes itself, and that is a signal too.
+signal link | MSBuild asks an encrypted DNS service | Network connections by process | sigma/03, kql/k2 | It may need the internet to download packages. It does not need to hide which name it is looking for.
+signal wave | Traffic that pretends to be Windows Update | Proxy | sigma/05, suricata/pavinloader | It says that it is an update, but it goes to a .blog domain.
+blind The second stage | It is loaded inside MSBuild and is never saved as a file. You need the memory of the process.
+blind The laboratory that sees nothing | If your sandbox receives no payload, it does not mean that there is none. It means that nobody trusted your sandbox.
+first Look for computers where MSBuild ran with another name.
+first Isolate them from the network, and leave them on.
+first Copy the memory of the process, and note who started it.
+first Look for the shape of the traffic in the proxy, and not only for the domains.
+first Check if something else arrived later: new processes or startup keys.
+never Block only the five published domains. The next version will have others.
+never Block all encrypted DNS without asking who uses it.
+
+@ 2026-11-26 | Thirteen minutes at the warehouse
+e evil "Attacker" 1,1
+c crate "Copy at home" 1,3
+h srv "Hex.pm" 3,1
+n srv "New servers" 3,3
+d db "User database" 5,1
+k key "Signing key" 5,3
+t adm "The Hex team" 1,2
+> Hex.pm is the warehouse where Elixir and Erlang programmers get their packages. For days, somebody downloads the pieces that the warehouse itself uses.
+h>e pkg
+e>c pkg
+= Downloads. That is what it is for.
+? Why would someone download those pieces? | To write an app | *To build a copy and practise without being seen | By mistake || At home you can fail a hundred times without leaving a trace. On the day of the attack, it worked almost at once.
+> On 23 November, at 18:16, they send a message without a password. The server knows how to read a special format, and opens it.
+e>h pkg "Erlang object"
+h+alarm
+! POST  Content-Type: application/vnd.hex+erlang
+> Inside there is an object that does not make sense, and the server fails. To write down the error, it has to look at the object. And looking at it is what fires the trap.
+h>h bug
+h+evil
+= An error in the application log.
+> Now it executes orders on several web servers. From there you can reach the user database and the key that signs the packages.
+h>d ask
+h>k& ask
+d+alarm
+k+alarm
+> At 18:28 the servers restart and new ones come up. They are made from the same faulty copy.
+n+evil
+e>n bug
+= Three clean servers. For a moment.
+> At 18:31 the team has replaced everything with a corrected version. Thirteen minutes in all.
+t>h ok
+t>n& ok
+h-evil
+n-evil
+h+ok
+n+ok
+> They checked the packages one by one and found none changed. But nobody recorded what was read, so the team cannot promise that nothing was.
+k+eye
+d+eye
+n 10 years with the flaw in the code
+~ A request in Erlang's own format, to a server that should only receive web forms. And the server starting a shell.
+signal link | A request in Erlang format where it does not belong | Web log or proxy | sigma/01, suricata/hexpm | Only the Hex client uses it. On your other servers, you can block it without thinking twice.
+signal cmd | The Erlang process opens a shell | Processes on Linux | sigma/02, kql/k1 | It is called beam.smp. If you have Elixir services, learn what they start on a normal day, because it is very little.
+blind What they read | The reading of the database and of the secrets left no trace. "We found nothing" is not the same as "there was nothing".
+blind Your own computer | If you only use the client, the flaw was not on your side. You depend on what the warehouse checks and tells.
+first Decide which of the two you are: do you run a copy of Hex.pm, or do you only use it?
+first If you run it, install the fix, or block that format at the entrance.
+first Stop any automatic restart from the faulty image.
+first Save the logs, and then change every secret that the process could read.
+first If you only use it, change your password and renew the second factor.
+never Bring servers back from an old image without the fix.
+never Think that a "safe" mode when opening objects protects you. Make a list of what you accept.
+
+@ 2026-11-25 | A call from the legal department
+e evil "Caller" 1,1
+f fake "legal-yourfirm" 2,3
+v vic "Employee" 3,1
+i id "Okta" 5,1
+s cloud "Company apps" 5,3
+l page "Leak site" 1,3
+> The day before, somebody buys a domain with the word legal and the name of your company. In minutes it has a page.
+e>f file
+f+mask
+= A new domain. There are thousands every day.
+> The phone rings. It is the legal department, there is something urgent, and the employee has to sign in on this page.
+e>v call "legal"
+v+alarm
+v>f key "password"
+> The page asks for the password, and the caller uses it on the real one at the same time.
+f>i key
+i>v ask "approve?"
+= A sign-in that waits for approval.
+> The employee has doubts about the notice on the phone. The voice explains that it is normal.
+e>v talk "just approve"
+v>i ok
+i+x
+? The company has a second factor. Why does it not help? | It was badly configured | *The person approved it, because a voice asked her to | The caller broke it || A notice or a code can be passed to another person. A passkey cannot, because it checks the address of the page, and this one was false.
+> Now the attacker is inside, as the employee. The report recommends looking at whether they add their own phone, to come back later.
+i>e cert
+e+mask
+e>s ask
+= The employee signed in from a new network.
+> They download everything that this account can see.
+s>e data
+s>e data
+s+alarm
+> And the name of the company appears on a page called INCEPTION, with a price.
+e>l data
+l+evil
+n 7 victims on the page
+~ A second factor approved from a network that the person has never used, and in the following minutes, a new authentication method.
+signal key | A new network, and then a new second factor | Okta or Entra sign-in log | kql/k2, sigma/03 | Half an hour between the two is too little for a coincidence. This is the best moment to cut it.
+signal wave | A visit to a domain with "legal" and your name | DNS and proxy | sigma/01, kql/k1, sigma/02 | Write your company's name in the rule. There are few honest reasons for that combination.
+signal data | Hundreds of downloads in an hour from a new device | Logs of the cloud applications | kql/k3, sigma/04 | It is late for the first file, but there is time for the others.
+blind The call | It leaves nothing in your systems. Only the employee can tell you, and she will do it if she knows that nobody will punish her.
+blind The numbers and addresses | Almost nothing technical has been published. There is no list to block.
+first Speak with the person: who called, which page it was, and what she typed and approved.
+first Look at 24 hours of sign-ins, and mark the new networks.
+first Close the sessions, change the password and remove what was added after the call.
+first Block the domain, and look for other people who visited it.
+first Warn the staff and the help desk about the excuse of the legal department.
+never Blame the person who approved. Next time she will not call you.
+never Think that any second factor is enough. Passkeys did resist this kit.
