@@ -140,6 +140,7 @@ MITRE: T1486 Data Encrypted for Impact; T1490 Inhibit System Recovery.
 | Engine | File | Logic |
 |---|---|---|
 | Sigma | sigma/gpo_weaponization_systembc.yml | Burst of gPLink/SYSVOL Startup-script changes by one principal (EID 5136 + 5145) |
+| Sigma | sigma/rclone_multi_transfer_exfil.yml | Rclone `copy` / `sync` with a high `--transfers` value or a UNC source, including a renamed binary |
 | KQL | kql/tcp_beacon_no_tls_systembc.kql | Non-browser process beaconing plain TCP to public IPs with no TLS baseline match |
 | YARA | yara/SystemBC_RC4_Heuristic.yar | SystemBC RC4/SOCKS5 key-schedule + protocol-byte heuristic (medium confidence) |
 | SPL | spl/defense_impair_edr_bcdedit.spl | Deprecated tombstone — SPL retired repo-wide 2026-05-11; convert the Sigma sibling instead |
@@ -236,6 +237,7 @@ No public file hashes are pinned in this case — the operator rotates payloads;
 | README.md | This analysis (reconstructed from committed artifacts). | [README.md](./README.md) |
 | kill_chain.svg | Two-lane kill-chain diagram (legacy geometry, pre-canonical palette). | [kill_chain.svg](./kill_chain.svg) |
 | sigma/gpo_weaponization_systembc.yml | Sigma: GPO/SYSVOL weaponization burst (EID 5136 + 5145). | [view](./sigma/gpo_weaponization_systembc.yml) |
+| sigma/rclone_multi_transfer_exfil.yml | Sigma: rclone exfiltration with high parallelism. | [view](./sigma/rclone_multi_transfer_exfil.yml) |
 | kql/tcp_beacon_no_tls_systembc.kql | KQL: non-browser plain-TCP beacon with no TLS baseline. | [view](./kql/tcp_beacon_no_tls_systembc.kql) |
 | yara/SystemBC_RC4_Heuristic.yar | YARA: SystemBC RC4/SOCKS5 heuristic. | [view](./yara/SystemBC_RC4_Heuristic.yar) |
 | spl/defense_impair_edr_bcdedit.spl | Deprecated SPL tombstone (SPL retired 2026-05-11). | [view](./spl/defense_impair_edr_bcdedit.spl) |

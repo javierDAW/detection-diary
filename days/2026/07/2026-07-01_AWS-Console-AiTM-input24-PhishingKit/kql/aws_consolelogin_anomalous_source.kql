@@ -6,7 +6,7 @@
 // Date: 2026-07-01
 // Tested on: Microsoft Sentinel (AWSCloudTrail connector table)
 // FP notes: Correlation primitive; pair with the DNS/proxy hit and per-user ASN history.
-let knownASNs = dynamic([<add_known_corp_asn_list>]);
+let knownASNs = dynamic(["<add_known_corp_asn_list>"]);
 AWSCloudTrail
 | where TimeGenerated > ago(30d)
 | where EventSource == "signin.amazonaws.com" and EventName == "ConsoleLogin"

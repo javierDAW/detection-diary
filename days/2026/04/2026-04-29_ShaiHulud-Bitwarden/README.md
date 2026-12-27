@@ -189,6 +189,7 @@ Operational reverser notes: feed the ~10 MB single line through `js-beautify` fi
 | Engine | File | Logic |
 |---|---|---|
 | Sigma | [sigma/npm_lifecycle_network_egress.yml](./sigma/npm_lifecycle_network_egress.yml) | npm / yarn / pnpm install lifecycle script spawning `curl`, `wget`, `bun` or any shell — covers Bun fetch + payload kick-off |
+| Sigma | [sigma/dns_checkmarx_cx_lookalike.yml](./sigma/dns_checkmarx_cx_lookalike.yml) | DNS query for `checkmarx.cx` or any name below it (hunt H3) |
 | KQL | [kql/github_repo_create_shai_hulud.kql](./kql/github_repo_create_shai_hulud.kql) | Sentinel — anomalous GitHub Audit `repo.create` with public visibility from a user with no prior public-repo activity |
 | YARA | [yara/ShaiHulud_BunLoader_Heuristic.yar](./yara/ShaiHulud_BunLoader_Heuristic.yar) | Bun-loader heuristic — `__decodeScrambled` helper, seed `0x3039`, `Shai-Hulud: The Third Coming` marker, env-var allow-list strings |
 
@@ -293,6 +294,7 @@ Full IOC set in [iocs.csv](./iocs.csv).
 | [kill_chain.svg](./kill_chain.svg) | Shai-Hulud Bitwarden kill-chain diagram, light/dark adaptive |
 | [iocs.csv](./iocs.csv) | Machine-readable IOC list |
 | [sigma/npm_lifecycle_network_egress.yml](./sigma/npm_lifecycle_network_egress.yml) | npm / yarn install lifecycle spawning network or shell tools |
+| [sigma/dns_checkmarx_cx_lookalike.yml](./sigma/dns_checkmarx_cx_lookalike.yml) | DNS query for the look-alike telemetry domain |
 | [kql/github_repo_create_shai_hulud.kql](./kql/github_repo_create_shai_hulud.kql) | Sentinel — anomalous public `repo.create` from token owner |
 | [yara/ShaiHulud_BunLoader_Heuristic.yar](./yara/ShaiHulud_BunLoader_Heuristic.yar) | Bun-loader heuristic — `__decodeScrambled`, seed `0x3039`, marker string |
 

@@ -41,5 +41,5 @@ union atomic_hits, webservice_channels
 | summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Connections = count(),
             Ports = make_set(RemotePort, 12), Destinations = make_set(RemoteUrl, 20), Addresses = make_set(RemoteIP, 12)
         by DeviceId, DeviceName, Branch, InitiatingProcessFileName, InitiatingProcessFolderPath
-| extend NonStandardPort = Ports has 8080 or Ports has 4444
+| extend NonStandardPort = array_index_of(Ports, 8080) >= 0 or array_index_of(Ports, 4444) >= 0
 | sort by Branch asc, Connections desc

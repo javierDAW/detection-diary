@@ -1,0 +1,26 @@
+title: DNS Query for the checkmarx.cx Look-Alike Domain
+id: 6a1c2d57-52b5-4d0f-8a53-2e1c7f4b9d10
+status: experimental
+description: |
+  Detects DNS queries for checkmarx.cx or any name below it. The Shai-Hulud
+  "Third Coming" worm sends telemetry to audit.checkmarx.cx. The legitimate
+  company uses checkmarx.com, so the .cx zone has no business use.
+references:
+  - https://attack.mitre.org/techniques/T1102/
+  - https://research.jfrog.com/post/shai-hulud-the-third-coming/
+author: Jarmi
+date: 2026/12/27
+tags:
+  - attack.command-and-control
+  - attack.t1102
+logsource:
+  category: dns
+detection:
+  exact:
+    query: 'checkmarx.cx'
+  subdomain:
+    query|endswith: '.checkmarx.cx'
+  condition: exact or subdomain
+falsepositives:
+  - Threat intelligence platforms and sandboxes that resolve published indicators
+level: critical

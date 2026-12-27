@@ -234,6 +234,7 @@ for func in idautils.Functions():
 |---|---|---|
 | Sigma | [`sigma/cisco_asa_webvpn_large_post.yml`](./sigma/cisco_asa_webvpn_large_post.yml) | `POST` to `/+CSCOE+/` or `/+webvpn+/` with body `>= 8 KiB` from a non-AnyConnect user agent |
 | KQL (Sentinel) | [`kql/cisco_asa_reboot_webvpn_correlation.kql`](./kql/cisco_asa_reboot_webvpn_correlation.kql) | Inner-join ASA reboots with large WebVPN POSTs in a 30-minute window |
+| KQL (Sentinel) | [`kql/internal_password_spray_from_asa.kql`](./kql/internal_password_spray_from_asa.kql) | Failed and successful Windows logons whose source is the firewall itself (hunt H2) |
 | YARA | [`yara/FIRESTARTER_ELF_Heuristic.yar`](./yara/FIRESTARTER_ELF_Heuristic.yar) | ELF + `CSP_MOUNT_LIST` + `/+CSCOE+/` + `SIGTERM` / `sigaction` + magic-byte family + ChaCha20 / Poly1305 cues |
 
 > **Pedagogical note.** CISA states that **on-device Sigma is not effective** because FIRESTARTER does not emit observable log events on the appliance. The Sigma rule in this folder therefore runs against logs that arrive at the SIEM (reverse proxy, WAF in front of the ASA, ASA syslog with verbose WebVPN), **not** on the device. The YARA rule is meant for **core dumps and disk images** acquired during IR, not for an on-box scanner.
@@ -374,6 +375,7 @@ Full table with all context fields lives in [`iocs.csv`](./iocs.csv).
 | [`kill_chain.svg`](./kill_chain.svg) | Single-page kill chain diagram |
 | [`sigma/cisco_asa_webvpn_large_post.yml`](./sigma/cisco_asa_webvpn_large_post.yml) | Sigma — anomalously large POST to `/+CSCOE+/` on the ASA / FTD WebVPN endpoint |
 | [`kql/cisco_asa_reboot_webvpn_correlation.kql`](./kql/cisco_asa_reboot_webvpn_correlation.kql) | KQL (Sentinel) — ASA reboot correlated with a large WebVPN POST in a 30-minute window |
+| [`kql/internal_password_spray_from_asa.kql`](./kql/internal_password_spray_from_asa.kql) | KQL (Sentinel) — logons and password spray coming from the firewall address |
 | [`yara/FIRESTARTER_ELF_Heuristic.yar`](./yara/FIRESTARTER_ELF_Heuristic.yar) | YARA — FIRESTARTER ELF heuristic for core dumps and disk images |
 | [`iocs.csv`](./iocs.csv) | All FIRESTARTER / LINE VIPER indicators with context |
 

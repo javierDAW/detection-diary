@@ -442,7 +442,7 @@ n 3 places where it writes itself down
 signal link | The strange word in a request | Web log or proxy | sigma/nexcorium, suricata/nexcorium | It is the attack itself. It tells you that they are knocking on your door.
 signal cert | The signature "Nexus Team" in the headers | Web log | kql/x_hacked | They like to be known. Take advantage of it.
 signal bug | Its program, in a copy of the device | File scanner | yara/Nex | To confirm it once you suspect the device.
-signal data | A recorder that sends a lot to somebody whom it does not know | Firewall |  | Look at how much each camera sends on a normal day.
+signal data | A recorder that sends a lot to somebody whom it does not know | Firewall | kql/cctv | The rule compares each camera with its own busiest hour.
 blind The recorder | It does not send logs, and it works well. The owner has no reason to look.
 blind The brand | The same box is sold under dozens of names.
 first Look for which recorders and cameras you have, whatever the brand.
@@ -554,7 +554,7 @@ n 1 way of stopping it: pull out the plug
 signal link | A very large shipment to the VPN page, that does not come from the official program | Web log or proxy | sigma/cisco | More than eight kilobytes. The official program sends little.
 signal clock | A restart and one of those shipments within half an hour | Logs of the firewall | kql/cisco | It is the moment when they check whether they are still in.
 signal bug | The program, in a copy of the memory | File scanner | yara/FIRE | You need the copy. Ask the manufacturer how to take it.
-signal eye | Attempts with many passwords, that come from the firewall itself | Logs of your servers |  | Your firewall should not sign in anywhere.
+signal eye | Attempts with many passwords, that come from the firewall itself | Logs of your servers | kql/internal | Your firewall should not sign in anywhere.
 blind Its silence | It does not write in any log. The device will not tell you.
 blind "Up to date" | The fix closes the door, with the intruder inside.
 first Do not restart it. That is exactly what it is waiting for.
@@ -612,7 +612,7 @@ o>s pkg
 signal cmd | An installation starts a shell, curl or bun | Processes | sigma/npm | It works against this entire family, today and in the next version.
 signal repo | Somebody who never does it creates a public repository | GitHub audit log | kql/github | The description gives it away. But do not rely on it: the next one will have another.
 signal bug | The loader, on a disk | File scanner | yara/Shai | Look for it also in the caches of npm and in your images.
-signal wave | A visit to checkmarx.cx | DNS and proxy |  | The good company ends in .com, and .cx is an island.
+signal wave | A visit to checkmarx.cx | DNS | sigma/dns | The good company ends in .com, and .cx is an island.
 blind The trust | It was the official package, in the official shop, for an hour and a half.
 blind The shipment | It went to GitHub, with her account. For your network, she was working.
 first Look for version 2026.4.0 in all your computers and builds.
@@ -674,7 +674,7 @@ n 1 order to encrypt everybody
 signal link | A strange program keeps a simple connection open, without TLS | Network connections by process | kql/tcp | Today almost everything uses TLS. What does not, make a list of it: it will be short.
 signal doc | One person changes several policies or their start-up scripts in a row | Domain controller log | sigma/gpo | It is the last signal before the end. It should wake somebody up.
 signal bug | SystemBC on a disk | File scanner | yara/System | It is rented to many gangs. Finding it does not tell you which one it is.
-signal data | rclone with sixty-four threads at once | Processes |  | It is in the analysis, and is worth writing.
+signal data | rclone with sixty-four threads at once | Processes | sigma/rclone | The orders of rclone are the same even if they change its name.
 blind What goes inside | You can see the pipe, but not what passes through it.
 blind The entrance | Each partner of the gang comes in his own way.
 first Look at the policies that have changed, and compare them with a good copy.

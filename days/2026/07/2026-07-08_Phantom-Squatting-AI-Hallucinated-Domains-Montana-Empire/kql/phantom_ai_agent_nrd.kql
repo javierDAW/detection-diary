@@ -10,7 +10,7 @@
 //              squatting failure mode. Replace the placeholders with your environment's agent
 //              binaries and a newly-registered-domain (NRD) or phantom watchlist; the join,
 //              not the process list, is what makes this precise.
-let ai_agents = dynamic([<add_known_ai_agent_binaries>]);   // e.g. "node.exe","python.exe","claude.exe","cursor.exe"
+let ai_agents = dynamic(["<add_known_ai_agent_binaries>"]);   // e.g. "node.exe","python.exe","claude.exe","cursor.exe"
 let phantom_watchlist = dynamic([<add_phantom_domain_watchlist>]); // NRD feed or per-brand hallucinated-domain list
 DeviceNetworkEvents
 | where InitiatingProcessFileName in~ (ai_agents)

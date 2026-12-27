@@ -15,10 +15,10 @@ DeviceProcessEvents
 | where Timestamp > ago(7d)
 | where FileName =~ "dscl"
 | where ProcessCommandLine has "-authonly"
-| where InitiatingProcessFolderPath !has_any (
+| where not(InitiatingProcessFolderPath has_any (
     "/System/Library/", "/usr/libexec/opendirectoryd",
     "/System/Library/CoreServices/SecurityAgent.app",
-    "/System/Library/CoreServices/loginwindow.app")
+    "/System/Library/CoreServices/loginwindow.app"))
 // Extend the Apple-parent exclusion list for your fleet: <add_known_apple_auth_parents>
 | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine,
           InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessCommandLine

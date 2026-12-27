@@ -45,7 +45,7 @@ rule PoisonedRefresh_F5_WebShell_Constants_Memory
         $key = "wSLjN1beuR" ascii
         $input = "php://input" ascii
     condition:
-        filesize < 2GB and $prefix and $key and $input
+        filesize < 2048MB and $prefix and $key and $input
 }
 
 rule PoisonedRefresh_F5_Socket_And_Targets_Memory
@@ -64,5 +64,5 @@ rule PoisonedRefresh_F5_Socket_And_Targets_Memory
         $t2 = "full_wt.php3" ascii
         $t3 = "webtop_popup_css.php3" ascii
     condition:
-        filesize < 2GB and ($sock or $token) and ($t1 or $t2 or $t3)
+        filesize < 2048MB and ($sock or $token) and ($t1 or $t2 or $t3)
 }

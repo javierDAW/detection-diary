@@ -24,7 +24,7 @@ let allSignins = union isfuzzy=true
 | where UserPrincipalName !in (automation);
 let lure = allSignins
 | where AuthenticationProtocol =~ "deviceCode" or ResultType == "50199" or AppDisplayName =~ "Microsoft Authentication Broker"
-| where UserAgent !matches regex scriptUA
+| where not(UserAgent matches regex scriptUA)
 | project LureTime = TimeGenerated, UserPrincipalName, LureIp = IPAddress, LureUA = UserAgent, LureApp = AppDisplayName,
           LureResult = ResultType, LureProtocol = AuthenticationProtocol, LureAsn = AutonomousSystemNumber;
 let redeem = allSignins

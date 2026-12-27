@@ -1,0 +1,39 @@
+title: Rclone Copy From a File Share With High Parallelism
+id: 3f6f0f3e-7c0b-4c57-9b9a-0c5a6f0d2b41
+status: experimental
+description: |
+  Detects rclone copying or synchronising data with a high number of parallel
+  transfers, the exfiltration step documented for The Gentlemen RaaS
+  (rclone copy \\fileserver\share remote:bucket --transfers=64). The verb plus
+  the transfers flag also matches a renamed binary, because rclone needs its
+  own command line syntax whatever the file is called.
+references:
+  - https://attack.mitre.org/techniques/T1041/
+  - https://research.checkpoint.com/
+author: Jarmi
+date: 2026/12/27
+tags:
+  - attack.exfiltration
+  - attack.t1041
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool_by_name:
+    - Image|endswith: '\rclone.exe'
+    - OriginalFileName: 'rclone.exe'
+  verb:
+    CommandLine|contains:
+      - ' copy '
+      - ' sync '
+      - ' move '
+  transfers_any:
+    CommandLine|contains: '--transfers'
+  transfers_high:
+    CommandLine|re: '--transfers[= ](1[6-9]|[2-9][0-9]|[0-9]{3,})'
+  from_share:
+    CommandLine|contains: ' \\\\'
+  condition: verb and ((tool_by_name and (transfers_any or from_share)) or transfers_high)
+falsepositives:
+  - Backup or migration jobs that use rclone on purpose. Allow them by host and service account, not by file name.
+level: high

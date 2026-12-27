@@ -37,5 +37,5 @@ let Reg = DeviceRegistryEvents
         or (RegistryKey has @"\Environment" and RegistryValueName =~ "COR_PROFILER")
     | project Timestamp, DeviceName, Signal = "Stage3Registry", ActionType, Detail = strcat(RegistryKey, " | ", RegistryValueName, " = ", RegistryValueData), SHA256 = "", InitiatingProcessFileName, InitiatingProcessCommandLine;
 union Files, Procs, Reg
-| where Detail !has_any (dynamic(["<add_known_screenconnect_instances>"]))
+| where not(Detail has_any (dynamic(["<add_known_screenconnect_instances>"])))
 | order by DeviceName asc, Timestamp asc

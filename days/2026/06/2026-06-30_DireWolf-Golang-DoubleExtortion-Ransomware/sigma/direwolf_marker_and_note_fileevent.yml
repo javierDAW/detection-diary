@@ -21,11 +21,11 @@ detection:
   marker:
     TargetFilename|endswith: '\runfinish.exe'
     TargetFilename|startswith: 'C:\'
-  note:
+  ransom_note:
     TargetFilename|endswith: '\HowToRecoveryFiles.txt'
   encrypted_ext:
     TargetFilename|endswith: '.direwolf'
-  condition: marker or note or encrypted_ext
+  condition: marker or ransom_note or encrypted_ext
 falsepositives:
   - None expected for the marker path and note filename. A legitimate file literally named HowToRecoveryFiles.txt would be unusual.
 level: high

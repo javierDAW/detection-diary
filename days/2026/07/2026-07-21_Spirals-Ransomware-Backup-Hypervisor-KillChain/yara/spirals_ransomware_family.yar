@@ -11,6 +11,8 @@
    Date: 2026-07-21
 */
 
+import "hash"
+
 rule Spirals_Ransomware_Payload
 {
     meta:

@@ -14,6 +14,6 @@ DeviceProcessEvents
 | where FileName =~ "curl" or InitiatingProcessFileName in~ ("Terminal","zsh","bash","sh")
 | where ProcessCommandLine has "/curl/"
     or ProcessCommandLine has_any ("| zsh","|zsh","| sh","|sh","| bash","|bash")
-| where ProcessCommandLine !has_any (dynamic(["<add_known_install_host>"]))
+| where not(ProcessCommandLine has_any (dynamic(["<add_known_install_host>"])))
 | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine, InitiatingProcessCommandLine
 | sort by Timestamp desc

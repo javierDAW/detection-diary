@@ -14,9 +14,7 @@ let stock_sms = dynamic([
   "com.textra",
   "org.thoughtcrime.securesms"
 ]);
-let stock_system_prefix = dynamic([
-  "com.android.","com.google.","com.samsung.","com.miui.","com.huawei."
-]);
+let stock_system_prefix = @"^com\.(android|google|samsung|miui|huawei)\.";
 let notif_listener =
     DeviceEvents
     | where Timestamp > ago(14d)
@@ -34,7 +32,7 @@ notif_listener
 | join kind=inner read_sms on DeviceId
 | where NLPkg == Pkg
 | where Pkg !in (stock_sms)
-| where not (Pkg startswith_any (stock_system_prefix))
+| where not(Pkg matches regex stock_system_prefix)
 | project DeviceId, Pkg, NLTime, SMSTime
 | summarize FirstNL=min(NLTime), FirstSMS=min(SMSTime), Hits=count() by DeviceId, Pkg
 | order by FirstNL desc

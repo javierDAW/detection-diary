@@ -11,7 +11,7 @@
 
 Syslog
 | where TimeGenerated > ago(7d)
-| where SyslogMessage contains_any (
+| where SyslogMessage has_any (
     "GITHUB_TOKEN",
     "NPM_TOKEN",
     "NODE_AUTH_TOKEN",

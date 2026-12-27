@@ -17,7 +17,7 @@ DeviceProcessEvents
 | where ProcessCommandLine has "curl"
 | where ProcessCommandLine has_any ("| bash", "|bash", "| sh", "| zsh", "$(curl", "-fsSL", "-sSL", "-fsL")
 // Exclude known-good developer-bootstrap install domains (tune for your fleet): <add_known_install_domains>
-| where ProcessCommandLine !has_any ("brew.sh", "githubusercontent.com", "sh.rustup.rs", "nodejs.org")
+| where not(ProcessCommandLine has_any ("brew.sh", "githubusercontent.com", "sh.rustup.rs", "nodejs.org"))
 | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine,
           InitiatingProcessFileName, InitiatingProcessCommandLine
 | order by Timestamp desc
