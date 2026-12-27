@@ -1,0 +1,314 @@
+# Scripts for 1 to 6 June 2026
+
+@ 2026-06-06 | A name that is too long
+e evil "Attacker" 1,1
+c srv "Central office" 5,1
+w wall "Open network" 3,1
+a ctl "Charger A" 2,3
+b ctl "Charger B" 3,3
+d ctl "Charger C" 4,3
+r car "Drivers" 5,3
+> Electric car chargers talk to their central office: how much they have delivered, and whether they can go on.
+a>c data
+b>c& data
+d>c& data
+c>a ok
+a+ok
+b+ok
+d+ok
+= Chargers in service.
+> They often talk without encryption, and the office does not ask for a password. It is enough to say your number.
+a>w talk "I am number 17"
+w>c talk
+e>w ask
+w>e doc
+e+eye
+= A conversation that anyone on the network can read.
+> The attacker stands in the middle and sends the charger a message. With a very long name.
+e>a data "AAAAAAAAAAAA..."
+! DataTransfer  messageId: "AAAA..." 
+? The charger keeps a box for the name. What if it does not fit? | It is cut | *It writes outside the box, on top of what was beside it | It sends it back || The program copied until the end of the text, without looking at the size of the box. In a small device, nobody else checks it.
+> The charger stops. It does not restart, and it does not answer. Somebody has to go there.
+a+x
+a+off
+r+alarm
+= Charger 17 does not answer.
+> And one goes to the next. It is the same message.
+e>b data
+b+off
+e>d data
+d+off
+n 0 cars charging until the technician comes
+~ A message with a field a hundred times longer than normal. The size already tells you.
+signal data | A message with a field that is too long | Log of the central office, or network | kql/k3, suricata/ocpp | A normal name fits in twenty letters. Measure yours, and put the limit a little above.
+signal link | Chargers that talk without encryption | Network connections | sigma/01, kql/k1 | It is not an attack. It is the list of where it could happen.
+signal key | One address says that it is many chargers | Firewall or proxy | kql/k2, sigma/02 | Each charger has one number. Whoever uses thirty is pretending.
+signal cmd | The program of the central office opens a shell | Processes | sigma/03, kql/k4 | This is the serious one: from there all of them are governed.
+blind The charger | It has no agent, and when it hangs it cannot tell why. You need the network or a technician.
+blind Breakdown or attack | A charger that does not answer is something that happens every day. Three in a row in the same way, not.
+first Look at whether your chargers talk without encryption.
+first Look at whether the central office asks for a password.
+first Compare the hour of each fall with the messages of that moment.
+first Update the affected models.
+first Put the chargers on a network of their own.
+never Restart them one after another without saving the messages.
+never Publish the central office on the internet without a password.
+
+@ 2026-06-05 | The king without a password
+e evil "Attacker" 1,1
+d srv "Domain control" 3,1
+n app "Netlogon" 4,1
+m mem "Its memory" 5,1
+k key "All passwords" 5,3
+u usr "Employees" 1,3
+f srv "The servers" 3,3
+> In a company network there is one machine that everybody trusts. It says who is who.
+u>d key
+d>u ok
+d>f ok
+d+ok
+= Sign-ins, all day.
+> It has a service for talking to the other computers. Anybody on the network can knock, even without a password.
+d>n ask
+n+ok
+> The attacker sends one single message. It is bigger than what the service was expecting.
+e>d pkg "one message"
+d>n pkg
+n>m bug
+m+x
+! MS-NRPC request
+? What does an attack without a password and without a click have, that others do not? | It is slower | *There is nobody to warn, teach or deceive: only the fix stops it | It is more expensive || Your people can do everything well, and it makes no difference. That is why these flaws go first in the queue.
+> If it goes wrong, the service falls, and Windows starts it again. If it goes well, the message gives orders.
+n+x
+n-x
+n+evil
+= The Netlogon service stopped. And started.
+> With the highest permission. The first thing is to ask for all the passwords.
+d+evil
+n>k ask
+k>e key
+k+evil
+> From then on, they can sign in as anybody. They no longer need the flaw.
+e>f key
+f+evil
+e+mask
+~ The Netlogon service falls and comes back on a domain controller. It is something that almost never happens.
+signal no | The Netlogon service falls on a controller | System log, events 7031 and 7034 | sigma/02, kql/k3 | It is the noise of the failed attempts. On a controller, find out the reason for each one.
+signal key | Somebody who is not a controller asks for the passwords | Event 4662 | sigma/03, kql/k2 | It is the next step, and the most reliable. You are already late, but you know.
+signal cmd | A process of the core opens a shell on the controller | Processes | sigma/01, kql/k1 | lsass does not talk to anybody. If it opens a shell, it is not lsass who wants it.
+signal link | A computer that never does talks to the controller by the internal ports | Network connections | kql/k4 | It has false alarms, but it is useful to know who can knock.
+blind The message | It is a single one, and it is like the others from outside. No rule here looks inside.
+blind A good attack at the first attempt | The service does not fall, so there is no noise.
+first Check that all the controllers have the May fix. All of them.
+first Limit who can talk to them.
+first Look at the falls of Netlogon since 12 May.
+first Look for who has asked for a copy of the passwords.
+first If one has fallen, treat the whole domain as lost.
+never Update some controllers and leave others. The one that is left is enough.
+never Clean one controller and go on with the same passwords.
+
+@ 2026-06-04 | Send it to this other address
+e evil "Attacker" 1,1
+w web "Your website" 3,1
+f gate "Reset form" 4,1
+o adm "Real owner" 5,1
+b mail "Their mailbox" 1,3
+s page "Hidden page" 4,3
+> When you forget your password, the website sends you a link by mail. To your mail, the one that it has saved.
+o>f ask "I forgot it"
+f>o mail "link"
+= A normal password reset.
+> A very common plugin has its own form. It asks for two things: which user you are, and where to send it.
+f+alarm
+? What is wrong with that form? | It asks for too little | *It should never ask you where: it already knows | It is ugly || The mail that is saved is the proof that you are you. If you can choose another one, there is no proof.
+> The name of the administrator is easy to find out. The website itself shows it.
+e>w ask "?author=1"
+w>e ok "admin"
+> The attacker fills in the form. User: admin. Mail: mine.
+e>f ask "admin, my address"
+f>b mail "link"
+f+x
+! forgot-password  user=admin  email=attacker@...
+= A normal password reset.
+> The link arrives, they choose a new password, and enter through the front door.
+b>e key
+e>w key "admin"
+w+evil
+o+x
+> As an administrator, they create another administrator just in case, and leave a hidden page.
+w>s file
+s+evil
+n 150000 websites with the same plugin
+~ You receive no reset message, but your password has changed.
+signal link | A password reset that carries an address inside | Web log | sigma/kirki, suricata/kirki | The good form does not need to receive it. It is the attack itself.
+signal eye | Somebody asks for the list of users | Web log | sigma/wordpress | It comes just before. You can close that page without anybody missing it.
+signal file | A .php in the uploads folder | Files on the server | sigma/wp_web, kql/wp_php | There should only be images and documents there.
+signal cmd | The web server opens a shell or downloads code | Processes and network | kql/wp_webservice, kql/wp_host | It is the use of the hidden page.
+blind The mail | It went to another person. You did not receive anything, so you did not suspect anything.
+blind The sign-in | Correct user, correct password. In the log it is the owner.
+first Look at the version of the plugin. The good one is 6.0.7 or later.
+first If you cannot update it now, disable it.
+first Look at the list of administrators, and at the last changes of password and mail.
+first Close all the sessions, and change the passwords.
+first Look for PHP files among the images.
+never Change your password and leave the second administrator there.
+never Update and stop looking. The flaw was public for days before many heard of it.
+
+@ 2026-06-03 | A street that has no houses
+e evil "Operator" 1,1
+z doc "Reverse zone" 2,1
+m mail "The message" 3,1
+f shield "Mail filter" 4,1
+v vic "Employee" 5,1
+g gate "The sorter" 4,3
+p fake "False page" 5,3
+d cloud "DNS" 2,3
+> The internet has two directories. One goes from name to address. The other goes backwards, and only machines use it.
+v>d ask "whose address is this?"
+d>v ok
+$ 1.0.0.2.ip6.arpa  ->  mail.example
+= A reverse question. Millions each day.
+> In the backwards directory there are no websites. By the rules, it only has names.
+z+zz
+? If a rule says that there is nothing there, what does the filter do? | It looks twice | *It does not look: who would put a page there? | It blocks it || The rule says what should be. It does not prevent it from being otherwise. And the filter had learned the rule.
+> For nothing, anybody can ask for a piece of that directory. The operator asks for one, and puts a page in it.
+e>z cmd
+z-zz
+z+evil
+! *.ip6.arpa   IN A   <their server>
+> The message has no text, only an image. The link is a line of numbers and dots.
+e>m file
+m>f img
+f>v img
+f+ok
+= A link to ... .ip6.arpa. It has no bad reputation.
+> The employee clicks. A sorter looks at who she is, and decides.
+v>g ask
+g>p ok
+p+mask
+v>p key
+p>e key
+v+x
+> If an analyst clicks, she ends up on a normal page.
+g+eye
+~ A link that ends in .ip6.arpa. No real website lives there, not one.
+signal wave | A question about ip6.arpa with letters in front | DNS | sigma/s1, kql/k2, suricata/ip6 | The normal ones only have numbers and letters from a to f, separated by dots. A word in front gives it away.
+signal link | Somebody visits a page in ip6.arpa | Proxy and network | sigma/s2, sigma/s3, kql/k1 | It is one of the few rules that you can turn into a block today, without asking.
+signal mail | A message with a link to ip6.arpa | Mail | kql/k3 | And the clicks. It tells you who saw it.
+blind The filter by reputation | It does not know if it is good or bad. It thinks that it is not a website.
+blind The page | It lasts for a few hours, and does not open for everybody.
+first Block visits to .ip6.arpa in the proxy.
+first Look in the mail for messages with that ending.
+first Look at who clicked, and whether they typed the password.
+first For those people: close sessions and change the password.
+first Look at your forgotten subdomains. This group also uses those.
+never Think that a strange address is an error of the message.
+never Add an entire ending to the list of trusted ones because "it is part of the system".
+
+@ 2026-06-02 | Everything looks the same
+e evil "Aur0ra" 1,1
+p pc "Your computer" 2,1
+v disk "Shadow copies" 3,1
+a img "photo.jpg" 4,1
+b file "invoice.xlsx" 5,1
+s srv "Shared folder" 4,3
+r shield "Your alarm" 5,3
+t doc "A note" 2,3
+> Almost every ransomware changes the name of the files. That is why many alarms look for strange endings.
+r+eye
+$ photo.jpg -> photo.jpg.locked   ALARM
+= The alarm is ready.
+> This one gets in, and first deletes the shadow copies.
+e>p bug
+p+evil
+p>v no
+v+x
+! vssadmin Delete Shadows /all /quiet
+> Then it encrypts. But it does not touch the name, or the ending.
+p>a lock
+a+lock
+p>b lock
+b+lock
+r>a ask
+r+ok
+= photo.jpg is still called photo.jpg.
+? The names have not changed. What has? | The size only | *What is inside, and that hundreds of files were written in a row | The owner || A photo starts with certain letters, always the same ones. After being encrypted, no longer. And nobody edits three hundred files in one minute.
+> It also goes to the shared folders and to the USB drives.
+p>s lock
+s+lock
+s+alarm
+> The user opens a photo, and it does not open. She thinks that it is damaged. She tries with another one.
+a+x
+b+x
+> Until she finds the note.
+p>t doc
+t+alarm
+n 300 files, with the same name as yesterday
+~ One single program that writes on hundreds of files in a minute, without changing their name.
+signal data | One process modifies many files in a row | Files on disk | kql/k4 | It does not look at the name. It works with this one and with those that do not exist yet.
+signal no | Orders to delete the shadow copies | Processes | sigma/01, kql/k1 | It comes before the encryption. If it isolates the computer by itself, you save the rest.
+signal file | The note !!!README!!!DO_NOT_DELETE.txt | Files on disk | sigma/02, kql/k2 | Look for it to know how far it went. There is no other mark.
+signal eye | Somebody asks in a row about USB drives and shared folders | Processes | sigma/03, kql/k3 | It is counting where it can go.
+blind Your list of endings | It is of no use here. If your alarm is only that, today you have none.
+blind The user's question | "This photo does not open" is reported as a breakdown. Teach the support team to ask how many.
+first Isolate the computer from the network and from the USB drives.
+first Do not restart it.
+first Look for the note on all the computers, and not for an ending.
+first Look at which files were changed in those minutes.
+first Look for a copy from before that hour.
+never Overwrite the damaged files with others. You lose the only copy.
+never Decide that it is not ransomware because the names are the same.
+
+@ 2026-06-01 | A princess at the front
+e evil "GREYVIBE" 1,1
+f usr "False profile" 2,1
+w fake "False club" 3,1
+s vic "Soldier" 4,1
+a ph "His phone" 5,1
+p pc "His laptop" 5,2
+t talk "Telegram" 5,3
+c clock "Every 3 min" 3,3
+> The war in Ukraine is also fought on the phone. A woman writes to a soldier on Telegram.
+e>f cmd
+f+mask
+f>s talk "hello"
+s>f talk
+= A private conversation.
+> After days of talking, a website for a club. There is an application for the phone, and another one for the computer.
+f>s link
+s>w ask
+w+mask
+? Why this bait and not an invoice? | It is easier to make | *The one who falls for it will be ashamed to report it | Invoices no longer work || Shame is part of the plan. It gives the attackers days of advantage.
+> On the phone, the application listens and says where he is.
+w>a pkg
+a+evil
+a>e wave "location"
+> On the laptop, there is no program that can be seen. There is a hidden window that runs PowerShell.
+w>p pkg
+p+evil
+$ conhost.exe --headless powershell ...
+= A process of the Windows console.
+> To know who to call, it reads a Telegram channel. The address is there, and it can be changed at any time.
+p>t ask
+t>p wave
+p>e img
+p>e data
+> And every three minutes, a task checks that it is still alive.
+c>p cmd
+p>p ok
+c+evil
+n 3 minutes, at most, until it comes back
+~ conhost.exe with the word --headless, opening PowerShell. It means: a console that nobody should see.
+signal cmd | A console without a window that opens PowerShell | Processes | sigma/01, kql/k1 | It is the best rule of the case. Few programs do it, and you can note them down.
+signal clock | A task that repeats every one to three minutes | Scheduled tasks | sigma/02, kql/k2 | It is the watchman. If you kill the spy and not the task, it comes back.
+signal file | The files that they leave | Files on disk | sigma/03, kql/k3 | One could be a coincidence. Two on the same computer, no.
+signal wave | A visit to their servers, or to a browser that does not exist | Network | kql/k4, suricata/greyvibe | They present themselves as a program for Razer keyboards.
+blind The conversation | It happens on a private phone, and he will not tell anybody.
+blind The phone | None of these rules sees it. And it was the one that said where he was.
+first Talk to him without judging him. You need him to tell you everything.
+first Think of the physical risk first: they knew where he was.
+first Take the phone away from him and from the others. Do not wipe it.
+first On the laptop, look for the task and for the hidden console.
+first Look for the same on the computers where he has used his USB drives.
+never Laugh. The next one will keep quiet.
+never Close the program before you delete the task.
