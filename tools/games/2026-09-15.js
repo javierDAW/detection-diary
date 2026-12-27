@@ -1,12 +1,9 @@
-(()=>{const{P,R,C,L,G,T,glow,pal,room,win,devil,shadow,beam,desk,mon,mug,lamp,plant,per,lap,ph,door,lines}=A,p=pal.night;
-const fold=(x,y,s,c='#ffb067',q='')=>G(x,y,s,P('M-90-64h62l16 18h102v104H-90z','#c9803f')+P('M-90-34h180v92H-90z',c)+q);
+(()=>{const{C,pal,shadow,desk}=A,p=pal.night;
 play({title:'A space that you do not see',dek:'Two folders with the same name. In one of them lives Windows. In the other, somebody who is listening to you.',
 alt:'Two identical doors in a dark corridor. Under one of them there is light, and the shadow of two horns.',
-cover:room(p,606)+door(640,150,200,456,{c:'#3a3163'})+door(940,150,200,456,{c:'#3a3163'})+T(740,130,'Windows',34,'#ffd9a8','font-weight="700"')+T(1036,130,'Windows',34,'#ffd9a8','font-weight="700"')+R(946,594,188,12,'#ff8a4c',0,'class="lit"')+glow(1040,612,170,44,'#ff8a4c',.9)+P('M940 606h200l70 114H870z','#ff8a4c','opacity=".28"')+`<g transform="translate(1040 606) scale(1 -1)" opacity=".85">${devil(0,0,.62,'#0b0718','')}</g>`,
 who:{h:'scarf',hair:'#6b5fb0',skin:'#c68a64',top:'#2f6f73'},
 scenes:[
 {when:'Tuesday 8 September, 21:15',h:'A friend asks about your health',alt:'A journalist at a desk at night, with a phone that lights up.',nice:'asked in another way before opening',
-art:room(p)+win(p,60,30,320,230,{stars:1,moon:[.65,.35,26],m:1,seed:5,lit:'#ffd9a8'})+desk(p,336,-300,1800,90,'#2a2147','#6b5fb0')+lamp(480,336,1)+per(680,236,.86,{h:'scarf',hair:'#6b5fb0',skin:'#c68a64',top:'#2f6f73'})+ph(940,250,1,R(-26,-30,52,16,'#f7ecdc',6)+R(-26,-6,40,16,'#7fd6cb',6),'#241c42'),
 p:['Your friend Laleh is a journalist. She had to leave her country, and writes about it from here. Tonight she receives a message from an old friend.'],
 body:chat('An old friend',[['-','21:12'],[0,'My dear, how are you? I heard about the tests.'],[1,'How do you know?'],[0,'Your cousin told me. I have your results here, the clinic sent them to the wrong address. Open them on the computer, on the phone they do not work.'],['-','results.zip']]),
 hint:'A state that persecutes somebody does not begin with a virus. It begins by finding out who her friends are.',
@@ -16,7 +13,6 @@ task:{type:'pick',q:'She asks you: shall I open it?',o:[
 ['Look at it with the antivirus.','It says that it is clean. It has been told not to look there.']],
 after:film(1,2,'A trap that keeps its promise')},next:'Look at her computer'},
 {when:'Tuesday 8 September, 22:30',h:'Two folders with one name',alt:'A monitor with two identical folders.',nice:'found the folder with the space',
-art:room(p)+desk(p,336,-300,1800,90,'#2a2147','#6b5fb0')+mon(380,40,440,230,fold(120,120,.86)+fold(320,120,.86)+T(120,206,'Windows',20,'#170d1f')+T(320,206,'Windows',20,'#170d1f'),'#0b0718')+mug(900,336,1,'#ff5b36')+per(180,240,.8,{h:'scarf',hair:'#6b5fb0',skin:'#c68a64',top:'#2f6f73',sad:1}),
 p:['On drive C there are two folders called Windows. It cannot be. A computer does not let you have two folders with the same name in the same place.','You ask it to write the names between quotation marks.'],
 body:lens([['As the screen shows them','<pre>C:\\Windows\nC:\\Windows\nC:\\Users\nC:\\Program Files</pre>'],['Between quotation marks','<pre>"C:\\Windows"\n"C:\\Windows<mark> </mark>"\n"C:\\Users"\n"C:\\Program Files"</pre>']]),
 task:{type:'pick',q:'What is the use of that folder for the attacker?',o:[
@@ -25,7 +21,6 @@ task:{type:'pick',q:'What is the use of that folder for the attacker?',o:[
 ['To delete the other one.','It does not touch it. It needs the real Windows to go on working, and you to go on using it.']],
 after:film(3,4)},next:'Find out who it talks to'},
 {when:'Tuesday 8 September, 23:00',h:'It also uses Telegram',alt:'Paper planes that fly out of a window at night.',nice:'recognized the one who was not chatting',
-art:room(p)+win(p,200,30,800,250,{stars:1,moon:[.15,.35,26],m:3,seed:8,lit:'#ffd9a8'})+[[420,120,1],[560,170,.8],[700,110,1.2],[860,190,.7]].map(([x,y,s])=>G(x,y,s,P('M-40 6L40-26 14 30-4 12z','#f7ecdc')+P('M-4 12L40-26 2 34z','#cdbbd0'))).join('')+devil(110,336,.7,'#0b0718','#ff8a4c'),
 p:['Laleh uses Telegram all day to talk with her sources. So does the intruder: it receives its orders from a Telegram bot, made only for her.'],
 task:{type:'tap',q:'Which of these connections is not a person?',rows:[
 {t:'Telegram',b:'The Telegram application',s:'from its own folder, with her account open',r:'Telegram.exe  %AppData%\\Telegram Desktop -> 149.154.167.0/24',why:'It is Laleh. She has eleven conversations open.'},
@@ -34,7 +29,6 @@ task:{type:'tap',q:'Which of these connections is not a person?',rows:[
 won:'That one. The destination is the same for all three. It is a good service, and blocking it would leave Laleh without her work. What gives it away is who is talking, and that it is talking to a bot.',
 after:film(5,6,'What it was sending')},next:'Protect her'},
 {when:'Wednesday 9 September, 00:10',h:'It is not only a computer',alt:'Two people talk at a table in a kitchen at night.',nice:'thought of the people before the computer',
-art:room(pal.teal)+win(pal.teal,820,40,260,200,{m:1,stars:1,city:.5})+R(300,300,600,18,'#6d3b38')+R(330,318,20,110,'#4a2838')+R(850,318,20,110,'#4a2838')+per(460,196,.8,{h:'scarf',hair:'#6b5fb0',skin:'#c68a64',top:'#2f6f73',sad:1})+per(740,196,.8,{h:'short',hair:'#3a1d2c',top:'#c33a2a'})+mug(560,300,.8)+mug(650,300,.8,'#ffd9a8'),
 p:['The program has been taking pictures of the screen and recording the microphone. In those recordings there are other people, who trusted her.'],
 task:{type:'order',q:'What do you do, and in which order?',o:['Install the computer again','Warn the sources who may appear in the recordings, by a safe route','Disconnect the computer and keep a copy of it','Take it to an organization that helps journalists'],ok:[2,1,3,0],
 why:{0:'If you erase it, nobody will be able to find out what they took or who else has the same thing.',1:'It is the most urgent thing for the others. But first, stop it listening: you are talking beside it.',3:'They will help you a lot, and you have to go. First, two things that cannot wait until tomorrow.'},

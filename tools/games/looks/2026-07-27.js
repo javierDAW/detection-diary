@@ -1,0 +1,17 @@
+// Cross-stitch. Somebody has worked on this conversation for weeks, one stitch at a time.
+(()=>{const{r,c,p,l,at,stitch,w,rnd}=LK,B='#efe4d2',R='#b8293f',U='#2d5a86',G='#4f7f4a',C={k:'#3a2a3a',m:U,g:G,l:'#cfae86',h:R,y:'#d99a2b',s:'#d98f72'};
+const cloth=(W,H)=>`<rect width="${W}" height="${H}" fill="url(#cl)"/>`;
+const font={' ':['','','','',''],A:['010','101','111','101','101'],B:['110','101','110','101','110'],C:['011','100','100','100','011'],D:['110','101','101','101','110'],E:['111','100','110','100','111'],F:['111','100','110','100','100'],G:['011','100','101','101','011'],H:['101','101','111','101','101'],I:['111','010','010','010','111'],L:['100','100','100','100','111'],M:['10001','11011','10101','10001','10001'],N:['1001','1101','1011','1001','1001'],O:['111','101','101','101','111'],P:['110','101','110','100','100'],R:['110','101','110','101','101'],S:['011','100','010','001','110'],T:['111','010','010','010','010'],U:['101','101','101','101','111'],V:['101','101','101','101','010'],W:['10001','10001','10101','11011','10001'],Y:['101','101','010','010','010'],'?':['111','001','010','000','010'],"'":['1','1','0','0','0'],'.':['0','0','0','0','1']};
+const say=(s,x,y,z,k)=>{let X=x;const o=[];for(const h of s){const g=font[h]||font[' '],W=g[0].length||2;g.forEach((q,j)=>[...q].forEach((v,i)=>v==='1'&&o.push(r(X+i*z,y+j*z,z,z,k))));X+=(W+1)*z}return o};
+const len=s=>[...s].reduce((n,h)=>n+((font[h]||[''])[0].length||2)+1,-1);
+const heart=(x,y,z,k)=>['0110110','1111111','1111111','0111110','0011100','0001000'].flatMap((q,j)=>[...q].flatMap((v,i)=>v==='1'?[r(x+i*z,y+j*z,z,z,k)]:[]));
+const border=(W,H,z)=>{const o=[];for(let i=0;i<W/z;i+=4)o.push(r(i*z,2*z,2*z,z,i%8?'h':'g'),r(i*z,H-3*z,2*z,z,i%8?'g':'h'));for(let j=4;j<H/z-4;j+=4)o.push(r(2*z,j*z,z,2*z,'g'),r(W-3*z,j*z,z,2*z,'g'));return o};
+const S=(P,m,x='')=>cloth(1200,420)+stitch([...border(1200,420,10),...P.filter(q=>q[0]!=='t')],C,7,1200,420)+P.filter(z=>z[0]==='t').map(z=>w('round',String(z[3]),z[1],z[2],z[4]*1.2,R,'middle')).join('')+x;
+const L=[['GOOD MORNING.',70,'m'],['HOW IS YOUR',170,'k'],['DAUGHTER?',220,'k'],['TRUST ME',500,'h']];
+look('2026-07-27',{who:'crow',t:{bg:B,deep:B,ink:'#3a2a3a',hot:R,pale:'#94640c',teal:U,soft:'#6d5a60',line:'#d3c1a6'},film:{bg:'url(#cl)'},P:(P,a,b)=>stitch(P,{...C,l:'#ffffff'},9,a,b),S,
+defs:`<pattern id="cl" width="10" height="10" patternUnits="userSpaceOnUse"><path fill="${B}" d="M0 0h10v10H0z"/><path d="M0 0H10M0 5H10M0 0V10M5 0V10" stroke="#dccbb0" stroke-width="1"/></pattern>`,
+cover:cloth(600,600)+stitch([...border(600,600,10),...L.flatMap(([s,y,k])=>{const z=s.length>10?10:10;return say(s,300-Math.round(len(s)*z/20)*10,y,z,k)}),...at('person',200,480,.85,{h:'bun',top:'h'}),...at('person',410,480,.85,{h:'hat',top:'m',face:0}),...heart(270,300,10,'h')],C,10,600,600)+`<path d="M470 555q50-10 80 20" fill="none" stroke="${R}" stroke-width="4"/><path d="M548 566l34 20" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round"/>`,
+art:[S([...at('person',470,390,1.3,{h:'bun',top:'h',gl:1}),...at('phone',700,380,1.4),...at('plant',900,385,1.2)]),
+ S([...at('monitor',600,388,1.5,{in:LK.at('paper',0,-72,.68)}),...at('person',330,390,1.2,{h:'bun',top:'h'})]),
+ S([...say('GCM I',250,110,20,'k'),...say('?',690,110,20,'h'),...at('thief',900,390,1.2)],'',''),
+ S([...at('person',460,390,1.3,{h:'bun',top:'h',sad:1}),...at('person',740,390,1.3),...heart(575,150,8,'h')])]})})();

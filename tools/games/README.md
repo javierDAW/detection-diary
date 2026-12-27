@@ -14,13 +14,29 @@ The newest game becomes the case of the week on the home page. The others go to 
 | Field | What it is |
 |---|---|
 | `title`, `dek`, `alt` | The title, the line below it, and the description of the cover for people who cannot see it |
-| `cover` | A drawing of 1200 x 720. Leave the left half free for the title |
 | `who` | The person that the reader plays, for the last drawing |
-| `scenes` | `when`, `h`, `art` (1200 x 420), `p`, `body`, `hint` (for beginners), `nice` (ends the sentence "You ..."), `task` and `next` (the text of the button) |
+| `scenes` | `when`, `h`, `p`, `body`, `hint` (for beginners), `nice` (ends the sentence "You ..."), `task` and `next` (the text of the button) |
 | `truth` | What you saw, what it was, and the rule that sees it, such as `'sigma/02'` |
 | `rule`, `ruleP` | The rule that is shown whole, and why that one |
 | `keep` | Three sentences to take away |
 | `real`, `made` | What is true and what has been invented. Always both |
+
+## The drawings
+
+The letters, the colours of the page and the buttons are always the same: it is one blog. What changes in each case is the way of drawing, and it has to come from the story. The ship is a nautical chart, the calendar is made of primary shapes, and the log is a medieval manuscript.
+
+Each case has a file in `looks/<date>.js` that calls `look('<date>',{...})`:
+
+| Field | What it is |
+|---|---|
+| `t` | The colours of the drawings: background, ink, accent. The animation of the case is repainted with them |
+| `P` | How one object is printed: flat, in lines, in pixels, stitched, in mosaic. The people and the computers of the animation use it |
+| `S` | How a whole scene is printed, with its background |
+| `cover` | A square of 600 x 600. The home page uses the same one |
+| `art` | One scene of 1200 x 420 for each scene of the story (not for `fix`, which draws its doors alone). On a phone only the middle 650 can be seen |
+| `who` | The shape of the attacker: `hood`, `hat`, `mask`, `crow`, `ghost`, `eye`, `bug`, `hand` or `fox` |
+
+`looks.js` has some fifty objects (`at('laptop',600,380,1.4)`) and the printers. `glyphs.js` has the outlines of the letters that appear inside the drawings. Before you choose a style, look at the home page: do not repeat one of the last ones.
 
 ## The decisions
 

@@ -1,13 +1,9 @@
-(()=>{const{P,R,C,L,G,T,glow,pal,room,win,devil,shadow,beam,desk,mon,rack,mug,lamp,per,tower,house,lines,lap}=A,p=pal.steel;
-const rc=(x,y,s,c,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">`+R(-34,-100,68,200,c,16)+C(0,-70,12,'#ff5b36')+[0,1,2,3,4,5,6,7,8].map(i=>R(-23+i%3*17,-40+Math.floor(i/3)*20,12,11,'#0e0714',3)).join('')+C(0,52,20,'#0e0714')+C(0,52,8,c)+'</g>';
-const pcs=[[120,110],[270,80],[420,120],[570,80],[700,130],[190,250],[350,260],[510,240],[660,270]];
+(()=>{const{pal,shadow,tower}=A,p=pal.steel;
 play({title:'The second remote control',dek:'Your technicians have a control for every computer of every client. Tonight, somebody else has one too.',
 alt:'Two identical remote controls on a table. Only one of them throws a horned shadow.',
-cover:room(p,606)+desk(p,560,-300,1800,170,'#39414f','#d9c7a8')+`<g transform="translate(236 0)">`+beam(610,552,260,'#fff1d0','#5f6d84','#2a3140')+shadow(610,436,1.56,'#121419','#ff8a4c','#121419')+glow(610,540,170,34)+rc(610,476,.9,'#8791a5')+`</g>`+rc(985,500,.72,'#8791a5',9),
 who:{h:'cap',cap:'#5f6d84',skin:'#c68a64',top:'#39414f'},
 scenes:[
 {when:'Wednesday 11 November, 20:05',h:'Ninety minutes',alt:'A map of small offices joined to one tower.',nice:'stopped the orders before you looked for the culprit',
-art:room(p,350)+tower(600,346,1.2,'#0e0714')+[80,230,380,820,970,1120].map((x,i)=>house(x,350,.86,['#39414f','#5f6d84'][i%2])).join('')+L('M130 270Q360 60 590 130M280 270Q420 120 590 140M1070 270Q840 60 612 130M920 270Q780 120 612 140','#ff8a4c',3,'stroke-dasharray="2 12"'),
 p:['You work for a company that looks after the computers of forty-eight small businesses. You do it from one panel, with a support program called ScreenConnect.','At five past eight, the panel sends the same order to dozens of computers. Then to dozens more. Nobody on the shift has written it.'],
 body:ev('History of orders, last minutes',[['Order','Install a program, without asking'],['Permission','The highest of Windows'],['Sent to','61 computers, and counting'],['Signed in to the panel','Only you']],'20:05:11  RunCommand  hosts=14  user=(none)\n20:05:58  RunCommand  hosts=22  user=(none)\n20:06:41  RunCommand  hosts=25  user=(none)\ncontext   NT AUTHORITY\\SYSTEM'),
 hint:'A remote support program lets a technician use a computer from far away. If somebody takes over the panel, they take over all the computers at once.',
@@ -17,7 +13,6 @@ task:{type:'pick',q:'What is the first thing that you do?',o:[
 ['Look for who has signed in.','You will spend an hour and find nobody. There was no sign-in. In the meantime, 288 computers.']],
 after:film(1,3,'The panel and its clients')},next:'Look at one of the computers'},
 {when:'Wednesday 11 November, 20:40',h:'It is the same program',alt:'A laptop with two identical icons.',nice:'looked at the address and not at the name',
-art:room(p)+win(p,60,40,240,200,{stars:1,m:1,seed:7,lit:'#fff1d0'})+desk(p,336,-300,1800,90,'#39414f','#d9c7a8')+lap(600,328,1.5,R(0,0,224,134,'#2a3140')+rc(74,68,.44,'#d9c7a8')+rc(150,68,.44,'#d9c7a8'))+mug(850,336,1,'#ff5b36')+per(1010,236,.8,{h:'cap',cap:'#5f6d84',skin:'#c68a64',top:'#39414f'}),
 p:['You ask a client, by phone, to read you the list of programs. "There is your support program," she says. "Twice."'],
 hint:'ScreenConnect is a good program. Each copy obeys the server that is written in its settings.',
 task:{type:'tap',q:'Which of the two obeys somebody else?',r:'Two client services. Which relay is not yours?',rows:[
@@ -26,7 +21,6 @@ task:{type:'tap',q:'Which of the two obeys somebody else?',r:'Two client service
 won:'The second one. The same name, the same icon, the same signature. The only thing that changes is whom it obeys. The antivirus sees a program that you use every day.',
 after:film(4,4,'Two remote controls')},next:'Go and help'},
 {when:'Wednesday 11 November, 21:10',h:'They are waiting for you',alt:'A bait hanging in front of a door.',nice:'did not walk into the trap',
-art:room(p,350)+R(420,60,360,290,'#121419',8)+mon(470,96,260,170,G(130,84,1.1,R(-60,-34,120,68,'#ff5b36',8)+T(0,8,'Connect',24,'#170d1f','font-weight="700"')),'#0e0714','#fff1d0')+devil(960,346,1.05,'#121419','#ff8a4c')+per(230,250,.86,{h:'cap',cap:'#5f6d84',skin:'#c68a64',top:'#39414f'})+L('M780 200q60-60 110-20','#ff8a4c',4,'stroke-dasharray="2 11"'),
 p:['Your clients call: they want you to connect and take it off. The panel is back, and your session is ready. One click.','On one of the computers there is a folder called RelayTrap, and a task that watches what happens when a technician arrives.'],
 task:{type:'pick',q:'How do you get in to clean?',o:[
 ['As always, through the panel. It is urgent.','When you connect, the trap tries to steal the cookie of your session. With it they would have the panel again, and this time with your name. The researchers did not see it work, but it was there waiting for you.'],

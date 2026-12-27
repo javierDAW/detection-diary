@@ -1,0 +1,10 @@
+// A constructivist poster: red, black and a clock that cuts like an axe.
+(()=>{const{r,c,p,l,at,flat,w,f1}=LK,B='#ece2cb',R='#c8231c',K='#17130f',C={k:K,m:'#6f675a',g:'#a89f8c',l:'#f8f2e2',h:R,y:R,s:'#d8c9aa'};
+const S=(P,m,x='')=>`<rect width="1200" height="420" fill="${B}"/><path d="M0 0H330L90 420H0zM1200 420H930L1140 0H1200z" fill="${R}"/><path d="M330 0h34L124 420H90zM1140 0h-24L906 420h24z" fill="${K}"/><path d="M0 396H1200V420H0z" fill="${K}"/>`+x+P.map(z=>z[0]==='t'?w('poster',String(z[3]),z[1],z[2],z[4]*1.3,K,'middle'):flat([z],C)).join('');
+const pap=(x,y,a,s)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${flat(LK.O.paper(),C)}</g>`;
+look('2026-06-24',{who:'hat',t:{bg:B,deep:B,ink:K,hot:R,pale:'#7a5a1c',teal:'#4a463e',soft:'#5f574a',line:'#cbbf9f'},P:P=>flat(P,C),S,
+cover:`<rect width="600" height="600" fill="${B}"/><path d="M0 600V250L600 40V330L190 600z" fill="${R}"/><path d="M0 600V520L600 300V350L220 600z" fill="${K}"/><circle cx="330" cy="250" r="176" fill="${K}"/><circle cx="330" cy="250" r="156" fill="${B}"/>`+Array.from({length:12},(_,i)=>`<path d="M330 104v${i%3?18:34}" stroke="${K}" stroke-width="${i%3?6:12}" transform="rotate(${i*30} 330 250)"/>`).join('')+`<path d="M330 250V94A156 156 0 0 1 330 406z" fill="${R}" class="a-heat"/><path d="M318 250h24l-6-134h-12z" fill="${K}"/><path d="M318 250h24l-6 126h-12z" fill="${K}"/><circle cx="330" cy="250" r="20" fill="${K}"/>`+pap(410,590,-14,.75)+pap(510,560,8,.8)+pap(585,470,20,.7)+`<g transform="rotate(-19 300 480)">${w('poster','30 MINUTES',300,512,104,B,'middle')}</g>`+w('poster','THE CALL',26,78,64,K),
+art:[S([...at('person',540,398,1.4,{h:'bun'}),...at('phone',780,392,1.4)]),
+ S([...at('clock',600,384,1.85,{t:[10,30]})],'',[[330,180,-20],[400,330,-8],[850,200,16],[790,350,6]].map(q=>pap(...q,.85)).join('')),
+ S([...at('env',540,330,1.7,{h:'h'}),...at('person',860,398,1.3,{sad:1,hair:'g'})]),
+ S([290,450,610,770,930].flatMap((x,i)=>at('house',x,396,1.05,{c:i===2?'h':'k',r:'k',l:i===2?'l':'m'})),'',`<path class="a-draw" d="M290 200Q370 90 450 200T610 200 770 200 930 200" fill="none" stroke="${R}" stroke-width="8"/>`)]})})();

@@ -1,13 +1,11 @@
-(()=>{const{P,R,C,L,G,T,glow,pal,room,win,devil,shadow,beam,desk,mon,rack,mug,lamp,per,lines,key,door}=A,p=pal.blood;
+(()=>{const{P,R,L,G,glow,pal,shadow,lines,door}=A,p=pal.blood;
 const book=(x,y,s,q='')=>G(x,y,s,P('M-230 34L-190-150Q-90-176 0-142 90-176 190-150L230 34Q110 2 0 40-110 2-230 34z','#6b2338')+P('M-214 20L-178-146Q-84-168 0-134 84-168 178-146L214 20Q104-10 0 26-104-10-214 20z','#fff0cf')+L('M0-134V26','#d9c7a8',5)+q);
 const names=lines(-160,-116,120,5,'#331c1e',24,.6)+lines(34,-116,110,3,'#331c1e',24,.6)+R(30,-46,140,14,'#ff5b36',3)+R(30,-24,96,14,'#ff5b36',3);
 play({title:'The log that obeys',dek:'Somebody signs the visitors\' book with a very strange name. They do not want to come in. They want you to read it.',
 alt:'An old visitors\' book open on a counter, lit by a candle. Two of its lines glow, and a horned shadow comes out of the page.',
-cover:room(p,606)+glow(860,400,420,360,'#ff8a4c',.4)+devil(870,430,1.55,'#16070e','#ffc27d')+desk(p,580,-300,1800,200,'#4a1a2b','#ff8a4c')+book(870,590,1.25,names)+G(1130,582,1.1,R(-18,-90,36,90,'#fff0cf',4)+P('M0-140q22 26 0 48-22-22 0-48z','#ffc27d','class="lit"')+R(-34,-6,68,12,'#8a5a2c',5))+`<g transform="translate(1040 540) rotate(38)">${R(-5,-150,10,150,'#16070e',4)}${P('M-26-230q30 20 26 90h8q22-60 0-120-16 8-34 30z','#c33a2a')}</g>`,
 who:{h:'long',hair:'#16070e',top:'#a52b33',skin:'#e8b898'},
 scenes:[
 {when:'Tuesday 22 September, 07:30',h:'The people who could not come in',alt:'A counter with a visitors\' book and a queue of shadows.',nice:'saw the name that is not a name',
-art:room(p)+door(80,60,150,276,{open:1,in:'#ff8a4c'})+desk(p,310,360,560,130,'#4a1a2b','#ff8a4c')+book(640,306,.72,names)+per(980,236,.86,{h:'long',hair:'#16070e',top:'#a52b33',skin:'#e8b898'}),
 p:['You look after the door through which the people who work from home come in. It is an appliance called NetScaler. When somebody makes a mistake with the password, it writes down the name in a log.','You are reading the failures of the night. Nobody got in, so nobody else is going to look at them.'],
 hint:'A log is the diary of a machine. It keeps what it is told, without asking itself whether it makes sense.',
 task:{type:'tap',q:'All of them failed. Which one did not want to come in?',rows:[
@@ -18,7 +16,6 @@ task:{type:'tap',q:'All of them failed. Which one did not want to come in?',rows
 won:'That one. Nobody is called that. It is an order for the system, written in the box of the name. The sign-in failed, as they wanted: what mattered to them was that it should be written down.',
 after:film(1,3,'Somebody will read it')},next:'Who reads the log?'},
 {when:'Tuesday 22 September, 07:50',h:'Who reads the log?',alt:'A robot arm that turns the pages of a book.',nice:'knew who executes the name',
-art:room(p)+desk(p,320,-300,1800,110,'#4a1a2b','#ff8a4c')+book(600,316,.95,names)+L('M930 60V150L820 210','#8791a5',22)+L('M930 60V150L820 210','#cdbbd0',8)+C(930,150,20,'#5f6d84')+L('M820 210l-26 8M820 210l-18 26','#8791a5',11)+R(880,30,100,36,'#5f6d84',6)+devil(250,320,1,'#16070e','#ff8a4c'),
 p:['The name is only text. It has been there since five past three, and a text does not do anything by itself.'],
 task:{type:'pick',q:'What has to happen for that name to be dangerous?',o:[
 ['That you read it.','You can stay calm. You read an order and do nothing. The danger is in a reader that cannot tell the difference between reading and obeying.'],
@@ -26,7 +23,6 @@ task:{type:'pick',q:'What has to happen for that name to be dangerous?',o:[
 ['That the password is correct.','If it had been, it would not have been written in this log. For this attack, failing is a requirement.']],
 after:film(4,4,'The script that obeyed')},next:'Look for what it left'},
 {when:'Tuesday 22 September, 08:20',h:'A page that does not exist, and weighs too much',alt:'A set of scales with a sheet of paper on each side.',nice:'weighed the pages that do not exist',
-art:room(p)+G(600,336,1,L('M0 0V-240M-90 0H90M-230-210L230-240','#ffc27d',10)+L('M-230-210l-60 90h120zM230-240l-60 170h120z','#8a5a2c',4)+P('M-300-120h140q-14 40-70 40t-70-40zM160-70h140q-14 40-70 40t-70-40z','#ffc27d')+A.paper(-230,-164,.7,3)+[0,1,2,3].map(i=>A.paper(230,-104-i*14,.7,3,i*3-4)).join(''))+devil(1040,336,.7,'#16070e','#ff8a4c'),
 p:['If somebody left a hidden page, it will answer whoever knows it, and pretend to the others. You look at the visits that received "404, not found".'],
 hint:'When a page does not exist, the server always sends the same short text. That is why all the "not found" answers weigh the same.',
 task:{type:'tap',q:'Which of these pages does exist?',rows:[
@@ -37,7 +33,6 @@ task:{type:'tap',q:'Which of these pages does exist?',rows:[
 won:'That one. It says "I am not here", with a voice that weighs a hundred and fifty times more than the others. The answers of the attacker are travelling inside.',
 after:film(5,6)},next:'Decide about the appliance'},
 {when:'Tuesday 22 September, 09:00',h:'Do not press restart',alt:'A red button on a wall.',nice:'saved the evidence before restarting',
-art:room(p)+rack(180,60,190,276,{seed:5,f:'#16070e',u:'#3a0f1f',bad:.5})+G(640,190,1,R(-90,-90,180,180,'#16070e',14)+C(0,0,64,'#5a1a2b')+C(0,-6,54,'#ff5b36','class="lit"'))+per(960,240,.86,{h:'long',hair:'#16070e',top:'#a52b33',skin:'#e8b898',o:1}),
 p:['The vendor does not have a fix yet, but recommends restarting. Your boss already has his finger on the button.'],
 task:{type:'order',q:'Tap the four steps in order.',o:['Rebuild the appliance from a clean image, with the fix when it exists','Save the memory, the logs and the crashes','Isolate it, and stop the copy to its twin','Change the passwords and certificates that it knew'],ok:[2,1,0,3],
 why:{0:'It is the way of being sure, but if you begin there you delete everything that could tell you what they did.',1:'Almost. While you copy, they are still inside, and its twin receives everything that they change.',3:'If you change them now, they will read the new ones. It is still their house.'},

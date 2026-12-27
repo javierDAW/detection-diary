@@ -1,13 +1,10 @@
-(()=>{const{P,R,C,L,G,T,glow,pal,room,win,sky,devil,desk,mon,rack,mug,lamp,plant,per,lap,door,clock,shield}=A,p=pal.night;
-const zz=(x,y,s)=>G(x,y,s,T(0,0,'z',34,'#cdbbd0','font-weight="700" class="lit"')+T(26,-28,'z',46,'#cdbbd0','font-weight="700" class="lit"')+T(62,-66,'z',62,'#cdbbd0','font-weight="700" class="lit"'));
+(()=>{const{P,R,C,L,G,pal,room}=A,p=pal.night;
 const guard=(x,y,s)=>G(x,y,s,P('M-90 130Q-90 40 0 40T90 130z','#3f6fa8')+R(-16,16,32,36,'#b87a5a',8)+C(0,-10,46,'#d99a7a')+P('M-52-22Q-50-70 0-70T52-22z','#2b3f5c')+R(-58,-28,116,12,'#170d1f',5)+P('M-10-52h20v14l-10 8-10-8z','#ffc27d')+L('M-26-2q8 7 16 0M10-2q8 7 16 0','#170d1f',4)+C(0,18,6,'#7a3a2c')+R(28,80,26,16,'#ffc27d',3));
 play({title:'The night shift is asleep',dek:'The guard is good, and nobody has fought with him. They have only waited for the moment when nobody wakes him up.',
 alt:'A guard asleep on a chair in front of a wall of servers. Behind him, on tiptoe, a horned shadow walks past with a lantern.',
-cover:room(p,606)+[640,830,1020].map((x,i)=>rack(x,90,150,420,{seed:i+2,f:'#0b0718',u:'#2a2147'})).join('')+glow(1080,430,260,240,'#ff8a4c',.5)+devil(1040,600,1.45,'#0b0718','#ff8a4c')+G(1160,520,1,L('M0-70V-40','#170d1f',6)+R(-24,-40,48,66,'#170d1f',6)+R(-16,-32,32,50,'#ffc27d',3,'class="lit"'))+R(690,490,230,150,'#4a2838',14)+guard(790,480,1.25)+R(660,560,40,90,'#4a2838',10)+R(900,560,40,90,'#4a2838',10)+zz(860,370,1),
 who:{h:'bun',hair:'#170d1f',skin:'#e8b898',top:'#7a1f2c',hs:1},
 scenes:[
 {when:'Sunday 3 May, 02:10',h:'A guard who never sleeps',alt:'A person on duty at night with a monitor.',nice:'thought like the one who wants to get past',
-art:room(p)+win(p,60,30,320,230,{stars:1,moon:[.6,.3,26],m:1,seed:6,lit:'#ffd9a8'})+desk(p,336,-300,1800,90)+mon(560,50,320,210,shield(144,90,1.05,'#2f6f73')+L('M122 90l16 16 32-36','#fff',10),'#0b0718','#14102c')+per(400,240,.86,{h:'bun',hair:'#170d1f',skin:'#e8b898',top:'#7a1f2c',hs:1})+mug(960,336,1),
 p:['You are on duty. All the servers have an agent that watches them: if it sees a ransomware, it stops it. Tonight, somebody with a real password is already inside one of them. He has tried his program twice, and the guard has stopped it both times.'],
 hint:'That agent is usually called an EDR. It lives inside Windows and starts with it.',
 task:{type:'pick',q:'If you were him, what would you do?',o:[
@@ -16,7 +13,6 @@ task:{type:'pick',q:'If you were him, what would you do?',o:[
 ['Turn off the agent.','It has protection against that. It defends itself, and warns.']],
 after:film(1,2)},next:'You have three orders'},
 {when:'Sunday 3 May, 02:31',h:'Three orders before the restart',alt:'Three dominoes about to fall.',nice:'saw the order that nobody gives at that hour',
-art:room(p)+desk(p,336,-300,1800,90)+[420,540,660,800].map((x,i)=>`<g transform="translate(${x} 336) rotate(${[24,14,0,0][i]} 0 0)">${R(-22,-150,44,150,i===3?'#ff5b36':'#f7ecdc',6)}${i===3?devil(0,-50,.17,'#170d1f','#ff5b36'):C(0,-112,7,'#170d1f')+C(0,-40,7,'#170d1f')+R(-14,-78,28,4,'#170d1f')}</g>`).join('')+clock(1010,150,70,2,31),
 p:['On the server FILES-02 there has been activity for a few minutes. All of it is done with tools that belong to Windows.'],
 task:{type:'tap',q:'Which of these orders should isolate the server by itself, without waking anybody up?',rows:[
 {t:'02:28',b:'A folder is listed',s:'C:\\Windows\\Debug',r:'dir C:\\Windows\\Debug',why:'A folder that nobody opens. It is curious, and you should remember it. But it does not deserve cutting off a server.'},
@@ -26,7 +22,6 @@ task:{type:'tap',q:'Which of these orders should isolate the server by itself, w
 won:'That one. A person only does it if she is sitting in front of the machine, with a screwdriver in her hand. From a distance, at half past two in the morning, there is no good reason.',
 after:film(3,3,'Who wakes up, and who does not')},next:'If you arrive late'},
 {when:'Sunday 3 May, 02:34',h:'The building is dark',alt:'A dark server room with only one light.',nice:'knew that silence was a signal',
-art:R(0,0,1200,420,'#0b0718')+[200,420,640,860].map((x,i)=>rack(x,60,140,290,{seed:i,f:'#070512',u:'#14102c'})).join('')+glow(700,250,260,160,'#ff8a4c',.45)+devil(720,346,1,'#070512','#ff8a4c')+R(0,346,1200,90,'#070512'),
 p:['This is how FILES-02 starts at 02:34. Look at who is on the list.'],
 body:lens([['Normal start','<div>Windows</div><div>Network</div><div><b>Antivirus</b></div><div><b>Your agent</b></div><div>File sharing</div>'],['This start','<div>Windows</div><div>Network</div><div><mark>irnagentd</mark></div>']]),
 task:{type:'pick',q:'And on your screen, what appears?',o:[

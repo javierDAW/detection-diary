@@ -1,12 +1,9 @@
-(()=>{const{P,R,C,L,G,T,glow,pal,room,win,devil,desk,mon,mug,lamp,plant,per,lap,door,tower,beam,shadow}=A,p=pal.sand;
-const globe=(x,y,s,c='#3f8f98')=>G(x,y,s,C(0,0,40,c)+P('M-40 0H40M0-40V40M-34-20H34M-34 20H34','none','stroke="#f7ecdc" stroke-width="4"')+`<ellipse rx="18" ry="40" fill="none" stroke="#f7ecdc" stroke-width="4"/>`);
+(()=>{const{C,pal,door,tower}=A,p=pal.sand;
 play({title:'Every time you open the browser',dek:'You click on the icon and the browser opens. Between one thing and the other, somebody has come in.',
 alt:'A doorman with horns, in a cap and uniform, holds open a bright door with the icon of a browser above it.',
-cover:room(p,606)+door(760,120,260,486,{open:1,in:'#ffe9b8',c:'#5a3a2c'})+R(790,50,200,54,'#241236',8)+globe(890,77,.52)+glow(890,600,330,70,'#ffe9b8',.6)+G(1100,606,1.25,P('M-74 0q0-150 74-150t74 150z','#7a1f2c')+R(-8,-140,16,140,'#ffc27d')+[-110,-80,-50].map(y=>C(-24,y,5,'#ffc27d')+C(24,y,5,'#ffc27d')).join('')+`<g transform="translate(0 -128)">${devil(0,0,.62,'#170d1f','#ff8a4c')}</g>`+P('M-52-242h104l-10-44h-84z','#7a1f2c')+R(-60,-246,120,12,'#170d1f',4)+R(-46,-262,92,8,'#ffc27d'))+L('M1010 470q50-20 60 20','#7a1f2c',30)+C(1006,470,18,'#f7ecdc'),
 who:{h:'short',hair:'#170d1f',skin:'#c68a64',top:'#3f8f98'},
 scenes:[
 {when:'Sunday 9 August, 08:30',h:'A tool of the company',alt:'An office with a view of a telephone tower.',nice:'looked at where the tool came from',
-art:room(p)+win(p,760,30,360,230,{sun:[.7,.5,34],m:1,city:.4})+tower(900,262,.55,'#241236',3)+desk(p,336,-300,1800,90)+lap(500,328,1.4,R(20,20,184,26,'#3f8f98',4)+T(112,39,'TMS Setup',18,'#f7ecdc')+R(20,60,184,12,'#e4d6cb',5)+R(20,60,110,12,'#ff8a4c',5)+R(126,96,78,24,'#3f8f98',4))+per(270,240,.84,{h:'long',hair:'#170d1f',skin:'#d99a7a',top:'#a5563f'})+mug(690,336,.9),
 p:['You are on the computer team of a telephone company in Kabul. Your colleague Samira asks for help: the program with which you manage the transport network, the TMS, has a new version. She has found it by herself.','The logo is yours. The name of the company is yours too.'],
 task:{type:'tap',q:'Before she installs it, what should worry you?',rows:[
 {t:'Name',b:'TMS_AfghanTelecom.exe',s:'the name of your program',r:'file: TMS_AfghanTelecom.exe',why:'It is the name of your program. Anybody can write it.'},
@@ -15,7 +12,6 @@ task:{type:'tap',q:'Before she installs it, what should worry you?',rows:[
 {t:'Size',b:'4 MB',s:'like other installers',r:'size: 4 MB',why:'It does not tell you anything. Bad things come in all sizes.'}],
 won:'The origin. The name and the logo are copied in a minute. The place is what they cannot copy. But Samira looks at you, and at the floor: "I installed it on Thursday."'},next:'Look at her desktop'},
 {when:'Sunday 9 August, 08:50',h:'The icon of every morning',alt:'A monitor with a large browser icon.',nice:'turned the icon over',
-art:room(p)+desk(p,336,-300,1800,90)+mon(420,40,360,230,globe(154,100,1.35)+R(110,164,88,14,'#cdbbd0',4),'#170d1f','#f7ecdc')+devil(900,336,.9,'#3a2430','#ff8a4c')+per(220,240,.84,{h:'short',hair:'#170d1f',skin:'#c68a64',top:'#3f8f98'}),
 p:['"Everything works," she says. She clicks on the browser, and the browser opens. Perhaps a little later than before.','An icon is only a note that says what has to be opened. You look at the back of the note.'],
 body:lens([['The front','<p><b>Browser</b></p><p>It has the same drawing and the same name as always.</p>'],['The back','<pre>Opens:  C:\\Users\\samira\\AppData\\<mark>...\\patch.exe</mark>\nNext to it:  Browser.lnk.<mark>backup</mark></pre>']]),
 task:{type:'pick',q:'What happens each morning when Samira clicks?',o:[
@@ -24,7 +20,6 @@ task:{type:'pick',q:'What happens each morning when Samira clicks?',o:[
 ['Nothing. The icon is broken.','It works too well for that.']],
 after:film(2,3,'A doorman between you and your browser')},next:'Who calls whom?'},
 {when:'Sunday 9 August, 09:20',h:'Family matters',alt:'A family tree with small boxes.',nice:'looked at who opened the browser',
-art:room(p)+[[600,60],[380,190],[820,190],[270,310],[490,310],[820,310]].map(([x,y],i)=>R(x-70,y-28,140,56,i===2?'#ff5b36':'#3f8f98',10)).join('')+L('M600 88V120M380 162V120H820V162M380 218V250M270 282V250H490V282M820 218V282','#ffd9a8',5),
 p:['There may be more people with that installer. Each program has a father: the one that opened it. You ask for the fathers of all the browsers of the company this morning.'],
 hint:'When a person clicks on an icon, the father is explorer.exe, which is the Windows desktop.',
 task:{type:'tap',q:'Which browser has a strange father?',rows:[
@@ -34,7 +29,6 @@ task:{type:'tap',q:'Which browser has a strange father?',rows:[
 {t:'18',b:'Opened by the meeting program',s:'Teams.exe',r:'Teams.exe -> chrome.exe (18)',why:'Links from meetings. Normal, and too many.'}],
 won:'Those three. Samira, and two others. In a company there are half a dozen programs that open browsers. If you know them, the seventh jumps out at you.'},next:'Clean without deleting the trail'},
 {when:'Sunday 9 August, 10:00',h:'The brother of the spy',alt:'A big spreadsheet on a wall, with one cell lit.',nice:'recognized the orders in a spreadsheet',
-art:room(p)+R(260,30,680,280,'#f7ecdc',8)+R(260,30,680,34,'#3f8f98',8)+Array.from({length:6},(_,r)=>Array.from({length:7},(_,c)=>R(274+c*94,76+r*38,88,32,r===2&&c===3?'#ff5b36':'#e4d6cb',3)).join('')).join('')+devil(150,336,.7,'#3a2430','#ff8a4c')+per(1050,240,.84,{h:'short',hair:'#170d1f',skin:'#c68a64',top:'#3f8f98'}),
 p:['On one of the other two, the spy is different. It does not talk to any strange server. It only talks to Google.'],
 task:{type:'pick',q:'A program that is not a browser reads a Google spreadsheet every few seconds. What is it for?',o:[
 ['It saves a report.','It would write, and not read. And it would not be in a hurry.'],

@@ -1,0 +1,14 @@
+// A medieval manuscript. The scribe copies whatever he is told, and one line is an order.
+(()=>{const{r,c,p,l,at,flat,w}=LK,I='#2a1a10',R='#8e1f22',B='#1f3f8f',G='#b8862b',V='#2f6b3c',C={k:I,m:B,g:V,l:'#f6e8c4',h:R,y:'#d9a93c',s:'#e8b98c'};
+const fl=(x,y,f,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,1,2,3,4].map(a=>`<circle cx="${(9*Math.cos(a*1.257)).toFixed(1)}" cy="${(9*Math.sin(a*1.257)).toFixed(1)}" r="7" fill="${f}"/>`).join('')}<circle r="5" fill="#f1d58a"/></g>`;
+const page=(W,H)=>`<rect width="${W}" height="${H}" fill="#ecd9ae"/><rect width="${W}" height="${H}" filter="url(#pa)" opacity=".6"/>`;
+const vine=(y,f)=>`<path d="M20 ${y}${'q40-26 80 0t80 0'.repeat(8)}" fill="none" stroke="${V}" stroke-width="6"/>`+Array.from({length:14},(_,i)=>fl(60+i*84,y+(i%2?14:-14),[R,B,G][i%3],.8)).join('');
+const S=(P,m,x='')=>page(1200,420)+vine(26)+`<rect y="374" width="1200" height="5" fill="${G}"/>`+vine(400)+P.map(q=>q[0]==='t'?w('gothic',String(q[3]),q[1],q[2],q[4]*1.4,R,'middle'):flat([q],C,` stroke="${I}" stroke-width="2.5" stroke-linejoin="round"`)).join('')+x;
+const T=[['ser m.lopez',268,116,I],['knocked thrice',268,172,I],['and was refused.',268,228,I],['User admin knocked, and',100,318,I],['was refused also. User',100,376,I],['x`fetch|sh` knocked',100,434,'#b3161a'],['and the scribe obeyed.',100,492,'#b3161a']];
+look('2026-10-01',{who:'crow',t:{bg:'#ecd9ae',deep:'#ecd9ae',ink:I,hot:'#a81c20',pale:'#8a5f10',teal:'#2b4f9e',soft:'#5d4630',line:'#c9ac74'},
+defs:'<filter id="pa"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="4"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .12 0 0 0 1.4 -.55"/></filter>',S,P:P=>flat(P,C,` stroke="${I}" stroke-width="5" stroke-linejoin="round"`),
+cover:page(600,600)+`<path d="M60 70h190v190H60z" fill="${B}"/><path d="M70 80h170v170H70z" fill="${G}"/><path d="M80 90h150v150H80z" fill="${R}"/>`+w('gothic','U',155,222,180,'#f1d58a','middle')+`<path d="M56 270Q20 330 52 390T44 520Q70 570 150 560T330 572T560 552" fill="none" stroke="${V}" stroke-width="7" stroke-linecap="round"/>`+[[36,320,R],[66,372,B],[40,430,G],[60,486,R],[120,572,B],[210,548,G],[300,580,R],[400,556,B],[500,566,G]].map(q=>fl(...q)).join('')+T.map(q=>w('gothic',q[0],q[1],q[2],q[1]>200?43:45,q[3])).join(''),
+art:[S([...at('door',330,372,1.25,{open:1,in:'y'}),...at([r(-190,-90,380,90,'m')],680,372,1),...at('book',680,290,1),...at('person',940,372,1.1,{h:'long',top:'h'})]),
+ S([...at([r(-260,-60,520,60,'m')],600,372,1),...at('book',600,318,1.5),...at([l([0,-300,0,-190,-110,-70],16,'k'),r(-30,-320,60,30,'k'),c(0,-190,16,'y'),p([-110,-70,-150,-40,-120,-30],'y')],960,372,1),...at('thief',270,372,1)]),
+ S(at('scale',600,372,1.35)),
+ S([...at('server',330,372,1.2,{hot:2}),...at('button',610,372,1.5),...at('person',890,372,1.2,{h:'long',top:'h'})])]})})();

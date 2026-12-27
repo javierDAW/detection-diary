@@ -1,13 +1,10 @@
-(()=>{const{P,R,C,L,G,T,glow,pal,room,win,devil,desk,mon,mug,lamp,plant,per,lap,ph,lines,paper}=A,p=pal.dusk;
+(()=>{const{R,L,G,T,pal,devil,desk}=A,p=pal.dusk;
 const code=(t,s=30,c='#170d1f')=>R(-50*s/30,-26*s/30,100*s/30,38*s/30,'#ffd9a8',8)+T(0,3*s/30,t,s*.72,c,'font-weight="700"');
-const me={h:'long',hair:'#5a2433',skin:'#e8b898',top:'#2f6f73'};
 play({title:'The code that arrives on two screens',dek:'The bank sends a code to her phone. The phone, always so helpful, shows it on the computer as well.',
 alt:'A phone and a laptop show the same code, 481 209. Behind the laptop, a horned figure reads it.',
-cover:room(p,606)+glow(960,330,360,300,'#ff8a4c',.35)+devil(1010,480,1.75,'#170d1f','#ff8a4c')+desk(p,600,-300,1800,160)+lap(980,600,1.75,R(0,0,224,134,'#f7ecdc')+R(20,20,184,16,'#cdbbd0',4)+G(112,82,1.35,code('481 209')))+ph(680,520,1.35,G(0,-20,.85,code('481 209'))+lines(-30,20,60,3,'#8f7f90',16,.6),'#f7ecdc')+P('M730 470q40-40 80-10','none','stroke="#ffd9a8" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round" class="lit"'),
 who:{h:'short',hair:'#170d1f',skin:'#8a5a3c',top:'#c9803f'},
 scenes:[
 {when:'Thursday 23 April, 10:15',h:'Two factors',alt:'A woman at a desk with a phone and a computer.',nice:'counted the factors properly',
-art:room(p)+win(p,60,30,300,220,{sun:[.5,.6,32],m:1})+desk(p,336,-300,1800,90)+lap(700,328,1.35,lines(20,20,180,6,'#8f7f90',18,.6))+per(480,240,.88,{...me,sad:1})+ph(900,250,.8,G(0,0,.7,code('481 209')),'#f7ecdc')+plant(1060,336,1),
 p:['Marina works with you. This morning, somebody signed in to her bank account and sent 1,900 to somebody that she does not know. The bank had asked for the password, and for the code that it sends to the phone. Both were correct.','Her phone has not left her pocket. You have checked it for an hour. It is clean.'],
 hint:'The second factor is a second proof that you are you. It works because the thief would need two things of yours, and they are in two different places.',
 task:{type:'pick',q:'Where else does that code appear?',o:[
@@ -16,7 +13,6 @@ task:{type:'pick',q:'Where else does that code appear?',o:[
 ['At the telephone company.','They do have it, yes. But in this case nobody has had to go so far.']],
 after:film(1,2,'Two factors on one desk')},next:'Look for the file'},
 {when:'Thursday 23 April, 11:00',h:'Where does the computer keep the messages?',alt:'A filing cabinet with a drawer open.',nice:'found the second reader',
-art:room(p)+desk(p,336,-300,1800,90)+G(600,336,1,R(-90,-280,180,280,'#6d6397',6)+[0,1,2].map(i=>R(-78,-268+i*90,156,78,'#8f86c9',4)+R(-24,-236+i*90,48,10,'#170d1f',4)).join('')+R(-100,-92,200,84,'#a79ce0',5)+R(-28,-56,56,12,'#170d1f',4)+paper(-30,-118,.6,3,-6)+paper(30,-122,.6,3,5))+devil(880,336,.95,'#170d1f','#ff8a4c')+per(280,240,.86,{h:'short',hair:'#170d1f',skin:'#8a5a3c',top:'#c9803f'}),
 p:['The application is called Phone Link, and it comes with Windows. So as not to ask the phone each time, it keeps a copy of the messages in a file. It has no password: only Marina\'s user can read it.','And whatever Marina\'s user opens.'],
 task:{type:'tap',q:'Who has opened that file this morning?',rows:[
 {t:'09:58',b:'PhoneExperienceHost.exe',s:'the Phone Link application itself',r:'PhoneExperienceHost.exe -> PhoneExperiences-*.db READ',why:'It is the owner of the file. It opens it all day long.'},
@@ -25,7 +21,6 @@ task:{type:'tap',q:'Who has opened that file this morning?',rows:[
 won:'That one. The thief has not touched the phone, nor the telephone company, nor the bank. He has read a file on a desk.',
 after:film(3,3)},next:'See the race'},
 {when:'Thursday 23 April, 10:01',h:'Thirty seconds are enough',alt:'A clock with two runners.',nice:'saw how little time there was',
-art:room(p)+A.clock(600,170,130,10,1)+devil(900,336,.85,'#170d1f','#ff8a4c')+per(300,240,.86,me),
 p:['The code is valid for one minute. The bank thinks that this is very little.'],
 task:{type:'scrub',q:'Move the time. Stop at the moment when the code is already in the thief\'s hands and is still valid.',btn:'Here',n:13,from:0,hit:[5,11],
 frame:v=>{const t=v*5,st=(x,l,on,q)=>R(x-84,70,168,150,on?'#4b2a55':'#241536',12)+(on?q:'')+T(x,250,l,18,on?'#ffe9d0':'#8f86c9');return`<svg viewBox="0 0 800 330" role="img" aria-label="The road of the code">${R(0,0,800,330,'#170d1f')}${L('M190 145H224M390 145H424M590 145H624','#6d6397',5)}${st(106,'The bank',1,G(106,150,.9,code('481 209')))}${st(306,'Her phone',t>=5,G(306,150,.9,code('481 209')))}${st(506,'The file',t>=10,G(506,150,.9,code('481 209')))}${st(706,'The thief',t>=25,devil(706,206,.62,'#170d1f','#ff8a4c')+G(706,196,.5,code('481 209')))}${R(40,290,720,14,'#241536',7)}${R(40,290,Math.max(0,720*(1-t/60)),14,t>=60?'#ff5b36':'#7fd6cb',7)}</svg>`},

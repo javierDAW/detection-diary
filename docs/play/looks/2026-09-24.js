@@ -1,0 +1,10 @@
+// The primary shapes of a design school of the twenties. A calendar is only a grid, until one square looks back.
+(()=>{const{r,c,p,l,at,flat,w,rnd}=LK,B='#f3ecda',R='#d8332a',U='#1f56a8',Y='#f2b90f',K='#17171a',C={k:K,m:U,g:'#8fb0d8',l:'#fffaf0',h:R,y:Y,s:'#f0b48f'};
+const geo=(x,y,z,n)=>{const h=z/2,a=[R,U,Y,K,B],f=a[n%4],g=a[(n+1+(n/4|0))%5];return`<rect x="${x}" y="${y}" width="${z}" height="${z}" fill="${g}"/>`+[`<circle cx="${x+h}" cy="${y+h}" r="${h*.72}" fill="${f}"/>`,`<path d="M${x} ${y+z}A${z} ${z} 0 0 1 ${x+z} ${y}V${y+z}z" fill="${f}"/>`,`<path d="M${x} ${y}H${x+z}L${x} ${y+z}z" fill="${f}"/>`,`<path d="M${x} ${y+h}a${h} ${h} 0 0 1 ${z} 0z" fill="${f}"/><path d="M${x} ${y+z}a${h} ${h} 0 0 1 ${z} 0z" fill="${f}"/>`,`<path d="M${x+h*.6} ${y}h${h*.8}v${z}h${-h*.8}z" fill="${f}"/>`][n%5]};
+const S=(P,m,x='')=>`<rect width="1200" height="420" fill="${B}"/><circle cx="600" cy="210" r="190" fill="${Y}" opacity=".9"/><path d="M0 0H210V420H0z" fill="${U}"/><path d="M0 420A210 210 0 0 1 210 210V420z" fill="${R}"/><path d="M990 0h210v210H990z" fill="${R}"/><path d="M990 420A210 210 0 0 1 1200 210V420z" fill="${K}"/><path d="M0 390H1200" stroke="${K}" stroke-width="8"/>`+x+P.map(z=>z[0]==='t'?w('round',String(z[3]),z[1],z[2],z[4]*1.2,K,'middle'):flat([z],C)).join('');
+const q=rnd(11);let g='';for(let j=0;j<5;j++)for(let i=0;i<6;i++){const X=24+i*92,Yy=116+j*92;g+=(i===3&&j===2)?`<path d="M${X} ${Yy}h92v92h-92z" fill="${K}"/><g class="a-sway">${flat(at('eye',X+46,Yy+76,.44),C)}</g>`:geo(X,Yy,92,q()*20|0)}
+look('2026-09-24',{who:'eye',t:{bg:B,deep:B,ink:K,hot:R,pale:'#94700a',teal:U,soft:'#55504a',line:'#d5c9ab'},P:P=>flat(P,C),S,
+cover:`<rect width="600" height="600" fill="${B}"/>${g}<path d="M24 24H576V100H24z" fill="${K}"/>`+w('round','SEPTEMBER',44,84,62,B)+`<circle cx="530" cy="62" r="22" fill="${R}"/>`,
+art:[S([...at('laptop',620,386,1.65,{in:at('coin',0,-38,1)}),...at('person',360,386,1.25,{h:'long'})]),
+ S([...at('laptop',600,386,1.9,{in:at('cal',0,-26,.5)})]),
+ S([...at('cal',600,380,1.75),...at('person',350,386,1.2,{gl:1}),...at('person',850,386,1.2,{h:'long',top:'h'})])]})})();

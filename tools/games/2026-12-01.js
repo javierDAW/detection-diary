@@ -1,12 +1,10 @@
-(()=>{const{P,R,C,L,G,T,glow,pal,room,win,devil,shadow,beam,desk,mon,rack,mug,lamp,per,key,lock,door,lines,box}=A,p=pal.blood;
+(()=>{const{R,C,pal,room,shadow,desk,lamp,lock,door}=A,p=pal.blood;
 const vault=(x,y,r,open)=>C(x,y,r*1.16,'#16070e')+C(x,y,r,'#5a1a2b')+C(x,y,r*.8,'#3a0f1f')+[0,45,90,135,180,225,270,315].map(a=>`<g transform="translate(${x} ${y}) rotate(${a})">${C(0,-r*.9,r*.055,'#ffd9a8')}</g>`).join('')+`<g class="${open?'':'turn'}" style="animation-duration:60s">${[0,60,120].map(a=>`<g transform="translate(${x} ${y}) rotate(${a})">${R(-r*.06,-r*.52,r*.12,r*1.04,'#ffb067',r*.05)}</g>`).join('')}${C(x,y,r*.16,'#ffd9a8')}</g>`;
 play({title:'First the backups',dek:'The attacker left his notebook open. You have his plan. You do not know how far he has got.',
 alt:'A round vault door in the dark. In front of it, lit from below, a pile of disks throws a horned shadow.',
-cover:room(p,606)+vault(1010,330,230)+`<g transform="translate(232 0)">`+beam(600,560,250,'#ffb067','#a52b33','#3a0f22')+shadow(600,462,1.5,'#1c0912','#ffb067','#1c0912')+glow(600,552,180,34)+[0,1,2].map(i=>P(`M520 ${560-i*24}v22q80 26 160 0v-22z`,['#4a1a2b','#6b2338','#8a2f45'][i])+`<ellipse cx="600" cy="${560-i*24}" rx="80" ry="15" fill="${['#6b2338','#8a2f45','#ffb067'][i]}"/>`).join('')+`</g>`,
 who:{h:'curly',hair:'#1c0912',skin:'#8a5a3c',top:'#a52b33'},
 scenes:[
 {when:'Sunday 29 November, 10:20',h:'Somebody else\'s notebook',alt:'A desk with an open notebook, written by hand, and a lamp.',nice:'understood the order in his notes',
-art:room(p)+desk(p,300,-300,1800,130,'#4a1a2b','#ff8a4c')+G(560,300,1,P('M-190 20L-150-130Q-70-150 0-120 70-150 150-130L190 20Q90-6 0 24-90-6-190 20z','#f7ecdc')+L('M0-120V24','#cdbbd0',4)+lines(-140,-104,120,6)+lines(24,-104,120,6)+L('M36-20h90','#ff5b36',5))+lamp(250,300,1.1)+mug(880,300,1.1,'#5a1a2b')+devil(1040,300,.6,'#16070e','#ff8a4c'),
 p:['A researcher calls you. An affiliate of a ransomware gang has left his working folder open on the internet. The name of your company is in it.','In the folder there are notes for each victim. He wrote them with the help of an AI assistant, so they are very tidy.'],
 body:ev('Your page of the notebook','<ol style="list-style:decimal;padding-left:24px;display:grid;gap:6px"><li>Metabase, session created without a password. <b>Done</b></li><li>Passwords of the domain. <b>Done</b></li><li>Protection off, for everybody, by policy.</li><li>Backups. Wait until it says finished.</li><li>Encrypt.</li></ol>','[x] 1. metabase CVE-2026-72898 -> forged admin session\n[x] 2. domain creds, NTDS\n[ ] 3. GPO: defender off\n[ ] 4. veeam: delete from disk, WAIT until done\n[ ] 5. encryptor'),
 hint:'A backup is a copy that is kept somewhere else, to be able to go back. A domain policy is an order that all the computers of a company obey.',
@@ -15,7 +13,6 @@ task:{type:'pick',q:'Why does he insist on waiting between step 4 and step 5?',o
 ['Because, if there is a copy left, you do not need to pay him.','That is it. He is not in a hurry to do damage: he wants you to have no way out. The encryption is only the last page.',1],
 ['So as not to make noise.','At that point he no longer cares much about noise. He is thinking about the negotiation.']]},next:'Look at how far he has got'},
 {when:'Sunday 29 November, 10:35',h:'How far has he got?',alt:'A corridor with servers and an alarm light.',nice:'saw where he was in his plan',
-art:room(p,340)+[40,190,340,730,880,1030].map((x,i)=>rack(x,60,124,284,{seed:i+4,bad:i>2?.55:.1,f:'#16070e',u:'#3a0f1f'})).join('')+G(600,64,1,P('M-34 0a34 34 0 0 1 68 0z','#ff5b36','class="lit"')+R(-42,0,84,12,'#16070e',4))+glow(600,90,260,200,'#ff5b36',.35)+per(600,250,.86,{h:'curly',hair:'#1c0912',skin:'#8a5a3c',top:'#a52b33',o:1}),
 p:['Two boxes are ticked and three are not. But the notes are from last night. You look for the traces of each step in this morning\'s events.'],
 task:{type:'tap',q:'Which of these events tells you that he has started step 3?',rows:[
 {t:'08:12',b:'A person signs in to Metabase',s:'user: ana.ruiz, from the office network',r:'POST /api/session 200 user=ana.ruiz src=10.2.0.41',why:'Ana does it every day, also on some Sundays. Moreover, he no longer needs to sign in: he invented his session yesterday.'},
@@ -25,7 +22,6 @@ task:{type:'tap',q:'Which of these events tells you that he has started step 3?'
 won:'That one. The account of a graphics program has no reason to write policies. And one order in one place turns off the protection of everybody. He is on step 3, and next are your backups.',
 after:film(4,5,'What comes next in his plan')},next:'Get there first'},
 {when:'Sunday 29 November, 10:41',h:'Get there before him',alt:'A vault door and a clock.',nice:'arrived at the backups before him',
-art:room(p,350)+vault(600,190,150)+glow(600,190,280,220,'#ff8a4c',.3)+per(250,250,.86,{h:'curly',hair:'#1c0912',skin:'#8a5a3c',top:'#a52b33'})+devil(960,340,1,'#16070e','#ff8a4c'),
 p:['You have minutes, and four things to do. You cannot do them at the same time.'],
 hint:'The Metabase session that he invented is saved in a table. Installing the fix does not delete it. Restarting the service does.',
 task:{type:'order',q:'Tap them in order. What does he want most? Start there.',o:['Undo the policy, saving it first','Take the backups off the network','Save the session table of Metabase, and restart it','Change the passwords of the domain'],ok:[1,0,2,3],
@@ -33,7 +29,6 @@ why:{0:'You turn the protection on, and meanwhile he deletes the backups. The pr
 won:'That is the order: first what cannot be recovered, then the protection, then his way in, and at the end the keys, when he can no longer read the new ones.',
 after:film(3,3,'Why the fix alone does not throw him out')},next:'Count what is left'},
 {when:'Sunday 29 November, 11:15',h:'What would have saved you alone',alt:'Four boxes on a shelf, one with a lock.',nice:'recognized the copy that does not need you',
-art:room(p)+desk(p,300,120,960,26,'#5a1a2b','#ff8a4c')+box(240,300,1.5,'#6b2338')+box(460,300,1.5,'#6b2338')+box(700,300,1.5,'#6b2338')+box(940,300,1.5,'#2f6f73')+lock(940,262,.7,'#ffd9a8')+glow(940,250,150,130,'#7fd6cb',.3),
 p:['He has not got to the backups. This time you had his notebook. The next one will not leave it open.'],
 task:{type:'pick',q:'Which of these copies survives even if nobody arrives in time?',o:[
 ['The one on the Veeam server, with a very long password.','He had the passwords of the domain. The Veeam console would open for him, and there is a button that says "delete from disk".'],

@@ -1,12 +1,10 @@
-(()=>{const{P,R,C,L,G,T,glow,pal,room,win,devil,desk,mon,rack,mug,lamp,plant,per,lap,box,clock,key,paper}=A,p=pal.moss;
+(()=>{const{P,R,C,G,pal,box,clock}=A,p=pal.moss;
 const gift=(x,y,s)=>G(x,y,s,R(-74,-110,148,110,'#ff5b36',5)+R(-84,-132,168,34,'#ff7a4c',5)+R(-13,-132,26,132,'#ffe9b8')+P('M0-132q-60-60-64-14 6 26 64 14zM0-132q60-60 64-14-6 26-64 14z','#ffe9b8'));
 play({title:'The first result',dek:'She looked for a program and opened the first one on the list. It installed perfectly. Forty-four hours later, there was a ransom note.',
 alt:'A podium with three places. On the first there is a gift box with two horns coming out of it.',
-cover:room(p,606)+glow(880,250,340,260,'#ffe9b8',.45)+R(640,470,170,136,'#2f5a48')+R(810,360,180,246,'#3f7a60')+R(990,520,170,86,'#2f5a48')+T(725,560,'2',72,'#cfe3d5','font-weight="700"')+T(900,460,'1',96,'#ffe9b8','font-weight="700"')+T(1075,588,'3',56,'#cfe3d5','font-weight="700"')+box(725,470,.8)+box(1075,520,.7)+P('M830 250q-26-60-4-110 14 50 44 62zM970 250q26-60 4-110-14 50-44 62z','#0e1814')+gift(900,360,1.05)+[[700,200],[1080,180],[1020,120],[760,120],[1120,320]].map(([x,y],i)=>R(x,y,12,20,['#ffb067','#7fd6cb','#ff5b36'][i%3],2)).join(''),
 who:{h:'curly',hair:'#170d1f',skin:'#8a5a3c',top:'#4c7f63'},
 scenes:[
 {when:'Tuesday 2 June, 14:10',h:'She only wanted to watch the network',alt:'An office, a monitor with a list of results.',nice:'would not have opened the first one',
-art:room(p)+desk(p,336,-300,1800,90)+mon(420,40,370,230,[0,1,2].map(i=>R(26,24+i*58,220,14,i?'#3f7a60':'#ff5b36',4)+R(26,44+i*58,280,8,'#cdbbd0',3)+R(26,56+i*58,200,8,'#cdbbd0',3)).join(''))+per(240,240,.84,{h:'curly',hair:'#170d1f',skin:'#8a5a3c',top:'#4c7f63'})+mug(890,336,1)+plant(1050,336,1),
 p:['Rosa is an administrator. She needs OpManager, a well-known program for watching networks, and types its name in Bing.'],
 task:{type:'tap',q:'Which result would you open?',rows:[
 {t:'1st',b:'OpManager: free download',s:'opmanager[.]pro',r:'hxxps://opmanager[.]pro -> download-center[.]online',why:'The first one. The name is right, the page is beautiful, and the domain belongs to somebody else. It is the one that Rosa opened.'},
@@ -15,7 +13,6 @@ task:{type:'tap',q:'Which result would you open?',rows:[
 won:'The second: the program belongs to ManageEngine, and that is their house. Being first means being good at being first. In the search engine you learn the name. The address, you keep it.',
 after:film(1,2,'It works, and that is the trick')},next:'What else was installed?'},
 {when:'Tuesday 2 June, 14:20',h:'OpManager works. Everything is fine.',alt:'A gift box with two horns behind a monitor.',nice:'found a piece of Windows outside its home',
-art:room(p)+desk(p,336,-300,1800,90)+lap(560,328,1.4,C(112,60,34,'#3f7a60')+L('M96 60l12 12 24-26','#fff',8))+devil(900,336,.95,'#0e1814','#ff8a4c')+per(300,240,.84,{h:'curly',hair:'#170d1f',skin:'#8a5a3c',top:'#4c7f63'}),
 p:['The installer did what it promised. It also left something in a temporary folder and started it. You look at what has been running since then.'],
 hint:'A program often asks for pieces from other files, called DLL. It looks for them first next to itself. If somebody leaves a false one there, it will use it.',
 task:{type:'tap',q:'Everything here is signed by a well-known company. What is out of place?',rows:[
@@ -25,7 +22,6 @@ task:{type:'tap',q:'Everything here is signed by a well-known company. What is o
 won:'That one. It is the window that asks "do you want to allow this program?". It is authentic, from Microsoft. But it lives in System32, and it does not go out. Here it is only the van: the load is a false DLL that they left next to it.',
 after:film(3,4)},next:'Five hours of silence'},
 {when:'Wednesday 3 June, 09:00',h:'Two new colleagues',alt:'A noticeboard with staff badges.',nice:'asked who had hired backup_EA',
-art:room(p)+R(300,30,600,270,'#8a5a3c',8)+[[400,'Rosa'],[530,'svc_print'],[660,'backup_EA'],[790,'t.vidal']].map(([x,n],i)=>`<g transform="translate(${x} 160) rotate(${i*3-4})">${R(-52,-78,104,150,'#f7ecdc',6)}${i===2?devil(0,12,.36,'#0e1814','#ff5b36'):C(0,-24,24,'#4c7f63')+P('M-34 26q34-46 68 0z','#4c7f63')}${T(0,54,n,15,'#170d1f','font-weight="700"')}${C(0,-70,6,'#ff5b36')}</g>`).join('')+per(1040,250,.84,{h:'short',hair:'#6b2f1c',top:'#c33a2a'}),
 p:['For five hours, nothing. Then somebody sat down at the other end. They created accounts with names that nobody would question.'],
 task:{type:'tap',q:'All these things happened during the night. Which one makes you get up from your chair?',rows:[
 {t:'22:00',b:'The backup of every night',s:'from the backup server, as always',r:'BKP-01 job=nightly user=svc_veeam',why:'It has finished, and well. Remember it, because you are going to need it.'},

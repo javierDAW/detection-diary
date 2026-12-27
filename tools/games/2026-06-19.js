@@ -1,15 +1,13 @@
-(()=>{const{P,R,C,L,G,T,glow,pal,room,win,sky,hills,devil,desk,mon,mug,lamp,plant,per,lap}=A,p=pal.teal;
+(()=>{const{P,R,L,G,T,pal}=A,p=pal.teal;
 const pump=(x,y,s,c='#c33a2a')=>G(x,y,s,R(-44,-170,88,170,c,8)+R(-32,-152,64,50,'#170d1f',4)+T(0,-120,'72%',22,'#7fd6cb')+R(-52,-8,104,12,'#170d1f',3)+L('M44-120q34 6 30 60t-20 40','#170d1f',8)+R(44,-134,16,30,'#170d1f',3));
 const station=(x,y,s)=>G(x,y,s,R(-260,-330,520,54,'#f7ecdc',6)+R(-260,-300,520,14,'#ff5b36')+R(-220,-280,18,280,'#cdd6e2')+R(202,-280,18,280,'#cdd6e2')+pump(-80,0,1)+pump(80,0,1)+P('M-250-276H250L330 20H-330z','#ffe9b8','opacity=".14"'));
 const tank=(x,y,w,h,f)=>`<clipPath id="tk${x}">${R(x,y,w,h,'#000',h/2)}</clipPath>${R(x-10,y-10,w+20,h+20,'#8791a5',h/2+10)}${R(x,y,w,h,'#101820',h/2)}<g clip-path="url(#tk${x})">${R(x,y+h*(1-f),w,h,'#ffb067')}${P(`M${x} ${y+h*(1-f)}q${w/8}-14 ${w/4} 0t${w/4} 0 ${w/4} 0 ${w/4} 0v20H${x}z`,'#ffb067')}</g>`;
 const stick=v=>{const y=60+v*20;return`<svg viewBox="0 0 800 440" role="img" aria-label="A stick goes down into an underground tank">${R(0,0,800,130,'#1f4a55')}${R(0,130,800,310,'#3a2a2c')}${R(0,126,800,10,'#5f6d84')}${tank(140,200,440,190,v>13?.31:0)}${R(330,120,60,90,'#8791a5',4)}${R(342,120,36,90,'#101820')}${G(690,210,1,R(-70,-80,140,130,'#f7ecdc',10)+R(-54,-64,108,60,'#170d1f',5)+T(0,-22,'72%',34,'#7fd6cb')+T(0,30,'The box',17,'#170d1f'))}<g transform="translate(0 ${y-60})">${R(355,-190,10,300,'#ffd9a8')}${[0,1,2,3,4,5,6,7,8].map(i=>R(355,-170+i*32,i%2?6:10,3,'#8a5a2c')).join('')}</g>${v>13?R(355,331,10,59,'#8a4a1c'):''}</svg>`};
 play({title:'The tank that never empties',dek:'It has been selling fuel all day. The gauge says 72 percent, the same as this morning.',
 alt:'A petrol station at night. Under the ground, a cut shows an almost empty tank, with a horned shape inside.',
-cover:sky(p,-300,0,1800,420)+A.stars(0,0,1200,240,40,5)+station(890,400,1)+R(-300,400,1800,340,'#3a2a2c')+R(-300,396,1800,12,'#5f6d84')+tank(700,480,390,190,.2)+devil(895,664,.72,'#ff8a4c','#101820')+R(884,404,20,76,'#8791a5'),
 who:{h:'short',hair:'#cdd6e2',skin:'#d99a7a',top:'#c33a2a',cap:'#ff5b36'},
 scenes:[
 {when:'Wednesday 3 June, 21:40',h:'The night shift at the till',alt:'A petrol station shop at night.',nice:'listened to somebody who was counting cars',
-art:room(p)+win(p,80,30,560,230,{stars:1,moon:[.8,.3,22],m:2,city:.5})+pump(260,262,.72)+pump(440,262,.72)+desk(p,320,700,500,120,'#1f4a55','#4c8a99')+per(860,240,.88,{h:'curly',hair:'#5a2433',skin:'#c68a64',top:'#ff5b36'})+R(1000,250,90,70,'#170d1f',6)+R(1010,258,70,30,'#7fd6cb',3),
 p:['You keep the computers of a small chain of petrol stations. There are four, and there is no security team: it is you.','Berta, who works nights at one of them, calls you. "I have served fifty-one cars. And the little box still says the same."'],
 body:lens([['08:00','<p>Level: <b>72%</b></p><p>Leaks: <b>none</b></p>'],['14:00','<p>Level: <b>72%</b></p><p>Leaks: <b>none</b></p>'],['21:40','<p>Level: <mark>72%</mark></p><p>Leaks: <b>none</b></p>']]),
 hint:'That box is an ATG, an automatic tank gauge. It measures the fuel underground, and warns if it is leaking into the soil.',
@@ -18,14 +16,12 @@ task:{type:'pick',q:'You control one of these boxes and want to do harm. What do
 ['I leave it saying that everything is fine.','Yes. A box that is off worries people. One that says 72% sends them to sleep. Not even if the fuel is leaking will anybody come.',1],
 ['I make it show a skull.','They would put it in the newspaper, and unplug the box. You would have lost it.']]},next:'Measure it yourself'},
 {when:'Wednesday 3 June, 22:30',h:'A stick with marks',alt:'A person with a long stick by a tank lid.',nice:'measured the world and not the screen',
-art:sky(p,-300,0,1800,330)+hills(250,'#1f4a55',5,40)+station(280,330,.72)+R(-300,326,1800,110,'#26343a')+per(760,240,.88,{h:'short',hair:'#cdd6e2',skin:'#d99a7a',top:'#c33a2a',cap:'#ff5b36'})+R(866,30,9,300,'#ffd9a8')+R(840,326,62,12,'#8791a5',4),
 p:['There is a second instrument. It has no screen, no cable and no password. It has been in the shed for years.'],
 task:{type:'scrub',q:'Lower the stick until it touches the bottom.',btn:'Take it out and read it',n:16,from:0,hit:[14,15],frame:stick,lab:v=>v<5?'In the pipe':v<14?'Going down':'It touches the bottom',
 early:'It has not yet reached the bottom. Keep going down.',late:'',
 won:'You take it out. The wet part is a third of the way up, no more. 31%. The box says 72%. One of the two is lying, and the stick has no internet.',
 after:film(5,6,'A number that does not move')},next:'Who has been here?'},
 {when:'Wednesday 3 June, 23:15',h:'The door that was in sight',alt:'A small box on a wall with a cable.',nice:'found the only change that mattered',
-art:room(p)+G(600,190,1.25,R(-100,-100,200,180,'#f7ecdc',12)+R(-80,-80,160,80,'#170d1f',6)+T(0,-26,'72%',48,'#7fd6cb')+[0,1,2,3].map(i=>C(-54+i*36,40,11,i===3?'#ff5b36':'#8791a5')).join(''))+L('M600 290V420','#170d1f',10)+devil(960,336,.85,'#101820','#ff8a4c'),
 p:['So that the owner could look at it from home, the box was on the internet. Its PIN was the factory one: eight zeros. More than a thousand boxes like it were in sight all over the world.'],
 task:{type:'tap',q:'Which line hid the leak?',rows:[
 {t:'1 June',b:'Somebody from the internet asks for the level',s:'port 10001',r:'src=[internet] dport=10001 I20100 (inventory)',why:'It already tells you that anybody can ask it. It is serious, but asking does not change the answer.'},

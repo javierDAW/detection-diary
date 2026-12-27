@@ -1,13 +1,11 @@
-(()=>{const{P,R,C,L,G,T,glow,pal,room,win,devil,shadow,beam,desk,mon,rack,mug,lamp,per,lap,ph,lock,key,clock}=A,p=pal.sand;
+(()=>{const{P,R,C,G,pal,shadow,desk,key,clock}=A,p=pal.sand;
 const coin=(x,y,r,c='#ffc27d')=>C(x,y,r,'#a4553f')+C(x-r*.08,y-r*.08,r*.94,c)+C(x-r*.08,y-r*.08,r*.68,'none',`stroke="#a4553f" stroke-width="${r*.12}"`)+R(x-r*.2,y-r*.44,r*.24,r*.72,'#a4553f',r*.06);
 const tap=(x,y,s,run)=>G(x,y,s,R(-150,-34,150,44,'#8791a5',6)+P('M-10-46h70q46 0 46 50v26H62V14q0-14-16-14H-10z','#8791a5')+R(56,28,56,14,'#5f6d84',4)+R(14,-84,16,42,'#5f6d84')+R(-22,-100,88,18,'#ff5b36',9)+(run?[0,1,2,3].map(i=>coin(84,76+i*50,20)).join(''):''));
 play({title:'Twenty minutes, ten chains',dek:'The keys of the safe have not been stolen. They did not need them.',
 alt:'A tap in the wall that pours out coins. The pile of coins throws a horned shadow.',
-cover:room(p,606)+`<g transform="translate(240 0)">`+beam(600,580,280,'#fff0cf','#e58a4f','#8a3f3a')+shadow(600,470,1.62,'#331c1e','#ffe0a6','#331c1e')+glow(600,570,240,46)+`<g>${[[520,590],[566,594],[612,592],[660,594],[700,592],[545,560],[592,556],[640,560],[676,564],[570,528],[616,526],[650,532]].map(([x,y])=>coin(x,y,26)).join('')}</g></g>`+tap(740,130,1.15,1),
 who:{h:'short',hair:'#331c1e',top:'#2f7f80',skin:'#e8b898'},
 scenes:[
 {when:'Thursday 29 October, 19:30',h:'The right person, in the wrong place',alt:'A trading floor at dusk with a wall of screens.',nice:'saw the order from the wrong place',
-art:room(p)+win(p,60,30,1080,230,{sun:[.75,.5,44],m:3,seed:8})+desk(p,336,-300,1800,90,'#331c1e','#ffc27d')+[180,420,660].map((x,i)=>mon(x,150,190,120,L(['M14 90L60 50 100 70 176 24','M14 40L70 80 120 44 176 70','M14 80L50 84 110 30 176 40'][i],['#2f7f80','#ff5b36','#2f7f80'][i],6),'#1c0f10','#fff0cf')).join('')+per(1000,236,.84,{h:'short',hair:'#331c1e',top:'#2f7f80',skin:'#e8b898',hs:1}),
 p:['You work in the security of an exchange of cryptocurrency. Almost all the money is offline. A part, the hot wallet, is connected, so that customers can withdraw whenever they like.','Nobody can pay without going through the payment service. The service asks, and the wallet signs.'],
 hint:'A hot wallet is one that is connected to the internet. The one that signs has the key, and nobody else can see it. Not even you.',
 task:{type:'tap',q:'The service has worked thousands of times today. In which line is it not in its place?',rows:[
@@ -18,7 +16,6 @@ task:{type:'tap',q:'The service has worked thousands of times today. In which li
 won:'That one. The identity is correct. The place is not: a service does not go to work on the laptop of an engineer. It is the best warning that you will have, and it comes almost an hour before the money.',
 after:film(3,3,'From the laptop to the service')},next:'Look at what was signed'},
 {when:'Thursday 29 October, 20:04',h:'What it signed',alt:'A document on a desk with a pen, and a horned shadow.',nice:'read what the signature really says',
-art:room(p)+desk(p,300,-300,1800,130,'#331c1e','#ffc27d')+devil(730,300,1.15,'#291517','#ff8a4c')+`<g transform="translate(560 226) rotate(-5)">${R(-110,-130,220,230,'#fff0cf',4)}${A.lines(-84,-100,168,8,'#331c1e',20)}${L('M-80 78q24-36 40 0t40-6 40 2','#2f7f80',5)}</g>`+`<g transform="translate(700 270) rotate(38)">${R(-8,-110,16,120,'#ff5b36',5)}${P('M-8 10h16L0 34z','#ffc27d')}</g>`,
 p:['The wallet has signed something at that time. It is not a payment. It is an instruction for itself.'],
 body:lens([['What the wallet saw','<p>Signature request from: <b>payment service</b></p><p>Type: authorization</p><p>Amount: <b>0</b></p><p>Result: <mark>signed</mark></p>'],['What it means','<p>From now on, when anybody calls this wallet, it will do what <mark>this contract</mark> says.</p><p>The contract says: send everything to the one who calls.</p>']]),
 hint:'On Ethereum, a wallet can sign an instruction that makes it behave like a program written by somebody else. It is called EIP-7702, and it has good uses.',
@@ -28,14 +25,12 @@ task:{type:'pick',q:'The amount was zero, so no control rang. What should you ha
 ['Whether the signature was false.','It was good. Nobody copied the key, nobody broke any encryption.']],
 after:film(4,5,'The wallet changes boss')},next:'20:05'},
 {when:'Thursday 29 October, 20:05',h:'Stop the money',alt:'A tap that pours coins and a clock.',nice:'stopped the money in the right order',
-art:room(p)+tap(420,110,1.3,1)+clock(860,170,100,8,5)+per(1080,250,.8,{h:'short',hair:'#331c1e',top:'#2f7f80',skin:'#e8b898',o:1,hs:1}),
 p:['Money is leaving through ten blockchains at once. In twenty minutes there will be nothing left. You have four calls to make.'],
 task:{type:'order',q:'Tap them in order.',o:['Isolate the laptop of the engineer, and copy it','Stop the withdrawals, and the automatic job that refills the wallet','Call the companies that issue the coins, with the addresses in your hand','Look at whether other wallets obey a contract that is not yours'],ok:[1,2,3,0],
 why:{0:'The laptop will still be there tomorrow. The money will not.',2:'It is urgent, and it is second. If the refill is still running, you are filling the bucket of the thief.',3:'You have to look at it soon, but first close the tap that is already open.'},
 won:'That is it. First you stop pouring. Then you call those who can freeze what has already left, because that only works in the first minutes. Then you look for other holes. And at the end, the laptop.',
 after:film(6,6)},next:'The day after'},
 {when:'Friday 30 October, 10:00',h:'Can we open again?',alt:'A shop shutter half open in the morning light.',nice:'did not open too soon',
-art:room(pal.dawn)+R(360,40,480,300,'#1f1230')+R(376,60,448,120,'#6d6397')+[0,1,2,3,4,5].map(i=>R(376,60+i*20,448,4,'#4b4478')).join('')+R(376,180,448,160,'#ffd9b8')+per(600,270,.7,{h:'short',hair:'#331c1e',top:'#2f7f80',skin:'#e8b898'})+per(180,260,.7,{h:'long',hair:'#6b2f1c',top:'#a4553f'})+per(1030,260,.7,{h:'cap',top:'#40618f',skin:'#8a5a3c'}),
 p:['The customers want their money, and the director wants to open. The laptop is in the laboratory. It is still not known how they got into it.'],
 task:{type:'pick',q:'What has to have happened before you open?',o:[
 ['The keys of the laptop changed, and each wallet checked one by one.','You go slowly, and you are right. The company said later that it had found more points of entry than the first one.',1],

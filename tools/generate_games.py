@@ -48,13 +48,14 @@ def main(argv: list[str]) -> int:
         title = re.search(r"\btitle:\s*'((?:[^'\\]|\\.)*)'", text)[1].replace("\\'", "'")
         case = {"id": cid, "repo": REPO, "path": folder.relative_to(ROOT).as_posix(), "files": files, "rule": rule, "rf": hit[0] if hit else "", "src": sources.get(cid), "before": before}
         before = [cid, title]
+        look = f'<script src="looks.js"></script><script src="glyphs/{cid}.js"></script><script src="looks/{cid}.js"></script>' if (SRC / "looks" / f"{cid}.js").is_file() else ""
         blob = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         pages.append((cid, f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A playable case of the Detection Diary: look at the evidence, decide, and see what the attacker was doing.">
 <link rel="stylesheet" href="{FONTS}"><link rel="stylesheet" href="engine.css"></head><body>
 <script>window.CASE={blob(case)};window.FILM={blob(data[cid])}</script>
-<script src="../film.js"></script><script src="art.js"></script><script src="engine.js"></script>
+<script src="art.js"></script>{look}<script src="../film.js"></script><script src="engine.js"></script>
 <script>
 {text.replace('</script', '<\\/script')}
 </script></body></html>
@@ -68,8 +69,9 @@ def main(argv: list[str]) -> int:
         OUT.mkdir(parents=True, exist_ok=True)
         for cid, html in pages:
             (OUT / f"{cid}.html").write_text(html, encoding="utf-8")
-        for f in ("engine.js", "engine.css", "art.js"):
+        for f in ("engine.js", "engine.css", "art.js", "looks.js"):
             shutil.copyfile(SRC / f, OUT / f)
+        shutil.copytree(SRC / "looks", OUT / "looks", dirs_exist_ok=True)
         if shutil.which("node"):
             subprocess.run(["node", str(SRC / "covers.js")], check=True)
         else:

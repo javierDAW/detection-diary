@@ -1,0 +1,11 @@
+// A Roman mosaic of a key. Three quarters of the little stones are gone, and nobody kept them.
+(()=>{const{r,c,p,l,e,at,tiles,w,arc}=LK,C={bg:'#e4d6b8',k:'#3a2c2a',m:'#8c4a34',g:'#4f7a72',l:'#f7efdc',h:'#b03a24',y:'#d9a53a',s:'#dba67e',b:'#2f5a6a'};
+const border=(W,H,z)=>{const o=[];for(let i=0;i<W;i+=z*4)o.push(r(i,0,z*2,z*2,'b'),r(i+z*2,z,z*2,z,'h'),r(i,H-z*2,z*2,z*2,'b'),r(i+z*2,H-z*2,z*2,z,'h'));for(let j=0;j<H;j+=z*4)o.push(r(0,j,z*2,z*2,'b'),r(W-z*2,j,z*2,z*2,'b'));return o};
+const S=(P,m,x='')=>`<rect width="1200" height="420" fill="#a8997c"/>`+tiles([...border(1200,420,12),r(24,384,1152,12,'m'),...P.filter(q=>q[0]!=='t')],C,12,1200,420)+P.filter(z=>z[0]==='t').map(z=>`<circle cx="${z[1]}" cy="${z[2]-11}" r="24" fill="${C.l}"/>`+w('roman',String(z[3]),z[1],z[2],z[4],C.k,'middle')).join('')+x;
+const K=[l(arc(170,300,84,0,360,40),44,'y'),l([256,300,520,300],42,'y'),l([420,300,420,392],40,'y'),l([500,300,500,410],40,'y'),l(arc(170,300,84,0,360,40),8,'m')];
+const crack=(x,y)=>x>214+30*Math.sin(y*.03)&&!(y<60||y>540||x>540);
+look('2026-05-01',{who:'fox',t:{bg:'#ece0c6',deep:'#ece0c6',ink:'#3a2c2a',hot:'#a8321c',pale:'#8a5f10',teal:'#2f6a66',soft:'#6d5a50',line:'#cdbb96'},P:(P,a,b)=>tiles(P,{...C,bg:'none'},10,a,b,{miss:(x,y)=>!LK.hit(P,x+5,y+5)}),S,
+cover:`<rect width="600" height="600" fill="#a8997c"/>`+tiles([...border(600,600,12),...K],C,12,600,600,{miss:(x,y,q)=>crack(x,y)&&!(x>500&&y>270)&&(x<500||y<270)&&q()>.06+Math.max(0,(262-x)/90)})+`<g class="a-heat">${w('roman','1 OF 4',300,150,64,'#5c4a34','middle')}</g>`+w('roman','THE KEY IS GOOD',300,500,42,'#5c4a34','middle'),
+art:[S([...at('person',330,384,1.25,{h:'bald',sad:1}),...at('person',560,384,1.25,{h:'cap',hair:'m',sad:1}),...at('env',750,380,.9),...at('person',930,384,1.25,{h:'long'})]),
+ S([...[0,1,2,3].flatMap(i=>[r(260+i*180,110,140,150,i===3?'g':'l'),...(i<3?[l([276+i*180,126,384+i*180,244],12,'h')]:[])]),r(790,290,160,94,'m')],'',['I','II','III','IV'].map((s,i)=>w('roman',s,330+i*180,212,70,C.k,'middle')).join('')),
+ S([[280,60,'g'],[410,84,'g'],[560,180,'h'],[730,240,'h'],[900,290,'h']].map(([x,h,f])=>r(x-54,384-h,108,h,f)).concat([r(200,276,800,8,'k')]),'',w('roman','128 KB',300,262,34,C.k,'middle'))]})})();
