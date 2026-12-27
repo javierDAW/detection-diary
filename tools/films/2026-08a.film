@@ -1,0 +1,436 @@
+# Scripts for 10 to 27 August 2026
+
+@ 2026-08-27 | A road made of other people's homes
+b crew "QTFY" 1,1
+q srv "QScan" 2,1
+r tower "Home router" 3,1
+s cam "Camera" 3,2
+t srv "Rented server" 3,3
+v srv "Your server" 5,1
+c crew "Clients" 1,3
+g shield "The FBI" 5,3
+> A company looks for flaws in half the internet. It is its business: it finds doors and sells them.
+q>v ask
+q>v ask
+v+alarm
+= Somebody is checking if you are up to date.
+> But it does not go straight. First it takes over routers, cameras and small devices in homes.
+b>r bug
+b>s& bug
+r+evil
+s+evil
+? What does a camera in a home give it? | Pictures | *An address in a normal home, near the victim | Electricity || If the attack comes from a house in your own city, nobody is surprised. And whoever investigates finds a family.
+> The orders pass from one to another. When they arrive, nobody knows where they started.
+b>t cmd
+t>s cmd
+s>r cmd
+r>v cmd
+v+evil
+= A visit from a home line.
+> The road was also rented. Other groups paid to use it.
+c>b coin
+b>c key
+c+mask
+> In August the authorities seize the domains. The devices had them written inside, so they stop obeying all at once.
+g>q lock
+g>t& lock
+q+off
+t+off
+r-evil
+s-evil
+r+zz
+s+zz
+n 14 flaws, all of them already known
+~ A router or a camera of yours asking for a domain that nobody typed. Those devices should not have interests of their own.
+signal wave | A device of yours looks for one of the seized domains | DNS and network | sigma/01, kql/k1, sigma/03 | First see what kind of device it is. If it is a router or a camera, it was part of the road.
+signal bug | Unknown programs on a Linux device | Processes and files | sigma/02, kql/k3 | They are called agent_linux or client_linux. Many devices do not let you look, and then you only have the DNS.
+signal eye | They were checking your doors | Firewall | kql/k2 | It does not say that they got in. It tells you which product of yours interested them.
+blind The houses along the way | Your attacker had a different address each time, and all of them were victims. Blocking them does not serve for much.
+blind Whoever bought the access | The road has been closed, but the clients who used it still exist.
+first Check whether you have any of the 14 flaws open to the internet. That goes first.
+first Look for the domains in a year of history.
+first For each hit, see which device it is.
+first On Linux, look for the names of the programs.
+first Replace the devices that no longer receive updates.
+never Block the list of addresses and call it done. They change every month.
+
+@ 2026-08-17 | Every time you open the browser
+e evil "APT36" 1,1
+v vic "Telecom worker" 2,1
+i crate "Work tool" 3,1
+s link "Browser icon" 4,1
+b web "Real browser" 5,1
+p bug "PATCHCORD" 4,2
+c srv "Their server" 1,3
+g doc "Google Sheets" 5,3
+> A telephone company in Afghanistan has its own program for the transport network. Somebody makes another with the same name.
+e>i pkg
+i+mask
+i>v pkg "TMS tool"
+v+alarm
+= A tool of your own company.
+> The installer does not create anything strange. It only touches the browser's icon.
+v>i ok
+i>s bug
+s+evil
+? What does the icon do now? | It deletes the browser | *It opens the spy, and the spy opens the browser | Nothing, it only changes colour || An icon is a note that says what to open. If you change the note, the person will open the spy herself, every morning.
+> She clicks. The browser opens, as always. A little later, perhaps.
+v>s ask
+s>p cmd
+p>b cmd
+p+evil
+b+ok
+= The browser is open. Everything is normal.
+> The spy asks its server every so often whether there is work.
+p>c ask
+c>p cmd
+$ POST /   User-Agent: Beacon/1.0.0
+> A brother of this program does the same with a spreadsheet. The orders are in one cell and the answers in another.
+p>g ask
+g>p cmd
+p>g data
+g+mask
+= Traffic to Google.
+~ Next to each browser icon, a file that ends in .lnk.backup. The spy kept the original.
+signal link | Files called .lnk.backup next to the icons | Files on disk | sigma/02, kql/k1 | It is a mark of this group, and it is easy to look for. Keep them: they say what the original icon was.
+signal clock | A startup value called BeaconBrowserHijack | Windows registry | sigma/01, kql/k1 | They gave it the name of what it does. If it appears, there is nothing to discuss.
+signal app | The browser is opened by an unknown program | Processes | sigma/03, kql/k2 | The father of the browser is usually the desktop. Look at who it is in your company.
+signal data | A program that is not a browser reads spreadsheets of Google | Network connections by process | kql/k3 | It is the way of recognizing the brother, which does not use a server of its own.
+blind The false tool | It has the name and logo of the company. If people install their own programs, nobody will find it strange.
+blind The sandbox | The later version looks at whether it is being watched, and sleeps. The result will say that it did nothing.
+first Look for the two startup values. A hit is a confirmed case.
+first Look for .lnk.backup, and check where each browser icon points.
+first Keep those files before you change anything.
+first Look for the server and for "Beacon/1.0.0" in the proxy.
+first Find out from which page the tool was downloaded.
+never Repair the icon and forget the program that it was opening.
+
+@ 2026-08-16 | Locked out of your own pump
+e evil "Unknown group" 1,1
+m tower "Mobile modem" 2,1
+p plc "Controller" 3,1
+w tank "Water tower" 4,1
+t plant "The town" 5,1
+o adm "Operator" 3,3
+d doc "Saved copy" 5,3
+> In a small town, a controller decides when to fill the water tank. It connects with a SIM card, like a phone.
+o>m ask
+m>p ask
+p>w cmd
+w+ok
+w>t ok
+= Level of the tank: normal.
+> The card gives it a public address. Anybody who asks receives an answer, with brand and model.
+e>m ask
+m>p ask
+p>e ok "MicroLogix 1400"
+p+alarm
+n 4407 controllers like it, in sight
+> There is no password. So the attacker puts one.
+e>p key "new password"
+p+lock
+p+evil
+? Why is putting a password on it an attack? | It uses memory | *The owner can no longer enter their own machine | It is against the manual || They did not need to know any secret. The lock was open, and they closed it from inside.
+> They also change its address. For the operator, the controller disappears.
+o>m ask
+m>o no
+o+alarm
+w-ok
+= The controller does not answer.
+> In one place they also touch the program. The tank keeps on working, but no longer as it should.
+e>p bug
+p>w cmd
+w+x
+t+alarm
+> The operators go by car and move the valves by hand. And then they look for the last good copy.
+o>w cmd
+o>d ask
+w-x
+w+ok
+n 30 water systems in one weekend
+~ A visit from the internet to port 44818. An operator does not come from there.
+signal link | Somebody from the internet reaches the controller | Firewall and modem | kql/k3, suricata/micrologix | If this can happen, it is already urgent. You do not have to wait for them to do anything.
+signal pc | A computer that is not from engineering talks to a controller | Internal network | sigma/02, kql/k1 | It is for the attacks that come from inside.
+signal app | The engineering program opens at a strange hour | Processes | sigma/01, kql/k2 | It is used by few people, and on few computers. Learn the hours.
+signal file | A copy of the controller's program outside its folder | Files on disk | sigma/03, kql/k2 | To change something, first you take it. And after that you bring it back.
+blind The controller | It has no log that you can use. What it does not tell you, you will see in the water.
+blind The mobile line | It is with the phone company, and does not go through your firewall. Ask for its records.
+first The safety of the process first. Go to manual if you are not sure of what you see.
+first Do not restart. Write down the mode, the errors and the address.
+first Ask for 30 days of records from the modem and the phone company.
+first Compare the program with the last approved copy, in all the controllers.
+first Take the controllers off the internet, and put a password on them.
+never Restore a copy without checking that it is the good one.
+never Say who it was because of the timing. In this case it is not known.
+
+@ 2026-08-14 | The interview that switches off the lights
+e evil "Lazarus" 1,1
+u vic "Engineer" 2,1
+v app "PDF viewer" 3,1
+l bug "False library" 3,2
+k kern "Windows kernel" 4,1
+s shield "Security agent" 5,1
+c cloud "OneDrive" 4,3
+r web "Hacked websites" 1,3
+> An engineer from the defence sector receives a dream job offer. To read it, she needs the viewer that comes with it.
+e>u mail "job offer"
+u+alarm
+u>v file
+= A PDF viewer, signed.
+> The viewer is good. The library beside it is not, but the viewer loads it without looking.
+v>l ask
+l>v bug
+v+evil
+$ viewer.exe + libmupdf.dll
+> The job description opens. Behind it, the program asks OneDrive for its pieces, one by one.
+v>c ask
+c>v bug
+= Traffic to Microsoft.
+> Before it risks anything, it looks at who she is. It takes pictures of all the screens.
+v>c img
+? They have a very expensive flaw, that nobody knows. When do they use it? | With everybody | *Only when they are sure that the victim is worth it | Never || Each use can be the last one. If a researcher captures it, it is corrected in days. That is why they look first.
+> Then they use it. A flaw in a network driver takes them to the kernel of Windows.
+v>k bug
+k+evil
+> From there they turn off the security agent's lights, one by one. More than ninety sources of information go silent.
+k>s no
+s+zz
+n 90 sources of telemetry switched off
+= Nothing. The computer has gone quiet.
+> And now the real back door enters. It talks to hacked websites, that nobody suspects of.
+v>r wave
+r>v cmd
+r+mask
+~ A computer that is still being used, but whose security agent has nothing to say.
+signal imp | A PDF viewer loads its library from the user's folder | Loaded libraries | sigma/img_pdf, kql/pdf | It is the best moment: it happens before the lights are turned off.
+signal cmd | The Windows installer runs as SYSTEM, and nobody is installing | Processes | sigma/proc_system, kql/system | They hide inside msiexec. Look at who started it.
+signal cloud | A strange program talks to OneDrive, or to a published domain | Network connections by process | kql/lazarus, sigma/net | The good address does not help you. The process does.
+blind After the silence | From that moment, what the computer says about itself is worth nothing. The rules that depend on its agent do not see any more.
+blind The offer | It arrives by LinkedIn or by a search on the internet, on her personal account.
+first Install the August fix everywhere. It was already being used.
+first Look for the library next to viewers, outside their normal folder.
+first Look for agents that have gone silent on computers that are still working.
+first Isolate the computer from the network, and look at it from outside: memory, disk and traffic.
+first Reinstall it. A driver of this type is not cleaned.
+never Accept an "all correct" from a computer that was silent for a while.
+never Settle for closing processes. What matters is underneath.
+
+@ 2026-08-13 | Four quotation marks
+e evil "Anyone" 1,1
+b wall "LoadMaster" 3,1
+q gate "Text cleaner" 4,1
+m mem "Dirty memory" 4,3
+s cmd "System shell" 5,1
+w srv "Your websites" 5,3
+> In front of the websites of a company there is a machine that shares out the visits. It holds the certificates and sees everything that passes.
+e>b ask
+b>w ask
+w>b ok
+= Visits.
+> Its administration page receives a user name. Before using it, it cleans the quotation marks, which are dangerous.
+e>b key "anna"
+b>q doc
+q>b ok
+q+ok
+> Somebody sends four quotation marks, and nothing else. The cleaner makes room for them, and forgets to write where the text ends.
+e>b key "''''"
+b>q doc
+q-ok
+q+alarm
+! apiuser = ''''
+? A text without an ending. What does the program do when it reads it? | It stops | *It goes on reading what comes after, whatever it is | It asks || In this language, the end of a text is a mark. If it is missing, the program goes on through the memory until it finds one by chance.
+> And it is not by chance. The attacker had filled the memory before, with the same order repeated.
+e>m data
+e>m data
+q>m ask
+m>q cmd
+m+evil
+> The program pastes it and gives it to the system. The machine runs everything as root.
+q>s cmd
+s+evil
+b+evil
+= The answer to the outside: wrong user.
+> It answers that the sign-in has failed. And inside, it has already obeyed.
+b>e no
+s>w ask
+w+alarm
+n 1 day between the explanation and the attacks, at most
+~ A user name made of quotation marks. And the administration service starting a shell.
+signal link | A user name of four quotation marks | Web log or proxy | kql/accessv2, suricata/kemp | It is the exact footprint. Look for it since the end of June.
+signal cmd | The administration service starts a shell | Processes on the appliance | sigma/proc_loadmaster, kql/loadmaster_access | It should never do it. If the appliance lets you see it, there are no false alarms.
+signal call | The appliance starts a conversation with the outside | Firewall | kql/loadmaster_appliance, sigma/net_loadmaster | Its job is to receive. It is your best signal, because you see it from outside.
+signal file | It leaves files in temporary folders | Files on the appliance | sigma/file_loadmaster | They use them to take out the answer, because the page only says that it has failed.
+blind The answer | For whoever looks at the web log, it is one more failed sign-in.
+blind What passed through it | It saw the visits without encryption. You cannot know what they read.
+first List your appliances, and which ones had their administration in sight since June.
+first Close it to everybody except your administrators.
+first Look for the four quotation marks in the logs.
+first If there is any doubt, rebuild the appliance from a clean image.
+first After that, change certificates and passwords.
+never Change the certificates before you rebuild. They would take the new ones.
+never Try to clean it. Install it again.
+
+@ 2026-08-12 | Every eight hours, for months
+e evil "Payroll Pirates" 1,1
+m mail "Voicemail" 2,1
+v vic "Employee" 3,1
+r srv "The relay" 3,3
+i id "Microsoft 365" 5,1
+b mail "Payroll mail" 5,3
+h tower "Many homes" 1,3
+> A message says that there is a voicemail waiting. The link goes to Google. And from Google, to another place.
+e>m mail
+m>v link
+= A link to Google.
+> Six jumps later, the sign-in page appears. It is the real one, but there is somebody in the middle.
+v>r key
+r>i key
+i>v ask "approve?"
+v>i ok
+i>r cookie
+r>e cookie
+r+evil
+= A correct sign-in.
+> Now they have the session. They do not send messages or change anything. They only keep it alive.
+h>i cookie
+i>h ok
+h+mask
+= The employee, from home.
+> Every eight hours they renew it, each time from a different house.
+h>i cookie
+i>h ok
+h>i cookie
+i>h ok
+n 8 hours between one renewal and the next
+? Which detail does not change, even though the address does? | The colour of the page | *The number of the session | The time zone || The house, the city and the company of the line all change. But it is the same session, and it has a number that is written down in the log.
+> They ask the company who works in payroll. It is a normal question between applications.
+h>i ask "who does payroll?"
+i>h data
+= A query to the directory.
+> And they read the mail of those people, in silence, until they know how salaries are paid.
+i>b ask
+b>h data
+b+alarm
+~ One session that lives in three cities. And nobody who travels so much.
+signal cookie | One session passes through three or more networks | Entra sign-in log | kql/entra_session, sigma/entra_outlook | It is the best rule of the case, because they cannot avoid it without losing the session.
+signal mail | Somebody reads mail with a rare pair of applications | Mail audit log | sigma/m365, kql/m365 | It says that it is Outlook, but it asks through a door that Outlook does not use. It needs the detailed mail log.
+signal eye | A script asks who works in payroll | Log of the directory | kql/graph | People look for a colleague. Programs ask for the entire list.
+signal key | Failed sign-ins with error 90014 | Entra sign-in log | sigma/entra_office | It is the noise of the tool in the middle. Alone it means little, but it helps you to look back.
+blind The link | It starts in Google, so your filter trusts it. The bad page is six steps further on.
+blind The silence | They do not send anything or break anything. You can have them inside for months without a single complaint.
+first Confirm: one session in several networks, or the rare pair of applications.
+first Close all the sessions of that person.
+first Then change the password and the second factors.
+first Review the changes of bank account in payroll since the first day.
+first Look for the eight-hour pattern in all the accounts.
+never Close the case with the change of password. The session survives.
+never Warn by mail. They may be reading it.
+
+@ 2026-08-11 | Take control
+e evil "Storm-1175" 1,1
+n srv "N-central" 2,1
+p pc "Client PC" 3,1
+q srv "Client server" 4,1
+t link "Cloudflare" 3,3
+k key "Passwords" 5,1
+x lock "StormEncryptor" 5,3
+> A services company looks after the computers of others with a program called N-central. It has a button: take control.
+n>p cmd
+n>q& cmd
+p+ok
+q+ok
+= Support, as every day.
+> A flaw lets you in without a password. And whoever enters, can press the button.
+e>n key "none"
+n+evil
+> They press it. On each computer, it looks as if the usual support had come in.
+n>p cmd
+p-ok
+p+evil
+= A Take Control session.
+> They leave a program called svchost, like the ones in Windows. But in the Documents folder.
+p>p bug
+$ C:\Users\...\Documents\svchost.exe
+? What gives it away? | The name | *The folder: Windows keeps its programs in System32 | The size || On any computer there are dozens of svchost. All of them live in the same place. A name can be copied easily, and the place is harder.
+> They also leave a tunnel of Cloudflare. It goes out like a visit to a website, and it lets them in without knocking.
+p>t link
+t>e& link
+t+evil
+= Traffic to Cloudflare.
+> With the passwords of the memory, they jump to the servers. They take the data, and then encrypt.
+p>k ask
+k>q key
+q>e data
+q+evil
+q>x lock
+x+evil
+q+lock
+! !!!README_FIRST!!!.txt
+n 3 days to pay
+~ An svchost.exe in Documents, and a tunnel that nobody has asked for. Both come hours before the encryption.
+signal app | svchost.exe in the Documents folder | Processes | sigma/proc_svchost, kql/ncentral | It is the vendor's own clue, and it does not give false alarms.
+signal link | A Cloudflare tunnel starts | Processes | sigma/proc_cloudflared, kql/ncentral | Some teams use it. If yours does not, it is a very good signal.
+signal key | Network search, and then passwords from memory | Processes | kql/stormencryptor_recon | It is the time between coming in and encrypting. It is your margin.
+signal lock | The first .encrypted files, or the note | Files on disk | sigma/file_storm, kql/stormencryptor_recon | It is late for this computer, and in time for the others.
+blind The button | From the computer, their session looks the same as yours. You have to look at the log of N-central.
+blind Your supplier | If N-central belongs to another company, their flaw is your flaw. Ask them for the version today.
+first Find out the version of N-central. If it is old, treat it as if they had come in.
+first Review the sessions and the new administrators since 1 August.
+first Look on the computers for the svchost and the tunnel.
+first Take off those two things first. Then change the passwords.
+first Isolate the affected computers.
+never Change the passwords while the tunnel is still open.
+never Restore from copies that the same program could reach.
+
+@ 2026-08-10 | The hotel wifi
+e evil "Storm-2945" 1,1
+w tower "Hotel wifi" 2,1
+v vic "Traveller" 3,1
+p pc "Her laptop" 4,1
+f fake "Update page" 3,3
+m id "Microsoft 365" 5,1
+c srv "Their server" 1,3
+> At a hotel, before you can browse, a welcome page appears. We all accept it without reading.
+v>w ask
+w>v ok "welcome"
+= A network of a hotel.
+> This time somebody has got into the network of the hotel. They decide where each address leads.
+e>w bug
+w+evil
+> When it connects, the laptop asks: is there internet? And the network answers with a page: update your browser.
+p>w ask "online?"
+w>f ask
+f>p img "update now"
+f+mask
+p+alarm
+? She has just arrived and cannot browse. What does she want? | To read the notice | *To get it over with as soon as possible | To call reception || The trap is in the moment, and not in the page. When something is in your way, you accept what they ask of you.
+> The page asks her to copy a line and paste it. She thinks that she is updating.
+v>p cmd
+p+evil
+$ Win+R  ->  paste  ->  Enter
+> A guest stays called svchost32. Another reads the passwords of the browser from memory.
+p>c data "cookies"
+= A "Cloud Sync Service".
+> There is a second way: she is asked to type a code on the real page of Microsoft. With it, the attacker's device is authorized.
+w>v sms "code"
+v>m sms "code"
+m>e cookie
+m+x
+> She goes home. The attacker comes along, inside the laptop and in her account.
+w+off
+p>c wave
+e>m ask
+~ A service called Cloud Sync with a file called svchost32. Windows does not have that program.
+signal app | svchost32.exe, or an svchost in AppData | Processes and services | sigma/proc_cornflake, sigma/reg_cornflake, kql/cornflake | The 32 makes it sound official. That program does not exist.
+signal key | A sign-in with a code, from a strange place | Entra sign-in log | kql/device_code | If nobody in your company uses that form of signing in, turn it off, and this way disappears.
+signal eye | A browser opens with remote control | Processes | sigma/proc_chocoshell | They use it to ask the browser for its passwords, and it hands them over.
+signal wave | A visit to a domain that looks like Microsoft 365 | DNS and network | kql/captivecrunch, suricata/captivecrunch | It happens in the hotel, so you will only see it if the laptop sends you its data later.
+blind The network of the hotel | It is not yours. The attack happens before the VPN is connected.
+blind The code | The page was the real one, and she typed it. For Microsoft, it is a permission given.
+first Ask where she was and which wifi she used.
+first Look for svchost32 and its service.
+first Remove first everything that starts it, because it repairs itself.
+first Then close the sessions, and look at the codes and devices of her account.
+first Isolate the laptop, and change what was used on it.
+never Change the passwords before you clean. They are watching the session.
+never Update anything because a wifi page tells you to.
