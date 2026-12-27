@@ -1,0 +1,322 @@
+# Scripts for 7 to 12 June 2026
+
+@ 2026-06-12 | The secret knock
+e evil "Attacker" 1,1
+j srv "Jenkins" 2,1
+p crate "Pods" 3,1
+h srv "Linux host" 4,1
+k kern "Linux kernel" 4,3
+l bug "LinkPro" 5,1
+a adm "Administrator" 5,3
+s cloud "Their store" 1,3
+> A build server has been left on the internet, with a known flaw. Behind it there are several clusters in the cloud.
+e>j bug
+j+evil
+> From there they start a container of their own. It reads the badges of its neighbours, that are kept in files.
+j>p pkg "kvlnt/vv"
+p>p key
+p+evil
+= One more container.
+> One of those badges opens the machine below. There they install LinkPro.
+p>h key
+s>h pkg
+h>l bug
+h+evil
+> Linux lets you load small programs into its own kernel, to measure or to filter the network. LinkPro loads two.
+l>k bug
+k+evil
+$ bpf() -> Hide , Knock
+> The first one changes the answers. If the administrator asks for the list of files or processes, a few are missing.
+a>k ask
+k>a ok
+l+hide
+a+ok
+= Nothing strange in the list.
+? The administrator asks the computer whether it is infected. Who answers? | The antivirus | *The kernel, which is the one that has been changed | LinkPro || Every tool asks the kernel. If the kernel lies, all of them repeat the lie. You have to ask from outside, or with a copy of the memory.
+> The second one waits for a knock. A packet that says 54321 in a field that nobody looks at.
+e>h wave "54321"
+h>k ask
+! TCP SYN  window=54321
+> For an hour, the door is open for whoever knocked. For everybody else, there is no port.
+k>l cmd
+l-hide
+e>l cmd
+n 54321 is the knock
+~ A packet with the number 54321 in its window. And a file called /etc/ld.so.preload that did not exist yesterday.
+signal wave | A first packet with a window of 54321 | Network | suricata/linkpro | It is seen from outside the machine, so the kernel cannot hide it.
+signal lock | /etc/ld.so.preload appears or changes | Files on Linux | sigma/linux_ldso, kql/linkpro_ldpreload | It is their plan B. On a healthy server that file does not usually exist.
+signal kern | A program that is not on the list loads something into the kernel | Audit of Linux | sigma/linux_ebpf, kql/linkpro_ebpf | Your network and security tools do it too. There are four or five: write them down.
+signal key | A container reads the badges of others | Processes in the containers | sigma/linux_container, kql/linkpro_eks | It is the step from one container to the whole cluster.
+signal link | Traffic to their servers, or to port 29872 | Network | kql/linkpro_c2 | It is the tunnel that they used before LinkPro.
+blind The machine itself | ps, ls and ss say what the kernel wants. Do not use them to decide.
+blind The knock | It leaves no line in any log of the server. Only in the network.
+first Do not restart. Everything important is in the memory.
+first Copy the memory of the suspicious machine.
+first Look at the port list from another machine, and compare.
+first Look for that container image in all your clusters.
+first Change all the badges and keys that were in those containers.
+never Ask the machine if it is clean and believe it.
+never Leave a Jenkins on the internet.
+
+@ 2026-06-11 | Read only
+u usr "Read-only user" 1,1
+a bot "Argo CD" 3,1
+v gate "The mask" 4,1
+k bank "Secrets" 5,1
+d doc "The comparison" 3,3
+c srv "The cluster" 5,3
+> Argo CD shows what is installed in a cluster. Many people can look, and that is fine: looking does not break anything.
+u>a ask
+a>u ok
+= Somebody is looking at the panel.
+> The passwords are there too, but behind a mask. You can see that they exist, and not what they say.
+u>a ask "secret?"
+a>v ask
+v>a doc "********"
+v+ok
+a>u doc "********"
+> There is a button for comparing: how it is now, and how it will be. To do it, Argo CD asks the cluster for a rehearsal.
+u>d ask
+d>k ask
+= A comparison between two versions.
+> The rehearsal brings the real values. And on this path, somebody forgot to put the mask.
+k>d key
+d>u key
+d+evil
+v+zz
+u+alarm
+! ServerSideDiff -> data: cGFzc3dvcmQ=
+? They only had permission to look. How can that be serious? | It is not serious | *Looking at a password is the same as having it | They could delete it || "Read only" protects from changes. If what is read is a key, the difference disappears.
+> With one of those keys they enter the cluster directly. And that one does have permission to change things.
+u>c key
+c+evil
+k+x
+n 9 doors with a mask, and one without
+~ A person with permission only to look who asks for many comparisons, one after another.
+signal eye | A normal user asks for comparisons | Argo CD's log | sigma/argocd_serverside, kql/argocd_serverside | Few people use them. Look at who, and how many times.
+signal bank | Many rehearsals about secrets, in several places | Kubernetes audit log | sigma/k8s, kql/k8s | One is a deployment. Dozens in a minute are a collection.
+signal cert | Applications with the option that opens the hole | Kubernetes audit log | sigma/argocd_application, kql/argocd_include | It is called IncludeMutationWebhook. It is the list of where you are exposed.
+signal key | Requests to another page with keys of repositories | Argo CD's log | kql/argocd_repo | It is an earlier flaw of the same family. Look at both.
+blind The permission | It was correct. The system did what it was asked by somebody who could ask.
+blind The use of the key | It is used directly against the cluster, without passing through Argo CD.
+first Look at your version. From 3.2.0 to 3.3.8 it is affected.
+first Look at which applications have that option.
+first Look at who has asked for comparisons, and of what.
+first Update, and change the secrets that could be seen.
+first Reduce who can look, starting with those who only had it "just in case".
+never Give everybody permission to look because "they cannot break anything".
+never Think that the secrets are safe because on the screen you see asterisks.
+
+@ 2026-06-10 | Lend me your code
+e evil "Kali365 client" 1,1
+p app "The panel" 2,1
+m id "Microsoft" 5,1
+l page "OneDrive page" 2,3
+v vic "Employee" 4,2
+i mail "Her mailbox" 5,3
+> A television has no keyboard. To sign in, it shows you a code, and you type it on your phone. It is comfortable.
+p>m ask "a code, please"
+m>p sms "SHQ748WLY"
+= Somebody is starting to sign in a device.
+> The panel asks for a code for itself. And puts it on a page that says: to see the document, type this code.
+e>p cmd
+p>l sms "SHQ748WLY"
+l+mask
+l>v link "document"
+v+alarm
+> The page sends her to Microsoft. It is the real one, with its real address. She types the code.
+v>l ask
+v>m sms "SHQ748WLY"
+m>v ask "approve?"
+v>m ok
+? She has not given her password to anybody. What has she given? | Nothing | *A permission, for the device that had asked for the code | Her phone || She has not signed in on the page. She has signed in the device of somebody else.
+> Every three seconds, the panel asks whether she has done it yet.
+p>m ask
+m>p no
+p>m ask
+m>p key
+p+evil
+! status: "captured"
+= A correct sign-in. By her, at Microsoft.
+> It is a permission for up to 90 days. If she changes her password, it is still valid.
+p>i key
+i>e mail
+i>e mail
+i+evil
+n 90 days
+~ In the sign-in log, a method called deviceCode. Look at how many people in your company need it.
+signal key | A sign-in with the deviceCode method | Entra sign-in log | sigma/kali365_entra, kql/kali365_device_code_signin | In most offices, the correct number is zero. Then every line is an alert.
+signal link | The code in one network, and the permission used in another | Entra sign-in log | kql/kali365_device_code_then, sigma/kali365_device | It is the proof that the one who signed in is not the one who uses it.
+signal mail | After that sign-in, rules or mass reading of mail | Mail audit log | kql/kali365_graph | It tells you what they came for.
+signal wave | A computer visits the servers of the kit | Network | sigma/kali365_c2, kql/kali365_c2 | It tells you who saw the page, even if they did not type the code.
+blind The address | We taught people to look at the address. Here it was the good one.
+blind The three seconds | The questions of the panel are between them and Microsoft. You never see them.
+first Take away the permissions of that person. It is the first thing, before the password.
+first Then change the password and the second factors.
+first Look at from where the permission was used.
+first Look for the same code page in other people's mail.
+first Block this method for everybody who does not need it.
+never Begin with the password and stop there.
+never Tell your people that "if the page is Microsoft's, it is safe".
+
+@ 2026-06-09 | One for each floor
+e crew "Kyber" 1,1
+h srv "ESXi host" 3,1
+a pc "Machine A" 4,1
+b pc "Machine B" 5,1
+f srv "Windows files" 3,3
+v disk "Backups" 4,3
+l log "Logs" 5,3
+> A company has its servers on two floors. Below, the machine that holds the others. On top, those of Windows.
+h>a ok
+h>b& ok
+f+ok
+= Everything is working.
+> The gang brings two programs, one for each floor. With the same campaign number.
+e>h pkg
+e>f& pkg
+h+evil
+f+evil
+? If they encrypt the lower floor, why do they need the one above? | They do not | *In case some of the servers are not on that floor, or the copies are | It is faster || The company will look for a floor that has been saved in order to climb back up. They leave it without any.
+> Below, they ask for the list of machines and turn them off, one at a time. A machine that is on does not let its disk be touched.
+h>a no
+h>b& no
+a+off
+b+off
+! esxcli vm process kill --type=soft --world-id=...
+= The machines are going off.
+> Above, eleven orders so that nothing can be recovered.
+f>v no
+v+x
+f>l& no
+l+x
+! vssadmin ... bcdedit ... wbadmin ... wevtutil cl ...
+n 11 orders against the recovery
+> And they encrypt both. When you open the administration page of the server, it is no longer the page: it is the note.
+h>h lock
+f>f& lock
+h+lock
+f+lock
+$ /etc/motd  ->  "Your files..."
+~ Virtual machines that go off one by one, without anybody having asked. On a server that nobody was watching.
+signal no | The virtual machines are turned off one after another, by command | ESXi's log | sigma/03, kql/k4 | You need the server to send its log outside. It costs ten minutes to set up.
+signal cmd | Several orders in a row against copies and repair | Processes on Windows | sigma/01, kql/k1 | Each one alone is maintenance. Three together, isolate the computer.
+signal shield | Backup, database and mail services stop | Processes on Windows | sigma/02, kql/k2 | They need the files to be free.
+signal pc | On Hyper-V, the machines go off by force | Processes on Windows | kql/k3 | It is the same idea, with Microsoft's tools.
+blind The lower floor | There is no antivirus there. If it does not send its logs, you will find out when the machines go off.
+blind How they came in | In the published case, what is told is the end. You need your own logs for the beginning.
+first Cut the administration access to the virtual machine server.
+first Look at which backups are left, and do not connect them.
+first Isolate the Windows servers.
+first Save the state of the server before you restart it.
+first Look for the second program: if you find one, there is another.
+never Restore on a server that you have not checked.
+never Have the backups inside the same system that they protect.
+
+@ 2026-06-08 | Do not open that page
+e evil "OP-512" 1,1
+w web "Old web server" 3,1
+s page "Hidden page 1" 4,1
+t page "Hidden page 2" 4,2
+d cloud "DNS" 5,1
+v adm "You" 5,3
+c srv "Their server" 1,3
+> A company has an old web server that still works. Seventy-five days ago, somebody came in, looked, and left.
+e>w bug
+w+alarm
+w>e ok
+n 75 days without coming back
+> Now they are back. They leave a hidden page in the uploads folder.
+e>w bug
+w>s file
+s+evil
+= A new file on the website.
+> The page does something curious: each time that somebody opens it, it tells its owners where it is. With a question to the DNS.
+s>d ask "a.68747470..."
+d>c wave
+! a.<hex>.c.hcgos[.]com
+= A very long question to the DNS.
+? You have found the page. What do you do? | Open it in the browser | *Look at it in the files and in the logs, without visiting it | Send it to a colleague || If you open it, it warns them: they will know that you have found it, and from which address.
+> There is another, for obeying. It has its own lock: only the one who has the key of that page can give it orders.
+w>t file
+t+evil
+e>t key
+t>w cmd
+> It changes the date of its files to that of its neighbours. If you sort by date, it does not stand out.
+s+mask
+t+mask
+v>w ask
+w>v ok
+$ page.aspx   modified: 2019-04-11
+> What it runs lives in the memory of the web server. And part of it is saved in a folder of Windows that nobody looks at.
+w>w bug
+w+evil
+~ The web server asking the DNS for a very long name, made of numbers and letters from a to f.
+signal wave | The web server asks for very long names | DNS by process | sigma/02, kql/k2 | It is how the page calls home. A website hardly asks the DNS for anything.
+signal cmd | The web server opens a shell | Processes | sigma/01, kql/k1 | It works with this one and with all of them.
+signal file | New pages in the uploads folder | Files on the server | sigma/03, kql/k3 | Images are uploaded there, and not programs. Do not trust the date.
+signal imp | A strange library inside the web process | Loaded libraries | kql/k4 | It is the part that is not on the disk as a file.
+blind The hash | Each page is made once, with its own key. The one from another company will not serve you.
+blind The date | They change it. Look at the one kept by the file system journal, which is harder to change.
+first Do not visit the page. Work with files and logs.
+first Isolate the server from the network. Closing the process is not enough, because it starts again.
+first Look at the DNS questions of that server, and at what the web process opened.
+first Look for new pages in all the folders, and in the temporary one of ASP.NET.
+first Look back 75 days, or more.
+never Open the address "to see what it is".
+never Leave an old server on the internet because it still works.
+
+@ 2026-06-07 | The pen runs out of ink
+m cert "Microsoft" 1,1
+k key "The 2011 key" 2,1
+n key "The 2023 key" 2,3
+d doc "Banned list" 3,1
+a pc "Old computer" 4,1
+b pc "New computer" 4,3
+e evil "Attacker" 5,1
+o file "Old bootloader" 5,2
+> Each computer has a list of programs that must not start it. When a bad one appears, Microsoft adds it.
+m>k ask
+k>d file
+d>a lock
+d>b& lock
+a+ok
+b+ok
+= The banned list is up to date.
+> To write on that list, a special pen is needed. The computers only accept that one.
+k>d key
+> The pen is from 2011, and expires on 24 June 2026. There is another, from 2023, but you have to hand it over computer by computer.
+m>n key
+n>b key
+b+ok
+k+x
+? A computer does not have the new pen. What happens that day? | It stops working | *Nothing. It starts as always, but its list can no longer be changed | It updates itself || That is what is dangerous: nobody will notice. There is no error or warning.
+> Months later, a new bad program appears. Microsoft adds it to the list. On one computer it is written, and on the other it is not.
+m>n ask
+n>b lock
+m>k ask
+k>a no
+a-ok
+a+alarm
+= Secure Boot: on. On both.
+> An attacker with permissions leaves the bad program on both computers.
+e>o ask
+o>b bug
+b>o no
+o>a bug
+a+evil
+n 0 warnings on the screen
+~ A computer that says "Secure Boot: on" and has never received the 2023 key. That sentence no longer means what you think.
+signal cert | Computers without the 2023 key | Inventory of the fleet | kql/k4 | It is the one that matters, and it is not an attack. It is homework, with a date.
+signal file | Somebody writes a start-up program | Files on the start-up partition | sigma/02, kql/k2 | Only updates should do it.
+signal cmd | Somebody opens the start-up partition or changes its rules | Processes | sigma/03, kql/k3 | bcdedit, mountvol. Little used, and almost always by technicians.
+signal lock | The Secure Boot settings change | Windows registry | sigma/01, kql/k1 | Outside an update, ask who it was.
+blind The word "on" | It says that the guard is there. It does not say whether his list is from this year.
+blind Once inside | The program starts before your agent. It will no longer see anything.
+first Ask each computer which keys it has. Do not trust the summary.
+first Make a list of those that are missing the 2023 one.
+first Update the firmware first on the ones that need it.
+first Do it in small groups, and keep the disk encryption keys at hand.
+first Set aside the computers that can no longer be updated.
+never Leave it for later because everything is still working.
+never Do it on all the computers on the same day.
