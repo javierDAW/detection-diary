@@ -1,0 +1,51 @@
+(()=>{const{P,R,C,L,G,T,glow,pal,room,win,devil,shadow,beam,desk,mon,mug,lamp,plant,per,lines,env,lap}=A,p=pal.dawn;
+const frameG=(x,y,w,h,q)=>R(x-26,y-26,w+52,h+52,'#8a5a2c',4)+R(x-18,y-18,w+36,h+36,'#ffc27d',3)+R(x-8,y-8,w+16,h+16,'#8a5a2c')+R(x,y,w,h,'#4b4478')+q;
+const pop=(x,c)=>{const s=`<g transform="translate(${x} 66)">${R(0,0,250,176,'#170d1f',6)}${R(2,2,246,172,'#fff',5)}${R(2,2,246,24,'#dfe3ea',5)}${C(16,14,4,'#ff5b36')}${C(30,14,4,'#ffb067')}${C(44,14,4,'#7fd6cb')}${R(10,32,230,20,'#f1f1f4',10)}${T(118,46,'login.microsoftonline.com',12,'#170d1f')}${T(66,84,'Sign in',19,'#170d1f','font-weight="700"')}${R(24,98,202,24,'#f1f1f4',3)}${R(140,134,86,26,'#2f6f73',3)}${T(183,152,'Next',14,'#fff')}</g>`;return c?`<svg x="40" y="30" width="560" height="270" viewBox="40 30 560 270">${s}</svg>`:s};
+const frame=v=>`<svg viewBox="0 0 800 330" role="img" aria-label="A sign-in window on top of a web page">${R(0,0,800,330,'#2a1d40')}${R(34,14,572,292,'#0e0714',8)}${R(40,20,560,24,'#4b4478',4)}${C(54,32,4,'#ff5b36')}${C(68,32,4,'#ffb067')}${R(40,44,560,256,'#f7ecdc')}${T(190,76,'Shared folder',22,'#170d1f','font-weight="700"')}${[0,1,2,3].map(i=>P(`M${70+i%2*110} ${120+Math.floor(i/2)*76}h26l7 8h34v36h-67z`,'#ffb067')).join('')}${pop(210+v*42,1)}${v>4?`<g opacity="${Math.min(1,(v-4)/3)}">${T(700,150,'Desktop',18,'#cdbbd0')}${T(700,174,'nothing here',15,'#8f86c9')}</g>`:''}</svg>`;
+play({title:'The expert who only wanted to talk',dek:'He has written to you himself. He asks for nothing. That is the first part of the trap.',
+alt:'A gallery with a portrait of a distinguished man in a gold frame. A torch lights it, and in the shadow behind the frame there are two horns.',
+cover:room(p,606)+glow(870,310,380,320,'#fff3dc',.35)+devil(870,520,2.05,'#1f1230','')+frameG(740,130,260,350,`<svg x="740" y="130" width="260" height="350" viewBox="740 130 260 350">${per(870,330,1.35,{h:'short',hair:'#cdbbd0',top:'#170d1f',skin:'#e8b898',gl:1})}${P('M846 420l24 24 24-24-10 60h-28z','#c33a2a')}</svg>`)+R(800,540,140,30,'#ffc27d',3)+T(870,561,'The expert',18,'#170d1f','font-weight="700"')+L('M600 606v-84M1130 606v-84M600 530q265 70 530 0','#c33a2a',10),
+who:{h:'curly',hair:'#1c0f14',skin:'#8a5a3c',top:'#6d6397',gl:1},
+scenes:[
+{when:'Monday 14 September, 11:10',h:'A flattering message',alt:'A study with bookshelves, and an open laptop with a letter.',nice:'checked by another route',
+art:room(p)+win(p,820,30,300,220,{sun:[.4,.45,32],m:1,seed:6})+desk(p,336,-300,1800,90)+lap(560,328,1.4,env(112,66,.8))+plant(200,336,1.1)+per(330,240,.84,{h:'curly',hair:'#1c0f14',skin:'#8a5a3c',top:'#6d6397',gl:1})+mug(790,336,.9),
+p:['You are a researcher, and you write about the rules for artificial intelligence. This morning a well-known expert has written to you. You have read his books.'],
+body:sign('An invitation','<p>Dear colleague, I am putting together a small advisory committee. Your last article is one of the reasons. Would you be interested in talking about it?</p>'),
+hint:'The filters of the mail look for bad links and files. This message has neither one nor the other.',
+task:{type:'pick',q:'What do you do?',o:[
+['I answer. It is only a conversation.','It is what almost anybody would do. From that moment on, whatever he sends you is a reply to a message of yours, and both you and the filter will trust it more.'],
+['I look for his address on the page of his university, and ask him there.','Two minutes. The real expert answers in the afternoon: "I have no committee. You are the third person who asks me."',1],
+['I report it as spam.','It does not look like spam to anybody. They will send it back to you with a smile: it has no links.']],
+after:film(1,2,'Why a message that asks for nothing')},next:'If you had answered'},
+{when:'Wednesday 16 September, 16:40',h:'A folder, just for you',alt:'A monitor with a shared folder, and a horned shadow behind.',nice:'knew that the address was painted',
+art:room(p)+desk(p,336,-300,1800,90)+devil(850,336,1.25,'#2a1d40','#ff8a4c')+mon(440,50,340,220,[0,1,2,3,4,5].map(i=>P(`M${40+i%3*96} ${50+Math.floor(i/3)*84}h28l8 9h34v44h-70z`,'#ffb067')).join(''))+mug(330,336,1),
+p:['A colleague from the next office, Tom, did answer. He now has a link to the papers of the committee. He calls you because the page asks him to sign in.','You look at his screen: there is a Microsoft window, with its padlock and its address. All correct.'],
+task:{type:'scrub',q:'There is a test that never fails. Drag the window out of the browser, to the right.',btn:'I have seen enough',n:10,from:0,hit:[7,9],frame,lab:v=>v<4?'The window is over the page':v<7?'It has reached the edge':'It does not come out',
+early:'You can still not tell. Take it further, beyond the edge of the browser.',late:'',
+won:'It is cut off at the edge. A real window belongs to the system, and can go anywhere. This one is a drawing inside the page. And if the window is a drawing, the address that you were reading is also a drawing.',
+after:film(3,4,'A window that is a drawing')},next:'Tom had already signed in'},
+{when:'Wednesday 16 September, 16:55',h:'"I had already signed in"',alt:'A phone with a green tick and a cookie.',nice:'found the session with two houses',
+art:room(p)+win(p,60,30,280,220,{sun:[.6,.6,28],m:1})+desk(p,336,-300,1800,90)+per(420,240,.86,{h:'short',hair:'#8a4a2c',top:'#2f6f73',sad:1})+per(700,240,.86,{h:'curly',hair:'#1c0f14',skin:'#8a5a3c',top:'#6d6397',gl:1})+A.ph(960,236,1,C(0,0,24,'#7fd6cb')+L('M-11 0l8 9 14-17','#170d1f',6),'#f7ecdc'),
+p:['Tom had typed his password before he called you. He had also approved the notice on his phone. "And everything worked," he says. "I could see the folder."','You ask for the log of his sessions.'],
+hint:'When you sign in, you receive a session: a pass with a number. While it lasts, nobody asks you for anything again.',
+task:{type:'tap',q:'A session should only live in one house. Tap the line that gives it away.',rows:[
+{t:'16:38',b:'Session 7c1, from the network of the institute',s:'Chrome, Windows, password and phone',r:'SessionId=7c1.. IP=192.0.2.14 UA=Chrome/Win MFA=ok',why:'It is Tom. He was sitting here, and he signed in through the page of the drawing.'},
+{t:'16:41',b:'Session 7c1, from a hosting company',s:'another browser, no question asked',r:'SessionId=7c1.. IP=203.0.113.88 (hosting) UA=Firefox/Linux',hit:1},
+{t:'16:44',b:'Session 9d0, from Tom\'s phone',s:'the mail app, as every day',r:'SessionId=9d0.. IP=198.51.100.9 (mobile) UA=Outlook-iOS',why:'Another number, another house: that is how it should be. Look for a number that repeats itself.'}],
+won:'That one. The same number, three minutes later, in another place and with another browser. Nobody has two houses for one session.',
+after:film(5,6)},next:'Help Tom'},
+{when:'Wednesday 16 September, 17:05',h:'Help Tom',alt:'Two people talk in an office at dusk.',nice:'took the pass away first',
+art:room(pal.dusk)+win(pal.dusk,120,30,960,230,{sun:[.3,.7,36],m:3,seed:9})+per(460,250,.9,{h:'short',hair:'#8a4a2c',top:'#2f6f73',sad:1})+per(740,250,.9,{h:'curly',hair:'#1c0f14',skin:'#8a5a3c',top:'#6d6397',gl:1}),
+p:['Tom wants to change his password from that same computer, and write to the expert to ask him what this is about.'],
+task:{type:'order',q:'What do you do with him, and in which order?',o:['Change the password from another computer','Close all his sessions','Warn the other people who have received the invitation','Look at what was read and at whether a rule was left in his mail'],ok:[1,0,3,2],
+why:{0:'With the new password, the stolen session goes on open. The pass is valid by itself.',2:'They are going to thank you for it, and it takes five minutes. But while you write, somebody is reading Tom\'s mail.',3:'You would be looking at what they read while they are still reading.'},
+won:'That is it. First take away the pass, then change the key, then look at what they touched, and warn everybody by another route. And tell Tom that they chose him because his work matters. It is not his fault.'}}],
+truth:[['A flattering message that asks for nothing.','It only wanted an answer. After that, the link comes from somebody that you already know.','K4 looks for well-known names in free accounts.','kql/k4'],
+['A shared folder.','It is a page of theirs, that looks like OneDrive.','Sigma 01 knows the published domains.','sigma/01'],
+['A Microsoft window.','It was a drawing, with the address painted. What you type is passed to the real Microsoft at that very moment.','Sigma 03 recognizes the script of the drawing.','sigma/03'],
+['A sign-in that worked.','The session came back through them, and they kept a copy.','K3 finds a session with two houses.','kql/k3']],
+rule:'kql/k3',ruleP:'It lasts even if they change domains. A session has a number, and that number should not appear in two networks.',
+keep:['If somebody important writes to you, answer by another route.','A window that cannot leave the browser is a drawing.','An address that you can read may also be painted.'],
+real:'the method of the group TA419: the well-known names, the committee that does not exist, the first message without links, the false OneDrive folder and the painted window. Proofpoint published it at the beginning of October 2026, and calls the group China-aligned.',
+made:'you, Tom, the institute, the dates and the numbers of the sessions. The real people whose names were used had nothing to do with it.'});
+})();
