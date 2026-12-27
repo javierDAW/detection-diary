@@ -1,0 +1,341 @@
+# Scripts for 20 to 25 May 2026
+
+@ 2026-05-25 | A certificate from the course
+e evil "Ghostwriter" 1,1
+m mail "Real mailbox" 2,1
+v vic "Civil servant" 3,1
+g gate "Where are you?" 4,1
+s bot "Foreign lab" 2,3
+p pc "Her computer" 5,1
+r doc "The registry" 5,3
+c srv "Their server" 1,3
+o usr "The operator" 3,3
+> In Ukraine, many civil servants take courses on a platform called Prometheus. A message arrives with a certificate.
+e>m key
+m>v mail "your certificate"
+v+alarm
+= A message from another ministry. Real mailbox.
+> The link looks at where you are calling from. If you are not in Ukraine, it gives you a normal document.
+s>g ask
+g>s doc
+s+ok
+v>g ask
+g>v pkg "ZIP"
+= From abroad: a harmless PDF.
+> Inside the zip there is a file that ends in .js. She opens it, thinking that it is the certificate.
+v>p cmd
+p+evil
+$ wscript.exe certificate.js
+? Where does it keep the spy, so that the antivirus does not find it? | On a USB drive | *In the Windows registry, as if it were one more setting | In the cloud || The antivirus reads files. The registry is a huge list of settings, and a long text among thousands goes unnoticed.
+> It saves it there, encrypted. And to start each day, it uses the name of Edge.
+p>r data
+r+mask
+$ Run: MicrosoftEdgeUpdate.exe
+> Every ten minutes it tells who she is, what she has and what is open.
+p>c data
+p>c data
+= A computer talks to an .icu page. Every ten minutes.
+> And here nothing is automatic. A person reads it, and decides whether it is worth going on.
+c>o doc
+o+eye
+o>p bug "Cobalt Strike"
+n 10 minutes between two reports
+~ An Edge update that is started by wscript. Edge does not use wscript for anything.
+signal clock | An Edge task or startup key that does not point to Edge | Registry and tasks | sigma/uac0057_edge, sigma/uac0057_sched, kql/uac0057_run | Edge updates itself from its own folder. Any other path is false.
+signal cmd | wscript opens a .js that came out of a zip | Processes | sigma/uac0057_wscript, kql/uac0057_wscript | Make .js files open with Notepad. It costs nothing, and breaks the whole chain.
+signal wave | Traffic to .icu every ten minutes | DNS and network | kql/uac0057_icu, suricata/uac0057 | The exact rhythm gives it away more than the domain.
+blind The sender | The mailbox was real. It belonged to somebody who had already fallen.
+blind Your laboratory | If it is not in Ukraine, it will receive a harmless document.
+first Find everybody who received the message, and warn the owner of the mailbox.
+first Look for false Edge tasks and startup keys.
+first Save the piece of the registry before you delete it.
+first Isolate the computers that talk to .icu pages.
+first Look for Cobalt Strike: if somebody decided to go on, there will be more.
+never Accept a link as good because it gave you a harmless document.
+never Clean only the files. The spy was not in any.
+
+@ 2026-05-24 | The guest book of the tunnel
+v srv "First VPN" 3,1
+a crew "Gang A" 1,1
+b crew "Gang B" 1,2
+c crew "Gang C" 1,3
+w id "Company sign-in" 5,1
+p eye "18 countries" 4,3
+d db "Client list" 3,3
+y usr "You" 5,3
+> When a gang enters a company, it does not want to be seen from where. It pays somebody who lends it an address.
+a>v coin
+b>v& coin
+c>v& coin
+v+ok
+= A VPN company. Like many others.
+> This one was advertised only on forums for criminals. It promised not to keep any record.
+a>v key
+v>w key
+w+alarm
+= An employee signs in from another country.
+> The next day, another gang goes out through the same door.
+b>v key
+v>w key
+n 25 gangs through the same doors
+? "We do not keep records". Is it true? | Always | *You cannot check it, and to charge you they do need to know who pays | If they swear it || A business has clients, payments and complaints. All of that is a list, even if they call it something else.
+> The police of eighteen countries switch off thirty-three servers on the same day. And in one of them is the list.
+p>v lock
+v+off
+v>d doc
+p>d ask
+d+x
+> The names go to the police. And the addresses are published for you.
+p>y doc "98 addresses"
+y+eye
+> Now you can look back. Did anybody come into your company through one of those doors?
+y>w ask
+w>y data
+~ A correct sign-in, from two years ago, from one of those addresses. Then it said nothing. Now it does.
+signal key | A sign-in to your company from one of those addresses | VPN and Entra logs | sigma/firstvpn_corp, kql/firstvpn_signin | It is a job for one afternoon. Look as far back as your logs go.
+signal clock | Many failures and, afterwards, a success | Sign-in log | sigma/firstvpn_brute, kql/firstvpn_failed | It separates those who tried from those who got in.
+signal pc | A computer of yours uses that service | DNS and network | sigma/firstvpn_outbound, kql/firstvpn_corp | It may be a hidden attacker, or an employee. Find out which before you speak.
+signal file | Its settings on a disk | File scanner | yara/firstvpn | It is for the computer that you already suspect.
+blind What you no longer have | If you keep logs for three months, two years ago does not exist.
+blind The next one | There are other services like this. The list of this one gets old from today.
+first Load the published addresses, with their dates.
+first Look for them in all the sign-ins that you have kept.
+first For each success, talk to the person and look at what was done that day.
+first Close their sessions and change the password.
+first Decide for how long you want to keep the logs.
+never Block those addresses and stop there. What matters is what they have already done.
+never Accuse an employee because of one address. Ask first.
+
+@ 2026-05-23 | Corrected, but not quite
+e evil "Attacker" 1,1
+g wall "SonicWall" 3,1
+a gate "Door: ANNA" 4,1
+b gate "Door: anna@" 4,2
+n srv "File server" 5,1
+s shield "Security agent" 5,3
+o adm "You" 1,3
+> A VPN had a flaw. The manufacturer published the fix, and you installed it. The panel says: up to date.
+o>g ok "update"
+g+ok
+= Up to date.
+> The note said something more: on this model, there are also six steps to be done by hand. Nobody read down to there.
+o+zz
+n 6 steps by hand
+? The panel is green. What does it really know? | That you are safe | *Which version is installed, and nothing more | That you did the six steps || A tool checks what it can see. The steps by hand are not on its list, so it cannot warn you that they are missing.
+> The attacker tries passwords. The machine lets them do it quickly, with a type of session for programs.
+e>g key
+g>e no
+e>g key
+g>e no
+e>g key
+$ sess="CLI"
+n 13 attempts were enough
+> With the good password, one door asks for the code from the phone.
+e>a key "ANNA"
+a>e ask "code?"
+a+lock
+> But the same person has two ways of writing her name. And the other door does not ask for it.
+e>b key "anna@company"
+b>e ok
+b+x
+g+evil
+= A correct sign-in.
+> Inside, they go to the file server. The administrator's password is the same on all of them.
+g>n key
+n+evil
+> They try to turn off the security agent. This time, it holds.
+n>s bug
+s>n no
+s+ok
+~ A VPN sign-in with the long name, without a code. If everybody has a second factor, that line should not exist.
+signal key | A sign-in with the long name, and no code | VPN log | sigma/sonicwall_sslvpn_upn, kql/sonicwall_mfa | It is the flaw, seen from the log. Look back to the beginning of the year.
+signal data | A burst of sessions of type CLI from one address | VPN log | sigma/sonicwall_sslvpn_cli, kql/sonicwall_cli | People do not use that type. It is a program trying.
+signal link | From the VPN to a server by remote desktop, in half an hour | Network connections | sigma/post_vpn, kql/vpn_to | With a local administrator's account. Nobody works like that from home.
+signal chip | One of the drivers used to turn off agents | File scanner | yara/SonicWall | It is what they brought to go on.
+blind Your list of fixes | It says that it is done. For flaws with steps by hand, somebody has to check them and sign.
+blind The correct sign-in | Good user and good password. What is missing is what tells the story: the code.
+first Cut all the sessions of the VPN. Changing the password does not close them.
+first Do the six steps, or replace the machine. That model no longer receives support.
+first Look for sign-ins without a code since February.
+first Change the passwords of those people, and that of the local administrator.
+first Make each server have a different one.
+never Believe the green colour without having read the note to the end.
+never Repeat the same administrator's password on all the machines.
+
+@ 2026-05-22 | A thread of the kernel
+e evil "Red Lamassu" 1,1
+w web "Open folder" 2,1
+p pc "Office PC" 3,1
+f app "fltMC.exe" 4,1
+l bug "FLTLIB.dll" 4,2
+s srv "Linux server" 3,3
+k bug "kworker" 4,3
+b page "Pastebin" 5,3
+c cloud "Phone company?" 5,1
+> A telephone company has Windows in the office and Linux in the machinery. The group has something for each one.
+e>w pkg
+w>p cmd
+p+alarm
+$ powershell -WindowStyle Hidden ...
+= A hidden PowerShell downloads four files.
+> On Windows, it copies a tool of the system to a temporary folder. Beside it, a false library.
+p>f pkg
+p>l& pkg
+f>l ask
+l>f bug
+f+evil
+$ %TEMP%\fltMC.exe + FLTLIB.dll
+> It talks to a domain that sounds like a phone company. In a phone company, nobody looks at it twice.
+f>c wave
+c>f cmd
+c+mask
+> On Linux, it is called kworker. If you list the processes, there are dozens with that name.
+p>s key
+s>k bug
+k+mask
+s+evil
+? How do you tell the false one from the true ones? | By the letter | *The true ones are part of the kernel: they have no file and are children of number 2 | By the time || Run ps with the option to see the parent. If a kworker has a file on disk or another father, it is an impostor.
+$ ps -ef | grep kworker
+> To know when to hide, it reads a normal page on the internet.
+k>b ask
+b>k doc "hide"
+k+hide
+= A server read a page on Pastebin.
+> From there it opens a path to the machines that have no way out.
+k>s link
+n 9 weeks at one company, without being seen
+~ A kworker that talks to the internet. The threads of the kernel do not have conversations.
+signal app | fltMC.exe runs from outside System32 | Processes | sigma/jfmbackdoor_fltmc, kql/jfmbackdoor | It is an administration tool. It does not go for walks to Temp.
+signal cmd | A hidden PowerShell downloads those four files | Processes | sigma/jfmbackdoor_artifact | The names are always the same.
+signal bug | A kworker that uses the network or reads Pastebin | Processes and network on Linux | sigma/showboat, kql/showboat | Good for any impostor with that name.
+signal wave | Traffic to their false phone companies | Network | kql/red_lamassu, suricata/red_lamassu | Eight domains. Look back two years, if you can.
+blind What lives in the memory | On Windows, the spy is never a complete file.
+blind The machines without a way out | If somebody uses your server as a bridge, they only see a neighbour.
+first On Windows, isolate without turning off. It is in the memory.
+first On Linux, copy the memory before touching the disk.
+first Look for the four files in the temporary folders.
+first Look at all the kworkers, and at who their father is.
+first Block their domains, and look back.
+never Look only at Windows because it is where the alert was.
+never Rule out a process because it has a name of the system.
+
+@ 2026-05-21 | Forty-eight hours
+e evil "TeamPCP" 1,1
+v app "VS Code addon" 2,1
+g cert "GitHub action" 2,2
+y pkg "PyPI library" 2,3
+d pc "Employee's PC" 4,1
+b bot "Build machine" 4,2
+k key "Keys" 5,2
+h repo "GitHub itself" 5,1
+s srv "Their server" 5,3
+> On a Monday in May, a group opens three fronts at the same time. The first one: an addon for the editor.
+e>v bug
+v+evil
+v>d pkg
+d+alarm
+= The editor updated an addon.
+n 11 minutes in the shop
+> Eleven minutes are not much. But the editor updates by itself, and one of those who had it open works at GitHub.
+d>k key
+d+evil
+? They withdrew it in eleven minutes. Was it enough? | Yes, it was very quick | *No: it is enough for one important person to have the editor open | It depends on the day || The damage is not measured in minutes, but in who was there during those minutes.
+> The second one: they move the labels of two actions. Every version points now to the same bad thing.
+e>g cmd
+g+evil
+g>b bug
+b+evil
+$ 68 labels, moved in twenty minutes
+> Within the build machine, the secrets are encrypted on the screen. In the memory, they are not.
+b>k ask
+k>b key
+! /proc/<Runner.Worker>/mem
+> The third one: with a stolen key, they publish three versions of a library.
+e>y pkg
+y+evil
+y>b& pkg
+= Three new versions in half an hour.
+> Everything goes to a server with a very similar name to that of GitHub. And with the employee's key, they copy the inside of GitHub.
+b>s key
+s+mask
+h>s data
+h+alarm
+n 3800 internal projects
+~ Python reading the memory of the process that runs your build. No test needs that.
+signal cmd | A program reads the memory of the build process | Processes on the build machine | sigma/actions | The path is /proc, a number, mem. It is the same trick for a year now, and it still works.
+signal app | An addon of the editor updates, and then the editor talks to a new place | Files and network | kql/teampcp_vscode | Half an hour between the two. Few companies look at the addons.
+signal pkg | A bad library installs, and a .pyz file starts from /tmp | Processes | sigma/teampcp_rope, kql/teampcp_dura | The two things in five minutes.
+signal file | The mark .sys-update-check in a hidden folder | Files on disk | sigma/teampcp_infection | They leave it so as not to infect twice. It tells you where they have been.
+signal wave | Traffic to their three servers | DNS and network | kql/teampcp_t, suricata/teampcp | One of them is called almost like GitHub.
+blind The hidden secrets | The three asterisks on the screen of the build protect from those who look, and not from those who are inside.
+blind The addon | It has the same permissions as the editor. That is, yours.
+first Look for the two actions, the library and the addon in the whole company.
+first Consider any machine that used them compromised.
+first Look for the mark and the .pyz files.
+first Isolate, and then change the keys.
+first Fix the actions by exact number, and turn off the updates of addons on delicate computers.
+never Change the keys on a machine that is still infected.
+never Say "it was only eleven minutes".
+
+@ 2026-05-20 | I forgot my password
+e evil "Storm-2949" 1,1
+u vic "Manager" 1,3
+i id "Entra" 3,1
+f cloud "Her files" 4,1
+a cloud "Azure" 4,2
+k bank "Key Vault" 5,1
+s db "Storage" 5,2
+m srv "A server" 5,3
+w wall "Database rule" 4,3
+> Any employee can recover her password by herself. She presses "I forgot it", and confirms on her phone.
+e>i ask "I forgot it"
+i>u ask "is it you?"
+= A password recovery.
+> But it is not she who has pressed it. And at that moment, the phone rings: I am from IT, accept the notice.
+e>u call "please accept"
+u+alarm
+u>i ok
+? What has she just approved? | A test | *That whoever pressed "I forgot it" can choose a new password | Nothing important || The notice says "is it you?", but it does not say for what. She answers the voice, and not the question.
+> New password. They take away all her second factors, and put in theirs.
+e>i key
+i>u no
+u+x
+e>i cert "their phone"
+i+evil
+= The user has renewed her details.
+> They download her files with one click: thousands. And they search for the word VPN.
+i>f ask
+f>e data
+> She also had permissions in Azure. And one permission leads to another.
+i>a key
+a+evil
+a>k ask
+k>e key "dozens of secrets"
+k+evil
+n 4 minutes to empty the vault
+> To take a database out, they open the firewall, copy, and close it again.
+a>w cmd
+w+x
+a>s ask
+s>e data
+w-x
+w+ok
+= The rule is the same as this morning.
+> And they order a server to do things, using the agent of Azure itself.
+a>m cmd
+m+evil
+~ A password recovery, all the second factors deleted, and a new one. In five minutes.
+signal ph | Recovery, deletion of the second factors, and a new one | Entra audit log | kql/storm2949_sspr, sigma/storm2949_auth | The three steps together. If you see it, act before you ask.
+signal cloud | One person asks for publishing profiles, secrets and storage keys | Azure activity log | kql/storm2949_arm | In half an hour. No normal job uses all three.
+signal data | Mass download of files and, right after, Azure | Cloud logs | kql/storm2949_onedrive | The jump from the office to the infrastructure.
+signal cmd | The Azure agent of a server opens PowerShell to ask for a pass | Processes on the server | sigma/storm2949_run | The order came from above, and not from anybody signed in.
+signal shield | The same agent turns off Defender | Processes on the server | sigma/storm2949_defender | It has permission to do it. That is the problem.
+blind The firewall rule | If you look at the settings, they are the same as yesterday. You have to look at the history.
+blind The call | She pressed "yes" on her own phone. For the system, there is no doubt.
+first Look at who has recovered the password and changed second factors in the last three days.
+first Close those sessions, and return the account to its owner in person.
+first Look at everything that they did in Azure, including what they undid.
+first Change all the secrets of the vaults that they could open.
+first Take password recovery away from those who have power.
+never Look at how things are now. Look at how they have been.
+never Give managers permissions that they do not use.

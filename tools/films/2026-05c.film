@@ -1,0 +1,286 @@
+# Scripts for 14 to 19 May 2026
+
+@ 2026-05-19 | The night shift is asleep
+e crew "Embargo" 1,1
+p srv "Company server" 2,1
+s shield "Antivirus" 3,1
+b clock "Safe mode" 4,1
+d chip "Old driver" 4,3
+k kern "Windows kernel" 3,3
+f file "Your files" 5,1
+n doc "The note" 5,3
+> Windows has a special mode for when something is wrong. It starts with the minimum, without programs or antivirus.
+b+ok
+> The gang already has the server. It has a program for encrypting, but there is a guard.
+e>p key
+p+evil
+p>s ask
+s>p no
+s+ok
+? How would you get past a guard who does not sleep? | Fight | *Wait for the moment when nobody calls him: the safe mode | Bribe him || They do not need to defeat him. It is enough to start the building with him outside.
+> Three orders. The next start will be in safe mode, the antivirus will not be on the list, and their program will.
+p>b cmd
+b+evil
+! bcdedit /set {default} safeboot minimal
+! reg delete ...\SafeBoot\Network\WinDefend
+! reg add ...\SafeBoot\Network\irnagentd
+= The server is going to restart.
+> It restarts. The guard does not wake up.
+p+off
+s+zz
+p-off
+b>p cmd
+n 3 orders before the restart
+> And just in case, they bring an old driver, signed, that closes security programs from below.
+p>d pkg
+d>k bug
+k+evil
+k>s no
+s+x
+> Now they encrypt with calm. Each time, with another ending.
+p>f lock
+f+lock
+f>n doc
+~ An order that sets the next start in safe mode. On a server, that is only done by somebody sitting in front of it.
+signal cmd | Somebody sets safe mode as the next start | Processes and registry | sigma/embargo_safemode, kql/embargo_safemode | You have the time that it takes to restart. Make the rule isolate the server by itself.
+signal chip | A driver with the name of Sysmon outside its place | Drivers loaded | sigma/byovd, kql/byovd | They call it Sysmon64.sys, because you have seen that name before.
+signal file | Files in C:\Windows\Debug, and a task called Perf_sys | Files and tasks | sigma/embargo_mdeployer, kql/embargo_debug | It is a folder that nobody opens. That is why.
+signal lock | The name of the pieces when they travel through the network | Network | suricata/embargo | It helps to find out to which servers they went.
+blind During safe mode | Your agent is off. Nobody will tell you what happens there.
+blind After | They delete their tools. What is left are the files and the note.
+first Isolate the server from the network before it restarts.
+first If you see the order of safe mode, undo it.
+first Copy the memory. The list of what they were going to close is there.
+first Look for the same on the other servers. They usually go for all of them.
+first Check which backups are safe.
+never Restart to see if it gets fixed.
+never Rely only on an agent to protect the servers that matter most.
+
+@ 2026-05-18 | Do not turn off yet
+e evil "Silver Fox" 1,1
+m mail "Tax office" 2,1
+v vic "Accountant" 3,1
+g gate "Which country?" 4,3
+p pc "Her computer" 4,1
+l app "The loader" 5,1
+r app "ABCDoor" 5,3
+c srv "Their server" 1,3
+> In tax season, a message arrives from the tax office. It comes from a real sending service.
+e>m file
+m>v mail "tax notice"
+v+alarm
+= A message about taxes, in tax season.
+> Inside the compressed file there is a PDF. It has the icon of a PDF, but it is a program.
+v>p file
+p>l cmd
+l+evil
+$ Click File.exe   [PDF icon]
+> It asks on the internet where it is. It only goes on in six countries.
+l>g ask
+g>l ok
+g+eye
+? She switches off the computer when she leaves. What happens to the spy? | It dies | *It has told Windows: if you turn off, call me first, and open me again when you come back | It waits || Windows lets a program say "I am not finished yet". It is so that you do not lose a document. Here it is used so as not to go away.
+> When she turns it off, Windows warns the programs. This one takes advantage of it: it changes the shutdown into a restart, and asks to be opened again.
+p>l ask
+l>p no
+! ExitWindowsEx(EWX_RESTARTAPPS)
+= The computer has restarted.
+> Then it brings a spy made in Python. It installs itself in a folder with the name of a well-known VPN.
+l>c ask
+c>l pkg
+l>r cmd
+r+mask
+$ C:\ProgramData\Tailscale\   pythonw -m appclient
+> And a task checks every minute that it is still alive. It copies the screen, the keys and what is pasted.
+r>c img
+r>c key
+n 1 minute between checks
+~ pythonw running something called appclient. On the computer of an accountant.
+signal cmd | pythonw -m appclient, or a task called AppClient | Processes and tasks | sigma/silverfox_pythonw, sigma/silverfox_appclient, kql/silverfox_abcdoor | It is written the same each time. There are hardly any false alarms.
+signal file | A file called rsl_debug.log | Files on disk | sigma/silverfox_rustsl | The author left his notes. It is a gift.
+signal mail | A program with a PDF icon that comes out of a compressed file | Files and processes | kql/silverfox_rust | Show the endings of the files to everybody. It is a setting, and it is free.
+signal wave | Traffic to their servers | Network | kql/silverfox_valley, suricata/silverfox | One of them uses port 6666.
+blind Your laboratory | If it is not in one of the six countries, the program does nothing.
+blind The shutdown | It looks like a restart. People are used to them.
+first Copy the memory before you turn off. With this one it is more important than ever.
+first Look at the task and the startup key with that name.
+first Look for the false Tailscale folder.
+first Isolate the computer, and then cut the power if it does not let you turn it off.
+first Look for who else received the message.
+never Turn it off in the normal way to "stop it". It has got ready for that.
+never Trust a sender because the sending service is a good one.
+
+@ 2026-05-16 | A type that nobody looked at
+e evil "UAT-8616" 1,1
+c srv "SD-WAN brain" 3,1
+a tower "Office 1" 5,1
+b tower "Office 2" 5,2
+d tower "Office 3" 5,3
+g gate "Who are you?" 2,2
+k key "Entry keys" 3,3
+l log "The log" 1,3
+> A company with many offices joins them with one brain. It decides which way the traffic goes.
+a>c wave
+b>c& wave
+d>c& wave
+c+ok
+= Offices connected.
+> When a piece arrives, it says what type it is: office, manager, validator. And for each type there is a check.
+a>g ask "I am an office"
+g>c ok
+g+ok
+> The attacker says that it is a hub. And for that type, somebody forgot to write the check.
+e>g ask "I am a hub"
+g-ok
+g+x
+g>c ok
+? The program does not know what to check. What does it do? | It says no | *It goes on to the next line, and that one says: authenticated | It asks a person || The good way of writing it is the other way round: if you do not know, no. Here, nobody said no, so it was yes.
+! device_type == 2   ->   authenticated = 1
+= A new piece has joined the network.
+> As it is now a trusted piece, it can ask to have its key added.
+e>c key
+c>k key
+k+evil
+! >> authorized_keys
+> With the key it enters through the door of the administrators. It goes down to an old version, uses an old flaw to be root, and goes up again.
+e>c key
+c+evil
+$ downgrade -> root -> upgrade
+= The version is the correct one.
+> It empties the logs. It does not delete them, it leaves them at zero.
+c>l no
+l+x
+c>a cmd
+c>b& cmd
+c>d& cmd
+a+alarm
+b+alarm
+d+alarm
+n 10 groups using the same door afterwards
+~ A new piece of the type vhub, from an address that does not belong to you.
+signal link | A new hub joins from an unknown address | Log of the controller | sigma/sdwan_vdaemon, kql/sdwan_vhub | You have few, and you know them all. Write their list.
+signal key | The keys file of the administrator changes | Files on the appliance | sigma/sdwan_auth | It almost never changes. When it does, there is a work order.
+signal cmd | An entry with a key through port 830 | Log of the appliance | sigma/sdwan_netconf, kql/sdwan_vhub | It goes together with the first one, within the same day.
+signal file | New web pages on the manager | Files | kql/sdwan_post_compromise_web | They are from the groups that came later.
+signal wave | Traffic to servers of those groups | Network | kql/sdwan_post_compromise_c2, suricata/sdwan | Ten groups, ten lists. They get old quickly.
+blind The version | It went down and up again in a short while. If you look today, it is the same as yesterday.
+blind The logs at zero | The file exists, so the check says "there is a log". Look at how much it takes up.
+first Do not restart it. Copy the memory and the disk.
+first Look for unknown hubs in all the controllers.
+first Look at the keys of the administrator.
+first Close port 12346 to whoever is not one of your offices.
+first If there was an intrusion, reinstall and change all the certificates.
+never Say that it is clean because the version is correct.
+never Accept an empty log as a quiet day.
+
+@ 2026-05-15 | The address is on the blockchain
+e crew "The Gentlemen" 1,1
+g repo "False GitHub" 2,1
+u adm "Administrator" 3,1
+p pc "Her computer" 4,1
+n app "EtherRAT" 4,2
+t app "TukTuk" 4,3
+b coin "Ethereum" 5,2
+c cloud "Office services" 5,3
+d srv "Domain control" 5,1
+r lock "Ransomware" 1,3
+> An administrator looks for a small tool to see the memory. She finds a page on GitHub that looks like the good one.
+u>g ask
+g>u pkg "RAMMap"
+g+mask
+= A download from GitHub.
+n 44 false pages like this one
+> The installer downloads Node, which is a clean and well-known program. And it gives it a file to read.
+u>p cmd
+p>n cmd
+n+evil
+$ conhost --headless node.exe xkf82.cfg
+= Node started. It is signed.
+? Why bring Node instead of an attack program? | It is newer | *The program is good, and the bad part is in a text file | It does not take up space || The antivirus looks at the program and sees something known. The text is only data, until somebody reads it.
+> To know who to call, it asks a contract on Ethereum. If you close a server, they write another.
+n>b ask
+b>n wave
+> And they bring a second tool, that speaks through normal office services: databases, folders, issues.
+n>t pkg
+t+evil
+t>c talk
+c>t cmd
+= Traffic to Dropbox, Supabase, GitHub.
+> With the password of a service account, they reach the controller.
+p>d key
+d+evil
+> They write a policy: that all the computers run this. And the domain obeys.
+d>r cmd
+r+evil
+d>p lock
+p+lock
+! \\domain\SYSVOL\...
+~ Node without a window, reading a .cfg file from the user's folder.
+signal cmd | node.exe or a hidden console with a .cfg in AppData | Processes | sigma/etherrat, kql/etherrat | Programmers use Node with .js files, and from a project folder.
+signal coin | A computer that asks a blockchain, and then rare services | Network | kql/tuktuk_saas, suricata/etherrat | Compare it with its last month. An administrator does not suddenly use Arweave.
+signal imp | A screenshot program that loads a strange library | Loaded libraries | sigma/tuktuk | Greenshot, SyncTrayzor. They are good, but the library is not theirs.
+signal key | A copy of the passwords from memory | Processes | sigma/lsass | They call it by its number so that you do not see its name.
+signal lock | A support tool on the controller, and new files in SYSVOL | Files and processes | kql/gotoresolve | It is the last moment. After that, everybody receives the order.
+blind The address | You cannot close it: it is written on a blockchain that belongs to nobody.
+blind The office services | They are the ones that you use. One by one, none is strange.
+first Isolate the first computer, and copy its memory.
+first Look for the false page among your administrators' downloads.
+first Look at SYSVOL: are there new programs or policies?
+first Change the passwords of the service accounts.
+first Cut the storage services that you do not use.
+never Download administration tools from a search. Go to the manufacturer.
+never Restart the computers if you suspect the policy. That is when they receive it.
+
+@ 2026-05-14 | The worm with papers
+e evil "TeamPCP" 1,1
+r repo "TanStack" 2,1
+k disk "Shared cache" 2,3
+b bot "Release robot" 3,1
+n shop "npm" 4,1
+o repo "Other projects" 4,3
+u pc "Developers" 5,1
+t clock "The guard" 5,3
+> In an open project, anybody can propose a change. A robot tries it out, to see if it works.
+e>r file
+r>b ask
+= A proposed change, from an unknown person.
+> The robot saves pieces in a shared cupboard, so as not to repeat work. The stranger's test also writes in it.
+r>k bug
+k+evil
+? The proposal was never accepted. How does it get to the release? | Somebody accepted it by mistake | *Through the cupboard: the release robot opens the same one | It does not get there || Two jobs with different levels of trust shared a cupboard. The one that cannot do anything left something for the one that can do everything.
+> Later the good robot prepares a version. It opens the cupboard, and what is inside reads its memory.
+b>k ask
+k>b bug
+b+evil
+! /proc/<pid>/mem  ->  OIDC token
+> With its pass, it publishes. The papers are in order: the official factory has made it.
+b>n pkg
+n+evil
+n+ok
+n 404 bad versions
+= New versions, with a valid certificate.
+> Whoever installs it hands over their keys. And with those, it does the same in other projects.
+n>u pkg
+u+evil
+u>o bug
+o+evil
+o>n pkg
+> It leaves a guard. Every minute, it asks GitHub whether the key is still valid. If you cancel it, it deletes your folder.
+u>t cmd
+t+eye
+! rm -rf ~/
+~ A service called gh-token-monitor. Do not cancel anything until you find it.
+signal clock | A service called gh-token-monitor | Files on Linux and Mac | sigma/mini_shai_hulud_gh | It is the first thing that you have to look for. It decides the order of everything else.
+signal key | Four or more files with keys read in five minutes | Files on disk | kql/mini_shai_hulud_cred | By npm, pip or python. Installing does not need any.
+signal cmd | Python runs a .pyz file from /tmp | Processes | sigma/mini_shai_hulud_trans | It is the second part of the attack.
+signal pkg | An installation in the hours of the attack | Processes and network | kql/mini_shai_hulud_attack | From 19:20 on 11 May until 14:00 on the 12th, UTC.
+signal wave | Traffic to their server | DNS and network | suricata/mini | They have three ways of taking things out. This only sees one.
+blind The certificate | It was good. "Comes from TanStack" was true.
+blind The cupboard | In the project's log there is a proposal that was never accepted. There is no line that says that it got through.
+first Look at who installed something in those hours.
+first On each computer, look for the guard before you touch any key.
+first Isolate the computer from the network, and stop the guard.
+first Now you can cancel the keys.
+first If you publish software: do not share the cupboard between tests by strangers and releases.
+never Cancel the keys as the first step.
+never Think that a certificate of origin says that something is good.
