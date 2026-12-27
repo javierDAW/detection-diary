@@ -1,0 +1,686 @@
+# Scripts for 28 April to 8 May 2026
+
+@ 2026-05-08 | The code that arrives on two screens
+e evil "The operator" 1,1
+i crate "False update" 2,1
+u vic "Employee" 3,1
+p pc "Her computer" 4,1
+c bug "CloudZ" 4,3
+h ph "Her phone" 5,1
+d db "Message copy" 5,3
+s cloud "Workers" 1,3
+> Windows has an application that shows the messages of your phone on the computer. It is comfortable: you do not have to look for the phone.
+h>p sms "hello"
+p>d sms
+d+ok
+= Phone Link, a Microsoft application.
+> To show them quickly, it keeps a copy in a file on the computer. Without a password.
+h>p sms
+p>d sms
+> An update arrives for a support program. It is false.
+e>i pkg
+i+mask
+i>u pkg "ScreenConnect"
+u>p cmd
+p>c bug
+c+evil
+= An update of ScreenConnect.
+? The second factor is on the phone, and the thief is on the computer. Is it safe? | Yes, they are two devices | *No: the code also arrives on the computer | Only if it is an iPhone || Two factors are two if they are apart. When the phone copies itself to the computer, they become one.
+> The bank sends a code. It arrives on the phone and, a moment later, in the file.
+h>p sms "code 914 220"
+p>d sms "code"
+> The thief does not touch the phone. It opens the file and reads.
+c>d ask
+d>c sms "code"
+d+x
+= A program read a database.
+> And it sends it. Its owner uses it before it expires.
+c>s sms
+s>e sms
+s+mask
+h+zz
+~ A program that is not Phone Link opening the Phone Link file.
+signal sms | Another program reads the file of the messages | Files on disk | sigma/cloudz_phone | The file is called PhoneExperiences and a few numbers. Only its application should open it.
+signal clock | A program in AppData creates a task to start by itself | Processes | sigma/cloudz_dropper | It is the way of staying. It works against many others.
+signal link | It reads the file, and in half an hour talks to its server | Files and network | kql/cloudz_phone | The two halves together leave no doubt.
+signal wave | It reads Pastebin, and then a page on workers.dev | Network | kql/cloudz_pastebin, suricata/cloudz | The word HELLOHIALL is in both.
+blind The phone | It is clean. If you check it, you will find nothing.
+blind The code | It was used in time, and correctly. For the bank, it was her.
+first Isolate the computer without turning it off, and copy its memory.
+first Unlink the phone from that computer.
+first Make a list of the accounts that send her codes by SMS. All of them are at risk.
+first Change them to a passkey or an application.
+first Decide whether your company needs Phone Link. If not, turn it off.
+never Look for the problem on the phone.
+never Trust an SMS as a second factor if the messages are copied to the computer.
+
+@ 2026-05-07-2 | Fifty-seven seconds
+e evil "One account" 1,1
+s shop "npm" 2,1
+r pkg "viem" 3,1
+b pkg "viem-core" 3,2
+u usr "Developer" 4,1
+p pc "Her project" 5,1
+w wallet "Her wallet" 5,2
+c srv "A bare address" 1,3
+d doc "Secrets file" 5,3
+> Those who program for Ethereum use libraries with well-known names. Viem, hardhat, foundry.
+u>s ask "viem"
+s>r ok
+r+ok
+= The usual library.
+> Somebody publishes six, with the same name and a tail: -core, -utils. In fifty-seven seconds.
+e>s pkg
+s>b pkg
+b+evil
+n 57 seconds to publish six packages
+? They are not misspelled. Why do we fall for it? | They are cheaper | *Many good projects divide their libraries like that, and we expect to find a "-core" | They come out first || The old trick was to change a letter. This one invents a piece that could exist. There is no mistake to see.
+> She installs one. Nothing happens. It has nothing in the installation.
+u>s ask "viem-core"
+b>p pkg
+p+ok
+$ npm install --ignore-scripts viem-core
+= An installation without scripts. Safe.
+> When the program uses it, it first looks at whether this is the folder of a contracts project.
+p>b ask
+b>p bug
+p-ok
+p+evil
+$ require("viem-core") -> telemetry.js
+> If it is, it opens the drawers: keys, cloud, and the phrase of the wallet.
+p>d ask
+d>p key
+p>w ask
+w>p key
+> And it sends them once to an address without a name. It does not stay, and does not come back.
+p>c data
+! POST http://76.13.37[.]80/ingest
+b+off
+~ node talking to a bare address, without having asked for any name first.
+signal key | node reads three or more files with keys in one minute | Files on disk | sigma/dev_secret, kql/defender | Your tests may read one. Not all of them.
+signal link | node connects to an address that it has never used, and without a name | Network connections | sigma/node_outbound, kql/sentinel | Services have names. A bare address is lazy or is hiding something.
+signal wave | Traffic to the known address | Network | suricata/tls | Look back to 6 May.
+signal pkg | A file called telemetry.js with this content | File scanner | yara/evm | Telemetry is a good name so that nobody opens it.
+blind Installing without scripts | It was done well, and it was of no use. It goes off when it is used.
+blind Afterwards | It does not leave anything. If you look today, the computer is clean and the keys are gone.
+first If there were wallet keys, move the money before anything else.
+first Look for the six packages in your lock files.
+first Change the keys of the cloud, npm and SSH.
+first Look at which connections node made that day.
+first Agree in the team on who can add a new library.
+never Think that "it was only installed for a moment" is little.
+never Keep the phrase of a wallet in a project file.
+
+@ 2026-05-07 | It makes its own key here
+e evil "QLNX" 1,1
+h pc "Dev laptop" 2,1
+g app "The compiler" 3,1
+l bug "Hiding library" 4,1
+k kern "Linux kernel" 5,1
+d gate "Sign-in" 4,3
+s doc "7 start-ups" 5,3
+a adm "Analyst" 2,3
+c srv "Their server" 1,3
+> A program for Linux arrives at the computer of somebody who publishes software. It is not known how.
+e>h pkg
+h+alarm
+= One more program.
+> It needs a library for hiding, but each Linux is a little different. So it does not bring it made.
+h>g file
+g+eye
+? Why does it bring the recipe and not the cake? | It takes up less space | *Made there, it fits perfectly, and no antivirus knows that file | Out of courtesy || There is a compiler on a programmer's computer. The file that comes out has never existed before, so it is not on any list.
+> It asks the computer's own compiler to make it.
+g>l bug
+l+evil
+$ gcc -shared -fPIC -o /tmp/.X11-unix/... 
+= The compiler is working. On a programmer's computer.
+> From then on, every program loads it first. And it decides what is shown.
+l>k bug
+k+evil
+a>h ask "what is running?"
+l>a ok "nothing strange"
+a+ok
+> It changes the sign-in as well: there is one password that opens any account.
+l>d key
+d+evil
+> And it notes itself down in seven different places to start. If you find six, there is one left.
+l>s cmd
+s+evil
+n 7 ways of coming back
+> It asks the internet where it is, takes the keys, and with them it can publish in her name.
+h>c key
+h>c data
+~ gcc making a library in a temporary folder, when nobody is programming.
+signal lock | /etc/ld.so.preload changes | Files on Linux | sigma/qlnx_ld, kql/qlnx_ld | The best rule. On a normal computer, that file does not exist.
+signal cmd | The compiler leaves a library in a temporary folder | Processes | sigma/qlnx_gcc | Look at who asked it: a person, or a program that has just arrived.
+signal file | Hidden libraries in the graphics folders of /tmp | Files on Linux | sigma/qlnx_pam, kql/qlnx_x11 | .X11-unix and .ICE-unix. They keep other things, not libraries.
+signal clock | The word QLNX_MANAGED in something that starts by itself | Files on Linux | sigma/qlnx_qlnx | It labels its own things. Look for that word in the seven places.
+signal key | Three files with keys read in a minute | Files on Linux | kql/qlnx_cred, kql/qlnx_ipapi | And at almost the same time, it asks ip-api.com where it is.
+blind Asking the computer | ps, ls and netstat pass through its library. They will say that everything is fine.
+blind The master password | In the log, a normal user has signed in.
+first Do not trust the commands of that computer. Copy the memory.
+first Look at the disk from another computer.
+first Go through the seven places, one by one.
+first Change everything that was there: npm, PyPI, cloud, SSH.
+first Look at whether something has been published in her name.
+never Delete what you see and stop there. It has seven lives.
+never Clean it: reinstall it.
+
+@ 2026-05-06 | You have a disciplinary case
+e evil "Storm-1747" 1,1
+m mail "HR message" 2,1
+v vic "Employee" 3,1
+d doc "The PDF" 3,3
+g gate "Are you human?" 4,3
+f srv "The relay" 4,1
+i id "Microsoft 365" 5,1
+c pc "False device" 5,3
+b mail "Her mailbox" 1,3
+> A message arrives from human resources. There is a disciplinary case with your name.
+e>m file
+m>v mail "disciplinary case"
+v+alarm
+? Why that subject and not a prize? | It is more original | *Whoever is afraid opens it at once, and does not ask a colleague | It passes the filter better || Fear makes you quick, and shame leaves you alone. The two things that the attacker needs.
+> The PDF is clean. It only has a button: see the documents of the case.
+v>d ask
+d>v link
+= A small PDF, without viruses.
+> The button passes through a control for humans. The robots of the filter stay there.
+v>g ask
+g>v ok
+g+ok
+> And behind it, Microsoft's page, with somebody in the middle. She types the password and approves the notice.
+v>f key
+f>i key
+i>v ask "approve?"
+v>i ok
+i>f cookie
+f+evil
+= A correct sign-in, with a second factor.
+> In less than ten minutes, a new device. That one no longer needs a password.
+f>c pkg
+c>i cert
+c+evil
+= A new device.
+> And a rule in the mail with a dot for a name.
+f>b cmd
+b+evil
+n 35000 people in three days
+~ A new device in less than an hour after a strange sign-in. She is still looking for the documents.
+signal pc | A new device soon after a risky sign-in | Entra logs | sigma/entra_id, kql/peak_h1 | It is what lets them come back. If you remove it in time, the rest falls.
+signal mail | A mailbox rule with one character for a name | Mail audit log | sigma/inbox | It is like that so that you do not see it in the list.
+signal doc | A PDF about discipline with a link to a cheap domain | Mail | sigma/code, kql/firstseen | .de, .live, .today. Your human resources department does not live there.
+signal clock | The three pieces for the same person on the same day | Mail and Entra | kql/aitm | Message, sign-in and device. Together, they need no discussion.
+signal wave | A visit to one of its pages | Network | suricata/code | They last a few days.
+blind The filter | It opened the PDF: clean. It followed the link: a control for humans. Verdict: good.
+blind The victim | She may not tell you. She thinks that she has a case.
+first Disable the account while you work.
+first Close the sessions, and remove the devices of that day.
+first Then, the password and the second factors.
+first Look at the mailbox rules, and at what was sent.
+first Write to the whole company: there is no disciplinary case.
+never Reset the password and leave the device.
+never Ask people to report "strange messages" only. This one did not seem strange.
+
+@ 2026-05-05 | Four hours
+e crew "Akira" 1,1
+g wall "SonicWall VPN" 2,1
+u usr "Old account" 2,3
+n srv "Server" 3,1
+d srv "Domain control" 4,1
+s shield "Security agent" 4,3
+b disk "Backups" 5,3
+f file "Files" 5,1
+c cloud "MEGA" 1,3
+> It is nine at night. Somebody signs in to the VPN with the account of a person who no longer works there.
+u>e key
+e>g key
+g>e ok
+g+x
+= A correct sign-in, from a hosting company.
+? The company did install the fix last year. How do they get in? | With another flaw | *With passwords that were stolen before: the fix does not change them | They do not get in || A fix closes the hole. What went out through it is still outside. After patching a door, you have to change the keys.
+> At half past nine they already have the map of the network.
+e>n ask
+e>d ask
+n+alarm
+= One address of the VPN is asking every server.
+> At ten, passwords from memory and a tool for coming back. Two, in case one is discovered.
+e>n pkg "AnyDesk"
+e>n pkg "RustDesk"
+n>e key
+n+evil
+> At eleven, an old driver turns off the security agent. And the files start to leave.
+n>s bug
+s+x
+n>c data
+n>c data
+d+evil
+> At half past twelve, no copies and no repair. And the encryption, only in part, so that it goes faster.
+n>b no
+b+x
+n>f lock
+f+lock
+! vssadmin delete shadows   ->   .akira
+n 4 hours, from beginning to end
+> The team arrives at eight in the morning.
+~ A VPN sign-in from a hosting company, for an account that never connects from there. At nine at night there was still time.
+signal key | A user enters the VPN from a hosting company for the first time | VPN log | kql/sonicwall, sigma/sonicwall | Compare each person with their last thirty days. It is the only one that gives you hours.
+signal link | From the VPN, a computer asks all the others | Network connections | kql/akira | Five minutes after signing in. People open one or two things.
+signal key | The memory of the passwords is saved to a file | Processes | sigma/lsass | With a library of Windows itself. It works against almost everybody.
+signal no | Copies deleted, repair off and a note | Processes and files | sigma/akira | In less than five minutes. If you get here, disconnect.
+signal lock | Its program, for Windows and for ESXi | File scanner | yara/Akira_Cpp, yara/Akira_Linux | It is of use on the servers that have not been encrypted yet.
+blind The night | All the rules worked. Nobody was looking at them.
+blind The two tools | They are legitimate. If you remove one, they come in through the other.
+first Turn off the VPN. It is the fastest thing.
+first Find the account, and disable it everywhere.
+first Look for the two remote control tools.
+first Look at how much went out, and to where.
+first Protect the backups that are left.
+never Install a fix without changing the passwords that were there.
+never Have alerts at night that wait until morning.
+
+@ 2026-05-04 | An order from above
+e evil "Sandworm?" 1,1
+a usr "A real account" 2,1
+d srv "Domain control" 3,1
+g doc "Start-up policy" 3,3
+x pc "Computer 1" 4,1
+y pc "Computer 2" 4,2
+z pc "Computer 3" 4,3
+w plant "Energy grid" 5,1
+t link "The tunnel" 1,3
+> In a Polish energy company, somebody has an account that works. How they got it has not been explained.
+e>a key
+a+mask
+a>d ok
+= An employee has signed in.
+> With it, they open a tunnel, and take the passwords from memory. With the Task Manager, by hand.
+a>t link
+a>d ask
+d>a key
+$ Task Manager > lsass.exe > Create dump file
+= Somebody opened the Task Manager.
+> In a Windows domain, there are orders that all the computers obey when they start. They are called policies.
+d>g file
+g>x cmd
+g>y& cmd
+g>z& cmd
+g+ok
+= The policies, as every morning.
+? You want to do damage to a thousand computers. Do you attack them one by one? | Yes, with patience | *No: you change one single order, and wait for them to turn on | You ask for help || It is the same tool that the administrators use to install printers. It does the same job, with other contents.
+> They do not create a new one. They add a line to one that already existed.
+a>g bug
+g-ok
+g+evil
+! \SYSVOL\...\Scripts\Startup\schtask.exe
+> On 29 December, the computers start. And they obey.
+g>x cmd
+g>y& cmd
+g>z& cmd
+x+x
+y+x
+z+x
+> It does not ask for money. It writes on top of everything, and turns off.
+x+off
+y+off
+z+off
+w+alarm
+n 0 euros of ransom
+~ A new program in the start-up folder of a policy, that was not put there by the administrators.
+signal doc | Somebody touches a policy, or its start-up folder | Domain controller log | sigma/gpo | Two or three people can do it. If it is another, get up from your chair.
+signal key | The Task Manager writes a file with the memory of lsass | Files on disk | kql/lsass | Some administrators have done it at some time. On that day, ask which one.
+signal cert | One account asks for many passes in a short time | Event 4769 | kql/rubeus | In less than five minutes, and for services that it does not use.
+signal bug | The program that destroys | File scanner | yara/Dyno | Look for it in SYSVOL before the computers start again.
+blind The tunnel | No rule of the case sees it: there is only a hunt to look for it by hand.
+blind The first key | It is not known where it came from. The account was good.
+first Disable the link of that policy. Do not delete it, it is the evidence.
+first Prevent the computers that are off from being turned on.
+first Look at SYSVOL: what is new since when?
+first Cut the tunnel, and the account.
+first Separate the industrial network from the office one, if it is not already.
+never Restart the computers to see if they recover. That is when they obey.
+never Look for a ransom note.
+
+@ 2026-05-03 | With the official program
+e evil "BAUXITE" 1,1
+t app "Studio 5000" 2,1
+m tower "Mobile modem" 3,1
+p plc "Controller" 4,1
+w tank "The pumps" 5,1
+h ctl "The screen" 5,3
+o adm "Operator" 4,3
+s bug "Its own SSH" 3,3
+> The manufacturer sells a program for the engineers. With it, you connect to a controller and change what it does.
+o>p cmd
+p>w cmd
+w+ok
+p>h ok
+h+ok
+= Pumps working.
+> There are controllers with their own address on the internet. Anybody with that program can connect.
+e>t cmd
+t>m ask
+m>p ask
+p>t ok "who are you? never mind"
+p+alarm
+= An engineer has connected.
+? They have not used any flaw. What did fail? | The antivirus | *The controller obeys whoever speaks its language, and it was in sight | The password was weak || For the controller, the program is the credential. It was thought to be in a locked cabinet, and not in the middle of the street.
+> They download the program from the controller, change a few lines, and upload it again.
+p>t doc
+t>p bug
+p+evil
+! LAD 14: Pump_2_Stop -> always 0
+> The screen asks the controller. The controller answers what the new program says.
+w+x
+p>h ok
+h+ok
+= Pumps working.
+> And they leave a small SSH server inside, so as not to need the program next time.
+t>s pkg
+s+evil
+p>s ok
+n 44818 is the port that should not be seen from outside
+~ An SSH server that answers from a controller. No manufacturer puts it there.
+signal app | The engineers' program talks to an address on the internet | Network connections | sigma/rockwell, kql/engineering | Inside your network, it is work. Outwards, it is a mistake or an attack.
+signal link | An SSH that answers from the plant's network | Network | suricata/bauxite | Look for the word Dropbear in the greeting.
+signal eye | Somebody from outside asks the controllers who they are | Network | suricata/bauxite | It is how they make their list.
+signal bug | Programs aimed at this type of plant | File scanner | yara/Zion | It is a loose clue. Use it with other proof.
+blind The changed line | The controller accepts it as good. You need a saved copy to compare with.
+blind The green screen | It is telling the truth: it repeats what it is told.
+first Speak first with whoever is in charge of the process. The safety of people goes before the evidence.
+first Take the controllers off the internet, in the modem.
+first Download the program from the controller, and compare it with the good copy.
+first Look for the SSH server.
+first Look at the modem's logs, and change its password.
+never Turn off a controller because a computer specialist says so.
+never Trust the screen while you are looking for the change.
+
+@ 2026-05-02 | The camera joins an army
+b crew "Nexcorium" 1,1
+r cam "Video recorder" 3,1
+s srv "Program store" 1,3
+h tower "Home router" 3,3
+c cam "Another camera" 4,3
+v web "The victim" 5,1
+o usr "Shop owner" 4,1
+> A shop records with its cameras. The box that saves the videos can be seen from outside, so that the owner can look at it on holiday.
+o>r ask
+r>o img
+r+ok
+= Somebody is looking at the cameras.
+> The box has a flaw. The official mark was 6.3 out of 10: it did not seem urgent.
+b>r ask
+r+alarm
+? 6.3 out of 10. Is it urgent? | No, it is medium | *It depends: here it does not ask for a password, and gives all the permissions | Only if it is above 9 || The mark is a formula. What matters to you is whether it can be done from the street, and what you win. Here, everything.
+> With a strange word in the address, the box runs whatever is put next to it.
+b>r cmd
+! /device.rsp?opt=sys&cmd=___S_O_S_T_R_E_A_MAX___
+r>s ask
+s>r pkg
+r+evil
+= The recorder downloaded a file.
+> The program writes itself down in three places, and looks for neighbours.
+r>h bug
+h+evil
+r>c key
+c+evil
+$ persist.service   crontab   rc.local
+> And it waits. The owner goes on seeing his cameras.
+o>r ask
+r>o img
+> One day the order arrives. All of them, against one.
+b>r cmd
+r>v wave
+h>v& wave
+c>v& wave
+r>v wave
+h>v& wave
+c>v& wave
+v+x
+n 3 places where it writes itself down
+~ A web request with ___S_O_S_T_R_E_A_MAX___. Nobody writes that by chance.
+signal link | The strange word in a request | Web log or proxy | sigma/nexcorium, suricata/nexcorium | It is the attack itself. It tells you that they are knocking on your door.
+signal cert | The signature "Nexus Team" in the headers | Web log | kql/x_hacked | They like to be known. Take advantage of it.
+signal bug | Its program, in a copy of the device | File scanner | yara/Nex | To confirm it once you suspect the device.
+signal data | A recorder that sends a lot to somebody whom it does not know | Firewall |  | Look at how much each camera sends on a normal day.
+blind The recorder | It does not send logs, and it works well. The owner has no reason to look.
+blind The brand | The same box is sold under dozens of names.
+first Look for which recorders and cameras you have, whatever the brand.
+first Take them off the internet. To look at them from outside, use a VPN.
+first Do not restart: write down first the connections that it has.
+first Look at the three places where it writes itself down.
+first If there is no update, replace it.
+never Decide what is urgent only by the number of the mark.
+never Restart it and call it solved. It has written itself down in three places.
+
+@ 2026-05-01 | They cannot give it back either
+e crew "VECT" 1,1
+p srv "Company server" 2,1
+k key "The key" 2,3
+a file "Small file" 4,1
+b file "Large file" 4,2
+v pc "Virtual disk" 4,3
+r coin "The ransom" 1,3
+o adm "The company" 5,1
+m mem "Memory" 3,3
+> A gang encrypts a company. It leaves a note, and offers the key in exchange for money.
+e>p bug
+p+evil
+p>a lock
+a+lock
+> To encrypt a file you need two things: a key, and a different number for each piece. Without the number, the key is of no use.
+k>a key
+a+ok
+$ encrypted = f(key, number, data)
+> With the small files, it does it well. With the large ones, it cuts them in four, and makes four numbers.
+p>b lock
+b+lock
+? It makes four numbers. How many does it save? | All four | *Only the last one: each one wrote over the one before | None || It is a mistake of the programmer. The four were kept in the same box, one after another. When it finished, only the last was left.
+> The first three quarters of the file have no way back. Not for you, and not for them.
+k>b key
+b>k no
+b+x
+! saved: number 4   lost: numbers 1, 2, 3
+= The file is encrypted. Like the others.
+> And the virtual disks, the databases and the copies are all large.
+p>v lock
+v+x
+n 128 kilobytes is the limit. Above that, it is lost
+> The company pays. The gang gives the key, and it is the good one. And even so, it does not work.
+o>r coin
+e>o key
+o>b key
+b>o no
+o+alarm
+~ Before you talk about paying, ask which family it is. With this one, there is nothing to buy.
+signal file | The mark C:\ProgramData\.vect | Files on disk | sigma/vect_kill | They leave it so as not to encrypt twice. It tells you which family it is.
+signal cmd | Somebody sets the next start in safe mode | Processes and registry | sigma/vect_safeboot_bcd, sigma/vect_safeboot_reg | It is before the encryption. Cut the network there.
+signal no | Databases, Office and mail are closed all at once | Processes | kql/vect_mass | Ten programs in one minute. It needs the files to be free.
+signal bug | Its program | File scanner | yara/VECT | The fault itself serves to recognize it.
+blind The mistake | It cannot be seen from outside. The encrypted files look the same as those of any other family.
+blind The negotiator | They do not know it, or they do not say it. They will offer you a test with a small file, and it will go well.
+first Isolate the computers, but do not turn them off.
+first Copy the memory. While it is working, the lost numbers may still be there.
+first Find out which family it is before you talk about money.
+first Look for backups, however old they are.
+first If somebody has already paid, make them try with a large file.
+never Accept a test with a small file as proof.
+never Delete the encrypted files. Perhaps one day a part can be recovered.
+
+@ 2026-04-30 | It wakes up when you say goodbye
+e evil "UAT-4356" 1,1
+f wall "Cisco firewall" 3,1
+l app "Main process" 4,1
+s bug "FIRESTARTER" 4,3
+b doc "Start-up list" 5,3
+a adm "You" 1,3
+n srv "Your network" 5,1
+> The company's firewall lets the good ones in. It also remembers their passwords.
+f>n ok
+f+ok
+= Traffic, as always.
+> A group enters with two flaws, one after another. And leaves a small program inside the main process.
+e>f bug
+f>l bug
+l>s bug
+s+evil
+f-ok
+= Nothing. It writes in no log.
+> It does not write on the disk. If you look for it there, it does not exist.
+a>f ask
+f>a ok
+s+hide
+> It gives orders through the page of the VPN. To anybody else, it answers nothing.
+e>f cmd
+f>e ok "200, empty"
+! POST /+CSCOE+/...
+? You have installed the fix, and you restart. What happens to the program? | It disappears | *When it hears that you are turning off, it writes itself on the start-up list | It breaks || The system warns the programs: we are closing, save your things. This one saves itself.
+> You restart. It hears it, and writes itself down.
+a>f cmd "restart"
+s-hide
+s>b file
+b+evil
+f+off
+> And at start-up, the list says that it has to be opened.
+f-off
+b>s cmd
+s>l bug
+l+evil
+f+ok
+a+ok
+= Firewall up to date and restarted.
+n 1 way of stopping it: pull out the plug. And even that is dangerous
+~ A very large visit to the VPN page and, soon after, a restart. Or the other way round.
+signal link | A very large shipment to the VPN page, that does not come from the official program | Web log or proxy | sigma/cisco | More than eight kilobytes. The official program sends little.
+signal clock | A restart and one of those shipments within half an hour | Logs of the firewall | kql/cisco | It is the moment when they check whether they are still in.
+signal bug | The program, in a copy of the memory | File scanner | yara/FIRE | You need the copy. Ask the manufacturer how to take it.
+signal eye | Attempts with many passwords, that come from the firewall itself | Logs of your servers |  | Your firewall should not sign in anywhere.
+blind Its silence | It does not write in any log. The device will not tell you.
+blind "Up to date" | The fix closes the door, with the intruder inside.
+first Do not restart it. That is exactly what it is waiting for.
+first Manage it through the cable, and not through the network.
+first Take all the data that you can: settings, list of files and state.
+first Call the manufacturer and the authority of your country.
+first Replace it, and change every password that it had.
+never Update and restart as the first step.
+never Trust a device because you have just updated it.
+
+@ 2026-04-29 | The password manager with a guest
+e evil "TeamPCP" 1,1
+s shop "npm" 2,1
+b app "Bitwarden CLI" 3,1
+u pc "Developer PC" 4,1
+k key "All her keys" 5,1
+a ai "AI tools" 5,2
+g repo "Her GitHub" 5,3
+o pkg "Her packages" 3,3
+c srv "checkmarx.cx" 1,3
+> Bitwarden keeps passwords. It has a version for the command line, which programmers use.
+u>b ask
+b>u ok
+b+ok
+= A well-known tool.
+> For an hour and a half, the shop gives out another one. With the same name and a new number.
+e>s pkg "2026.4.0"
+s+evil
+b-ok
+s>b pkg
+b+evil
+n 93 minutes in the shop
+> When it is installed, before anything else, it downloads an engine and a file of ten megabytes in one single line.
+u>s ask
+b>u bug
+u+evil
+$ "preinstall": "node bw_setup.js"  ->  bun
+? A file of ten megabytes in one single line. What is it telling you? | That it is well made | *That somebody does not want a person to read it | That it is fast || Good programs are also compressed. But nobody writes ten megabytes in an installation script.
+> It looks for keys of the cloud, GitHub, npm. And something new: those of AI assistants.
+u>k ask
+k>u key
+u>a ask
+a>u key
+$ ~/.claude  ~/.codex  ~/.cursor  ~/.gemini
+> It creates a public repository in her own GitHub, and leaves everything there, encrypted.
+u>g data
+g+alarm
+! Shai-Hulud: The Third Coming
+= She created a public repository.
+> And if she can publish packages, it publishes hers with the same guest.
+u>o bug
+o+evil
+o>s pkg
+~ A public repository in your account that you do not remember creating.
+signal cmd | An installation starts a shell, curl or bun | Processes | sigma/npm | It works against this entire family, today and in the next version.
+signal repo | Somebody who never does it creates a public repository | GitHub audit log | kql/github | The description gives it away. But do not rely on it: the next one will have another.
+signal bug | The loader, on a disk | File scanner | yara/Shai | Look for it also in the caches of npm and in your images.
+signal wave | A visit to checkmarx.cx | DNS and proxy |  | The good company ends in .com, and .cx is an island.
+blind The trust | It was the official package, in the official shop, for an hour and a half.
+blind The shipment | It went to GitHub, with her account. For your network, she was working.
+first Look for version 2026.4.0 in all your computers and builds.
+first Cancel the keys of GitHub, npm, cloud and AI assistants.
+first Look at the public repositories created in the last two weeks. Save them before you delete them.
+first Look at whether something of yours has been published.
+first Set a waiting time of some days for new versions.
+never Think that a security tool cannot be the door.
+never Forget the AI keys. They cost money, and give access.
+
+@ 2026-04-28 | Everything through one pipe
+e crew "The Gentlemen" 1,1
+v wall "VPN" 2,1
+p srv "First server" 3,1
+t link "SystemBC" 2,3
+k key "Passwords" 4,3
+f srv "File server" 4,1
+d srv "Domain control" 5,1
+g doc "The policy" 5,3
+c cloud "Their store" 1,3
+> The gang enters with a good password, or with a flaw in the firewall. It is not clear in each case.
+e>v key
+v>p ok
+p+alarm
+= A correct sign-in.
+> The first thing that they set up is a pipe. Everything that they do from now on goes through it.
+p>t link
+t>e link
+t+evil
+$ C:\ProgramData\update.exe
+? Why send everything through one pipe? | To go faster | *From outside it is one single connection, and inside it goes everything | Because it is cheaper || You do not see scans, passwords and copies from outside. You see one computer that talks to one address.
+> The pipe does not use the usual encryption of the web. It has its own, over a simple connection.
+p>t data
+t>e data
+! TCP, 100 bytes, no TLS
+= A connection without a name or a certificate.
+> Through it go the scans, and the passwords come back.
+e>t cmd
+t>p cmd
+p>k ask
+k>t key
+p+evil
+> Then, the files.
+f>t data
+t>c data
+f+x
+> And at the end, they write a policy. The domain hands out the encryption program as if it were a printer.
+e>t cmd
+t>d cmd
+d>g bug
+g+evil
+g>p cmd
+g>f& cmd
+p+lock
+f+lock
+d+lock
+n 1 order to encrypt everybody
+~ A program that is not a browser, which talks for hours with one address and does not use TLS.
+signal link | A strange program keeps a simple connection open, without TLS | Network connections by process | kql/tcp | Today almost everything uses TLS. What does not, make a list of it: it will be short.
+signal doc | One person changes several policies or their start-up scripts in a row | Domain controller log | sigma/gpo | It is the last signal before the end. It should wake somebody up.
+signal bug | SystemBC on a disk | File scanner | yara/System | It is rented to many gangs. Finding it does not tell you which one it is.
+signal data | rclone with sixty-four threads at once | Processes |  | It is in the analysis, and is worth writing.
+blind What goes inside | You can see the pipe, but not what passes through it.
+blind The entrance | Each partner of the gang comes in his own way.
+first Look at the policies that have changed, and compare them with a good copy.
+first Isolate the computers with connections of that type.
+first Look for update.exe and dump.bin in ProgramData.
+first Consider the passwords of the domain lost.
+first Check the backups before you restore.
+never Cut the pipe and stop there. They will open another.
+never Restart computers while there is a doubtful policy.
