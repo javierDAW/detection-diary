@@ -1,0 +1,336 @@
+# Scripts for 13 to 18 June 2026
+
+@ 2026-06-18 | A public ticket for a private door
+e bot "Botnet" 1,1
+w web "Joomla site" 3,1
+g gate "Import page" 4,1
+t box "tmp folder" 5,1
+p page "Hidden page" 5,3
+o usr "Site owner" 3,3
+> Many websites use Joomla, and many of those use the same editor. It has a page for importing settings, which only the owner should use.
+o>g file "settings"
+g+ok
+= The owner changes the editor.
+> To enter, it asks for a ticket. It checks that you have one, and not who you are.
+e>w ask
+w>e cert "ticket"
+e+eye
+? Where does the attacker get the ticket? | From the owner | *From the front page: the website gives one to every visitor | By trying numbers || That ticket is for another thing: to avoid tricks between pages. It was never a proof of identity.
+> With the ticket in its hand, the robot uploads its "settings". The file ends in .xml.php.
+e>g cert "ticket"
+e>g bug "x.xml.php"
+g+x
+! POST ?option=com_jce&task=profiles.import
+= Somebody imported settings.
+> The editor leaves it in a temporary folder. But that folder can be seen from the internet.
+g>t bug
+t+evil
+> The robot asks for it, and the page runs. With it, it uploads another one, that stays.
+e>t ask
+t>p bug
+p+evil
+w+evil
+$ GET /images/m.php?cmd=id
+> And it goes on to the next website. There are thousands with the same editor.
+e>p cmd
+e+zz
+o+zz
+~ A PHP file in the images folder. An image does not end in .php.
+signal link | A visitor imports settings into the editor | Web log | sigma/jce_profiles, kql/jce_import, suricata/jce | Before you had the fix, an answer of 200 to that request means that they got in.
+signal file | A .php in images, media or tmp | Files on the server | sigma/jce_php, kql/jce_php | There should be none. It works for any website, with or without Joomla.
+signal cmd | The web server opens a shell | Processes | kql/jce_web | It is the hidden page obeying.
+signal bug | The mark id=RCE in the address | Web log | sigma/jce_plugin | The author of the program left his own label on it. Take advantage of it.
+blind Shared hosting | If you do not have the web log, you are left with the files. Look at the dates.
+blind The database | They also leave a false profile there. If you only clean files, they can come back.
+first Look at the version of the editor. The good one is 2.9.99.6 or later.
+first Look for that request in the web log since 9 June.
+first Look for PHP files where there should only be images.
+first Look at the editor's profiles, and remove the one that you do not know.
+first Change the passwords of the site and of the database.
+never Update and leave the hidden page there.
+never Think that nobody will look for your small website. It was a robot.
+
+@ 2026-06-17 | You are invited
+e evil "Operator" 1,1
+m mail "Invitation" 2,1
+g gate "I am human" 3,1
+s bot "Sandbox" 2,3
+p fake "Invitation page" 4,1
+v vic "Guest" 3,3
+i mail "Her mailbox" 5,1
+r tower "Support tool" 5,3
+> An invitation to a party or an event. It comes from somebody that she knows, whose account had been stolen before.
+e>m mail
+m>v mail "you are invited"
+m>s& mail
+= A message with a link.
+> The page asks to check that you are human. We do it every day.
+s>g ask
+g>s no
+s+ok
+v>g ask
+g>v ok
+? What is that check for here? | To stop robots from other gangs | *So that the security analysis stays outside and does not see the page | To seem serious || The same control that protects good pages protects this one from you.
+> Behind it there is a choice. Which mail do you use? And then, two different paths.
+v>p ask
+p+mask
+> In the first one, she types her password. Then it asks for the code, and somebody uses it at that very moment.
+v>p key
+p>e key
+v>p sms "code"
+p>e sms
+e>i key
+i+evil
+= A correct sign-in, from another place.
+> In the second one there is no password. A file is downloaded so that she can see the invitation. It is a support tool, a real one.
+p>v pkg "invitation.exe"
+v>r cmd
+r+evil
+v+x
+e>r cmd
+= ScreenConnect. It is signed.
+> And with her mailbox, they send the next invitation. To all of her friends.
+i>m mail
+m+alarm
+n 80 domains for the same party
+~ A support tool that arrives with the name of an invitation.
+signal eye | A support tool starts from Downloads | Processes | sigma/rmm_screen, sigma/rmm_remote, kql/rmm | Your team installs it in another way. If you do not use it, block it for everybody.
+signal web | The pages of the kit: processmail.php, process.php | Proxy and network | kql/phishkit_uri, suricata/fake | They change domain, but they do not change the names of their files.
+signal mail | Invitations with links to pages ending in .de | Mail | kql/invitation | It is only of use for this campaign. Join it with how old the domain is.
+signal wave | A visit to one of the known domains | DNS | sigma/dns_fake, kql/phishkit_lure | It tells you whom to ask.
+blind The control for humans | Your analysis stops there, and says that the link is good.
+blind The friend | The sender is real and known. No rule for strangers sees it.
+first Find out who opened the link in the last month.
+first Separate them: who typed a password, and who opened a file.
+first For the first ones: close sessions, change the password and the second factor.
+first For the second ones: isolate the computer and remove the tool.
+first Look at whether her mailbox has sent invitations.
+never Change the password without closing the sessions.
+never Uninstall the tool and nothing more. Find out what was done with it.
+
+@ 2026-06-16 | Do not check me, please
+e crew "Qilin affiliate" 1,1
+s srv "Rented server" 2,1
+g wall "VPN gateway" 3,1
+r clock "Old protocol" 3,3
+n srv "Inside network" 4,1
+l lock "Ransomware" 5,1
+u id "A real name" 1,3
+> A company's VPN speaks two languages: the modern one, and another from twenty years ago that nobody has turned off.
+g>r ask
+r+zz
+> When somebody calls in the old language, the gateway asks about their abilities. It is a normal courtesy.
+e>s cmd
+s>g ask "IKEv1"
+g>r ask
+r-zz
+g>s ask "what can you do?"
+= A VPN connection in the old protocol.
+> One of the answers means: you do not need to check my signature.
+s>r doc "VPNExtFeatures"
+r+x
+r>g ok
+! VPNExtFeatures: skip auth
+? Who should decide whether something is checked? | The one who arrives | *The one who guards the door, always | Both, by agreement || The mistake was not in the lock. It was in asking the thief whether he wanted it locked.
+> With an invented certificate and a real user name, the gateway lets him in.
+u>s key
+s>g cert "homemade"
+g>s ok
+g+evil
+s+mask
+= A remote employee has connected.
+> From inside, the network is seen as an employee would see it. They look for the servers.
+s>n ask
+n>s data
+n+evil
+> They copy, delete the backups, and encrypt.
+s>n pkg
+n>l cmd
+l+evil
+n+lock
+n 30 days, more or less, before there was a fix
+~ An employee who connects from a rented server, in a language that your clients no longer use.
+signal key | A user connects from a new address, or from a hosting company | VPN log | kql/checkpoint, kql/vpn | Compare each user with their last thirty days. It works for stolen passwords too.
+signal link | The mark of the trick in the old protocol | Network, before the gateway | suricata/checkpoint | It is a series of bytes that no normal client sends in this way.
+signal wave | Traffic with one of their nine servers | Firewall | sigma/qilin_actor, kql/qilin_actor | Look back until 7 May.
+signal no | Orders to delete copies | Processes | sigma/qilin_recovery, kql/qilin_recovery | It is the last warning of any ransomware.
+signal cmd | On Linux, a freshly downloaded program starts from /tmp | Processes | sigma/qilin_linux | They also encrypt Linux, and there we usually look less.
+blind The gateway's log | It says that the user came in correctly. For it, that is what happened.
+blind The month before | There was no fix or warning. If you were exposed, look back, do not only look forward.
+first Look at whether your VPN still accepts the old protocol, IKEv1.
+first Install the fix, or turn off that protocol.
+first Review the connections since 7 May.
+first For each strange session, find out where it went inside.
+first Protect the backups.
+never Think that you are not using the old protocol because your clients do not need it.
+never Update without looking at what happened in that month.
+
+@ 2026-06-15 | The update for those who invest
+e evil "OceanLotus" 1,1
+u srv "Update server" 2,1
+v pc "Investor's PC" 3,1
+x pc "Others" 3,3
+s app "IntelAudio" 4,1
+l bug "The library" 4,2
+o cloud "OneDrive" 5,1
+c srv "Their server" 5,3
+> In Vietnam, many small investors use the same program to see the stock market. It updates itself.
+u>v pkg
+u>x& pkg
+v+ok
+x+ok
+= An update, as always.
+> It asks for the update without encryption, and does not check who signed it. Somebody has broken into the server.
+e>u bug
+u+evil
+$ http://.../setup.exe   signature: not checked
+> But they do not give the bad one to everybody. First it tells them who you are, and they decide.
+v>u ask
+x>u& ask
+u>x ok
+u>v bug
+v+alarm
+? Why not infect everybody? | They lack space | *With few victims, it takes months before somebody notices | It is more ethical || A large attack is discovered in days. This one lasted for five months.
+> A signed program arrives, with the name of the sound card. Beside it, a library that is not.
+v>s cmd
+s+mask
+s>l ask
+l>s bug
+s+evil
+$ IntelAudioService.exe + DtlCrashCatch.dll
+> The library does not stay there. It goes into OneDrive, which is always on and always talking to the internet.
+s>o bug
+o+evil
+= OneDrive is synchronizing.
+> And OneDrive starts to talk to somebody who is not Microsoft. The data travels in the cookie.
+o>c cookie
+c>o cmd
+! Cookie: zd_cs_pm=...
+n 5 months without being seen
+~ OneDrive talking to a server that does not belong to Microsoft. It only has one house.
+signal cloud | OneDrive talks to somebody who is not Microsoft | Network connections by process | sigma/spectralviper_injected | It is the best rule of the case, and it is good for anybody who hides inside another program.
+signal app | A sound program with very strange parameters | Processes | sigma/spectralviper_signed, kql/oceanlotus_sideload | The name changes with each victim. The parameters do not.
+signal imp | DtlCrashCatch.dll loaded from a user folder | Loaded libraries | sigma/spectralviper_loader, kql/oceanlotus_dll | The library and the program travel together.
+signal pkg | The stock market program updates, and starts something | Network and processes | kql/oceanlotus_fire | Look at your programs that update themselves without encryption. There are more than you think.
+signal wave | A visit to their servers | Network | kql/oceanlotus_spec, suricata/oceanlotus | The path of the page has several words that make no sense together.
+blind Everybody else | They received a good update. If you ask another user, they will tell you that everything is fine.
+blind The content | It goes encrypted inside a cookie. The shape can be seen, but not what it says.
+first Look for the signed program and its library in the same folder.
+first Copy the memory of OneDrive before you close it.
+first Look at who has the stock market program, and what it downloaded.
+first Look for their servers in the last few months of logs.
+first Look for programs of yours that update themselves without a signature.
+never Uninstall the stock market program and think that it is over.
+never Close OneDrive to see if it stops. You lose the proof.
+
+@ 2026-06-14 | Seven keys on one ring
+e evil "Attackers" 1,1
+m mail "False Bithumb" 2,1
+v usr "Director" 3,1
+p pc "Her laptop" 4,1
+k key "7 keys" 5,1
+a wallet "Safe: 3 of 6" 5,2
+b bank "The bridge" 5,3
+c coin "Market" 1,3
+> A project keeps its money in a safe. To open it, three signatures out of six are needed. It is a good idea.
+k>a ok
+a+lock
+= Nobody can move the money alone.
+> A director is speaking with an exchange. One day, a message arrives that seems to follow on from that conversation.
+e>m file
+m+mask
+m>v mail "contract"
+v+alarm
+= A message in a normal conversation.
+> The file is signed by a well-known company. The signature is stolen.
+v>p file
+p+evil
+$ signer: Hancom
+> Now they see her screen and move her mouse. The antivirus does not say anything.
+e>p cmd
+p>e img
+? They need three different signatures. Do they have to deceive three people? | Yes, three | *No: on that laptop there were about seven keys | Two, plus luck || The rule said three signatures. It did not say three people, or three computers. One laptop was enough.
+> They copy the keys and leave. The laptop is no longer of any interest.
+p>k ask
+k>e key
+k+x
+> They sign with three of them. The safe opens, because the signatures are good.
+e>a key
+e>a key
+e>a key
+a-lock
+a+x
+= Three valid signatures.
+> With the same keys, they change the bridge between two blockchains, and take the rest.
+e>b cmd
+b+evil
+b>c coin
+c>e coin
+n 36 million dollars in eight hours
+~ A program that is not the wallet reading the wallet's files. On the laptop of somebody who signs.
+signal key | A program opens the files with the keys | Files on disk | sigma/wallet, kql/humanity_wallet | Only the wallet should do it. Watch it on the computers of those who sign.
+signal cert | A program signed by Hancom where nobody uses it | Processes and libraries | sigma/hancom, kql/humanity_hancom | It is a Korean office program. In Seoul it is normal, elsewhere it is not.
+signal eye | Remote control that starts after opening a message | Processes | sigma/remote, kql/humanity_rat | Those who sign should not have any remote control tool.
+signal mail | Messages that pretend to be Bithumb | Mail | kql/humanity_bithumb | Look for the ones that slip into conversations that already existed.
+blind The signatures | They were good. The blockchain has no "undo" button, nor asks whether you are sure.
+blind The rule of three out of six | On paper it was fulfilled. Nobody had asked where the six keys were.
+first Consider lost all the keys that have been on that laptop.
+first Move or freeze the money, with keys that were not there.
+first Isolate the laptop, but do not turn it off.
+first Write down who has each key, and on which device.
+first Ask the exchanges to stop what has left.
+never Keep two keys of the same safe in the same place.
+never Use the computer that you read mail with to sign.
+
+@ 2026-06-13 | Your card is far away
+e evil "Caller" 1,1
+v vic "Bank client" 2,1
+p ph "Her phone" 3,1
+c cert "Her card" 2,3
+r srv "Relay" 4,1
+t ph "Thief's phone" 5,1
+b bank "Cash machine" 5,3
+> An SMS from the bank: your card needs a security update. The application comes in the link.
+e>v sms "security update"
+v>p pkg
+p+evil
+= An application from outside the store.
+> The application takes up the entire screen, and the back button does not work.
+p>v lock
+v+alarm
+> It asks her to bring the card near to the phone. As when she pays.
+v>p ask
+c>p wave
+p+alarm
+? What has the phone just read? | The number that is printed | *What the card says when it pays, live | Nothing, it does not have a chip || A card without contact does not give a number, it holds a conversation. If somebody carries that conversation to another place, the card is in that place.
+> The conversation travels over the internet to another phone. That one is next to a cash machine.
+p>r wave
+r>t wave
+t>b wave
+t+mask
+= The card is at the cash machine.
+> The machine asks for the PIN. And the application, at that moment, asks her for it.
+b>t ask "PIN?"
+p>v ask "PIN?"
+v>p key "4 numbers"
+p>t key
+t>b key
+> The machine hands over the money. Her card is on the kitchen table.
+b>t coin
+b+x
+c+ok
+n 0 cards copied. It was borrowed for a few seconds
+~ A payment with the card present, in a city where the card is not.
+signal ph | An application from outside the store that reads and imitates cards | Phone management | sigma/android_nfc, kql/devilnfc_nfc | Banks do not need to imitate a card with an application that comes from a link.
+signal lock | An application that does not let you leave, and asks for a PIN | Phone management | sigma/android_kiosk | Shops use that mode on their own tablets. Not on your phone.
+signal sms | It reads your messages as soon as it is installed | Phone management | sigma/android_sms | It is looking for the bank's codes.
+signal wave | The phone talks to their servers | Network | kql/devilnfc_c2, kql/nfcmulti, suricata/nfc | One of them uses port 1883, which belongs to household devices.
+blind The bank | It sees a good card, with a good PIN. It can only suspect the place and the time.
+blind Private phones | Without a management tool, nobody will see any of this.
+first Call the bank and block the card. That goes first.
+first Do not finish the "update". Turn on airplane mode.
+first Look at which applications came from outside the store.
+first Report the cash machine and the hour.
+first Change the bank password from another device.
+never Bring your card near to a phone because a message asks you to.
+never Throw the phone away without saving what it has. The bank will ask for proof.
