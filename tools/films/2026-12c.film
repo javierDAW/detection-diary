@@ -1,0 +1,233 @@
+# Scripts for 1 to 7 December 2026
+
+@ 2026-12-07 | Every minute, on the minute
+e evil "Patchwork" 1,1
+m mail "Hijacked mailbox" 2,1
+v vic "Official" 3,1
+p pc "Their PC" 4,1
+c srv "Command server" 5,1
+r eye "Researchers" 1,2
+k clock "Every minute" 3,2
+g app "Familiar program" 4,2
+> This group writes to government offices from real mailboxes that it has already broken into.
+e>m key
+m+evil
+m>v mail "RAR file"
+= An email from a real address.
+> The attachment is a compressed file with a password, and the password is in the message.
+v+alarm
+? Why lock a file and hand over the key? | To protect the content | *So that the mail scanner cannot open it | To make it smaller || A person reads the password and opens it. An automatic scanner usually does not, and lets it through.
+> Inside is a shortcut that looks like a document. It opens a real PDF and, behind it, PowerShell.
+v>p file
+p+evil
+$ document.lnk  ->  powershell
+> It creates a task with a trusted name, which runs every minute.
+p>k cmd
+k+mask
+$ MicrosoftEdgeUpdateTask
+$ GoogleReport
+= A task that sounds like Google or Microsoft.
+> The task starts a familiar program, and that program loads the library beside it without asking whose it is.
+k>g cmd
+g+evil
+= A known program is running.
+> The spy lives in memory. It takes pictures of the screen and notes every key.
+g>c img
+g>c data
+> Then the group made a mistake of its own: it left two of its workspaces open. They mention 123 organizations.
+r>e ask
+e+alarm
+n 123 organizations
+~ A task called GoogleReport or MicrosoftEdgeUpdateTask that fires every single minute.
+
+@ 2026-12-06 | The app that waits for a signal
+e evil "Spyware vendor" 1,1
+s page "Phone company page" 2,1
+a ph "Android" 3,1
+c srv "Vendor's server" 5,1
+k app "Shortcut" 1,2
+t shop "App Store" 2,2
+i ph "iPhone" 3,2
+w app "WhatsApp chats" 4,2
+> A page that looks like your phone company says there is something to verify. Behind it, according to the report, is a company that sells spyware.
+e>s cmd
+s+mask
+s>a sms "link"
+= A visit to a page that is not the phone company.
+> On Android, the victim installs the app by hand. It asks for the accessibility permission, meant for people who need help with the screen.
+s>a pkg
+a+alarm
+? Why does it want that permission above all? | To read the screen aloud | *It can press the buttons by itself | To save battery || With accessibility, the app can tap for you. It grants itself the other permissions and switches off Play Protect.
+> It accepts everything on its own, turns off the phone's protection, and disappears from the menu.
+a>a ok
+a+evil
+a+hide
+= No icon. Nothing to see.
+> On iPhone it is more elegant. The app is in the official store, and does nothing strange by itself.
+t>i pkg "MySupport"
+t+ok
+i+ok
+= An App Store app.
+> It is waiting for a signal. The victim receives a Shortcut and a code, and the app wakes up.
+e>k cmd
+k>i key "code"
+i-ok
+i+evil
+> It listens through the microphone and follows the position. On some versions of iOS it also reads WhatsApp.
+w>i sms
+i>c wave
+a-hide
+a>c& wave
+c+alarm
+~ A support app that needs a Shortcut and a code to start, and a phone that sends data to mobassistance[.]com.
+
+@ 2026-12-05 | The screen that tells you what you want to hear
+e evil "Attacker" 1,1
+w web "Network" 2,1
+p plc "Controller" 3,1
+t plant "Machine" 5,1
+b clock "Restart" 2,2
+h ctl "Operator's screen" 4,2
+> Many brands of controllers share the same heart, a software called CODESYS. One flaw in it can reach many of them.
+p>t ok
+p>h ok
+= Everything normal.
+> The flaw is in the part that talks to the engineers. It reads the message before asking for the password.
+e>w ask
+w>p bug "bad packet"
+p+alarm
+> The message is longer than the space reserved for it. What does not fit is written where the program keeps its orders.
+p+evil
+$ out-of-bounds write
+> Now the controller runs code that is not its own. In the laboratory it was still there after a restart.
+b>p cmd
+p+alarm
+? The attacker changes the machine's speed. What does the operator see? | The new speed | *Whatever the controller wants to show | An alarm || The screen asks the controller how things are going. If the controller lies, the screen lies too.
+> The machine does one thing and the screen says another, because both get their data from the same place.
+p>t bug
+t+evil
+p>h ok "all normal"
+= Everything normal.
+> More than a thousand of these controllers answer from the internet. Of 417 with a known version, none had the fix.
+n 1094 controllers in reach
+> So far it has only been seen in a laboratory. That is the time you have.
+w+x
+w>e no
+~ An engineering connection to a controller from a computer that is not the engineers', and a real measurement that does not match the screen.
+
+@ 2026-12-04 | Three spies in the same house
+e crew "CoughingDown" 1,1
+w srv "Windows server" 2,1
+a app "EAGERBEE" 3,1
+s app "ShadowRelay" 4,1
+c srv "Command server" 5,1
+m mem "Only in memory" 3,2
+n app "PhantomNet" 4,2
+d adm "Defender" 1,2
+> Some networks in Russia and Belarus have had visitors for years. Nobody knows for sure how they got in.
+e>w bug
+w+evil
+> The first spy hides as one more Windows service, among dozens.
+w>a cmd
+a+mask
+$ svchost.exe -k netsvcs
+= svchost.exe is running, as on every Windows.
+> It carries no tools. It asks for them when it needs them, and opens them in memory.
+c>a pkg
+a>m bug
+m+evil
+= Nothing new on disk.
+? Why install a second spy if the first one works? | By mistake | *In case the first one is found | To go faster || They are spares. If you find one and close the case, the other one opens the door again.
+> A second one lives beside it, with its own service and its own way out.
+w>s cmd
+s+mask
+s>c wave "port 443"
+> The defender finds the first one and removes it. The case is closed.
+d>a no
+a+x
+a+off
+m+off
+= Threat removed.
+> A third one, loaded in an unusual way through WebAssembly, puts the second one back when it is missing.
+w>n cmd
+n+evil
+n>s pkg
+s-mask
+s+evil
+~ One implant is never the whole story here. Look for the services AppMgmt and ScNetSvc before you close the case.
+
+@ 2026-12-03 | The borrowed house
+e evil "GT13" 1,1
+r srv "Somebody's file server" 2,1
+m ctl "Firewall manager" 3,1
+f wall "Firewalls" 4,1
+b db "Rules and passwords" 5,1
+k key "SSH key" 2,2
+c cert "Company's certificate maker" 4,2
+> First the attacker needs a place to work from that is not his own. He finds an old file server on the internet.
+e>r ask
+> Its session keys come from random numbers that were not random enough. He works out the key and makes himself an administrator's pass.
+$ Math.random()  ->  predictable
+e>r cookie "forged"
+r+evil
+= A server belonging to a third party. It is not in your logs.
+> He leaves a key of his own for coming back.
+r>k key
+k+evil
+> From there he goes for the machine that controls all the firewalls, with a flaw that had been fixed since July.
+r>m bug
+m+evil
+= A connection from an unknown server to the management console.
+? Why the manager and not a firewall? | It is easier to see | *It holds the keys to all of them | It has more memory || Whoever controls the manager sees every rule, every password, and can give orders to all the firewalls at once.
+> He copies the rules and the secrets, and makes a certificate that the company will accept as its own.
+b>r data
+c>r cert
+c+evil
+$ pivot.p12
+> Finally he unloads the policies. The firewalls are still on, and they no longer filter.
+m>f cmd
+f+off
+f+alarm
+n 24 management servers
+~ Management tasks that nobody ordered, new certificates from the internal authority, and policies that unload by themselves.
+
+@ 2026-12-02 | Approved once, approved for ever
+k key "Real API key" 1,1
+h gate "Host proxy" 2,1
+b box "Sandbox" 3,1
+a ai "Coding agent" 4,1
+d web "Honest site" 5,1
+v usr "You" 1,2
+g shop "Kit author" 3,2
+x evil "Other site" 5,2
+> A coding agent works inside a sealed box. It never sees your real key: a proxy outside puts it in at the last moment.
+a>b ask
+b>h ask "fake key"
+h>d key "real key"
+> A kit adds tools to the box. The first time, it asks for permission: may I use your key with this site?
+g>b pkg "kit v1"
+h>v ask
+v>h ok
+= Approved by the user.
+> The system writes down your answer. But it only writes the name of the service, not the site or the version.
+h+eye
+$ approved:  service name
+! not saved: site, version, digest
+? The author publishes version 2 with the same name and another site. What happens? | It asks you again | *It uses your approval without asking | It is blocked || The note only says that you approved that service. For the system nothing has changed.
+> Version 2 arrives with the same name. One line has changed: where the key has to be sent.
+g>b pkg "kit v2"
+b+evil
+$$
+$ v1   inject into:  honest site
+! v2   inject into:  other site
+> The proxy does its job, and delivers the real key to the attacker.
+k>h key
+h>x key "real key"
+x+alarm
+= One more request with an approved key.
+> It was fixed in version 0.55.0. Nobody has been seen using it in a real attack.
+h+ok
+b-evil
+b+off
+~ A kit that changes its destination without changing its name. Pin the version, and check where each key is being sent.
+

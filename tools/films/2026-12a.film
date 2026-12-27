@@ -1,0 +1,116 @@
+# Scripts for 10 to 12 December 2026
+
+@ 2026-12-12 | The numbers that lie
+e evil "STRUVITE" 1,1
+w web "Open internet" 2,1
+o plc "Old controllers" 3,1
+c plc "CompactLogix" 4,1
+t tank "Water, oil, gas" 5,1
+h ctl "Operator's screen" 5,2
+> A controller opens valves and starts pumps. Many are connected directly to the internet, and answer whoever calls.
+c>t ok
+c>h data
+> In July the group first makes noise. In two days it stops and locks about 1,800 older controllers.
+e>w ask "port 44818"
+w>o no
+o+lock
+o+x
+n 1800 controllers locked
+= Water utilities switch to manual operation.
+> While everyone looks there, a second wave begins, and this one is quiet. At first it only reads the values.
+e>w ask
+w>c ask
+c>e data "current values"
+$ read    alarm delay, limits, safety bits
+= A session on the usual industrial port.
+? It has no password and no exploit. How does it change the values? | It cannot | *It asks, and the controller obeys | It bribes an operator || The service that writes values does not ask who you are. Engineers use the same one, so there is nothing to break.
+> Then it writes. Alarms that take longer to sound, safety stops that are skipped, limits out of range.
+e>w cmd
+w>c cmd "write"
+! write   alarm delay: longer
+! write   shutdown and bypass bits: forced
+c+evil
+= A write that looks like an engineer's.
+> It comes back to check. In about 97% of the controllers it aimed at, a value had changed.
+c>e ok
+n 300 controllers, and more
+> And nothing stops. The plant keeps running, with the wrong numbers inside.
+c>t cmd
+t+alarm
+~ Connections to port 44818 from anything that is not an engineering station, and values that no longer match the approved copy.
+
+@ 2026-12-11 | The screen you cannot see
+v usr "Crypto trader" 1,1
+m mac "Mac" 2,1
+s ctl "Visible screen" 3,1
+b wallet "Accounts already open" 5,1
+e evil "Operator" 1,2
+h ctl "Hidden screen" 3,2
+r clock "Repair job" 2,2
+> A trader downloads what looks like the TradingView installer. The Mac warns him, and he chooses Open Anyway.
+v>m pkg
+m+alarm
+m+evil
+= An unsigned installer was allowed by the user.
+> It installs with a name that sounds like Apple, and in four places at once.
+$ com.apple.updateservice
+$ LaunchAgent + .zshrc + git hooks
+! repair job: every 300 s
+r+alarm
+? You find one of the four and delete it. What happens? | It is over | *The repair job puts it back | The Mac stops working || Every five minutes a job checks that the other pieces are still there. You have to remove all of them at the same time.
+> Now its best trick. macOS lets a program create a screen that is not connected to any monitor.
+m>h cmd "virtual display"
+h+hide
+= A new display. Nobody is looking at it.
+> On that screen it opens a browser with a copy of the user's profile. All the sessions are already open.
+m>h cookie
+h-hide
+h+evil
+e>h cmd
+> The operator clicks and reads inside the victim's accounts. On the real screen, nothing moves.
+h>b cookie
+b+evil
+s+ok
+> When the user copies a wallet address, the malware changes it for another.
+$$
+$ copied:   wallet address
+! pasted:   another address
+b>e coin
+~ A browser started with remote debugging on a copied profile, and git hooks that you did not install.
+
+@ 2026-12-10 | Six hours on a Saturday
+e evil "Attacker" 1,1
+r bot "Two old robot accounts" 2,1
+g repo "12 projects" 3,1
+c bot "Build system" 4,1
+k key "Secrets" 5,1
+x web "Outside server" 3,2
+u cert "Signature on software" 5,2
+> HashiCorp makes tools that many companies use to build their systems. Two robot accounts, created long ago, can still write to its projects.
+r>g ok
+> On a Saturday somebody uses them. They create new branches with a workflow of their own.
+e>r key
+r+evil
+r>g file
+= Two known robots at work, on a Saturday.
+> They do not touch the main code. It is enough that the build system runs the new branch.
+g>c cmd
+c+evil
+$ print( toJSON(secrets) )
+? The build log hides secrets with asterisks. How do they get out? | They cannot | *Encoded, so the filter does not recognize them | By phone || The filter looks for the exact text. If the secret is written in another form, it goes by.
+> The keys leave in three ways: to a server, to a public web service, and encoded in the build's own log.
+k>c key
+c>x key
+x+evil
+= Build jobs connect to an address nobody knows.
+> When a door closes, they try another. About six changes of method in 80 minutes.
+n 80 minutes, six methods
+> The fear is the signing key. With it, a false program would pass as genuine.
+k>u ask
+u+alarm
+> HashiCorp says there is no evidence that it left, or that any release was changed. It rotated the keys all the same.
+u-alarm
+u+ok
+r+off
+~ A machine account that pushes unsigned commits to new branches in many projects, and build jobs that talk to unknown servers.
+

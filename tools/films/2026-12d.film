@@ -1,0 +1,127 @@
+# Scripts for 1, 8 and 9 December 2026
+
+@ 2026-12-09 | The computer that does not exist
+e evil "Attacker" 1,1
+v vic "Employee" 2,1
+m cloud "Microsoft sign-in" 3,1
+f doc "Mail and files" 5,1
+d pc "MH- device" 3,2
+p key "Long-lived token" 4,2
+> A television signs in with a code that you type on another device. Attackers love that system, because the page really is Microsoft's.
+v>m ok
+> A confidential document arrives, protected with Adobe. To open it, sign in and type this code.
+e>v mail "NDA"
+v>m key "code"
+= Sign-in on the real Microsoft page.
+? The address is genuine, and so is the sign-in. What has the victim approved? | Opening the document | *The attacker's session | Nothing || The code belonged to the attacker's computer. By typing it, the victim gave their session to somebody else.
+> A script collects the tokens from another place.
+m>e key
+$ python-requests/2.32.5
+= Same account, now from a data center.
+> With them it registers a new Windows device in the company. That computer does not exist.
+e>m cmd
+m>d ok
+d+evil
+$ MH-<16 hex>   build 10.0.19041.928   no hardware IDs
+= New device registered.
+> The device gets a special token, the one that keeps a computer signed in. It can also pass the rule "registered devices only".
+d>p key
+p+evil
+p>f key
+f+evil
+> The company reacts and resets the password. The device does not use a password.
+v>m key "new password"
+m+ok
+p>f key
+= Password reset. The access continues.
+> It happened in 305 organizations in one month. To end it, the device has to go as well.
+n 468 devices that did not exist
+d+x
+d+off
+p+off
+f-evil
+~ A new device with a name that starts with MH- and no hardware identifiers, right after a sign-in with a code.
+
+@ 2026-12-08 | Paying does not bring it back
+l evil "Locker" 1,1
+o doc "Your file" 3,1
+c doc "Encrypted copy" 4,1
+s key "Recovery data" 5,1
+b clock "Restart" 1,2
+v vic "Company" 3,2
+> Ransomware usually takes care of one thing: the file must be recoverable, or nobody pays. This family is careless.
+l>o ask
+> One version makes an encrypted copy, takes a quick look at it, and destroys the original.
+o>c file
+c+lock
+o+x
+o+off
+$ check: marker present, minimum size
+> The quick look does not prove that the copy is complete. If it was cut short, there is nothing left to decrypt.
+c+alarm
+= One file gone, one file that nobody can open.
+> Another version writes on top of the original first, and only afterwards saves the data needed to undo it.
+o-x
+o-off
+l>o cmd "overwrite"
+o+lock
+o>s key
+? You notice the attack and pull the plug at once. Is it a good idea? | Yes, always | *It can destroy the only way back | It makes no difference || If you cut it between the two steps, the file is already overwritten and the recovery data was never written.
+> A restart between both steps and that file may be lost for ever, even if you pay.
+b+alarm
+b>l no
+s+x
+s+off
+> They ask for little, about 2,000 dollars, and threaten to publish the data. The samples contain no code to steal it.
+l>v talk "pay or we publish"
+n 2000 dollars, median demand
+> So the order changes. First capture the memory and keep the strange files. Then think about restarting.
+v>o ok
+$$
+$ keep:   .tmp   .meta   any remains
+~ Files ending in .tmp and .meta that grow next to your documents. Save them before you clean anything.
+
+@ 2026-12-01 | First the backups
+e evil "Affiliate" 1,1
+m page "Metabase" 2,1
+d srv "Domain" 3,1
+s shield "Defender" 4,1
+b db "Backups" 5,1
+a ai "AI assistant" 1,2
+f doc "Company files" 4,2
+c cloud "Locked cloud copy" 5,2
+> An attacker left his working folder open. It shows a complete intrusion, and the notes he kept with the help of an AI assistant.
+e>a talk
+a>e file "notes"
+> He gets in through a data analysis page. It lets him slip a question to the database without signing in.
+e>m bug
+$ session table:  + 1 administrator
+m+evil
+= A new administrator session in Metabase.
+> Installing the fix does not throw him out. The session he invented stays valid until the service restarts.
+m+ok
+e>m cookie
+? He already has the network. What does he attack first? | The files | *The backups | The website || With backups, the company recovers without paying. That is why he deletes them before encrypting anything.
+> He takes the domain's passwords, and gives an order that every computer obeys: switch off the protection.
+m>d key
+d+evil
+d>s cmd
+s+off
+= A new domain policy turns Defender off.
+> Now the backups. He waits until the deletion says it has finished.
+d>b no
+b+x
+b+off
+= Backup files deleted.
+> Only then does he encrypt. The order was deliberate.
+d>f lock
+f+lock
+$$
+$ 1. protection off
+$ 2. backups deleted
+! 3. encryption
+> One copy survived: the one in the cloud with a lock that does not allow deletion, not even by the administrator.
+d>c no
+c+ok
+c>f ok
+~ A policy that turns Defender off, followed by the deletion of backup files. Between the two there is still time.
