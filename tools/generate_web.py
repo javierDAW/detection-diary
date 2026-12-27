@@ -27,6 +27,7 @@ from generate_site import DAYS_DIR, DOCS, ROOT, derive_category, read_frontmatte
 TEMPLATE = ROOT / "tools" / "web_template.html"
 GLOSSARY = ROOT / "tools" / "web_glossary.yml"
 HOOKS = ROOT / "tools" / "web_hooks.yml"
+LINES = ROOT / "tools" / "web_lines.txt"
 TECH = re.compile(r"(?<!AML\.)\bT[01]\d{3}(?:\.\d{3})?\b")
 SECTION = re.compile(r"^##+ [^\n]*kill.?chain[^\n]*\n(.*?)(?=\n## |\Z)", re.S | re.M | re.I)
 
@@ -99,6 +100,11 @@ def main(argv) -> int:
     check = "--check" in argv
     cases, bad, blind, used = [], [], collections.Counter(), collections.Counter()
     hooks = yaml.safe_load(HOOKS.read_text(encoding="utf-8")) or {}
+    lines = {}
+    for ln in LINES.read_text(encoding="utf-8").splitlines():
+        if ln.strip() and not ln.startswith("#"):
+            key, affects, learn = (x.strip() for x in ln.split("|"))
+            lines[key] = (affects, learn)
     for readme in sorted(DAYS_DIR.rglob("README.md"), reverse=True):
         text = readme.read_text(encoding="utf-8")
         fm = read_frontmatter(text)
@@ -130,6 +136,7 @@ def main(argv) -> int:
             head, rest = title, ""
         h = hooks.get(date, {})
         cases.append({
+            "affects": lines.get(cid, ("", ""))[0], "learn": lines.get(cid, ("", ""))[1],
             "id": cid, "title": title, "name": h.get("name", head), "hook": h.get("hook", rest[:1].upper() + rest[1:]),
             "tldr": plain(re.sub(r"\s+", " ", section(text, "TL;DR"))), "play": game.is_file() or gjs.is_file(), **played(gjs, game), "actor": (fm.get("clusters") or [""])[0], "cat": cat,
             "path": folder.relative_to(ROOT).as_posix(), "stages": rows,

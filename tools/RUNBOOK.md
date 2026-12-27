@@ -30,6 +30,8 @@ python3 tools/generate_site.py
 
 # 4b. Story website (docs/index.html + docs/stories.json) from the README of
 #     each case. Optional: a plain-language name and hook in tools/web_hooks.yml.
+#     Write also one line per case in tools/web_lines.txt: who it affects and
+#     what the reader will learn. Without it the site shows neither.
 python3 tools/generate_web.py
 
 # 4c. Animations: one script per case in tools/films/*.film (format at the top
