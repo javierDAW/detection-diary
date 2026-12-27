@@ -3,12 +3,13 @@
 
     tools/games/<date>.js   one game: story, evidence, decisions and drawings
     tools/games/engine.js   how a game works, engine.css how it looks, art.js the drawing kit
+    tools/games/covers.js   draws the covers for the home page (needs node)
     docs/play/<date>.html   the page, with the film and the chosen rule of the case inside
 
 Usage: python3 tools/generate_games.py [--check]
 """
 from __future__ import annotations
-import importlib.util, json, re, shutil, sys
+import importlib.util, json, re, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,7 +25,7 @@ def main(argv: list[str]) -> int:
     data = json.loads((ROOT / "docs" / "films.json").read_text(encoding="utf-8"))
     stories = json.loads((ROOT / "docs" / "stories.json").read_text(encoding="utf-8"))["cases"]
     sources = {c["id"]: c["sources"][0] for c in stories if c.get("sources")}
-    errors, pages = [], []
+    errors, pages, before = [], [], None
     for src in sorted(SRC.glob("20*.js")):
         cid, text = src.stem, src.read_text(encoding="utf-8")
         folder = films.case_folder(cid)
@@ -45,7 +46,8 @@ def main(argv: list[str]) -> int:
             if not 1 <= int(a) <= int(b) <= steps:
                 errors.append(f"{cid}: film({a},{b}) but the film has {steps} steps")
         title = re.search(r"\btitle:\s*'((?:[^'\\]|\\.)*)'", text)[1].replace("\\'", "'")
-        case = {"id": cid, "repo": REPO, "path": folder.relative_to(ROOT).as_posix(), "files": files, "rule": rule, "rf": hit[0] if hit else "", "src": sources.get(cid)}
+        case = {"id": cid, "repo": REPO, "path": folder.relative_to(ROOT).as_posix(), "files": files, "rule": rule, "rf": hit[0] if hit else "", "src": sources.get(cid), "before": before}
+        before = [cid, title]
         blob = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         pages.append((cid, f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title>
@@ -68,6 +70,10 @@ def main(argv: list[str]) -> int:
             (OUT / f"{cid}.html").write_text(html, encoding="utf-8")
         for f in ("engine.js", "engine.css", "art.js"):
             shutil.copyfile(SRC / f, OUT / f)
+        if shutil.which("node"):
+            subprocess.run(["node", str(SRC / "covers.js")], check=True)
+        else:
+            print("  node is not installed: the covers of the home page were not drawn again")
     return 0
 
 

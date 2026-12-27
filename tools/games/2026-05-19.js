@@ -1,0 +1,50 @@
+(()=>{const{P,R,C,L,G,T,glow,pal,room,win,sky,devil,desk,mon,rack,mug,lamp,plant,per,lap,door,clock,shield}=A,p=pal.night;
+const zz=(x,y,s)=>G(x,y,s,T(0,0,'z',34,'#cdbbd0','font-weight="700" class="lit"')+T(26,-28,'z',46,'#cdbbd0','font-weight="700" class="lit"')+T(62,-66,'z',62,'#cdbbd0','font-weight="700" class="lit"'));
+const guard=(x,y,s)=>G(x,y,s,P('M-90 130Q-90 40 0 40T90 130z','#3f6fa8')+R(-16,16,32,36,'#b87a5a',8)+C(0,-10,46,'#d99a7a')+P('M-52-22Q-50-70 0-70T52-22z','#2b3f5c')+R(-58,-28,116,12,'#170d1f',5)+P('M-10-52h20v14l-10 8-10-8z','#ffc27d')+L('M-26-2q8 7 16 0M10-2q8 7 16 0','#170d1f',4)+C(0,18,6,'#7a3a2c')+R(28,80,26,16,'#ffc27d',3));
+play({title:'The night shift is asleep',dek:'The guard is good, and nobody has fought with him. They have only waited for the moment when nobody wakes him up.',
+alt:'A guard asleep on a chair in front of a wall of servers. Behind him, on tiptoe, a horned shadow walks past with a lantern.',
+cover:room(p,606)+[640,830,1020].map((x,i)=>rack(x,90,150,420,{seed:i+2,f:'#0b0718',u:'#2a2147'})).join('')+glow(1080,430,260,240,'#ff8a4c',.5)+devil(1040,600,1.45,'#0b0718','#ff8a4c')+G(1160,520,1,L('M0-70V-40','#170d1f',6)+R(-24,-40,48,66,'#170d1f',6)+R(-16,-32,32,50,'#ffc27d',3,'class="lit"'))+R(690,490,230,150,'#4a2838',14)+guard(790,480,1.25)+R(660,560,40,90,'#4a2838',10)+R(900,560,40,90,'#4a2838',10)+zz(860,370,1),
+who:{h:'bun',hair:'#170d1f',skin:'#e8b898',top:'#7a1f2c',hs:1},
+scenes:[
+{when:'Sunday 3 May, 02:10',h:'A guard who never sleeps',alt:'A person on duty at night with a monitor.',nice:'thought like the one who wants to get past',
+art:room(p)+win(p,60,30,320,230,{stars:1,moon:[.6,.3,26],m:1,seed:6,lit:'#ffd9a8'})+desk(p,336,-300,1800,90)+mon(560,50,320,210,shield(144,90,1.05,'#2f6f73')+L('M122 90l16 16 32-36','#fff',10),'#0b0718','#14102c')+per(400,240,.86,{h:'bun',hair:'#170d1f',skin:'#e8b898',top:'#7a1f2c',hs:1})+mug(960,336,1),
+p:['You are on duty. All the servers have an agent that watches them: if it sees a ransomware, it stops it. Tonight, somebody with a real password is already inside one of them. He has tried his program twice, and the guard has stopped it both times.'],
+hint:'That agent is usually called an EDR. It lives inside Windows and starts with it.',
+task:{type:'pick',q:'If you were him, what would you do?',o:[
+['Improve the program until the guard does not recognize it.','You can do it. It takes weeks, and he would learn too.'],
+['Start the building without the guard.','Yes. Windows has a safe mode for when something is broken. It starts with the minimum, and the agent is not on the list.',1],
+['Turn off the agent.','It has protection against that. It defends itself, and warns.']],
+after:film(1,2)},next:'You have three orders'},
+{when:'Sunday 3 May, 02:31',h:'Three orders before the restart',alt:'Three dominoes about to fall.',nice:'saw the order that nobody gives at that hour',
+art:room(p)+desk(p,336,-300,1800,90)+[420,540,660,800].map((x,i)=>`<g transform="translate(${x} 336) rotate(${[24,14,0,0][i]} 0 0)">${R(-22,-150,44,150,i===3?'#ff5b36':'#f7ecdc',6)}${i===3?devil(0,-50,.17,'#170d1f','#ff5b36'):C(0,-112,7,'#170d1f')+C(0,-40,7,'#170d1f')+R(-14,-78,28,4,'#170d1f')}</g>`).join('')+clock(1010,150,70,2,31),
+p:['On the server FILES-02 there has been activity for a few minutes. All of it is done with tools that belong to Windows.'],
+task:{type:'tap',q:'Which of these orders should isolate the server by itself, without waking anybody up?',rows:[
+{t:'02:28',b:'A folder is listed',s:'C:\\Windows\\Debug',r:'dir C:\\Windows\\Debug',why:'A folder that nobody opens. It is curious, and you should remember it. But it does not deserve cutting off a server.'},
+{t:'02:29',b:'A task called Perf_sys is created',s:'it sounds like performance',r:'schtasks /create /tn Perf_sys ...',why:'It is theirs. But hundreds of tasks are created each day, and with this alone you would be cutting off servers all night long.'},
+{t:'02:31',b:'The next start is set to safe mode',s:'on a server, and there is nobody in front of it',r:'bcdedit /set {default} safeboot minimal',hit:1},
+{t:'02:32',b:'It is asked to restart',s:'in 5 seconds',r:'shutdown /r /t 5',why:'You have five seconds left. With the one before, you had a little more than a minute.'}],
+won:'That one. A person only does it if she is sitting in front of the machine, with a screwdriver in her hand. From a distance, at half past two in the morning, there is no good reason.',
+after:film(3,3,'Who wakes up, and who does not')},next:'If you arrive late'},
+{when:'Sunday 3 May, 02:34',h:'The building is dark',alt:'A dark server room with only one light.',nice:'knew that silence was a signal',
+art:R(0,0,1200,420,'#0b0718')+[200,420,640,860].map((x,i)=>rack(x,60,140,290,{seed:i,f:'#070512',u:'#14102c'})).join('')+glow(700,250,260,160,'#ff8a4c',.45)+devil(720,346,1,'#070512','#ff8a4c')+R(0,346,1200,90,'#070512'),
+p:['This is how FILES-02 starts at 02:34. Look at who is on the list.'],
+body:lens([['Normal start','<div>Windows</div><div>Network</div><div><b>Antivirus</b></div><div><b>Your agent</b></div><div>File sharing</div>'],['This start','<div>Windows</div><div>Network</div><div><mark>irnagentd</mark></div>']]),
+task:{type:'pick',q:'And on your screen, what appears?',o:[
+['A lot of alarms.','Who was going to send them to you? The one who sends them has not been woken up.'],
+['Nothing. The server stops talking, and the rest is as always.','That is it. It is the worst minute of the night, and also the most silent. An agent that stops talking is an alarm, if you have asked for it to be one.',1],
+['A notice of safe mode.','Windows does not warn anybody. The person who is sitting in front of the screen sees it, and there is nobody.']],
+after:film(4,6)},next:'The other eleven'},
+{when:'Sunday 3 May, 02:40',h:'There are eleven servers left',alt:'Five doors',nice:'protected the other eleven',
+p:['They do not usually go for one. The same password works on all of them.'],
+task:{type:'fix',btn:'Now',acts:[['iso','Isolate FILES-02 at the network, not at the agent'],['oth','Look for the same order on the other eleven, and undo it'],['acc','Block the account that they are using'],['bkp','Take the backups off the network'],['auto','Make the safe mode order isolate a server by itself'],['re','Restart FILES-02 to see if it recovers']],
+stand:[['iso','The first server','Cut at the switch. The agent was asleep, and you did not need it.','It is encrypting the shared drives of the others from there.'],['oth','The other eleven','Two had the order prepared. They will start normally.','At 02:55 two more go dark.'],['acc','The password','It no longer opens.','It is a real one, and it still works.'],['bkp','The backups','Out of their reach.','They are on their list, right after the servers.'],['auto','The next night','It will take three seconds, and nobody will have to be awake.','Next time you will have to be this lucky again.']],
+all:'One server lost, eleven saved. At six, you turn the light on.',note:{re:'You restarted FILES-02. It started again in safe mode, without a guard, and went on encrypting from where it was.'}}}],
+truth:[['A server in safe mode.','They had set it as the next start, without the antivirus and with their own program.','This rule sees the three orders.','sigma/embargo_safemode'],
+['A driver called Sysmon.','They brought an old one, signed and with a flaw, to close security programs from below.','This one looks for it.','sigma/byovd'],
+['Files in the Debug folder.','They kept their tools there, because nobody opens it.','This one looks at that folder.','sigma/embargo_mdeployer'],
+['Silence.','The agent was off. There was nobody to warn you.','This query joins the order and the restart.','kql/embargo_safemode']],
+rule:'sigma/embargo_safemode',ruleP:'It is the last moment in which your guard is awake. Let it act by itself.',
+keep:['Nobody fights with a guard if they can wait until he falls asleep.','An agent that stops talking is an alarm.','What matters most should not depend on only one guard.'],
+real:'the Embargo ransomware, its two tools (MDeployer and MS4Killer), the start in safe mode without the antivirus, the old driver with the name of Sysmon, the Debug folder and the task Perf_sys. ESET described it, and TRM Labs thinks that it may be the heir of BlackCat.',
+made:'you, the twelve servers, the name FILES-02 and all the hours. The two attempts that the guard stopped are also part of the story.'});
+})();

@@ -48,5 +48,5 @@ truth:[['A call from IT.','It is where everything was decided. No tool of yours 
 rule:'kql/srg_bulk',ruleP:'A new support tool, and a lot of data in the half hour that follows. It is the whole case in one question.',
 keep:['If IT calls you, hang up and call IT.','A thief with no virus sets off no alarm.','A backup does not give you back a secret.'],
 real:'the Silent Ransom Group (Luna Moth), the invoice and the call, the authentic support tools, the 30 minutes until the threat, the more than 38 firms published, the visits with a USB drive and the network of devices in 18 countries. The FBI warned about it on 26 May 2026.',
-made:'Nadia, the partner, the firm, the graph and the hours.'});
+made:'Nadia, the partner, the firm, the graph, the hours and the three countries of the last scene.'});
 })();

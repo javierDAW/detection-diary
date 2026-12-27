@@ -1,0 +1,50 @@
+(()=>{const{P,R,C,L,G,T,glow,pal,room,win,devil,desk,mon,rack,mug,lamp,plant,per,lap,key,paper,env}=A,p=pal.blood;
+const bigkey=(c)=>C(0,-150,86,'none',`stroke="${c}" stroke-width="44"`)+R(-24,-70,48,330,c)+R(24,150,70,36,c,4)+R(24,210,48,36,c,4);
+const cutk=(i,x,y,r,c,o)=>`<clipPath id="k${i}">${R(-160,[-280,-110,30,150][i],320,[166,136,116,140][i],'#000')}</clipPath><g transform="translate(${x} ${y}) rotate(${r})" opacity="${o}"><g clip-path="url(#k${i})">${bigkey(c)}</g></g>`;
+const bar=(v)=>{const seg=[1,2,3,4].map(i=>{const x=60+(i-1)*172,done=v>=i,lost=v>i;return R(x,60,160,90,done?'#5a1a2b':'#f7ecdc',6)+(done?T(x+80,116,'locked',22,'#ffb067'):T(x+80,116,'piece '+i,22,'#170d1f'))+(done?T(x+80,186,lost?'number lost':'number '+i,18,lost?'#ff5b36':'#7fd6cb','font-weight="700"'):'')}).join('');return`<svg viewBox="0 0 800 340" role="img" aria-label="A file in four pieces and a box with one number">${R(0,0,800,340,'#24101a')}${T(400,38,'One large file',20,'#ffe9d0')}${seg}${R(300,220,200,90,'#8a5a3c',8)}${R(312,232,176,66,'#24101a',5)}${T(400,276,v?'number '+v:'empty',30,v?'#7fd6cb':'#8f7f90','font-weight="700"')}${T(400,330,'The box',17,'#ffe9d0')}</svg>`};
+play({title:'They cannot give it back either',dek:'The gang has kept its word. It has given you the key, and the key is good. The files still do not open.',
+alt:'A huge golden key broken in four. Three of the pieces fade away. A horned figure shrugs behind it.',
+cover:room(p,606)+glow(880,340,380,320,'#ffc27d',.35)+devil(720,606,1,'#16070e','#ffc27d')+cutk(0,960,340,-14,'#d9a05f',.55)+cutk(1,1010,372,10,'#d9a05f',.6)+cutk(2,930,384,-8,'#d9a05f',.7)+cutk(3,980,400,5,'#ffd9a0',1),
+who:{h:'long',hair:'#170d1f',skin:'#c68a64',top:'#6d6397'},
+scenes:[
+{when:'Tuesday 28 April, 08:15',h:'"They are professionals"',alt:'A meeting room with worried people and a letter.',nice:'asked for a large file',
+art:room(p)+win(p,820,30,300,220,{sun:[.5,.5,30],m:1})+desk(p,336,-300,1800,90)+env(600,280,1,'#f7ecdc')+[[260,{h:'bald',skin:'#d99a7a',top:'#170d1f',gl:1,sad:1}],[430,{h:'curly',hair:'#8a3a2c',skin:'#e8b898',top:'#c9803f',sad:1}],[780,{h:'long',hair:'#170d1f',skin:'#c68a64',top:'#6d6397'}]].map(([x,o])=>per(x,240,.86,o)).join(''),
+p:['A company that makes windows has been encrypted since Sunday. You have been called in to help. The managing director wants to pay today.','"I have talked to them. They are professionals," he says. "They have proved that it works: I sent them a file and they gave it back to me, perfect."'],
+body:chat('The gang\'s page',[[1,'Prove it.'],['-','logo.png, 41 KB'],[0,'Here you have it. You see that we are serious.'],['-','logo.png, open and correct']]),
+task:{type:'pick',q:'What do you ask him for?',o:[
+['For them to give a discount.','They will give it to you, delighted. You will see why.'],
+['For them to try with one of the large ones: the database.','The director shrugs, and sends it. The answer takes six hours: "It is too big for a test." Nobody has told you no so politely.',1],
+['For another small file, in case it was luck.','It will go just as well. With the small ones, they do it well.']],
+after:film(1,1)},next:'See what their program does'},
+{when:'Tuesday 28 April, 15:00',h:'A box in which only one fits',alt:'A workbench with a small box and four numbers.',nice:'saw where the numbers were lost',
+art:room(p)+desk(p,336,-300,1800,90)+[1,2,3,4].map((n,i)=>G(320+i*130,i===3?250:170-i*8,1,R(-40,-46,80,92,i===3?'#7fd6cb':'#f7ecdc',10,i===3?'':'opacity=".45"')+T(0,20,n,54,'#170d1f','font-weight="700"'))).join('')+R(640,296,140,60,'#8a5a3c',6)+lamp(970,336,1.1),
+p:['That same day, some researchers publish an analysis of the program. To encrypt a file you need two things: a key, and a different number for each piece. Without the number, the key is of no use.','Their program cuts the large files in four. This is the box where it keeps the numbers.'],
+hint:'That number is called a nonce. It is not secret: it is enough to save it next to the file. But you have to save it.',
+task:{type:'scrub',q:'Encrypt a large file, piece by piece. Stop when the first number is lost.',btn:'It has just been lost',n:5,from:0,hit:[2,2],frame:bar,lab:v=>['Not begun','Piece 1 encrypted','Piece 2 encrypted','Piece 3 encrypted','Piece 4 encrypted'][v],
+early:'Number 1 is in the box, safe and sound. Nothing has been lost yet.',late:'By now they have lost more than one. When did it begin?',
+won:'When it encrypts the second piece. It puts number 2 in the same box, on top of number 1. At the end, only the fourth remains. Three quarters of the file have no way back, not for you and not for them.',
+after:film(2,4,'Three quarters without a way back')},next:'Do the sums'},
+{when:'Tuesday 28 April, 16:10',h:'The limit is 128 kilobytes',alt:'Shelves with files of different sizes.',nice:'knew what could still be saved',
+art:room(p)+desk(p,336,-300,1800,90)+[[260,40,'#7fd6cb'],[380,60,'#7fd6cb'],[540,150,'#ff5b36'],[720,220,'#ff5b36'],[920,280,'#ff5b36']].map(([x,h,c])=>R(x-46,336-h,92,h,c,5)+R(x-34,336-h+12,50,6,'#170d1f',2,'opacity=".5"')).join('')+L('M100 262H1100','#ffc27d',4,'stroke-dasharray="10 10"')+T(160,250,'128 KB',22,'#ffc27d','font-weight="700"'),
+p:['Below that size, their program does not cut the file, and does it well. Above it, the file is lost. The director wants to know what he would be buying.'],
+task:{type:'tap',q:'If he pays, which of these will he get back?',rows:[
+{t:'2 TB',b:'The virtual disks of the servers',s:'the whole company lives there',r:'*.vmdk  size > 131072 -> 4 chunks, 3 nonces lost',why:'Over the limit, by far. Lost.'},
+{t:'80 GB',b:'The database of orders',s:'eleven years of windows',r:'orders.mdf  size > 131072',why:'Over the limit. Lost, although they do not say it.'},
+{t:'60 KB',b:'The letter templates',s:'"Dear client:"',r:'letters/*.docx  size < 131072 -> single nonce saved',hit:1},
+{t:'300 GB',b:'The backups that were connected',s:'they encrypted them too',r:'*.vbk  size > 131072',why:'Over the limit, and besides, it is the first thing that they look for.'}],
+won:'The letter templates. That is what he would be paying for. The director looks at the ceiling for a while.',
+after:film(5,6)},next:'So then, what do we do?'},
+{when:'Tuesday 28 April, 17:00',h:'Without a key, and without a hurry',alt:'Five doors',nice:'looked for what did not depend on them',
+p:['It is bad news, and it is a relief: there is nobody to negotiate with. There are two computers that were still encrypting when somebody pulled out the cable. They are still on.'],
+task:{type:'fix',btn:'Get to work',acts:[['mem','Copy the memory of the two computers that are on'],['old','Look for old copies: disks in drawers, the accountant, the cloud'],['keep','Keep all the encrypted files'],['in','Find out how they got in, before you rebuild'],['oth','Tell other victims, through the police'],['pay','Pay, just in case']],
+stand:[['mem','The lost numbers','Copied. The last numbers may still be in there, and with them, some files.','Somebody turned them off so that they would rest. It was the only place where the numbers could be.'],['old','What can be recovered','The accountant had March. The designer, the plans. It is not everything. It is a company again.','Nobody has asked the accountant.'],['keep','The encrypted files','On a disk, in a drawer, with a label.','Deleted to make room. If one day a way is found, there will be nothing to try it on.'],['in','The door','It was a key stolen from a programming tool. Changed.','They rebuild with the same door open.']],
+all:'On Friday they make a window. Everybody goes down to see it.',note:{pay:'And they paid. The key arrived, and was good. The letter templates have been recovered.',oth:'You told the others. One was about to pay that afternoon.'}}}],
+truth:[['Professionals who prove that it works.','They prove it with a small file. With those, it works.','This rule recognizes the mark that the family leaves.','sigma/vect_kill'],
+['Many programs that close at once.','It closed databases, mail and Office so as to be able to touch their files.','This query counts them.','kql/vect_mass'],
+['A start in safe mode.','It prepared it before it encrypted.','This one sees that order.','sigma/vect_safeboot_bcd'],
+['A key that does not open.','Three of the four numbers had been overwritten by the program itself.','','']],
+rule:'sigma/vect_kill',ruleP:'It leaves this mark so as not to encrypt twice. For you, it says which family it is, and that there is nothing to buy.',
+keep:['Before you talk about money, find out which family it is.','A test with a small file proves nothing.','Whoever attacks you also makes mistakes, and you pay for those as well.'],
+real:'the ransomware VECT 2.0, the four pieces, the three lost numbers, the limit of 131,072 bytes and the versions for Windows, Linux and ESXi. Check Point Research published it on 28 April 2026.',
+made:'the window company, its director, the conversation with the gang, the files and the days. Whether something can be recovered from the memory depends on each case.'});
+})();

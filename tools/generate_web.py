@@ -31,6 +31,16 @@ TECH = re.compile(r"(?<!AML\.)\bT[01]\d{3}(?:\.\d{3})?\b")
 SECTION = re.compile(r"^##+ [^\n]*kill.?chain[^\n]*\n(.*?)(?=\n## |\Z)", re.S | re.M | re.I)
 
 
+def played(js: Path, page: Path) -> dict:
+    """Title and first line of a game, for its card on the home page."""
+    if not js.is_file():
+        m = re.search(r'<meta name="description" content="([^"]*)"', page.read_text(encoding="utf-8")) if page.is_file() else None
+        return {"dek": m[1]} if m else {}
+    head = js.read_text(encoding="utf-8")
+    get = lambda k: re.search(rf"\b{k}:\s*'((?:[^'\\]|\\.)*)'", head)[1].replace("\\'", "'")
+    return {"game": get("title"), "dek": get("dek")}
+
+
 def plain(s: str) -> str:
     s = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", s)
     return s.replace("**", "").replace("\\|", "|").strip()
@@ -111,7 +121,7 @@ def main(argv) -> int:
         date, title = str(fm["date"]), str(fm.get("title", ""))
         used[date] += 1
         cid = date + ("" if used[date] == 1 else "-" + str(used[date]))
-        game = folder / "investigate.html"
+        game, gjs = folder / "investigate.html", ROOT / "tools" / "games" / f"{cid}.js"
         if game.is_file() and not check:
             (DOCS / "play").mkdir(parents=True, exist_ok=True)
             shutil.copyfile(game, DOCS / "play" / f"{cid}.html")
@@ -121,7 +131,7 @@ def main(argv) -> int:
         h = hooks.get(date, {})
         cases.append({
             "id": cid, "title": title, "name": h.get("name", head), "hook": h.get("hook", rest[:1].upper() + rest[1:]),
-            "tldr": plain(re.sub(r"\s+", " ", section(text, "TL;DR"))), "play": game.is_file() or (ROOT / "tools" / "games" / f"{cid}.js").is_file(), "actor": (fm.get("clusters") or [""])[0], "cat": cat,
+            "tldr": plain(re.sub(r"\s+", " ", section(text, "TL;DR"))), "play": game.is_file() or gjs.is_file(), **played(gjs, game), "actor": (fm.get("clusters") or [""])[0], "cat": cat,
             "path": folder.relative_to(ROOT).as_posix(), "stages": rows,
             "rules": [[e, t, f.relative_to(folder).as_posix()] for e, t, f, _ in rs],
             "yara": len(list(folder.glob("yara/*.yar"))), "suricata": len(list(folder.glob("suricata/*.rules"))),
