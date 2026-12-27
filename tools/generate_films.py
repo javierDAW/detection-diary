@@ -26,7 +26,8 @@ After the film, what the reader does with it (optional, all or none):
     first One thing to do, in order.
     never One mistake to avoid.
 
-The first field of a signal is an icon. Rules are named by folder and the start
+The first field of a signal is an icon or a kind of actor. `@+ 2026-12-18` adds these lines to a film
+written in an earlier file. Rules are named by folder and the start
 of the file name; their text is copied to docs/rules/<case>.json.
 
 Kinds and icons are listed at the top of tools/film.js. Every fact comes from
@@ -65,7 +66,10 @@ def parse(path, kinds, icons, films, errors):
         def bad(msg):
             errors.append(f"{path.name}:{no}: {msg}: {line[:80]}")
 
-        if line.startswith("@"):
+        if line.startswith("@+"):  # signals of a film that lives in another file
+            film, step = films.get(line[2:].strip()), None
+            if film is None: bad("no film with this id yet")
+        elif line.startswith("@"):
             key, _, title = line[1:].partition("|")
             if key.strip() in films:
                 bad("second script for this case")
@@ -81,7 +85,7 @@ def parse(path, kinds, icons, films, errors):
         elif line.startswith("signal "):
             part = [x.strip() for x in line[7:].split("|")]
             if len(part) != 5: bad("a signal needs five fields"); continue
-            if part[0] not in icons: bad(f"unknown icon {part[0]}")
+            if part[0] not in icons and part[0] not in kinds: bad(f"unknown icon {part[0]}")
             folder, files = case_folder(film["id"]), []
             for ref in filter(None, (x.strip() for x in part[3].split(","))):
                 hit = sorted(folder.glob(ref + "*")) if folder else []
