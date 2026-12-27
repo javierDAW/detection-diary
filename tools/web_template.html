@@ -80,15 +80,15 @@ header nav a.cur{box-shadow:inset 0 -3px var(--teal)}header nav #ng.cur{box-shad
 .cov{background:var(--pale)}.cov .g{display:grid;gap:28px 56px}.cov .n{font:900 clamp(60px,9vw,112px)/1 var(--serif)}.cov p{max-width:34em}.cov li{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 10px;padding:6px 0}.cov li i{display:block;height:10px;border-radius:3px;background:var(--hot);align-self:center}.cov li span:first-child{grid-column:1/-1;font-size:16px;line-height:1.3}
 @media(min-width:900px){.cov .g{grid-template-columns:1fr 1.2fr}}
 .find{display:grid;gap:10px;margin-bottom:12px}.find input,.find select{height:50px;padding:0 14px;border:1px solid var(--soft);background:var(--deep);border-radius:10px;font-size:18px}@media(min-width:700px){.find{grid-template-columns:1fr 260px}}
-.row{display:grid;gap:4px 32px;padding:18px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.row h3{font-size:29px;margin-bottom:4px;overflow-wrap:anywhere}.row p{color:var(--soft);line-height:1.5;font-size:16px;overflow-wrap:anywhere}.row .strip{margin-top:8px}
-@media(min-width:800px){.row{grid-template-columns:150px 1fr 200px}.row .strip{margin-top:12px}}
+.row{display:grid;gap:4px 32px;padding:18px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.row h3{font-size:29px;margin-bottom:4px;overflow-wrap:anywhere}.row p{color:var(--soft);line-height:1.5;font-size:16px;overflow-wrap:anywhere}.row p b{color:var(--ink)}.row small b{color:var(--teal)}.rc{font-size:16px;line-height:1.4;margin-top:6px}.rc b{display:block}.rc span{display:block;color:var(--soft);overflow-wrap:anywhere}
+@media(min-width:800px){.row{grid-template-columns:150px 1fr 200px}.row small span{display:block}}
 #more{border-radius:8px;border:1px solid var(--ink);background:none;padding:0 22px;height:48px;font-weight:700;margin-top:20px}
 </style>
 </main>
 <main id="games" hidden><section class="sec"><div class="in"><h1 class="vw">Weekly games</h1><p class="lede" id="done"></p><div class="wall" id="wallall"></div></div></section></main>
 <main id="attacks" hidden>
 <section class="sec" id="cases"><div class="in"><h1 class="vw" id="allh">Daily attacks</h1><p class="lede" id="cnt"></p><div class="find"><input id="q" type="search" placeholder="Actor, technique, product or CVE" aria-label="Search the attacks"><select id="cat" aria-label="Topic"></select></div>
-<p style="color:var(--soft);font-size:16px;margin-bottom:12px">Each bar is one step of the attack: filled if a rule watches it, outlined in orange if none does.</p><div id="list"></div><p id="none" hidden>No attack matches. Try another word or choose all topics.</p><button id="more">Show more</button></div></section>
+<div id="list"></div><p id="none" hidden>No attack matches. Try another word or choose all topics.</p><button id="more">Show more</button></div></section>
 <section class="sec cov"><div class="in g"><div><p class="n" id="cn"></p><p id="cp"></p></div><div><h2 style="font-size:34px;margin-bottom:12px">Techniques most often left without a rule</h2><ul id="cl"></ul></div></div></section>
 </main>
 
@@ -186,11 +186,12 @@ const map=(c,j)=>{
  const go=p&&ic?`<g>${I[ic]}${still?`<animateMotion dur="1s" path="${p}" keyPoints=".5;.5" keyTimes="0;1" calcMode="linear" fill="freeze"/>`:`<animateMotion dur="2.6s" repeatCount="indefinite" path="${p}" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/>`}</g>`:'';
  return `<svg viewBox="0 0 500 400" role="img" aria-label="${esc(now[2])}"><rect x="132" y="6" width="364" height="352" rx="16" fill="#1c1027"/><text class="z" x="136" y="384">Inside the organization</text><text class="z" x="24" y="384">Outside</text>${e}${[...u].map(k=>{const n=NODE[k];return `<g class="nd ${hit.has(k)?'hit':''}" transform="translate(${n[0]} ${n[1]})">${hit.has(k)&&k!=='att'?'<use href="#dv" transform="translate(27 -14) scale(.13)" fill="#ff5b36"/>':''}<g transform="scale(.92)">${N[n[3]]}</g><text y="47">${n[2]}</text></g>`}).join('')}${go}</svg>`};
 const strip=(c,j=-1)=>c.stages.map((s,i)=>`<i class="${s[3].length||!s[2].length?'':'no'} ${i===j?'on':''}"></i>`).join('');
-const bar=c=>{const g=c.stages.filter(s=>s[2].length&&!s[3].length).length;return `<div class="strip" role="img" aria-label="${c.stages.length} steps, ${g} without a rule">${strip(c)}</div>`};
+// how much of the attack the rules of the case cover, in words. Only the steps with an ATT&CK technique count
+const bar=c=>{const t=c.stages.filter(s=>s[2].length),g=t.filter(s=>!s[3].length).map(s=>esc(s[0])),n=t.length-g.length;return!t.length?'':`<div class="rc"><b>${g.length?n?`Rules for ${n} of ${t.length} steps`:'No rules yet':`Rules for all ${t.length} steps`}</b>${g.length&&n?`<span>No rule for: ${g.length>3?g.slice(0,2).join('; ')+` and ${g.length-2} more`:g.join('; ')}</span>`:''}</div>`};
 
 let show=15,io=null,tm=0;
 const list=()=>{const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),k=$('cat').value,h=A.filter(c=>(!k||c.cat===k)&&q.every(w=>c.q.includes(w)));
- $('list').innerHTML=h.slice(0,show).map(c=>`<a class="row" href="#${c.id}"><small>${day(c.id)}<br>${CAT[c.cat]}${FM[c.id]?'<br><b class="an">Animated</b>':''}</small><div><h3>${esc(c.name)}</h3><p>${md(c.hook,false)}</p></div>${bar(c)}</a>`).join('');
+ $('list').innerHTML=h.slice(0,show).map(c=>`<a class="row" href="#${c.id}"><small><b>${day(c.id)}</b> <span>${CAT[c.cat]}</span></small><div><h3>${esc(FM[c.id]?.t||c.name)}</h3><p><b>${esc(c.name)}.</b> ${md(c.hook,false)}</p></div>${bar(c)}</a>`).join('');
  $('none').hidden=!!h.length;$('more').hidden=h.length<=show;$('allh').textContent=q.length||k?`${h.length} ${h.length===1?'attack':'attacks'}`:'Daily attacks'};
 // the building: a fixed pattern of windows, one of them occupied by the wrong person
 const wins=()=>{let h='';for(let y=0;y<8;y++)for(let x=0;x<6;x++){const X=694+x*70,Y=124+y*74,k=(x*7+y*5)%11;if(x===3&&y===3)h+=`<rect x="${X-6}" y="${Y-6}" width="62" height="64" fill="#ff5b36"/><rect class="lit" x="${X-6}" y="${Y-6}" width="62" height="64" fill="#ff8a4c"/><use href="#dv" transform="translate(${X+25} ${Y+58}) scale(.26)" fill="#170d1f"/><use href="#face" transform="translate(${X+25} ${Y+58}) scale(.26)" fill="#ffd9a8"/>`;else h+=`<rect x="${X}" y="${Y}" width="50" height="52" fill="#241433"/>`+(k===2||k===9?`<rect x="${X}" y="${Y}" width="50" height="52" fill="#ffd9a8" opacity="${k===2?.85:.5}"/><path fill="#241433" d="M${X+8} ${Y+52}v-14h20v14zM${X+34} ${Y}h3v52h-3z"/>`:k===5?`<rect class="bl" style="animation-delay:-${x*3+y}s" x="${X}" y="${Y}" width="50" height="52" fill="#7fd6cb"/>`:'')}$('wins').innerHTML=h};wins();
