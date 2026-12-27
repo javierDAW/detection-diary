@@ -1,0 +1,337 @@
+# Scripts for 1 to 6 July 2026
+
+@ 2026-07-06 | A browser that nobody sees
+e evil "ToddyCat" 1,1
+t clock "Kaspersky task" 2,1
+p pc "Work PC" 3,1
+c cookie "Open session" 4,1
+h web "Hidden browser" 3,3
+g cloud "Google" 5,1
+m mail "Her Gmail" 5,3
+> The group is already inside a computer. It wants to read the mail, but the passwords are well encrypted.
+e>t cmd
+t+mask
+$ KasperskyEndpointSecurityEDRAvp
+= A task of an antivirus.
+? The passwords cannot be read. What else is there? | Nothing | *A session that is already open: Google already knows her | Her phone || You do not need the key if somebody has left the door open. The browser is signed in all day.
+> It copies the folder of the browser, with its open session. And it opens another browser with the copy, without a window.
+t>p cmd
+p>c ask
+c>h cookie
+h+evil
+$ chrome --headless --remote-debugging-port=...
+= Another Chrome. She does not see it.
+> This one obeys a program. It goes to Google's page and presses the button: allow this application to read my mail.
+h>g ask
+g>h ask "allow?"
+h>g ok
+> Google sees the usual computer, with the usual session. It gives the permission.
+g>h key "permit"
+h>e key
+e+mask
+> From there on, they read the mail from their house. Without a password, without her browser and without the hidden one.
+e>g key
+g>m ask
+m>e mail
+m>e mail
+m+alarm
+= An application is reading mail. She authorized it.
+~ A Chrome without a window and with remote control on. Nobody opens a browser in order not to see it.
+signal eye | A browser without a window and with remote control | Processes | sigma/umbrij_browser, kql/umbrij_headless | Programmers do it in their tests. On an accounts computer, it is the attack.
+signal clock | A task that says that it is Kaspersky's | Scheduled tasks | sigma/umbrij_masq, kql/umbrij_masq | If you do not have Kaspersky, it is over. If you do, look at what it launches.
+signal imp | A signed program loads a library from a preparation folder | Loaded libraries | sigma/umbrij_dll, kql/umbrij_dll | It is how they start without the antivirus complaining.
+signal cert | A new permission for an application to read Gmail | Google's audit log | kql/umbrij_gw | They use the number of a real Google tool. Ask who needed to migrate mail that day.
+blind The press of the button | For Google, she pressed it. Everything matches: computer, address and session.
+blind Reading from outside | Once the permission is given, it no longer passes through your network. You will only see it in Google's log.
+first Look at who opened that browser, and with which options.
+first Look for a copy of the browser's folder called BackupFiles.
+first Take away the permission of the application in Google. That is what cuts the reading.
+first Look at how much mail has been read, and since when.
+first Isolate the computer, and look for the false task.
+never Change only the password. The permission does not depend on it.
+never Suppose that she gave the permission. Ask her.
+
+@ 2026-07-05 | An X-ray with an address
+e evil "Attacker" 1,1
+x img "X-ray scanner" 1,3
+r srv "Image server" 3,1
+s disk "Image store" 4,1
+w web "Its website" 4,3
+d adm "Doctor" 5,1
+h hosp "Hospital" 5,3
+> When you have an X-ray taken, the machine sends the picture to a server. The doctor looks at it from there.
+x>r img
+r>s img
+s>d img
+r+ok
+= Pictures, all day.
+> The server does not ask who sends it. Between machines of the hospital, that has always been enough.
+e>r ask
+r>e ok
+r-ok
+r+alarm
+> Each picture brings data: name, date, number. With that data the server makes up the name of the file.
+x>r img "patient 1204"
+r>s file "1204.dcm"
+? What if the patient's number is ../../web/page? | It gives an error | *It saves the picture in another folder: that of the website | It asks for the name || The two dots mean: go up one floor. If nobody cleans them, the one who writes the number chooses where it is saved.
+> Somebody sends a picture that is not a picture. With an address for a name.
+e>r bug "../../web/page"
+r>w file
+w+evil
+! save: store/../../web/page.php
+> Now the server has a page that obeys. The attacker visits it.
+e>w cmd
+w>r cmd
+r+evil
+= The image server opened a shell.
+> And there are other flaws that only knock it down. Without images, the hospital goes back to waiting.
+r+x
+d+alarm
+h+alarm
+n 3 ports for all the hospitals in the world
+~ An image receiver that writes a file which is not an image.
+signal file | The receiver saves something that does not end in .dcm | Files on the image server | sigma/dcmtk_receiver_file, kql/dicom_receiver | It has only one job. Anything else that it writes is wrong.
+signal cmd | The receiver opens a shell | Processes | sigma/dcmtk_receiver_spawns, kql/dcmtk_receiver | It never needs to. It is the confirmation.
+signal link | Someone from outside the X-ray department sends images | Network | sigma/dicom, kql/dicom_inbound, suricata/dicom | The machines that send are few, and do not change place.
+signal no | The receiver falls again and again | System log | kql/dcmtk_process | It could be an old fault. Or somebody trying.
+blind Inside the products | This piece is inside many brands, and the box does not say so. You have to ask the manufacturer.
+blind The false image | To the server, it was a correct delivery. No log says that the name was strange.
+first Look at which servers receive images, and who can reach them.
+first Ask your manufacturers if they use DCMTK, and which version.
+first Look for files that are not images in the store and in the website.
+first Limit who can send, to the machines of the department.
+first Agree on any stop with the medical staff first.
+never Turn off the image server without warning. There may be somebody on the table.
+never Suppose that it is protected because it is "inside the hospital".
+
+@ 2026-07-04 | The dot that means "here"
+e evil "Scanner" 1,1
+g gate "The guard" 2,1
+f ctl "FUXA panel" 3,1
+u doc "User list" 5,1
+k key "Factory secret" 3,3
+a adm "Forged admin" 4,3
+p plant "The plant" 5,3
+> FUXA is a panel for governing machines from the browser. The guard has a list of pages that need a password.
+e>g ask "/api/users"
+g>e no
+g+lock
+= A visit without a password. Refused.
+> The attacker asks for the same page. But puts a dot in the middle, that means "in this same folder".
+e>g ask "/api/./users"
+g-lock
+g+x
+g>f ask
+? The guard looks for "/api/users" on his list. Does he find it? | Yes, it is the same | *No, because it is written in another way, and he lets it pass | He asks || Then the panel tidies up the address, takes away the dot, and it is indeed the same one. The guard looked before tidying up.
+> The panel gives the complete list: who is an administrator, who can only look.
+f>u ask
+u>f doc
+f>e doc
+! GET /api/./users  ->  200
+= A strange address, with a correct answer.
+> In old versions there is something more: if nobody has changed it, the secret for signing passes is the same for everybody.
+e>k ask
+k>e key
+k+evil
+e>a cert
+a+mask
+> With a home-made pass, they can enter as the administrator. And the panel moves real machines.
+a>f key
+f+evil
+f>p cmd
+p+alarm
+n 1881 is the port where it answers
+~ An address with /./ or /../ in the middle. No browser writes it like that.
+signal link | An address with dots in the middle | Web log or proxy | sigma/fuxa_dot, kql/fuxa_dot, suricata/fuxa | It works for hundreds of programs with the same mistake. Look for it also in its form %2e.
+signal eye | Somebody from outside the control room reads the list of users | Proxy | sigma/fuxa_priv | It is what comes before. A 200 is much worse than a hundred 401s.
+signal cmd | The panel opens a shell | Processes | sigma/fuxa_node, kql/fuxa_node | It is there to draw valves.
+signal wave | A visit from the internet to port 1881 | Firewall | kql/fuxa_inbound | It should not be possible. If you see one, close it before you go on reading.
+signal file | The panel writes programs in its data folder | Files on disk | kql/fuxa_app | It should only save drawings and settings.
+blind The change of a value | If somebody writes to the machine, no rule here says which value was correct.
+blind The home-made pass | It is signed with the good secret. In the log, it is the administrator.
+first Find your FUXA panels, and who can reach them.
+first Look in the web log for addresses with dots.
+first Look for shells opened by the panel.
+first Update it, and change the secret for the passes.
+first Compare the programming of the machines with a good copy.
+never Put a panel like this on the internet, not even with a password.
+never Test the flaw on a panel that governs something real.
+
+@ 2026-07-03 | The first result
+u adm "Administrator" 1,1
+b page "Bing" 2,1
+f fake "False download" 3,1
+p pc "Her computer" 4,1
+c srv "Their server" 1,3
+d srv "Domain control" 5,1
+v disk "Veeam" 5,2
+r lock "Akira" 5,3
+k usr "backup_EA" 3,3
+> An administrator needs a program for watching the network. She looks for it, and opens the first result.
+u>b ask "opmanager"
+b>u link
+u>f ask
+f+mask
+= A search on Bing.
+? Why is it worth deceiving an administrator? | She has a better computer | *She installs with all the permissions, and her passwords open everything | She has more time || With any other victim, there are still many steps left. With this one, half of the journey is already done.
+> The installer installs the real program. And also something more, next to a piece of Windows.
+f>u pkg
+u>p cmd
+p+evil
+$ consent.exe + msimg32.dll
+= OpManager installed. It works.
+> For five hours nothing happens. Then, a second program arrives, and with it, a person.
+p>c wave
+c>p pkg
+n 5 hours of silence
+> The person creates two administrators, with names that nobody would question.
+p>k cmd
+k+mask
+! net user backup_EA /add
+= A new account: backup_EA.
+> With one of them, they enter the domain controller, and make a copy of all the passwords. With Windows' own backup tool.
+k>d key
+d>k key
+d+evil
+= A backup of the domain controller.
+> And they open Veeam's database, where the rest are. 77 gigabytes go out.
+k>v ask
+v>k key
+v+evil
+p>c data
+> Before the second day ends, the shadow copies are gone, and Akira starts.
+k>v no
+v+x
+k>r cmd
+r+evil
+d+lock
+n 44 hours from the search to the ransom
+~ A piece of Windows called consent.exe that works from a temporary folder. There were forty hours left.
+signal imp | consent.exe loads a library from a temporary folder | Loaded libraries | sigma/bumblebee, kql/bumblebee | It is the window that asks for permission. It lives in System32, and does not go out.
+signal app | An address book program that starts from a strange folder | Processes | sigma/adaptix, kql/adaptix | Its original name is WAB.EXE. They have changed the one on the outside.
+signal key | Copies of the domain's passwords or of Veeam | Processes | sigma/ntds, kql/ntds | It is a Windows tool, used on a day when there were no backups.
+signal no | The shadow copies are deleted with a script | Processes | kql/akira | It is the last signal. If you see it, pull the cable.
+blind The search | She did what we all do. The bad result was in first place, and it looked good.
+blind The five hours | The computer calls its server from time to time, with encryption. Without a list of domains, you do not see it.
+first Look for that false installer in the downloads of your administrators.
+first Isolate the computers that have consent.exe in the wrong place.
+first Look for new administrator accounts from the last few days.
+first If they reached the controller, all the passwords of the domain are lost.
+first Protect the backups before anything else.
+never Search for administration tools in a search engine. Keep the good addresses.
+never Restore without changing the passwords of the domain. They would come in again that same night.
+
+@ 2026-07-02 | The notary who took any address
+e evil "Attacker" 1,1
+f cert "The notary" 3,1
+i srv "Real witness" 5,1
+x srv "False witness" 5,2
+k key "His own badge" 3,3
+c cloud "The cluster" 5,3
+p pkg "Signed code" 1,3
+> To sign a program without keeping keys, there is a notary. You tell him who you are, and he asks a witness.
+p>f ask "I am project X"
+f>i ask "is it true?"
+i>f ok
+f>p cert
+f+ok
+= A certificate, valid for a few minutes.
+> The witness has a page where he says which keys are his. The notary goes and reads it.
+f>i ask "your keys?"
+i>f key
+> An attacker presents himself with a witness who seems to be on the list. When the notary goes, he is sent somewhere else.
+e>f ask "I am project X"
+f>x ask
+x>f link "go over there"
+f-ok
+f+alarm
+? What should the notary do when he is sent to another address? | Go, it is polite | *Stop: a witness who sends you to another house is no longer the witness | Ask the client || He followed any address, as a browser does. But a browser does not sign in your name.
+> He goes, and notes down the keys of the false witness as good. From then on, he believes him.
+f>x ask
+x>f key "false keys"
+x+evil
+f+x
+> With those keys, the attacker can sign as another project. And the certificate is authentic.
+e>f cert "project X"
+f>e cert
+e+mask
+= A certificate issued. All in order.
+> There is more. In each visit, the notary showed his own badge, the one that opens the building.
+f>x key "badge"
+x>e key
+k+x
+e>c key
+c+alarm
+n 0 attacks known. Somebody found it in time.
+~ The notary asking for keys in a house that is not that of the witness.
+signal link | The page of the witness sends you to another machine | Proxy and network | sigma/fulcio_oidc, kql/fulcio_disc, kql/fulcio_jwks | The two addresses should be of the same owner. If they are not, somebody is in the middle.
+signal cloud | The notary visits the cloud's internal address | Network | sigma/fulcio_pod, kql/fulcio_egress | 169.254.169.254. He has no reason to go there.
+signal key | The badge is used from another place | Kubernetes audit log | sigma/fulcio_service, kql/k8s | It was made for one building. Outside it, somebody has copied it.
+blind The certificate | It is authentic, signed by the good notary. Whoever checks it will say that it is correct, and will be right.
+blind If you use the public one | You do not have its logs. This case is above all for those who have a notary of their own.
+first Find out if you have your own Fulcio, and its version. Those before 1.8.6 are affected.
+first Look at which witnesses it accepts, above all if there are asterisks.
+first Look at which addresses it has visited.
+first Update it, and change its badge.
+first Review the certificates that it has issued, and compare them with what your projects published.
+never Accept asterisks in a list of people that you trust.
+never Give a service that goes out to the internet a badge that opens the house.
+
+@ 2026-07-01 | An empty page, unless it is you
+e evil "Operator" 1,1
+m mail "Mail service" 2,1
+v vic "Cloud admin" 3,1
+f fake "False AWS" 3,3
+s bot "Sandbox" 1,3
+a cloud "Real AWS" 5,1
+k key "New key" 5,3
+> A message arrives from AWS support. There is a problem with the traffic. It comes from a real mail service, and passes all the checks.
+e>m cmd
+m>v mail "AWS Support"
+v+alarm
+= SPF, DKIM, DMARC: correct.
+> The link has at the end a very long code. It is her address, encrypted.
+$ ?input_24=U2FsdGVkX1...
+m>s link
+s>f ask
+f>s no
+s+ok
+= The sandbox saw an empty page.
+? Why did it see an empty page? | The website was down | *It opened the link without her code, or with one that was not valid | It was too fast || The page asks: who are you? If it does not recognize you as one of its chosen ones, it draws nothing.
+> She does see something: the AWS console, exactly the same. She types her name and password.
+v>f ask
+f>v img
+f+mask
+v>f key
+> The page tries them at that very moment in the real one. And it knows which second factor she has, so it asks for that one.
+f>a key
+a>f ask "code?"
+f>v ask "code?"
+v>f sms "481 920"
+f>a sms "481 920"
+> The code lasts for thirty seconds. It is more than enough.
+a>f ok
+f>e cookie
+e+mask
+= ConsoleLogin: Success, with a second factor.
+> And the first thing that they do is usually to make a permanent key. That one does not ask for a code.
+e>a ask
+a>k key
+k>e key
+k+evil
+a+alarm
+n 6 false domains in three days
+~ A correct sign-in to AWS from a network that you do not know. And a new key, minutes later.
+signal key | A sign-in to the console from an unknown network | AWS audit log | kql/aws_consolelogin, sigma/aws_cloudtrail | Your administrators enter from few places. Write them down.
+signal cert | New keys, users or permissions right after | AWS audit log | kql/aws_post | It is what they do in order to stay. The two signals together are worth an emergency.
+signal mail | A message with the code input_24 in the link | Mail | kql/inbound | It is a mark of this kit. Look for it back in time.
+signal wave | A visit to one of the false domains | DNS and proxy | sigma/aws_console_aitm_dns, sigma/aws_console_aitm_kit, kql/endpoint | It tells you who opened it. It does not tell you if they typed anything.
+blind Your sandbox | It will say that the page is empty, and that there is no danger.
+blind The mail filter | The sender was a real service, with all its papers in order.
+first Find out who visited the domains.
+first Look for their sign-ins to AWS in the following minutes.
+first Close their sessions, and change the password and the second factor.
+first Look at what they created: keys, users and permissions. Disable it.
+first Pass your administrators to passkeys. This trick does not work with them.
+never Close the case because the sandbox saw nothing.
+never Change the password and leave the new key alive.
