@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Detection Diary</title>
+<meta name="description" content="Investigate real cyberattacks from the evidence, step by step. Playable cases and 184 reconstructed attacks with Sigma, KQL, YARA and Suricata rules.">
+<meta property="og:title" content="Detection Diary">
+<meta property="og:description" content="Real attacks, investigated from the evidence.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@900&family=JetBrains+Mono&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-110 -215 220 220'%3E%3Cpath fill='%23ff5b36' d='M0 0c-66 0-86-50-81-106-20-20-33-59-19-101 8 34 27 52 49 59 15-12 33-18 51-18s36 6 51 18c22-7 41-25 49-59 14 42 1 81-19 101 5 56-15 106-81 106z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#170d1f;--deep:#0e0714;--ink:#f7ecdc;--soft:#cdbbd0;--pale:#261733;--line:#4a3358;--slate:#0e0714;--link:#ffd9a8;--red:#ff7a5c;--hot:#ff5b36;--teal:#7fd6cb;--serif:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{list-style:none;padding:0}h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1;text-wrap:balance}
+a{color:var(--link);text-underline-offset:3px}code{font:.9em var(--mono);overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #ff7a70;outline-offset:3px}
+.in{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}.sec{padding-block:clamp(36px,5vw,68px)}.sec h2.big{font-size:clamp(40px,5.4vw,64px);margin-bottom:18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="dv" d="M0 0c-66 0-86-50-81-106-20-20-33-59-19-101 8 34 27 52 49 59 15-12 33-18 51-18s36 6 51 18c22-7 41-25 49-59 14 42 1 81-19 101 5 56-15 106-81 106z"/>
+<g id="face"><path d="M-40-102l31 13-27 11zM40-102l-31 13 27 11z"/><path d="M-37-50q37 21 74 0-12 27-37 27t-37-27z"/></g>
+</defs></svg>
+<style>
+header{background:var(--deep)}header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:8px}
+header .name{font:900 28px/44px var(--serif);color:var(--ink);text-decoration:none}header nav{display:flex;align-items:center;gap:20px}header nav a{color:var(--ink);text-decoration:none;line-height:44px}
+.sw{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}.sw input{appearance:none;width:38px;height:22px;border-radius:22px;background:var(--soft);margin:0;position:relative;cursor:pointer}.sw input::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--deep);top:3px;left:3px;transition:left .15s}.sw input:checked{background:var(--link)}.sw input:checked::after{left:19px}
+</style>
+<header><div class="in"><a class="name" href="#">Detection Diary</a><nav><a href="#cases">Cases</a><a href="https://github.com/javierDAW/detection-diary">GitHub</a><label class="sw"><input type="checkbox" id="notes" checked>Learner notes</label></nav></div></header>
+
+<style>
+/* the attack map, used on the cover and in every case */
+.map{background:var(--slate);color:#fff}.map svg{display:block;width:100%;height:auto}
+.map text{font:17px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#1c1027;stroke-width:6px}.map .z{stroke:none;fill:#cdbbd0;text-anchor:start;font-size:14px}
+.nd{opacity:.42;transition:opacity .4s}.nd.hit{opacity:1}
+.eg{fill:none;stroke:#ff5b36;stroke-width:3;opacity:.5}.eg.now{stroke:#ffd9a8;opacity:1;stroke-dasharray:2 10;stroke-linecap:round}
+.rg{fill:none;stroke:#ffd9a8;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:ring 1.6s ease-out infinite}@keyframes ring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.strip{display:flex;gap:4px}.strip i{flex:1;height:10px;border-radius:3px;background:var(--teal);border:1.5px solid var(--teal)}.strip i.no{background:none;border-color:var(--red)}.map .strip i.on{outline:2px solid #fff;outline-offset:2px}
+</style>
+<main id="home">
+<style>
+#lead{position:relative;overflow:hidden;background:#1a1030}#lead>svg{display:block;width:100%;height:min(82vh,740px);min-height:540px}#lead .t{position:absolute;inset:auto 0 0;padding-bottom:44px}#lead h1{font-size:clamp(60px,10.5vw,136px);text-transform:uppercase;max-width:5.4em;line-height:.9}#lead p{font-size:clamp(19px,2.2vw,24px);line-height:1.4;max-width:22em;margin:14px 0 22px}
+.go{display:inline-block;background:var(--hot);color:#170d1f;font-weight:700;padding:14px 26px;min-height:52px;border:0;border-radius:8px;text-decoration:none;transition:background .15s}.go:hover{background:#ff7a55}
+@keyframes glow{0%,100%{opacity:.92}45%{opacity:.75}55%{opacity:1}}@keyframes buzz{0%,86%,100%{transform:rotate(0)}88%,92%,96%{transform:rotate(-2deg)}90%,94%{transform:rotate(2deg)}}@keyframes loom{50%{transform:scale(1.05)}}@keyframes on{0%,40%{opacity:0}46%,90%{opacity:1}96%,100%{opacity:0}}
+.lit{animation:glow 4s infinite}.ph{animation:buzz 5s infinite;transform-box:fill-box;transform-origin:center}.sh{animation:loom 7s infinite ease-in-out;transform-box:fill-box;transform-origin:bottom}.bl{animation:on 11s infinite}
+@media(max-width:860px){#lead>svg{height:46vh;min-height:320px}#lead .t{position:static;background:var(--deep);padding-block:24px 38px}}
+</style>
+<section id="lead"><svg viewBox="0 0 1200 740" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An office block at night. Almost every window is dark. In one of them someone with horns is working late."><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160c26"/><stop offset=".7" stop-color="#4a2150"/><stop offset="1" stop-color="#a8434a"/></linearGradient></defs><path fill="url(#sky)" d="M-400 0h2000v740H-400z"/><circle cx="470" cy="120" r="46" fill="#f7ecdc"/><circle cx="488" cy="110" r="42" fill="#1d1030"/><path fill="#2a1438" d="M-400 740V470h120v-80h110v130H-60V340H60v150h90V400h130v110h90V430h110v90h120v220z"/><path fill="#1d0f2a" d="M-400 740V590h200v-60h130v90H90v-70h150v60h160v-40h160v170zM1130 740V420h120v-60h120v90h230v290z"/><path fill="#120a1c" d="M600 96h520v644H600z"/><path fill="#1d1029" d="M600 96h70v644h-70z"/><path fill="#3a2149" d="M588 84h544v14H588z"/><path fill="#120a1c" d="M940 40h12v46h-12zM960 58h8v28h-8z"/><g id="wins"></g><path fill="#0b0510" d="M-400 712h2000v28H-400z"/></svg>
+<div class="t"><div class="in"><h1>Take the night shift</h1><p>Investigate real attacks from the evidence, then see what the attacker was doing while you looked.</p><a class="go" href="play/2026-12-23.html">Play Demon Cookies</a></div></div></section>
+
+<style>
+.feat{display:grid;background:var(--deep);border-radius:18px;overflow:hidden;color:var(--ink);text-decoration:none;box-shadow:0 20px 50px #0006}.feat svg{display:block;width:100%;height:100%;min-height:280px;max-height:470px}.feat div{padding:28px 26px 32px;align-self:center}.feat h3{font-size:clamp(46px,6vw,76px);margin-bottom:12px}.feat p{font-size:19px;line-height:1.5;margin-bottom:22px}.feat small{color:var(--link);font-size:16px;font-weight:700}@media(min-width:860px){.feat{grid-template-columns:1.1fr 1fr}.feat div{padding:40px}}
+</style>
+<section class="sec"><div class="in"><h2 class="big">Your case tonight</h2><a class="feat" href="play/2026-12-23.html"><svg viewBox="200 0 800 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A dark bedroom. A phone lights up on the bedside table, next to a cookie, and throws a horned shadow on the wall.">
+<defs><linearGradient id="wl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb067"/><stop offset=".35" stop-color="#e2553a"/><stop offset="1" stop-color="#6b2147"/></linearGradient><linearGradient id="wal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f29"/><stop offset="1" stop-color="#2c183b"/></linearGradient><pattern id="wp" width="60" height="60" patternUnits="userSpaceOnUse"><path fill="#ffffff" opacity=".022" d="M0 0h30v60H0z"/></pattern><radialGradient id="gl"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#ffb067" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#wal)" d="M-300 0h1800v720H-300z"/><path fill="url(#wp)" d="M-300 0h1800v620H-300z"/><path fill="#150b1e" d="M-300 606h1800v114H-300z"/><path fill="#3a2149" d="M-300 600h1800v7H-300z"/>
+<g class="dv">
+<path class="lit" fill="url(#wl)" opacity=".28" d="M600 545L225 0h750z"/><path class="lit" fill="url(#wl)" opacity=".5" d="M600 545L275 0h650z"/><path class="lit" fill="url(#wl)" d="M600 545L330 0h540z"/>
+<g class="sh"><use href="#dv" transform="translate(600 468) scale(1.86)" fill="#1b0c22" opacity=".45"/><use href="#dv" transform="translate(600 464) scale(1.76)" fill="#190a20"/><use class="lit" href="#face" transform="translate(600 464) scale(1.76)" fill="#ff8a4c"/></g>
+<path fill="#2a1523" d="M424 580h352v140H424z"/><path fill="#1f0f1b" d="M424 580h60v140h-60z"/><path fill="#4a2838" d="M400 556h400v26H400z"/><path fill="#ffb067" d="M400 556h400v5H400z" opacity=".75"/><path stroke="#150a14" stroke-width="4" d="M424 646h352"/><rect x="566" y="610" width="68" height="10" rx="5" fill="#d98a55"/><rect x="566" y="678" width="68" height="10" rx="5" fill="#7a4636"/>
+<ellipse class="lit" cx="600" cy="548" rx="150" ry="30" fill="url(#gl)" opacity=".8"/>
+<g class="ph"><rect x="536" y="540" width="128" height="16" rx="7" fill="#0b0510"/><rect x="544" y="537" width="112" height="6" rx="3" fill="#fff6e6"/></g>
+<g transform="translate(722 540)"><ellipse cy="15" rx="44" ry="6" fill="#f7ecdc" opacity=".85"/><path d="M-26 11a26 26 0 0 1 40-26 9 9 0 0 0 9 11 9 9 0 0 0 3 15z" fill="#d99a5b"/><circle cx="-9" cy="-4" r="4" fill="#5b2f1c"/><circle cx="4" cy="5" r="4" fill="#5b2f1c"/><circle cx="-14" cy="6" r="3" fill="#5b2f1c"/></g>
+<path fill="#0f0716" d="M868 720V520q0-44 44-44h400v244z"/><path fill="#f7ecdc" opacity=".16" d="M890 600q6-56 74-56 78 0 84 56z"/><path fill="#3b2250" d="M880 720v-86q60-54 170-34 90 16 260-6v126z"/><path fill="#ff8a4c" opacity=".3" d="M880 640q60-60 170-40 60 10 120 9v7q-60 1-122-8-108-18-168 40z"/>
+</g></svg><div><small>Playable, about five minutes</small><h3>Demon Cookies</h3><p>On Friday you close a phishing ticket. On Sunday the link comes back, and nobody has sent it. Read the log, find the line that is not Marta, and throw the attacker out.</p><span class="go">Take the case</span></div></a></div></section>
+
+
+<style>
+.four a:hover{background:#38234a}.four{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.four a{color:var(--ink);text-decoration:none;background:var(--pale);border-radius:14px;padding:22px;transition:background .15s;display:flex;flex-direction:column;gap:8px}.four h3{font-size:32px;overflow-wrap:anywhere}.four small,.row small{color:var(--soft);font-size:15px}.four .strip{margin-top:auto;padding-top:8px}a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cov{background:var(--pale)}.cov .g{display:grid;gap:28px 56px}.cov .n{font:900 clamp(60px,9vw,112px)/1 var(--serif)}.cov p{max-width:34em}.cov li{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 10px;padding:6px 0}.cov li i{display:block;height:10px;border-radius:3px;background:var(--hot);align-self:center}.cov li span:first-child{grid-column:1/-1;font-size:16px;line-height:1.3}
+@media(min-width:900px){.cov .g{grid-template-columns:1fr 1.2fr}}
+.find{display:grid;gap:10px;margin-bottom:12px}.find input,.find select{height:50px;padding:0 14px;border:1px solid var(--soft);background:var(--deep);border-radius:10px;font-size:18px}@media(min-width:700px){.find{grid-template-columns:1fr 260px}}
+.row{display:grid;gap:4px 32px;padding:18px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.row h3{font-size:29px;margin-bottom:4px;overflow-wrap:anywhere}.row p{color:var(--soft);line-height:1.5;font-size:16px;overflow-wrap:anywhere}.row .strip{margin-top:8px}
+@media(min-width:800px){.row{grid-template-columns:150px 1fr 200px}.row .strip{margin-top:12px}}
+#more{border-radius:8px;border:1px solid var(--ink);background:none;padding:0 22px;height:48px;font-weight:700;margin-top:20px}
+</style>
+<section class="sec"><div class="in"><h2 class="big">Recent attacks</h2><div class="four" id="top"></div></div></section>
+<section class="sec cov"><div class="in g"><div><p class="n" id="cn"></p><p id="cp"></p></div><div><h2 style="font-size:34px;margin-bottom:12px">Techniques most often left without a rule</h2><ul id="cl"></ul></div></div></section>
+<section class="sec" id="cases"><div class="in"><h2 class="big" id="allh">Cases</h2><div class="find"><input id="q" type="search" placeholder="Actor, technique, product or CVE" aria-label="Search the cases"><select id="cat" aria-label="Topic"></select></div>
+<p style="color:var(--soft);font-size:16px;margin-bottom:12px">Each bar is one step of the attack: filled if a rule watches it, outlined in orange if none does.</p><div id="list"></div><p id="none" hidden>No case matches. Try another word or choose all topics.</p><button id="more">Show more</button></div></section>
+</main>
+
+<style>
+#case .hd{padding-block:clamp(26px,4vw,54px) 0}.hd h1{font-size:clamp(54px,9vw,116px);margin:8px 0 14px;overflow-wrap:anywhere}.hd .dek{font-size:clamp(20px,2.2vw,26px);line-height:1.42;max-width:32em}.hd small{color:var(--soft);font-size:15px}
+.brief{display:grid;gap:26px 56px}.brief p.t{font-size:18px;line-height:1.65;max-width:40em}.brief dl{margin:0;background:var(--pale);border-radius:14px;padding:10px 20px;align-self:start}.brief dl div:last-child{border:0!important}.brief dl div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid var(--line)}.brief dt{color:var(--soft)}.brief dd{margin:0;text-align:right;font-weight:700;overflow-wrap:anywhere}@media(min-width:900px){.brief{grid-template-columns:1.6fr 1fr}}
+.tm{font:inherit;padding:0;border:0;background:none;border-bottom:2px dotted var(--link);line-height:1.2;text-align:left}.off .tm{border:0;pointer-events:none}.off .ln{display:none}
+#tip{border-radius:12px;position:fixed;z-index:20;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 18px;font-size:16px;line-height:1.5}
+#tale{background:var(--slate)}#tale .in{display:grid;gap:0 4vw}
+#pane{position:sticky;top:0;z-index:2;margin-inline:calc(-1*max(16px,4vw));padding:8px 16px 12px;border-bottom:1px solid var(--line)}#pane svg{max-height:41vh}#pane .cap{font-size:15px;line-height:1.4;margin:0 0 10px;min-height:2.8em}
+#art{display:none}.st{padding-block:26px;min-height:46vh}.st>div{border-radius:14px;box-shadow:0 14px 34px #0006;background:var(--pale);padding:22px 22px 24px}.st h2{font-size:clamp(34px,3.6vw,46px);margin-bottom:10px;overflow-wrap:anywhere}.st p{overflow-wrap:anywhere}
+.tq{margin-top:14px;font-size:16px;line-height:1.5}.tq li{padding:8px 0;border-top:1px solid var(--line)}.tq .ln{color:var(--soft);display:block}.off .tq .ln{display:none}
+.st details,.st .gap{margin-top:14px;font-size:16px}.st summary{cursor:pointer;font-weight:700;line-height:44px;color:var(--link)}.st details li{padding:5px 0;line-height:1.4}.st .gap{color:var(--red);font-weight:700}
+@media(min-width:900px){#tale .in{grid-template-columns:1.2fr 1fr}#pane{height:100vh;margin:0;padding:3vh 0;border:0;display:flex;flex-direction:column;justify-content:center}#pane svg{max-height:62vh}#art{display:block;height:19vh;overflow:auto;margin-top:16px;font:15px/1.6 var(--mono)}#art b{font:900 15px "Atkinson Hyperlegible",system-ui,sans-serif;display:block}#art span{display:inline-block;margin-right:18px;color:#cfe0e7;overflow-wrap:anywhere}#art span.new{color:#fff;background:#c33a2a;padding:0 6px}.st{min-height:80vh;display:grid;align-items:center}}
+.less ol{counter-reset:n;display:grid;gap:0 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.less li{padding:18px 0;border-top:1px solid var(--line);font-size:20px;line-height:1.5}
+.kit{background:var(--pale)}.kit .n{display:flex;flex-wrap:wrap;gap:16px 48px;margin-bottom:22px}.kit .n a{text-decoration:none;color:var(--ink)}.kit .n b{display:block;font:900 50px/1.1 var(--serif);color:var(--link)}.kit li{padding:4px 0;overflow-wrap:anywhere}.kit h3{margin:26px 0 6px;font-size:30px}.kit p{max-width:44em}
+#next{display:block;color:var(--ink);text-decoration:none}#next h3{font-size:clamp(38px,5.6vw,70px);margin:4px 0 10px;overflow-wrap:anywhere}#next p{max-width:38em;color:var(--soft)}
+</style>
+<main id="case" hidden></main>
+<div id="tip" role="status" hidden></div>
+
+<style>footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--soft);font-size:16px}footer p{max-width:46em}footer p+p{margin-top:8px}</style>
+<footer><div class="in"><p>Detection Diary by Jarmi. Rules, hunting hypotheses and the full analysis of every case are in the <a href="https://github.com/javierDAW/detection-diary">GitHub repository</a>, under the MIT licence.</p><p>The diagrams are schematic. They place each step by its ATT&amp;CK technique and do not show the victim's real network. A rule counts as watching a step when both carry the same technique, which does not prove that it fires.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`);
+const GH='https://github.com/javierDAW/detection-diary/',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const CAT={ransomware:'Ransomware',espionage:'Espionage','supply-chain':'Supply chain','identity-cloud':'Identity and cloud','ot-ics':'Industrial systems','edge-network':'Network edge',mobile:'Mobile','crypto-defi':'Crypto','malware-re':'Malware',other:'Other'};
+const I={
+mail:'<rect x="-20" y="-14" width="40" height="28" rx="3" fill="#ff5b36"/><path d="M-20-12L0 4l20-16" fill="none" stroke="#170d1f" stroke-width="3"/>',
+ics:'<rect x="-15" y="-15" width="30" height="31" rx="3" fill="#f7ecdc"/><path fill="#ff5b36" d="M-15-15h30v9h-30z"/><path d="M-6 2h12M-6 9h12" stroke="#170d1f" stroke-width="3"/>',
+ask:'<circle r="16" fill="#7fd6cb"/><path d="M-5-5a5 5 0 1 1 7 5q-2 1-2 4M0 9v.1" fill="none" stroke="#170d1f" stroke-width="3.500" stroke-linecap="round"/>',
+key:'<g fill="none" stroke="#ffd9a8" stroke-width="6" stroke-linecap="round"><circle cx="-10" r="7"/><path d="M-2 0h20v7M10 0v6"/></g>',
+mfa:'<rect x="-17" y="-15" width="34" height="30" rx="7" fill="#7fd6cb"/><path d="M0-8V2M0 8v.1" stroke="#170d1f" stroke-width="4" stroke-linecap="round"/>',
+ok:'<circle r="16" fill="#7fd6cb"/><path d="M-7 0l5 6 9-11" fill="none" stroke="#170d1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+no:'<circle r="15" fill="#ff5b36"/><path d="M-6-6L6 6M6-6L-6 6" stroke="#170d1f" stroke-width="4" stroke-linecap="round"/>',
+cookie:'<path d="M-17 3a17 17 0 0 1 24-19 6 6 0 0 0 6 8 6 6 0 0 0 4 11A17 17 0 0 1-17 3z" fill="#d99a5b"/><circle cx="-6" cy="-5" r="3" fill="#5b2f1c"/><circle cx="4" cy="5" r="3" fill="#5b2f1c"/><circle cx="-7" cy="7" r="2.500" fill="#5b2f1c"/>',
+box:'<path fill="#ffd9a8" d="M-18-10h13l5 5h18v19h-36z"/>'};
+const N={
+evil:'<use href="#dv" transform="translate(0 26) scale(.36)" fill="#ff5b36"/><use href="#face" transform="translate(0 26) scale(.36)" fill="#170d1f"/>',
+pc:'<rect x="-32" y="-26" width="64" height="42" rx="4" fill="#4a3358"/><rect x="-27" y="-21" width="54" height="32" fill="#f7ecdc"/><path fill="#4a3358" d="M-40 18h80v7h-80z"/>',
+cal:'<rect x="-25" y="-26" width="50" height="52" rx="4" fill="#f7ecdc"/><path fill="#ff5b36" d="M-25-22a4 4 0 0 1 4-4h42a4 4 0 0 1 4 4v10h-50z"/><path fill="#cdbbd0" d="M-17-4h8v8h-8zM-4-4h8v8h-8zM9-4h8v8H9zM-17 10h8v8h-8zM-4 10h8v8h-8z"/>',
+bin:'<path fill="#4a3358" d="M-20-14h40l-4 40h-32z"/><path stroke="#cdbbd0" stroke-width="4" stroke-linecap="round" d="M-26-16h52M-8-22h16"/><path stroke="#24132f" stroke-width="3" d="M-7-4l1 20M7-4L6 16"/>',
+fake:'<rect x="-34" y="-28" width="68" height="54" rx="4" fill="#5a1f2c"/><path fill="#ff5b36" d="M-34-24a4 4 0 0 1 4-4h60a4 4 0 0 1 4 4v7h-68z"/><path fill="#f7ecdc" d="M-22-8h44v9h-44zM-22 7h44v9h-44z"/>',
+srv:'<rect x="-27" y="-28" width="54" height="17" rx="3" fill="#ff5b36"/><rect x="-27" y="-8" width="54" height="17" rx="3" fill="#ff5b36"/><rect x="-27" y="12" width="54" height="17" rx="3" fill="#ff5b36"/><path stroke="#170d1f" stroke-width="4" stroke-linecap="round" d="M-18-19h.1M-18 1h.1M-18 21h.1M-6-19h22M-6 1h22M-6 21h22"/>',
+ms:'<path d="M-24 22a16 16 0 0 1-1-32 25 25 0 0 1 48-4 18 18 0 0 1 2 36z" fill="#2f6f73"/>',
+ph:'<rect x="-17" y="-30" width="34" height="60" rx="7" fill="#4a3358"/><rect x="-12" y="-23" width="24" height="42" rx="2" fill="#f7ecdc"/>'};
+const TR={lure:'mail',exploit:'bolt',supply:'pkg',account:'key',scout:'ask',move:'imp',control:'sig',collect:'box',exfil:'box',ics:'sig'};
+Object.assign(I,{bolt:'<circle r="16" fill="#ff5b36"/><path fill="#170d1f" d="M3-11L-8 2h6l-2 9L8-2H2z"/>',pkg:'<path fill="#d99a5b" d="M-16-12h32v26h-32z"/><path stroke="#5b2f1c" stroke-width="4" d="M0-12v26M-16-4h32"/>',imp:'<use href="#dv" transform="translate(0 17) scale(.2)" fill="#ff5b36"/>',sig:'<circle r="16" fill="#7fd6cb"/><path fill="none" stroke="#170d1f" stroke-width="3.500" stroke-linecap="round" d="M-8 3a9 9 0 0 1 16 0M0 7v.1"/>'});
+Object.assign(N,{id:'<rect x="-28" y="-22" width="56" height="44" rx="6" fill="#f7ecdc"/><circle cx="-12" cy="-5" r="7" fill="#4a3358"/><path fill="#4a3358" d="M-24 14a12 11 0 0 1 24 0z"/><path stroke="#ff5b36" stroke-width="5" d="M6-8h15M6 4h15"/>',web:'<circle r="26" fill="#2f6f73"/><path fill="none" stroke="#7fd6cb" stroke-width="3" d="M-26 0h52M0-26q-20 26 0 52 20-26 0-52M-22-13h44M-22 13h44"/>',usr:'<circle cy="-12" r="13" fill="#d99a7a"/><path fill="#2f6f73" d="M-25 26a25 23 0 0 1 50 0z"/>',db:'<path fill="#4a3358" d="M-23-18v36a23 9 0 0 0 46 0v-36z"/><ellipse cy="-18" rx="23" ry="9" fill="#cdbbd0"/><path fill="none" stroke="#cdbbd0" stroke-width="3" d="M-23 0a23 9 0 0 0 46 0"/>',plc:'<path fill="#4a3358" d="M-28 26V-6l16 10V-6L4 4V-26h20v52z"/><path stroke="#ffd9a8" stroke-width="5" d="M-18 14h8M-2 14h8"/>',crate:'<path fill="#d99a5b" d="M-26-20h52v42h-52z"/><path stroke="#5b2f1c" stroke-width="5" d="M0-20v42M-26-7h52"/>',rack:'<rect x="-22" y="-28" width="44" height="17" rx="3" fill="#4a3358"/><rect x="-22" y="-8" width="44" height="17" rx="3" fill="#4a3358"/><rect x="-22" y="12" width="44" height="17" rx="3" fill="#4a3358"/><path stroke="#7fd6cb" stroke-width="4" stroke-linecap="round" d="M-14-19h.1M-14 1h.1M-14 21h.1"/>'});
+let A=[],TECH={},TERM={},RX=null;
+// prose with `code` and, once per block, glossary terms that open a note
+const md=(s,g=true)=>{const seen=new Set();return s.split(/(`[^`]+`)/).map(p=>p[0]==='`'&&p.length>2?`<code>${esc(p.slice(1,-1))}</code>`:esc(p).replace(RX&&g?RX:/$^/g,w=>seen.has(w)?w:(seen.add(w),`<button class="tm" data-t="${w}">${w}</button>`))).join('')};
+const day=d=>new Date(d.slice(0,10)+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+
+// what each group of techniques does, and where it happens on the map: from, to (none = on the spot)
+const KIND={
+infra:['att','','Preparation outside the network: domains, servers or tools.','1583 1584 1587 1588 1608 1585 1586 1650'],
+scout:['att','svc','Reconnaissance: finding out what is there and what answers.','1595 1046 1018 1082 1087 1083 1589 1590 1591 1592 1593 1594 1596 1016 1033 1057 1069 1482 1518 1526 1580 1613 1614 1012 1007 1049 1135 1040 1426 1430 1619 1538'],
+lure:['att','usr','A person is approached and led to act.','1566 1204 1598 1189 1656 1660 1534 1684 1091 1200'],
+exploit:['att','svc','A flaw in an exposed or privileged service is used.','1190 1203 1068 1210 1211 1212 1611 1133 1404'],
+supply:['sup','end','A trusted supplier or tool carries the attack in.','1195 1199 1072 1677'],
+account:['att','idn','Credentials, sessions or tokens are taken or reused.','1078 1110 1539 1550 1528 1552 1003 1555 1556 1557 1111 1558 1606 1649 1056 1134 1187 1621 1417 1484'],
+run:['end','','Code runs on the machine.','1059 1047 1106 1129 1569 1648 1651 1609 1610 1623'],
+persist:['end','','The attacker makes sure to survive a restart or a clean-up.','1547 1543 1505 1098 1136 1053 1546 1542 1037 1554 1176 1137 1541 1624'],
+hide:['end','','Traces are hidden or defenses are weakened.','1027 1036 1562 1070 1055 1574 1620 1497 1553 1564 1014 1480 1140 1218 1112 1548 1622 1578 1127 1655 1665 1685 1222 1207 1221 1629'],
+move:['end','srv','The attacker moves to another system.','1021 1570 1563 1080'],
+control:['end','att','The compromised machine talks to the attacker.','1071 1090 1105 1102 1572 1573 1219 1095 1571 1568 1132 1001 1104 1008 1205 1437 1521'],
+collect:['srv','dat','Data is gathered.','1005 1114 1113 1213 1560 1119 1123 1125 1115 1530 1074 1039 1025 1185 1602 1409 1513 1636 1429 1517'],
+exfil:['dat','att','Data leaves the network.','1041 1567 1048 1020 1537 1011 1052 1029 1030 1646'],
+impact:['dat','','The damage: encryption, destruction, disruption or fraud.','1486 1490 1485 1489 1496 1498 1499 1657 1565 1491 1561 1529 1531 1495'],
+ics:['end','ctl','The industrial process or its controllers are reached.',''],
+other:['end','','This step is not placed by technique.','']};
+const T2K={};for(const k in KIND)for(const n of KIND[k][3].split(' '))if(n)T2K['T'+n]=k;
+const kind=s=>{for(const t of s[2]){if(t[1]==='0')return'ics';const k=T2K[t.slice(0,5)];if(k)return k}return'other'};
+const NODE={att:[62,165,'Attacker','evil'],sup:[62,300,'Supplier','crate'],svc:[200,58,'Exposed service','web'],usr:[200,176,'User','usr'],idn:[326,58,'Identity','id'],end:[326,176,'Endpoint','pc'],srv:[442,176,'Server','rack'],dat:[442,300,'Data','db'],ctl:[326,300,'Controller','plc']};
+const PATH={'att-sup':'M62 165V300','end-att':'M326 176Q190 100 62 165','dat-att':'M442 300C420 400 140 400 62 165','att-idn':'M62 165Q170 90 326 58'};
+const edge=(a,b)=>PATH[a+'-'+b]||`M${NODE[a][0]} ${NODE[a][1]}L${NODE[b][0]} ${NODE[b][1]}`;
+// systems a case touches, so that the map shows only those
+const used=c=>{const u=new Set(['att','end']);c.stages.forEach(s=>{const k=KIND[kind(s)];u.add(k[0]);if(k[1])u.add(k[1])});return u};
+const map=(c,j)=>{
+ const u=used(c),hit=new Set(['att']);let e='';
+ c.stages.slice(0,j+1).forEach((s,i)=>{const[a,b]=KIND[kind(s)],n=i===j;hit.add(a);if(b)hit.add(b);
+  if(a==='sup')e+=`<path class="eg ${n?'now':''}" d="${edge('att','sup')}"/>`;
+  if(b)e+=`<path class="eg ${n?'now':''}" d="${edge(a,b)}"/>`;else if(n)e+=`<circle class="rg" cx="${NODE[a][0]}" cy="${NODE[a][1]}" r="36"/>`});
+ const K=kind(c.stages[j]),now=KIND[K],p=now[1]&&(now[0]==='sup'?'M62 165V300L326 176':edge(now[0],now[1])),ic=TR[K];
+ const go=p&&ic?`<g>${I[ic]}${still?`<animateMotion dur="1s" path="${p}" keyPoints=".5;.5" keyTimes="0;1" calcMode="linear" fill="freeze"/>`:`<animateMotion dur="2.6s" repeatCount="indefinite" path="${p}" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/>`}</g>`:'';
+ return `<svg viewBox="0 0 500 400" role="img" aria-label="${esc(now[2])}"><rect x="132" y="6" width="364" height="352" rx="16" fill="#1c1027"/><text class="z" x="136" y="384">Inside the organization</text><text class="z" x="24" y="384">Outside</text>${e}${[...u].map(k=>{const n=NODE[k];return `<g class="nd ${hit.has(k)?'hit':''}" transform="translate(${n[0]} ${n[1]})">${hit.has(k)&&k!=='att'?'<use href="#dv" transform="translate(27 -14) scale(.13)" fill="#ff5b36"/>':''}<g transform="scale(.92)">${N[n[3]]}</g><text y="47">${n[2]}</text></g>`}).join('')}${go}</svg>`};
+const strip=(c,j=-1)=>c.stages.map((s,i)=>`<i class="${s[3].length||!s[2].length?'':'no'} ${i===j?'on':''}"></i>`).join('');
+const bar=c=>{const g=c.stages.filter(s=>s[2].length&&!s[3].length).length;return `<div class="strip" role="img" aria-label="${c.stages.length} steps, ${g} without a rule">${strip(c)}</div>`};
+
+let show=15,io=null,tm=0;
+const list=()=>{const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),k=$('cat').value,h=A.filter(c=>(!k||c.cat===k)&&q.every(w=>c.q.includes(w)));
+ $('list').innerHTML=h.slice(0,show).map(c=>`<a class="row" href="#${c.id}"><small>${day(c.id)}<br>${CAT[c.cat]}</small><div><h3>${esc(c.name)}</h3><p>${md(c.hook,false)}</p></div>${bar(c)}</a>`).join('');
+ $('none').hidden=!!h.length;$('more').hidden=h.length<=show;$('allh').textContent=h.length===A.length?`All ${A.length} cases`:`${h.length} ${h.length===1?'case':'cases'}`};
+// the building: a fixed pattern of windows, one of them occupied by the wrong person
+const wins=()=>{let h='';for(let y=0;y<8;y++)for(let x=0;x<6;x++){const X=694+x*70,Y=124+y*74,k=(x*7+y*5)%11;if(x===3&&y===3)h+=`<rect x="${X-6}" y="${Y-6}" width="62" height="64" fill="#ff5b36"/><rect class="lit" x="${X-6}" y="${Y-6}" width="62" height="64" fill="#ff8a4c"/><use href="#dv" transform="translate(${X+25} ${Y+58}) scale(.26)" fill="#170d1f"/><use href="#face" transform="translate(${X+25} ${Y+58}) scale(.26)" fill="#ffd9a8"/>`;else h+=`<rect x="${X}" y="${Y}" width="50" height="52" fill="#241433"/>`+(k===2||k===9?`<rect x="${X}" y="${Y}" width="50" height="52" fill="#ffd9a8" opacity="${k===2?.85:.5}"/><path fill="#241433" d="M${X+8} ${Y+52}v-14h20v14zM${X+34} ${Y}h3v52h-3z"/>`:k===5?`<rect class="bl" style="animation-delay:-${x*3+y}s" x="${X}" y="${Y}" width="50" height="52" fill="#7fd6cb"/>`:'')}$('wins').innerHTML=h};wins();
+const cover=()=>{let m=0,k=0;const b={};for(const c of A)for(const s of c.stages)if(s[2].length){m++;if(s[3].length)k++;else for(const t of new Set(s[2].map(x=>x.slice(0,5))))b[t]=(b[t]||0)+1}
+ $('cn').textContent=Math.round(k/m*100)+'%';$('cp').textContent=`of the ${m.toLocaleString('en-GB')} attack steps in this diary have at least one Sigma or KQL rule tagged for them. The other ${(m-k).toLocaleString('en-GB')} are the work ahead.`;
+ const o=Object.entries(b).sort((x,y)=>y[1]-x[1]).slice(0,7);$('cl').innerHTML=o.map(([t,n])=>`<li><span>${esc((TECH[t]||[t])[0])} (${t})</span><i style="width:${n/o[0][1]*100}%"></i><span>${n}</span></li>`).join('')};
+
+const story=c=>{
+ const i=A.indexOf(c),nx=A[(i+1)%A.length],b=GH+'blob/main/'+c.path+'/',t=GH+'tree/main/'+c.path+'/',el=$('case'),gap=c.stages.filter(s=>s[2].length&&!s[3].length).length;
+ const n=[['sigma','Sigma rules',c.rules.filter(r=>r[0]==='Sigma').length],['kql','KQL queries',c.rules.filter(r=>r[0]==='KQL').length],['yara','YARA files',c.yara],['suricata','Suricata files',c.suricata],['hunts','Hunts',c.hunts]].filter(x=>x[2]);
+ const tq=(x,k,l)=>{const g=TECH[x.slice(0,5)],one=l.findIndex(y=>y.slice(0,5)===x.slice(0,5))===k,u='https://attack.mitre.org/techniques/'+x.replace('.','/')+'/';return `<li><a href="${u}">${x}</a>${g?` ${esc(g[0])}${one?`<span class="ln">${esc(g[1])}</span>`:''}`:''}</li>`};
+ el.innerHTML=`<section class="hd"><div class="in"><small>${day(c.id)}, ${CAT[c.cat]}</small><h1>${esc(c.name)}</h1><p class="dek">${md(c.hook)}</p>${c.play?`<p style="margin-top:22px"><a class="go" href="play/${c.id}.html">Play this case</a></p>`:''}</div></section>
+ <section class="sec"><div class="in brief"><p class="t">${md(c.tldr)}</p><dl><div><dt>Actor</dt><dd>${esc(c.actor)}</dd></div><div><dt>Steps</dt><dd>${c.stages.length}</dd></div><div><dt>Steps without a rule</dt><dd>${gap}</dd></div><div><dt>Rules and queries</dt><dd>${c.rules.length+c.yara+c.suricata}</dd></div></dl></div></section>
+ <section id="tale"><div class="in"><div id="pane" class="map"><div id="draw"></div><p class="cap ln" id="cap"></p><div class="strip" id="stp"></div><div id="art"></div></div><div>${c.stages.map((s,j)=>`<article class="st" data-j="${j}"><div><h2>${esc(s[0])}</h2><p>${md(s[1])}</p>${s[2].length?`<ul class="tq">${s[2].map(tq).join('')}</ul>`:''}${s[3].length?`<details><summary>${s[3].length} ${s[3].length>1?'rules watch':'rule watches'} this step</summary><ul>${s[3].map(r=>`<li><a href="${esc(b+c.rules[r][2])}">${esc(c.rules[r][1])}</a> (${c.rules[r][0]})</li>`).join('')}</ul></details>`:s[2].length?'<p class="gap">No Sigma or KQL rule is tagged for this step.</p>':''}</div></article>`).join('')}</div></div></section>
+ <section class="sec less"><div class="in"><h2 class="big">What to take away</h2><ol>${c.lessons.map(l=>`<li>${md(l)}</li>`).join('')}</ol></div></section>
+ <section class="sec kit"><div class="in"><h2 class="big">Rules and evidence</h2><div class="n">${n.map(x=>`<a href="${esc(t+x[0])}"><b>${x[2]}</b>${x[1]}</a>`).join('')}</div><p><a href="${esc(b)}README.md">Full analysis on GitHub</a>, with the response playbook and the indicators.</p><h3>Sources</h3><ul>${c.sources.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ul></div></section>
+ <a id="next" href="#${nx.id}"><div class="in sec"><span>Next case</span><h3>${esc(nx.name)}</h3><p>${md(nx.hook,false)}</p></div></a>`;
+ const arts=c.stages.map(s=>[...new Set([...s[1].matchAll(/`([^`]+)`/g)].map(m=>m[1]))]);
+ let cur=-1;const set=j=>{if(j===cur)return;cur=j;$('draw').innerHTML=map(c,j);$('stp').innerHTML=strip(c,j);$('cap').textContent=KIND[kind(c.stages[j])][2];
+  const h=[];arts.forEach((a,x)=>x<=j&&a.forEach(v=>h.push(`<span class="${x===j?'new':''}">${esc(v)}</span>`)));$('art').innerHTML=arts.some(a=>a.length)?'<b>Artifacts so far</b>'+(h.join('')||'<span>None named yet</span>'):''};
+ set(0);io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&set(+e.target.dataset.j)),{rootMargin:'-62% 0px -37% 0px'});el.querySelectorAll('.st').forEach(x=>io.observe(x));
+};
+const route=()=>{const h=location.hash.slice(1),c=A.find(x=>x.id===h);if(io){io.disconnect();io=null}$('tip').hidden=true;$('home').hidden=!!c;$('case').hidden=!c;
+ if(c){document.title=c.name;story(c);scrollTo(0,0)}else{$('case').innerHTML='';document.title='Detection Diary';if(h==='cases')$('cases').scrollIntoView();else scrollTo(0,0)}};
+
+const nt=$('notes');try{if(localStorage.getItem('dd-notes')==='0')nt.checked=false}catch{}
+const sn=()=>{document.body.classList.toggle('off',!nt.checked);$('tip').hidden=true;try{localStorage.setItem('dd-notes',nt.checked?'1':'0')}catch{}};sn();nt.onchange=sn;
+document.addEventListener('click',e=>{const b=e.target.closest('.tm');if(b&&nt.checked){$('tip').textContent=b.dataset.t+'. '+TERM[b.dataset.t];$('tip').hidden=false}else $('tip').hidden=true});
+addEventListener('scroll',()=>$('tip').hidden=true,{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('tip').hidden=true});
+
+fetch('stories.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ A=d.cases;TECH=d.tech;TERM=d.terms;RX=new RegExp('\\b(?:'+Object.keys(TERM).sort((a,b)=>b.length-a.length).join('|')+')\\b(?![-\\w])','g');
+ for(const c of A)c.q=[c.name,c.hook,c.title,c.actor,c.tldr,CAT[c.cat],...c.stages.flatMap(s=>[s[0],s[1],...s[2]])].join(' ').toLowerCase();
+ $('cat').innerHTML='<option value="">All topics</option>'+Object.keys(CAT).filter(k=>A.some(c=>c.cat===k)).map(k=>`<option value="${k}">${CAT[k]}</option>`).join('');
+ $('top').innerHTML=A.filter(c=>!c.play).slice(0,4).map(c=>`<a href="#${c.id}"><small>${CAT[c.cat]}</small><h3>${esc(c.name)}</h3><p>${md(c.hook,false)}</p>${bar(c)}</a>`).join('');
+ cover();list();route();addEventListener('hashchange',route);
+ $('q').oninput=$('cat').onchange=()=>{show=15;list()};$('more').onclick=()=>{show+=30;list()};
+}).catch(()=>{$('allh').textContent='The cases did not load. Reload the page to try again.'});
+}
+</script>
+</body>
+</html>

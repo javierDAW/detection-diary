@@ -28,6 +28,10 @@ python3 tools/generate_index.py
 # 4. Pages gallery (docs/) — now with category colour accent + actor overlay
 python3 tools/generate_site.py
 
+# 4b. Story website (docs/index.html + docs/stories.json) from the README of
+#     each case. Optional: a plain-language name and hook in tools/web_hooks.yml.
+python3 tools/generate_web.py
+
 # 5. Aggregated IOC feed (cumulative — whole tree, but fast)
 #    feeds/iocs_all.csv + STIX 2.1 bundle + blocklists/*.txt
 python3 tools/generate_ioc_feed.py
@@ -44,6 +48,7 @@ python3 tools/generate_navigator.py
 | `generate_kev_overlay.py` | **Current month only** (default) | Avoids re-touching / git-churning old cases every day; KEV status of old CVEs rarely changes within a run, and a monthly re-pass picks up newly-cataloged CVEs. Use `--month YYYY/MM` or `--all` for an explicit backfill. |
 | `generate_index.py` | Whole tree | Index must list every case. |
 | `generate_site.py` | Whole tree | Gallery must show every case. |
+| `generate_web.py` | Whole tree | The website tells every case. |
 | `generate_ioc_feed.py` | Whole tree | The feed is a single cumulative artifact; rebuild is cheap and IDs are deterministic. |
 | `generate_navigator.py` | Whole tree | Cumulative heatmap = coverage across all cases. |
 

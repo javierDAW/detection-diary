@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demon Cookies investigation</title>
+<meta name="claude:search" content="Playable investigation of the Demon Cookies phishing kit. You take the analyst's shift, read a ticket, a calendar file and sign-in logs, make four decisions and see what the attacker did meanwhile. Dark illustrated look with a horned shadow on a bedroom wall. Hints for beginners, raw evidence for experts. Also: interactive incident response story, blue team game, cybersecurity case.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#170d1f;--deep:#0e0714;--panel:#261733;--line:#4a3358;--ink:#f7ecdc;--soft:#cdbbd0;--hot:#ff5b36;--pale:#ffd9a8;--teal:#7fd6cb;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--big:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{list-style:none;padding:0}h1,h2{font-family:var(--big);font-weight:900;line-height:.98;text-wrap:balance}a{color:var(--pale)}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}[hidden]{display:none!important}
+.in{max-width:760px;margin:auto;padding-inline:18px}.wide{max-width:1080px}
+.go{background:var(--hot);color:#170d1f;font-weight:700;border:0;border-radius:8px;padding:14px 26px;min-height:52px;font-size:18px;transition:background .15s,transform .15s}.go:hover{background:#ff7a55}.go:active{transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="dv" d="M0 0c-66 0-86-50-81-106-20-20-33-59-19-101 8 34 27 52 49 59 15-12 33-18 51-18s36 6 51 18c22-7 41-25 49-59 14 42 1 81-19 101 5 56-15 106-81 106z"/>
+<g id="face"><path d="M-40-102l31 13-27 11zM40-102l-31 13 27 11z"/><path d="M-37-50q37 21 74 0-12 27-37 27t-37-27z"/></g>
+</defs></svg>
+<style>
+nav{position:sticky;top:0;z-index:9;background:var(--deep)}nav .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;font-size:16px}
+nav b{white-space:nowrap}#bar{height:3px;background:var(--hot);width:0;transition:width .5s}.md{display:flex}.md button:first-child{border-radius:8px 0 0 8px}.md button+button{border-radius:0 8px 8px 0}.md button{border:1px solid var(--line);background:none;min-height:44px;padding:0 14px}.md button+button{border-left:0}.md button[aria-pressed=true]{background:var(--ink);color:var(--deep);font-weight:700}
+#cover{position:relative;overflow:hidden;background:var(--deep)}#cover svg{display:block;width:100%;height:min(80vh,720px);min-height:520px}
+.dv{transform:translateX(230px)}#cover .t{position:absolute;inset:auto 0 0;padding-bottom:40px}#cover p{max-width:19em!important}#cover h1{letter-spacing:-.01em}
+@media(max-width:860px){.dv{transform:translateY(6px)}#cover svg{height:52vh!important;min-height:340px!important}#cover .t{position:static;padding-block:22px 34px}}#cover h1{font-size:clamp(64px,12vw,144px);text-transform:uppercase}#cover p{font-size:clamp(19px,2.4vw,25px);line-height:1.4;max-width:27em;margin:10px 0 20px}
+@keyframes glow{0%,100%{opacity:.9}45%{opacity:.72}55%{opacity:1}}@keyframes buzz{0%,86%,100%{transform:rotate(0)}88%,92%,96%{transform:rotate(-2deg)}90%,94%{transform:rotate(2deg)}}@keyframes loom{50%{transform:scale(1.05)}}
+.lit{animation:glow 4s infinite}.ph{animation:buzz 5s infinite;transform-box:fill-box;transform-origin:center}.sh{animation:loom 7s infinite ease-in-out;transform-box:fill-box;transform-origin:bottom}
+</style>
+<nav><div class="in wide"><b><a href="../index.html" style="color:inherit;text-decoration:none">Detection Diary</a></b><div class="md" role="group" aria-label="Level"><button id="mg" aria-pressed="true">Hints</button><button id="mr" aria-pressed="false">Raw</button></div></div><div id="bar"></div></nav>
+<header id="cover">
+<svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A dark bedroom. A phone lights up on the bedside table, next to a cookie, and throws a horned shadow on the wall.">
+<defs><linearGradient id="wl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb067"/><stop offset=".35" stop-color="#e2553a"/><stop offset="1" stop-color="#6b2147"/></linearGradient><linearGradient id="wal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f29"/><stop offset="1" stop-color="#2c183b"/></linearGradient><pattern id="wp" width="60" height="60" patternUnits="userSpaceOnUse"><path fill="#ffffff" opacity=".022" d="M0 0h30v60H0z"/></pattern><radialGradient id="gl"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#ffb067" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#wal)" d="M-300 0h1800v720H-300z"/><path fill="url(#wp)" d="M-300 0h1800v620H-300z"/><path fill="#150b1e" d="M-300 606h1800v114H-300z"/><path fill="#3a2149" d="M-300 600h1800v7H-300z"/>
+<g class="dv">
+<path class="lit" fill="url(#wl)" opacity=".28" d="M600 545L225 0h750z"/><path class="lit" fill="url(#wl)" opacity=".5" d="M600 545L275 0h650z"/><path class="lit" fill="url(#wl)" d="M600 545L330 0h540z"/>
+<g class="sh"><use href="#dv" transform="translate(600 468) scale(1.86)" fill="#1b0c22" opacity=".45"/><use href="#dv" transform="translate(600 464) scale(1.76)" fill="#190a20"/><use class="lit" href="#face" transform="translate(600 464) scale(1.76)" fill="#ff8a4c"/></g>
+<path fill="#2a1523" d="M424 580h352v140H424z"/><path fill="#1f0f1b" d="M424 580h60v140h-60z"/><path fill="#4a2838" d="M400 556h400v26H400z"/><path fill="#ffb067" d="M400 556h400v5H400z" opacity=".75"/><path stroke="#150a14" stroke-width="4" d="M424 646h352"/><rect x="566" y="610" width="68" height="10" rx="5" fill="#d98a55"/><rect x="566" y="678" width="68" height="10" rx="5" fill="#7a4636"/>
+<ellipse class="lit" cx="600" cy="548" rx="150" ry="30" fill="url(#gl)" opacity=".8"/>
+<g class="ph"><rect x="536" y="540" width="128" height="16" rx="7" fill="#0b0510"/><rect x="544" y="537" width="112" height="6" rx="3" fill="#fff6e6"/></g>
+<g transform="translate(722 540)"><ellipse cy="15" rx="44" ry="6" fill="#f7ecdc" opacity=".85"/><path d="M-26 11a26 26 0 0 1 40-26 9 9 0 0 0 9 11 9 9 0 0 0 3 15z" fill="#d99a5b"/><circle cx="-9" cy="-4" r="4" fill="#5b2f1c"/><circle cx="4" cy="5" r="4" fill="#5b2f1c"/><circle cx="-14" cy="6" r="3" fill="#5b2f1c"/></g>
+<path fill="#0f0716" d="M868 720V520q0-44 44-44h400v244z"/><path fill="#f7ecdc" opacity=".16" d="M890 600q6-56 74-56 78 0 84 56z"/><path fill="#3b2250" d="M880 720v-86q60-54 170-34 90 16 260-6v126z"/><path fill="#ff8a4c" opacity=".3" d="M880 640q60-60 170-40 60 10 120 9v7q-60 1-122-8-108-18-168 40z"/>
+</g></svg>
+<div class="t"><div class="in wide"><h1>Demon Cookies</h1><p>On Friday you close a phishing ticket. On Sunday the link comes back, and nobody has sent it.</p><button class="go" id="start">Take the shift</button></div></div>
+</header>
+
+<style>
+main{padding-bottom:40px}.sc{padding-bottom:70px}
+.art{position:relative}.art svg{display:block;width:100%;height:clamp(230px,33vw,420px)}.art::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.art+.in{position:relative;z-index:1;margin-top:-34px}.sc h2{font-size:clamp(42px,7vw,72px);margin-bottom:16px}.sc p+p{margin-top:16px}.sc h2+p{font-size:21px;line-height:1.55}.when{color:var(--pale);font-weight:700;margin-bottom:4px}
+.ev{background:var(--panel);border-radius:12px;margin:28px 0;padding:20px 22px 22px;box-shadow:0 14px 34px #0005}.ev h3{font-size:19px;margin-bottom:10px}.ev pre{margin:0;overflow-x:auto;font:14px/1.65 var(--mono);color:var(--ink)}.ev dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:17px}.ev dt{color:var(--soft)}.ev dd{margin:0;overflow-wrap:anywhere}
+.att{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.att span{background:var(--deep);border-radius:6px;padding:8px 14px;font-size:16px;font-family:var(--mono)}
+.hint{background:#1c3138;border-radius:12px;padding:14px 18px;font-size:17px;line-height:1.5;margin:22px 0}.hint b{color:var(--teal)}.raw .hint,.raw .g,body:not(.raw) .r{display:none!important}
+.q{font-size:23px;font-weight:700;line-height:1.3;margin:30px 0 14px}.op{display:grid;gap:10px}.op button{text-align:left;background:none;border:2px solid var(--line);border-radius:12px;transition:border-color .15s,background .15s;padding:16px 20px;min-height:56px;line-height:1.4}.op button:hover:not(:disabled){border-color:var(--hot);background:var(--panel)}.op button:disabled{cursor:default;color:var(--soft)}.op button.me{border-color:var(--hot);background:var(--hot);color:#170d1f;font-weight:700}
+.fb{margin-top:28px;font-size:19px;animation:up .5s both}@keyframes up{0%{opacity:0;transform:translateY(14px)}}.fb>p:first-child{font-size:22px;line-height:1.45}.fb .go{margin-top:20px}
+</style>
+<main id="story">
+<section class="sc" id="s1" hidden><div class="art"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An office at dusk. A monitor shows an unopened envelope and a coat waits on the chair."><defs><linearGradient id="du" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#47204f"/><stop offset=".6" stop-color="#e2634a"/><stop offset="1" stop-color="#ffc27d"/></linearGradient></defs><path fill="#24132f" d="M0 0h1200v420H0z"/><path fill="url(#du)" d="M90 24h1020v256H90z"/><circle cx="820" cy="232" r="46" fill="#ffe3b0"/><path fill="#7a2f52" d="M90 280v-70h70v-46h60v66h50v-96h74v120h60v-60h80v40h60v-90h54v96h80v-50h70v64h90v-104h64v72h60v-40h88v98z"/><path fill="#4a1d42" d="M90 280v-34h110v-40h80v52h120v-74h66v70h140v-36h90v30h150v-56h74v64h120v-30h70v54z"/><path fill="#24132f" d="M424 24h14v256h-14zM764 24h14v256h-14zM90 24h1020v10H90z"/><path fill="#1a0d23" d="M0 336h1200v84H0z"/><path fill="#ff9d63" d="M0 334h1200v4H0z" opacity=".6"/><rect x="456" y="136" width="288" height="172" rx="10" fill="#0e0714"/><rect x="468" y="148" width="264" height="148" fill="#f7ecdc"/><path fill="#0e0714" d="M580 306h40v24h-40zM540 328h120v8H540z"/><rect x="536" y="180" width="128" height="84" fill="#ff5b36"/><path d="M536 180l64 48 64-48" fill="none" stroke="#f7ecdc" stroke-width="7"/><path fill="#2f6f73" d="M812 292h54v44h-54z"/><path d="M866 302q24 0 18 16-4 10-18 8" fill="none" stroke="#2f6f73" stroke-width="7"/><path fill="#3b2250" d="M270 336V214q0-26 30-26h40q30 0 30 26v122z"/><path fill="#6d3b58" d="M262 204q58-34 116 0l14 96h-34l-6-54v90h-64v-90l-6 54h-34z"/></svg></div><div class="in">
+<p class="when">Friday 11 December, 16:42</p><h2>A quick one before the weekend</h2>
+<p>Marta, in finance, reports an odd email: a funding agreement to sign that she never asked for. She says she opened it but did not sign anything.</p>
+<p>The mail team has already deleted it from her mailbox. The ticket is waiting for you to close it.</p>
+<div class="ev"><h3>The reported email</h3>
+<dl class="g"><dt>Body</dt><dd>e-Sign Delivered</dd><dt>To</dt><dd>marta@contoso.example</dd><dt>Status</dt><dd>Deleted from 1 mailbox</dd></dl>
+<pre class="r">DeliveryAction          Delivered
+LatestDeliveryLocation  Deleted items (purged)
+AttachmentCount         2
+RecipientEmailAddress   marta@contoso.example</pre>
+<div class="att"><span>agreement.pdf</span><span>invite.ics</span></div></div>
+<p class="hint"><b>New to this?</b> An .ics file is a calendar invitation. Outlook can turn it into an event, with its own reminder.</p>
+<p class="q">What do you do with the ticket?</p>
+<div class="op" data-q="a"><button data-v="close">Close it. The email is gone from the mailbox.</button><button data-v="reset">Reset Marta's password, then close it.</button><button data-v="ics">Open the calendar file before closing it.</button></div>
+<div class="fb" id="fa" aria-live="polite" hidden></div>
+</div></section>
+
+<style>
+.film{background:var(--deep);border-radius:14px;margin:30px 0;padding:18px 20px 20px;box-shadow:0 14px 34px #0005}.film h3{font-size:19px;margin-bottom:6px}.film svg{display:block;width:100%;height:auto}.film text{paint-order:stroke;stroke:var(--deep);stroke-width:7px;font:17px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.film .say{font-size:19px;line-height:1.4;min-height:4.25em;margin:6px 0 10px}.film .row{display:flex;gap:10px;align-items:center}.film .row button{background:none;border:1px solid var(--soft);border-radius:8px;min-height:44px;padding:0 16px;white-space:nowrap}.film .dots{display:flex;gap:6px;margin-left:auto}.film .dots i{width:22px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.film .dots b{display:block;height:100%;background:var(--hot)}
+.phone{max-width:330px;margin:30px auto;background:var(--deep);border:8px solid #050208;outline:2px solid var(--line);border-radius:44px;padding:40px 14px 90px;background:linear-gradient(#3a2f63,#c9735e);box-shadow:0 24px 60px #0008}.phone time{display:block;text-align:center;font:900 76px/1 var(--big)}.phone small{display:block;text-align:center;font-size:17px;margin-bottom:26px}
+.note{box-shadow:0 8px 20px #0005;background:var(--ink);color:#170d1f;padding:14px 16px;border-radius:16px;line-height:1.35;animation:drop .6s both .3s}.note b{display:block}.note i{display:inline-block;font-style:normal;font-weight:700;background:var(--hot);padding:6px 14px;margin-top:10px;border-radius:20px}@keyframes drop{0%{transform:translateY(-24px);opacity:0}}
+.sign{max-width:440px;margin:32px auto;background:var(--ink);color:#170d1f;border-radius:12px;padding:26px;box-shadow:0 24px 60px #0008}.sign>b{font-size:21px}.sign p{font-size:17px}.sign .c{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:12px 0}.sign .c i{font:700 clamp(17px,5vw,24px)/1.9 var(--mono);font-style:normal;text-align:center;border-radius:4px;background:#170d1f;color:var(--pale);animation:flip .4s both}@keyframes flip{0%{transform:scaleY(0)}}
+</style>
+<section class="sc" id="s2" hidden><div class="art"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A bedroom in the morning. A phone vibrates on the bedside table with a calendar reminder and a small horned shadow behind it."><defs><linearGradient id="mo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6fa8"/><stop offset="1" stop-color="#ffd9b8"/></linearGradient></defs><path fill="#3b2a55" d="M0 0h1200v420H0z"/><path fill="#ffd9b8" opacity=".1" d="M300 20h380l250 400H470z"/><path fill="#1f1230" d="M270 0h420v286H270z"/><path fill="url(#mo)" d="M284 0h392v272H284z"/><circle cx="560" cy="150" r="34" fill="#fff3dc"/><path fill="#6d6397" d="M284 272v-60l80-40 90 50 80-36 142 66v20z"/><path fill="#1f1230" d="M474 0h12v272h-12z"/><path fill="#8d4a62" d="M210 0h96q10 160-30 330h-90q34-170 24-330zM664 0h96q-10 160 24 330h-90q-40-170-30-330z"/><path fill="#6d3551" d="M240 0h20q8 170-26 330h-22q34-170 28-330zM712 0h20q-8 170 26 330h-22q-34-170-24-330z"/><path fill="#4a2838" d="M800 300h270v18H800z"/><path fill="#2a1523" d="M816 318h238v102H816z"/><path fill="#ffb067" opacity=".7" d="M800 300h270v4H800z"/><g class="ph"><rect x="868" y="196" width="62" height="106" rx="10" fill="#0b0510"/><rect x="874" y="206" width="50" height="86" rx="3" fill="#ff8a4c"/><path fill="#f7ecdc" d="M880 226h38v26h-38z"/><path stroke="#ff5b36" stroke-width="4" d="M885 234h28M885 243h18"/></g><path fill="none" stroke="#ffd9a8" stroke-width="5" stroke-linecap="round" d="M852 222q-10 26 0 52M838 212q-15 36 0 72M946 222q10 26 0 52M960 212q15 36 0 72"/><use href="#dv" transform="translate(1000 262) scale(.95)" fill="#221335" opacity=".75"/><path fill="#d99a5b" d="M1000 300a20 20 0 0 1 31-20 7 7 0 0 0 7 9 7 7 0 0 0 1 11z"/></svg></div><div class="in">
+<p class="when">Sunday 13 December, 09:15</p><h2>Nobody sent this</h2>
+<p>Marta is at home. Her phone buzzes on the bedside table. It is not an email. It is her own calendar.</p>
+<div class="phone"><time>9:15</time><small>Sunday 13 December</small><div class="note"><b>In 15 minutes: payment reminder</b>Funding agreement<br><i>Join the meeting</i></div></div>
+<p>She taps it. A document page asks for her email address and confirms it at once. It would confirm any address. Then it shows her a code.</p>
+<div class="sign"><b>Email Confirmed</b><p>Your verification code</p><div class="c" id="code"></div><p>Copy it to open your document.</p></div>
+<p class="hint"><b>New to this?</b> Microsoft has a real sign-in method that uses short codes, called device code. Attackers abuse it, so many teams watch for it in the logs of Entra, Microsoft's identity service.</p>
+<p class="q">Before you look: what will Entra's log show about this code?</p>
+<div class="op" data-q="b"><button data-v="grant">A device code request, waiting for approval.</button><button data-v="fail">A failed sign-in.</button><button data-v="none">Nothing at all.</button></div>
+<div class="fb" id="fb" aria-live="polite" hidden></div>
+</div></section>
+
+<style>
+.lg{display:grid;gap:8px}.lg button{border-radius:10px;transition:border-color .15s;display:grid;grid-template-columns:64px 1fr;gap:2px 16px;text-align:left;width:100%;border:2px solid transparent;background:var(--deep);padding:12px 16px;font-size:16px;line-height:1.45}.lg button:hover:not(:disabled){border-color:var(--hot)}.lg button span:first-child{grid-row:span 2;font:15px/1.55 var(--mono);color:var(--pale)}.lg small{font:14px/1.5 var(--mono);color:var(--soft);overflow-wrap:anywhere}.lg .ok{border-color:var(--hot);background:#4a1b2c}.lg .no{opacity:.45}
+</style>
+<section class="sc" id="s3" hidden><div class="art"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A kitchen. The phone rings next to a cup of coffee, and the steam takes the shape of a horned head."><path fill="#17343b" d="M0 0h1200v420H0z"/><path fill="#1f454c" d="M0 0h1200v210H0z"/><path stroke="#17343b" stroke-width="4" d="M0 70h1200M0 140h1200M150 0v70M350 0v70M550 0v70M750 0v70M950 0v70M1150 0v70M50 70v70M250 70v70M450 70v70M650 70v70M850 70v70M1050 70v70M150 140v70M350 140v70M550 140v70M750 140v70M950 140v70M1150 140v70"/><path fill="#6d3b38" d="M0 330h1200v90H0z"/><path fill="#c98058" d="M0 324h1200v10H0z"/><g opacity=".32"><use class="sh" href="#dv" transform="translate(470 236) scale(.92)" fill="#f7ecdc"/></g><use href="#face" transform="translate(470 236) scale(.92)" fill="#17343b" opacity=".8"/><path fill="#f7ecdc" d="M410 240h120v62q0 24-26 24h-68q-26 0-26-24z"/><path fill="#d9c7b8" d="M410 240h26v86q-26 0-26-24z"/><ellipse cx="470" cy="240" rx="60" ry="9" fill="#5b2f1c"/><path d="M530 256q34 0 28 26-6 20-32 16" fill="none" stroke="#f7ecdc" stroke-width="10"/><g class="ph"><rect x="690" y="180" width="86" height="148" rx="14" fill="#0b0510"/><rect x="698" y="194" width="70" height="120" rx="4" fill="#2f6f73"/><circle cx="733" cy="236" r="19" fill="#f7ecdc"/><path fill="#17343b" d="M731 224h5v15h-5zM731 243h5v5h-5z"/><circle cx="716" cy="288" r="11" fill="#ff5b36"/><circle cx="750" cy="288" r="11" fill="#7fd6cb"/></g><path fill="none" stroke="#7fd6cb" stroke-width="5" stroke-linecap="round" d="M670 226q-12 28 0 56M654 214q-18 40 0 80M796 226q12 28 0 56M812 214q18 40 0 80"/><path fill="#d99a5b" d="M600 326a24 24 0 0 1 48 0z"/><circle cx="616" cy="316" r="4" fill="#5b2f1c"/><circle cx="632" cy="319" r="4" fill="#5b2f1c"/></svg></div><div class="in">
+<p class="when">Sunday 13 December, 11:30</p><h2>Your phone rings too</h2>
+<p>You are on call. A low severity alert: unusual sign-in, marta@contoso.example. Most of these are someone on holiday.</p>
+<div class="ev"><h3>Entra sign-in log, newest last</h3><div class="lg" id="log"></div></div>
+<p class="hint"><b>New to this?</b> After you pass MFA, your browser keeps a session cookie so that you are not asked again. Whoever has that cookie is you.</p>
+<p class="q"><span class="g">One line gives the attacker away. Tap it.</span><span class="r">Five events. Find the one that is not Marta.</span></p>
+<div class="fb" id="fc" aria-live="polite" hidden></div>
+</div></section>
+
+<style>
+.ck{display:grid;gap:8px;margin-block:22px}.ck label{border-radius:12px;transition:background .15s;display:flex;gap:14px;align-items:flex-start;background:var(--panel);padding:14px 16px;cursor:pointer;line-height:1.4}.ck input{width:24px;height:24px;accent-color:var(--hot);flex:none;margin:1px 0 0}
+.res{display:grid;gap:10px;margin:22px 0}.ck label:hover,.ck label:has(:checked){background:#38234a}.res li{padding:16px 20px;border-radius:12px;background:var(--panel);line-height:1.45;animation:up .4s both}@media(min-width:760px){.res{grid-template-columns:1fr 1fr}.res li:last-child{grid-column:1/-1}}.res li b{display:block;font-size:20px}.res .bad{background:#5a1f2c}.res .good b{color:var(--teal)}.res .bad b{color:#ffb39f}
+</style>
+<section class="sc" id="s4" hidden><div class="art" id=doors><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Five doors in a dark corridor"></svg></div><div class="in">
+<p class="when">Sunday 13 December, 11:52</p><h2>Throw them out</h2>
+<div id="out" aria-live="polite"></div><p id="ask">Someone else is inside Marta's account, with a session that already passed MFA. Five doors are open. Choose everything you would do now, then see which ones are still open.</p>
+<div class="ck" id="acts"></div>
+<button class="go" id="run">Contain it</button>
+</div></section>
+
+<style>
+#s5{background:var(--bg);padding-bottom:64px}.pair{display:grid;gap:0;margin:26px 0 44px}.pair li{display:grid;gap:4px 32px;padding:18px 0;border-top:1px solid var(--line)}.pair .y{color:var(--soft)}.pair .y::before{content:"You saw: "}.pair .h{font-size:20px;line-height:1.4}.pair .n{font-size:16px;color:var(--teal)}@media(min-width:820px){.pair li{grid-template-columns:1fr 1.5fr}.pair .n{grid-column:2}.pair .y::before{content:""}.pair .y{text-align:right}}
+.rule{border-radius:12px;background:var(--panel);padding:20px;margin:18px 0 44px}.rule pre{margin:0;overflow-x:auto;font:14px/1.7 var(--mono)}.rule button{border-radius:8px;margin-top:14px;border:1px solid var(--soft);background:none;min-height:44px;padding:0 18px}
+.keep{display:grid;gap:18px;margin:20px 0 44px}.keep li{font-size:clamp(21px,2.6vw,27px);line-height:1.35;font-weight:700}#s5 h2{font-size:clamp(38px,5.6vw,60px);margin-bottom:14px}.fine{font-size:16px;color:var(--soft)}.fine p+p{margin-top:10px}
+</style>
+<section id="s5" hidden><div class="art"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Two halves: a calm office window on the left, the attacker's control room behind it on the right"><path fill="#24132f" d="M0 0h1200v420H0z"/><path fill="#ff5b36" d="M640 0h560v420H520z"/><path fill="#c33a2a" d="M600 280h600v140H560z"/><use href="#dv" transform="translate(790 350) scale(1.5)" fill="#170d1f"/><use href="#face" transform="translate(790 350) scale(1.5)" fill="#ffd9a8"/><path fill="#170d1f" d="M936 250h180v112H936zM1010 362h32v20h-32z"/><path fill="#ffd9a8" d="M950 264h152v84H950z"/><path stroke="#ff5b36" stroke-width="7" d="M966 284h90M966 304h120M966 324h60"/><path fill="#3b2250" d="M0 318h560l-20 102H0z"/><circle cx="360" cy="176" r="44" fill="#d99a7a"/><path fill="#5b2f3c" d="M312 184q-8-66 48-66 58 0 50 74-8-36-34-44-34 24-64 36z"/><path fill="#2f6f73" d="M280 340q4-108 80-108t80 108z"/><path fill="#0e0714" d="M160 236h136v84H160zM140 320h176v12H140z"/><path fill="#f7ecdc" d="M170 246h116v64H170z"/><path stroke="#170d1f" stroke-width="8" d="M644 0L524 420"/></svg></div><div class="in wide">
+<h2>What was really happening</h2><p id="score"></p>
+<ul class="pair" id="pair"></ul>
+<h2>The query that finds the thief</h2><p>It looks for successful sign-ins from the address of the attacker's panel. The full version also joins them to what the token read.</p>
+<div class="rule"><pre id="kql">union SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(30d)
+| where IPAddress in ("94.154.32.198")
+| project TimeGenerated, UserPrincipalName, IPAddress,
+          AppDisplayName, ResultType, UniqueTokenIdentifier</pre><button id="cp">Copy the query</button></div>
+<h2>Take this with you</h2>
+<ul class="keep"><li>Deleting the email does not delete what the email left in the calendar.</li><li>No device code in Entra does not mean no phishing. The code may never have touched Microsoft.</li><li>MFA protects the sign-in. It does not protect a session that has already been stolen.</li></ul>
+<h2>The case behind the game</h2>
+<div class="fine"><p><b>Real:</b> the email text, the PDF and calendar pair, the 15 minute reminder for 13 December, the code made in the browser, the lookalike sign-in, the address 94.154.32.198 and the split link in the .ics file. ZeroBEC published them on 22 December 2026.</p><p><b>Recreated for this story:</b> Marta, her company, the ticket, the times, the sample code and the log lines. ZeroBEC does not say how the kit handles tokens, so the session theft is told as this type of attack usually works. What happens later in the mailbox is common practice, not something reported for this kit.</p><p>By Jarmi. <a id="full">Full analysis, rules and hunts</a>. Source: <a href="https://zerobec.com/blog/demon-cookies-microsoft-365-aitm-phishing-kit">ZeroBEC</a>.</p><p><button class="go" id="again" style="margin:18px 14px 0 0">Play it again</button> <a href="../index.html">More cases</a></p></div>
+</div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),R='https://github.com/javierDAW/detection-diary/tree/main/days/2026/12/2026-12-23_Demon-Cookies-M365-AiTM-Kit-Calendar-Invite-Client-Side-Code-ZeroBEC/';
+$('full').href=R;
+let S={step:0,raw:false,a:null,b:null,c:[],acts:[],ran:false};
+$('code').innerHTML=[...'K7M2QX9RD'].map((x,i)=>`<i style="animation-delay:${.2+i*.12}s">${x}</i>`).join('');
+const LOG=[
+['Thu 08:58','Office 365, MFA approved','198.51.100.20  Windows  compliant device','Her office on a normal morning. Same address as every weekday.'],
+['Fri 09:03','Office 365, MFA already satisfied','198.51.100.20  Windows  compliant device','MFA already satisfied is normal here: same laptop, same address, session from the day before.'],
+['Sun 09:21','Office 365, wrong password','203.0.113.77  unknown device','A typing mistake. Worth a look, but it failed, so nobody got in here.'],
+['Sun 09:22','Office 365, MFA approved','203.0.113.77  unknown device','Close. This is Marta herself, signing in through the fake page. The one who should worry you did not need to approve anything.'],
+['Sun 09:23','Office 365, MFA already satisfied','94.154.32.198  unknown device','']];
+const RAW=[['0','MFA completed in Azure AD'],['0','MFA requirement satisfied by claim in the token'],['50126','Invalid username or password'],['0','MFA completed in Azure AD'],['0','MFA requirement satisfied by claim in the token']];
+$('log').innerHTML=LOG.map((l,i)=>`<button data-l="${i}"><span>${l[0]}</span><b class="g">${l[1]}</b><small class="g">${l[2]}</small><small class="r">ResultType=${RAW[i][0]}  IPAddress=${l[2].split(' ')[0]}  IsCompliant=${i<2}<br>${RAW[i][1]}</small></button>`).join('');
+const ACT=[['pw','Reset the password'],['rev','Revoke all sessions and refresh tokens'],['cal','Remove the calendar event, also if it was added by hand'],['mail','Delete the email again'],['rul','Check inbox rules and forwarding'],['mfa','Review her MFA methods and registered devices'],['ip','Block 94.154.32.198']];
+$('acts').innerHTML=ACT.map(([k,t])=>`<label><input type="checkbox" id="x-${k}">${t}</label>`).join('');
+const next=(n,t)=>`<br><button class="go" data-n="${n}">${t}</button>`;
+const FA={
+close:'<p>Ticket closed at 16:44. The email is gone. The invitation it carried is not: Marta had already saved it to her calendar, with a reminder for Sunday.</p>',
+reset:'<p>It feels safe, but nobody has her password yet, so it changes nothing. The invitation is still in her calendar, with a reminder for Sunday.</p>',
+ics:`<p>Good instinct. You search the file for the link you know and get zero results. Then you read it line by line:</p><div class="ev"><pre>CONFERENCE;VALUE=URI:https://noacss[.]pk
+ /dev/assets/hgh/esign
+BEGIN:VALARM
+TRIGGER:-PT15M</pre></div><p>The link is cut in two lines, so a plain search misses it. And the alarm will ring 15 minutes before the event, on Sunday. You ask the mailbox team to remove it. They will do it on Monday.</p>`};
+const FB={
+grant:'<p>That is what most teams would search for, and the search comes back empty.</p>',fail:'<p>There is no failed sign-in, because nobody has tried to sign in yet.</p>',none:'<p>Exactly.</p>'};
+
+const STAND=[['rev','The stolen session','Closed. The cookie no longer opens anything.','Still open. Resetting a password is not a substitute for revoking the sessions and tokens already issued.'],['cal','The link in the calendar','Gone, including the copy she saved by hand.','Still there. The next reminder takes her back to the same page.'],['pw','Her password','Changed. The one she typed on the fake page is useless.','The attacker saw it pass by. It still works.'],['rul','Her mailbox','Checked. No rule is hiding or forwarding her mail.','Nobody looked. A rule could be sending her mail out without a sound.'],['mfa','Her MFA methods','Reviewed. Only her own phone is registered.','Nobody looked. An extra method would let them come back.']];
+const PAIR=[['An email, already deleted.','A PDF and an invitation carry the same link. The invitation is the backup.','The K1 query finds the lure and its calendar file.','kql/k1_demon_cookies_email_url_and_calendar_attachment.kql'],['A quiet weekend.','The reminder brings Marta back two days later, from an app she trusts.','Hunt H1 looks for links that stay in calendars.','hunts/peak_h1_calendar_borne_link_survives_email_purge.md'],['Zero device codes.','The page makes a fake code to gain her trust, then sends her to the lookalike.','Sigma 02 catches the page in the proxy.','sigma/02_demon_cookies_proxy_secureshare_office_poll_url.yml'],['One MFA approval.','The kit sits between her and Microsoft, and keeps the session.','No sign on its own. You need the next line.',''],['A second sign-in, one minute later.','The operator opens her account from the panel, with no password and no prompt.','Sigma 03 fires on the published addresses.','sigma/03_demon_cookies_entra_signin_from_published_ips.yml']];
+$('pair').innerHTML=PAIR.map(p=>`<li><span class="y">${p[0]}</span><span class="h">${p[1]}</span><span class="n">${p[3]?`<a href="${R.replace('/tree/','/blob/')+p[3]}">${p[2]}</a>`:p[2]}</span></li>`).join('');
+
+// short films: things travel between places while a caption says what is happening
+const I={
+mail:'<rect x="-20" y="-14" width="40" height="28" rx="3" fill="#ff5b36"/><path d="M-20-12L0 4l20-16" fill="none" stroke="#170d1f" stroke-width="3"/>',
+ics:'<rect x="-15" y="-15" width="30" height="31" rx="3" fill="#f7ecdc"/><path fill="#ff5b36" d="M-15-15h30v9h-30z"/><path d="M-6 2h12M-6 9h12" stroke="#170d1f" stroke-width="3"/>',
+ask:'<circle r="16" fill="#7fd6cb"/><path d="M-5-5a5 5 0 1 1 7 5q-2 1-2 4M0 9v.1" fill="none" stroke="#170d1f" stroke-width="3.500" stroke-linecap="round"/>',
+key:'<g fill="none" stroke="#ffd9a8" stroke-width="6" stroke-linecap="round"><circle cx="-10" r="7"/><path d="M-2 0h20v7M10 0v6"/></g>',
+mfa:'<rect x="-17" y="-15" width="34" height="30" rx="7" fill="#7fd6cb"/><path d="M0-8V2M0 8v.1" stroke="#170d1f" stroke-width="4" stroke-linecap="round"/>',
+ok:'<circle r="16" fill="#7fd6cb"/><path d="M-7 0l5 6 9-11" fill="none" stroke="#170d1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+no:'<circle r="15" fill="#ff5b36"/><path d="M-6-6L6 6M6-6L-6 6" stroke="#170d1f" stroke-width="4" stroke-linecap="round"/>',
+cookie:'<path d="M-17 3a17 17 0 0 1 24-19 6 6 0 0 0 6 8 6 6 0 0 0 4 11A17 17 0 0 1-17 3z" fill="#d99a5b"/><circle cx="-6" cy="-5" r="3" fill="#5b2f1c"/><circle cx="4" cy="5" r="3" fill="#5b2f1c"/><circle cx="-7" cy="7" r="2.500" fill="#5b2f1c"/>',
+box:'<path fill="#ffd9a8" d="M-18-10h13l5 5h18v19h-36z"/>'};
+const N={
+evil:'<use href="#dv" transform="translate(0 26) scale(.36)" fill="#ff5b36"/><use href="#face" transform="translate(0 26) scale(.36)" fill="#170d1f"/>',
+pc:'<rect x="-32" y="-26" width="64" height="42" rx="4" fill="#4a3358"/><rect x="-27" y="-21" width="54" height="32" fill="#f7ecdc"/><path fill="#4a3358" d="M-40 18h80v7h-80z"/>',
+cal:'<rect x="-25" y="-26" width="50" height="52" rx="4" fill="#f7ecdc"/><path fill="#ff5b36" d="M-25-22a4 4 0 0 1 4-4h42a4 4 0 0 1 4 4v10h-50z"/><path fill="#cdbbd0" d="M-17-4h8v8h-8zM-4-4h8v8h-8zM9-4h8v8H9zM-17 10h8v8h-8zM-4 10h8v8h-8z"/>',
+bin:'<path fill="#4a3358" d="M-20-14h40l-4 40h-32z"/><path stroke="#cdbbd0" stroke-width="4" stroke-linecap="round" d="M-26-16h52M-8-22h16"/><path stroke="#24132f" stroke-width="3" d="M-7-4l1 20M7-4L6 16"/>',
+fake:'<rect x="-34" y="-28" width="68" height="54" rx="4" fill="#5a1f2c"/><path fill="#ff5b36" d="M-34-24a4 4 0 0 1 4-4h60a4 4 0 0 1 4 4v7h-68z"/><path fill="#f7ecdc" d="M-22-8h44v9h-44zM-22 7h44v9h-44z"/>',
+srv:'<rect x="-27" y="-28" width="54" height="17" rx="3" fill="#ff5b36"/><rect x="-27" y="-8" width="54" height="17" rx="3" fill="#ff5b36"/><rect x="-27" y="12" width="54" height="17" rx="3" fill="#ff5b36"/><path stroke="#170d1f" stroke-width="4" stroke-linecap="round" d="M-18-19h.1M-18 1h.1M-18 21h.1M-6-19h22M-6 1h22M-6 21h22"/>',
+ms:'<path d="M-24 22a16 16 0 0 1-1-32 25 25 0 0 1 48-4 18 18 0 0 1 2 36z" fill="#2f6f73"/>',
+ph:'<rect x="-17" y="-30" width="34" height="60" rx="7" fill="#4a3358"/><rect x="-12" y="-23" width="24" height="42" rx="2" fill="#f7ecdc"/>'};
+// step: [caption, travellers [icon, from, to, start, end], marks that stay [svg, node, dx, dy]]
+const FILM={
+mail:{t:'How one email leaves something behind',h:270,n:{a:[52,62,'evil','Attacker'],m:[200,62,'pc','Mailbox'],c:[348,62,'cal','Calendar'],b:[200,196,'bin','Deleted']},s:[
+['The email reaches Marta with a PDF and an invitation inside.',[['mail','a','m',.05,.8]],[]],
+['She saves the invitation. Now it is an event in her calendar, no longer an email.',[['ics','m','c',.1,.8]],[]],
+['The mail team deletes the email.',[['mail','m','b',.1,.8]],[['ok','b',34,-24]]],
+['The event is still there, with the link inside and the alarm set for Sunday.',[],[['bell','c',30,-26]]]]},
+code:{t:'Where the code comes from',h:280,n:{f:[84,70,'fake','Page in her browser'],s:[316,70,'srv','Attacker\'s server'],e:[316,208,'ms','Microsoft']},s:[
+['The page asks its own server for a code.',[['ask','f','s',.1,.8]],[]],
+['The server does not answer.',[],[['no','s',34,-26]]],
+['So the browser makes up nine characters, and will check them itself.',[],[['code','f',0,84]]],
+['Microsoft is never asked. That is why its log shows nothing.',[],[['zero','e',0,6]]]]},
+relay:{t:'What the fake sign-in page does',h:180,n:{m:[52,70,'ph','Marta'],f:[200,70,'fake','Fake page'],e:[348,70,'ms','Microsoft']},s:[
+['Marta types her password. The page passes it on to Microsoft.',[['key','m','f',0,.42],['key','f','e',.5,.92]],[]],
+['Microsoft asks for the second factor. The page passes that on too.',[['mfa','e','f',0,.42],['mfa','f','m',.5,.92]],[]],
+['She approves on her phone. The approval is real.',[['ok','m','f',0,.42],['ok','f','e',.5,.92]],[['ok','e',34,-26]]],
+['Microsoft sends back a session cookie. It never reaches Marta: the page keeps it.',[['cookie','e','f',.1,.8]],[['cookie','f',36,-30]]]]},
+steal:{t:'One minute later',h:300,n:{a:[70,70,'evil','Attacker'],e:[330,70,'ms','Microsoft'],p:[200,214,'ph','Marta\'s phone']},s:[
+['The attacker shows the stolen cookie.',[['cookie','a','e',.1,.85]],[]],
+['Microsoft sees a session that already passed MFA, and asks for nothing.',[],[['ok','e',34,-26]]],
+['The account opens.',[['box','e','a',.05,.8]],[]],
+['Marta\'s phone stays silent. She has nothing to refuse.',[],[['zz','p',36,-26]]]]}};
+Object.assign(I,{bell:'<circle r="15" fill="#ff5b36"/><path d="M0-7V1l6 4" fill="none" stroke="#170d1f" stroke-width="3.500" stroke-linecap="round"/>',code:'<rect x="-66" y="-17" width="132" height="34" rx="6" fill="#ffd9a8"/><text y="7" style="stroke:none;font:700 19px var(--mono);fill:#170d1f">K7M2QX9RD</text>',zero:'<text y="8" style="stroke:none;font:700 26px var(--mono)">0</text>',zz:'<text style="font-size:24px;fill:#cdbbd0">z z z</text>'});
+const box=k=>`<div class="film" data-f="${k}"><h3>${FILM[k].t}</h3><svg viewBox="0 0 400 ${FILM[k].h}" role="img" aria-label="${FILM[k].s.map(x=>x[0]).join(' ')}"></svg><p class="say"></p><div class="row"><button data-p="play">Pause</button><button data-p="step">Next</button><span class="dots">${FILM[k].s.map(()=>'<i><b></b></i>').join('')}</span></div></div>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,LEN=4.2;
+const film=el=>{
+ const F=FILM[el.dataset.f],svg=el.querySelector('svg'),[pb,sb]=el.querySelectorAll('.row button'),bars=el.querySelectorAll('.dots b'),n=F.s.length;let t=calm?n-.01:0,on=!calm,seen=false,last=0,cap=-1;
+ const e=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x)),pt=(k,x=0,y=0)=>[F.n[k][0]+x,F.n[k][1]+y];
+ const lines=new Set();F.s.forEach(x=>x[1].forEach(m=>lines.add([m[1],m[2]].sort().join())));
+ const base=[...lines].map(l=>{const[a,b]=l.split(',').map(k=>pt(k));return `<path d="M${a}L${b}" stroke="#4a3358" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`}).join('')+Object.entries(F.n).map(([,v])=>`<g transform="translate(${v[0]} ${v[1]})">${N[v[2]]}<text y="52">${v[3]}</text></g>`).join('');
+ const paint=()=>{const i=Math.min(n-1,Math.floor(t)),p=t-i;let h=base;
+  F.s.forEach((x,j)=>{if(j<=i)x[2].forEach(([k,o,dx,dy])=>{const q=j<i?1:cl((p-(x[1].length?.8:.15))/.12);if(q)h+=`<g transform="translate(${pt(o,dx,dy).join(' ')}) scale(${q*(1+.25*Math.sin(q*Math.PI))})">${I[k]}</g>`})});
+  F.s[i][1].forEach(([k,a,b,s0,s1])=>{const q=(p-s0)/(s1-s0);if(q>0&&(q<1.12)){const A=pt(a),B=pt(b),u=e(cl(q)),up=Math.sin(u*Math.PI)*(A[1]===B[1]?-26:0),z=q>1?1-(q-1)/.12:Math.min(1,q*6);h+=`<g transform="translate(${A[0]+(B[0]-A[0])*u} ${A[1]+(B[1]-A[1])*u+up}) scale(${z*1.1})">${I[k]}</g>`}});
+  svg.innerHTML=h;bars.forEach((b,j)=>b.style.width=cl(t-j)*100+'%');if(cap!==i){cap=i;el.querySelector('.say').textContent=F.s[i][0]}};
+ const lab=()=>pb.textContent=on?'Pause':t>=n-.02?'Replay':'Play';
+ const run=w=>{if(!on||!seen||!el.isConnected)return;t=Math.min(n-.01,t+Math.min(.1,(w-last)/1000)/LEN);last=w;paint();if(t>=n-.011){on=false;lab()}else requestAnimationFrame(run)};
+ const go=()=>{last=performance.now();requestAnimationFrame(run)};
+ pb.onclick=()=>{if(on)on=false;else{if(t>=n-.02)t=0;on=true;go()}lab()};
+ sb.onclick=()=>{on=false;const i=Math.floor(t);t=(t-i>.97?(i+1)%n:i)+.98;if(t>=n)t=n-.01;paint();lab()};
+ new IntersectionObserver(x=>{const v=x[x.length-1].isIntersecting;if(v&&!seen){seen=true;if(on)go()}else if(!v)seen=false},{threshold:.4}).observe(el);
+ paint();lab();
+};
+const FBT='<p>Microsoft never made that code. When the page cannot reach its own server, JavaScript in the browser invents nine characters and then checks them itself. It is theatre, to make the next step feel official.</p>'+box('code')+'<p>The next step is a copy of the Microsoft 365 sign-in page. Marta types her password and approves the MFA prompt on her phone. It is a real prompt: the page is passing everything on to Microsoft.</p>'+box('relay');
+// five doors: open ones let the attacker look in, closed ones keep them out
+const doors=()=>{let h='<path fill="#1f1230" d="M0 0h1200v420H0z"/><path fill="#ffffff" opacity=".025" d="M0 0h1200v60H0z"/><path fill="#120a1a" d="M0 372h1200v48H0z"/><path fill="#3a2149" d="M0 368h1200v5H0z"/>';
+ STAND.forEach((x,i)=>{const X=322+i*113,shut=S.ran&&S.acts.includes(x[0]);h+=`<g transform="translate(${X} 0)"><path fill="#0e0714" d="M-6 126h116v246H-6z"/>`+(shut?`<path fill="#2f6f73" d="M2 134h100v238H2z"/><path fill="#26595d" d="M16 152h72v82H16zM16 250h72v104H16z"/><circle cx="90" cy="244" r="6" fill="#ffd9a8"/>`:`<path fill="#ff5b36" d="M2 134h100v238H2z"/><path fill="#ff8a4c" d="M30 134h72v238H30z"/><path fill="#ff8a4c" opacity=".25" d="M2 372h100l40 48H-30z"/><use href="#dv" transform="translate(56 330) scale(.5)" fill="#170d1f"/><use class="lit" href="#face" transform="translate(56 330) scale(.5)" fill="#ffd9a8"/><path fill="#170d1f" d="M22 326h68v46H22z"/><path fill="#1a3d42" d="M2 134l-30 16v240l30-18z"/>`)+`<text x="52" y="112" text-anchor="middle" font-size="34" font-weight="900" fill="#cdbbd0" font-family="Big Shoulders Display,Impact,sans-serif">${i+1}</text></g>`});
+ document.querySelector('#doors svg').innerHTML=h};
+// write a block only when it changes, so that a running film is not restarted
+const set=(id,h)=>{const x=$(id);if(x._h===h)return;x._h=h;x.innerHTML=h;x.querySelectorAll('.film').forEach(film)};
+const lock=(q,v)=>document.querySelectorAll(`[data-q=${q}] button`).forEach(b=>{b.disabled=v!=null;b.className=b.dataset.v===v?'me':''});
+const draw=()=>{
+ document.body.classList.toggle('raw',S.raw);$('mg').setAttribute('aria-pressed',!S.raw);$('mr').setAttribute('aria-pressed',S.raw);
+ for(let i=1;i<6;i++)$('s'+i).hidden=S.step<i;
+ doors();$('bar').style.width=S.step*20+'%';
+ lock('a',S.a);$('fa').hidden=!S.a;set('fa',S.a?FA[S.a]+box('mail')+next(2,'Go to Sunday'):'');
+ lock('b',S.b);$('fb').hidden=!S.b;set('fb',S.b?FB[S.b]+FBT+next(3,'Back to your shift'):'');
+ const won=S.c.includes(4),l=S.c[S.c.length-1];document.querySelectorAll('[data-l]').forEach(b=>{const i=+b.dataset.l;b.disabled=won||S.c.includes(i);b.className=!S.c.includes(i)?'':i===4?'ok':'no'});
+ $('fc').hidden=!S.c.length;set('fc',won?'<p>That one. One minute after Marta approved MFA, the same account comes in from another address, and nobody asks it for anything. The check was already done. Marta did it for them.</p>'+box('steal')+next(4,'Act now'):S.c.length?`<p>${LOG[l][3]}</p>`:'');
+ for(const[k]of ACT)$('x-'+k).checked=S.acts.includes(k);
+ if(S.ran){const has=k=>S.acts.includes(k),left=STAND.filter(x=>!has(x[0])).length;
+  $('out').innerHTML=`<ul class="res">${STAND.map((x,i)=>`<li class="${has(x[0])?'good':'bad'}"><b>${i+1}. ${x[1]}</b>${has(x[0])?x[2]:x[3]}</li>`).join('')}</ul><p>${left?`${left} ${left>1?'things are':'thing is'} still open. Change your list and try again, or see how it ends.`:'Nothing left standing. Marta gets her account back, and the calendar stays quiet.'}${has('ip')?' Blocking the address helps today, but six related panels were found on other addresses.':''}${has('mail')?' The email was already gone.':''}</p><button class="go" data-n="5" style="margin-top:18px">See what was really happening</button>`}else $('out').innerHTML='';$('ask').hidden=S.ran;$('run').textContent=S.ran?'Contain it again':'Contain it';
+ const g=[S.a==='ics'&&'opened the calendar file on Friday',S.b==='none'&&'knew the code would leave no trace',S.c.length===1&&won&&'spotted the thief at the first try',S.ran&&STAND.every(x=>S.acts.includes(x[0]))&&'closed every door'].filter(Boolean);
+ $('score').textContent=g.length?`You ${g.length>1?g.slice(0,-1).join(', ')+' and '+g[g.length-1]:g[0]}. This is the same story from the other side.`:'It fooled you, as it was built to do. This is the same story from the other side.';
+};
+const save=()=>{try{localStorage.setItem('dd-demon',JSON.stringify(S))}catch{}};
+const go=n=>{S.step=Math.max(S.step,n);draw();save();$('s'+n).scrollIntoView()};
+$('start').onclick=()=>go(1);
+$('mg').onclick=()=>{S.raw=false;draw();save()};$('mr').onclick=()=>{S.raw=true;draw();save()};
+$('story').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p)return;if(b.dataset.n)go(+b.dataset.n);else if(b.dataset.v){S[b.parentNode.dataset.q]=b.dataset.v;draw();save()}else if(b.dataset.l){S.c.push(+b.dataset.l);draw();save()}};
+$('acts').onchange=()=>{S.acts=ACT.map(a=>a[0]).filter(k=>$('x-'+k).checked);save()};
+$('run').onclick=()=>{S.ran=true;draw();save();$('s4').scrollIntoView()};
+$('again').onclick=()=>{S={step:0,raw:S.raw,a:null,b:null,c:[],acts:[],ran:false};draw();save();scrollTo(0,0)};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('kql').textContent);$('cp').textContent='Copied'}catch{$('cp').textContent='Select the text to copy it'}};
+const boot=d=>{let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem('dd-demon'))}catch{}if(s&&Array.isArray(s.c)&&Array.isArray(s.acts))S={...S,...s};draw();if(S.step)$('start').textContent='Continue the shift'};
+$('start').addEventListener('click',()=>{});
+window.claude?.hot?.snapshot?.(()=>({S}));window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+$('start').onclick=()=>go(Math.max(1,S.step));
+}
+</script>
+</body>
+</html>

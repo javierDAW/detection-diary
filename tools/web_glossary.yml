@@ -1,0 +1,153 @@
+# Learner notes for the website.
+# techniques: ATT&CK id -> [name, one plain sentence]
+# terms: word as written in the cases -> one plain sentence
+techniques:
+  T1059: [Command and scripting interpreter, "The attacker uses a shell or script engine that is already there, such as PowerShell, Bash or Python."]
+  T1190: [Exploit public-facing application, "A flaw in a service reachable from the internet lets the attacker in without tricking anyone."]
+  T1078: [Valid accounts, "The attacker logs in with a real account, so the activity looks like a normal user."]
+  T1071: [Application layer protocol, "Control traffic hides inside ordinary protocols such as HTTPS or DNS."]
+  T1552: [Unsecured credentials, "Passwords or keys are found where they should not be, such as files, scripts or environment variables."]
+  T1027: [Obfuscated files or information, "Code is encoded or scrambled so that scanners and analysts cannot read it easily."]
+  T1204: [User execution, "The attack needs a person to open, click or paste something."]
+  T1195: [Supply chain compromise, "The attacker taints software before it reaches the victim, who then installs it in good faith."]
+  T1041: [Exfiltration over C2 channel, "Stolen data leaves through the same connection used to control the malware."]
+  T1036: [Masquerading, "Something malicious takes the name or look of something trusted."]
+  T1566: [Phishing, "A message is written to make someone hand over access or open something."]
+  T1070: [Indicator removal, "Logs, files or timestamps are deleted or changed to hide the traces."]
+  T1562: [Impair defenses, "Security tools or logging are switched off or blinded."]
+  T1583: [Acquire infrastructure, "The attacker rents domains or servers before the attack. It rarely shows in your own logs."]
+  T1090: [Proxy, "Traffic is relayed through another machine to hide where it really comes from."]
+  T1105: [Ingress tool transfer, "More tools are downloaded onto a machine that is already compromised."]
+  T1021: [Remote services, "The attacker moves to another machine with RDP, SSH, SMB or similar."]
+  T1567: [Exfiltration over web service, "Data leaves towards a legitimate service, such as a cloud drive."]
+  T1486: [Data encrypted for impact, "Files are encrypted so that the victim cannot use them. This is what ransomware does."]
+  T1555: [Credentials from password stores, "Passwords are taken from browsers, keychains or password managers."]
+  T1003: [OS credential dumping, "Passwords or hashes are pulled from the memory or databases of the operating system."]
+  T1053: [Scheduled task or job, "A task is planned so that the code runs again later."]
+  T1573: [Encrypted channel, "The control traffic is encrypted, so its content cannot be inspected."]
+  T1543: [Create or modify system process, "A service or daemon is added so that the code starts with the system."]
+  T1219: [Remote access tools, "Legitimate support software, such as AnyDesk, is used to control the machine."]
+  T1595: [Active scanning, "The attacker probes addresses and ports to find something to attack."]
+  T1574: [Hijack execution flow, "A trusted program is made to load malicious code, often through a planted DLL."]
+  T1005: [Data from local system, "Files are collected from the compromised machine."]
+  T1098: [Account manipulation, "An account is changed to keep access, for example by adding a key or an MFA method."]
+  T1505: [Server software component, "A server is extended with something malicious, such as a web shell."]
+  T1528: [Steal application access token, "A token that lets an app act for the user is stolen. No password is needed."]
+  T1068: [Exploitation for privilege escalation, "A flaw is used to go from a limited account to an administrator."]
+  T1657: [Financial theft, "The goal is money: extortion, fraud or stolen funds."]
+  T1046: [Network service discovery, "The attacker checks which services answer on the internal network."]
+  T1102: [Web service, "A well-known site is used to pass instructions to the malware."]
+  T1539: [Steal web session cookie, "The cookie that proves you are already signed in is stolen, so MFA is not asked for again."]
+  T1490: [Inhibit system recovery, "Backups and restore points are deleted so that the victim cannot recover."]
+  T1620: [Reflective code loading, "Code runs straight from memory and leaves little or nothing on disk."]
+  T1550: [Use alternate authentication material, "A stolen token, hash or cookie is used in place of the password."]
+  T1547: [Boot or logon autostart execution, "The code is set to run each time the machine starts or the user signs in."]
+  T1608: [Stage capabilities, "Pages, files or tools are put in place before the attack starts."]
+  T1133: [External remote services, "The way in is a VPN, a remote desktop or another remote access service."]
+  T1485: [Data destruction, "Data is destroyed, not held for ransom."]
+  T1572: [Protocol tunneling, "One kind of traffic is wrapped in another to get past the network controls."]
+  T1140: [Deobfuscate or decode files, "The hidden code is unpacked just before it runs."]
+  T1087: [Account discovery, "The attacker lists users and groups to choose the next target."]
+  T1110: [Brute force, "Many passwords are tried until one works."]
+  T1546: [Event triggered execution, "The code runs when a certain event happens in the system."]
+  T1497: [Sandbox evasion, "The malware checks whether it is being analyzed and stays quiet if so."]
+  T1136: [Create account, "A new account is created to come back later."]
+  T1082: [System information discovery, "The malware asks what machine it is on: version, name, hardware."]
+  T1056: [Input capture, "What the user types is recorded."]
+  T1553: [Subvert trust controls, "Signatures or warnings that should protect the user are bypassed."]
+  T1584: [Compromise infrastructure, "Somebody else's server or site is taken over to launch the attack from it."]
+  T1114: [Email collection, "Mail is read or forwarded from the victim's mailbox."]
+  T1560: [Archive collected data, "Data is compressed, often with a password, before it is taken out."]
+  T1588: [Obtain capabilities, "The attacker buys or downloads tools instead of writing them."]
+  T1055: [Process injection, "Malicious code is placed inside another running process."]
+  T1083: [File and directory discovery, "The attacker looks through folders for something useful."]
+  T1018: [Remote system discovery, "The attacker lists the other machines on the network."]
+  T1557: [Adversary-in-the-middle, "The attacker sits between the user and the real service and sees everything that passes."]
+  T1213: [Data from information repositories, "Data is taken from places such as SharePoint, wikis or code repositories."]
+  T1564: [Hide artifacts, "Files, windows or accounts are hidden from the user."]
+  T1556: [Modify authentication process, "The sign-in system itself is changed to let the attacker in."]
+  T1111: [MFA interception, "The second factor is captured and used at once."]
+  T1113: [Screen capture, "The malware takes screenshots."]
+  T1656: [Impersonation, "The attacker pretends to be someone the victim trusts."]
+  T1480: [Execution guardrails, "The malware only runs on the intended target."]
+  T1199: [Trusted relationship, "The way in is a supplier or partner that already has access."]
+  T1548: [Abuse elevation control mechanism, "A legitimate way to raise privileges, such as sudo or UAC, is abused."]
+  T1095: [Non-application layer protocol, "Control traffic uses raw TCP, UDP or ICMP."]
+  T1218: [System binary proxy execution, "A signed system program runs the malicious code, so it looks legitimate."]
+  T1112: [Modify registry, "Windows registry values are changed."]
+  T1189: [Drive-by compromise, "Visiting a web page is enough to start the attack."]
+  T1057: [Process discovery, "The malware lists what is running, often to find security tools."]
+  T1530: [Data from cloud storage, "Data is taken from cloud buckets or drives."]
+  T1565: [Data manipulation, "Data is altered so that people decide on false information."]
+  T1014: [Rootkit, "Malware hides itself deep in the operating system."]
+  T1542: [Pre-OS boot, "The code starts before the operating system and survives a reinstall."]
+  T1037: [Boot or logon initialization scripts, "A start-up script is changed to run the code."]
+  T1047: [Windows Management Instrumentation, "WMI, a Windows administration feature, is used to run commands."]
+  T1496: [Resource hijacking, "The victim's computing power is used, for example to mine cryptocurrency."]
+  T1518: [Software discovery, "The attacker checks which programs are installed."]
+  T1048: [Exfiltration over alternative protocol, "Data leaves by a different route from the control channel."]
+  T1598: [Phishing for information, "The message asks for data, not for a click."]
+  T1587: [Develop capabilities, "The attacker builds custom tools."]
+  T1571: [Non-standard port, "Traffic uses a port where you would not expect it."]
+  T1558: [Steal or forge Kerberos tickets, "The tickets that open doors in a Windows domain are stolen or forged."]
+  T1489: [Service stop, "Services are stopped, often to unlock files before encrypting them."]
+  T1568: [Dynamic resolution, "The malware works out the address of its server at run time."]
+  T1606: [Forge web credentials, "Cookies or tokens are forged with a stolen signing key."]
+  T1498: [Network denial of service, "The network is flooded until the service falls over."]
+  T1499: [Endpoint denial of service, "The service is exhausted until it stops answering."]
+  T1611: [Escape to host, "The attacker breaks out of a container onto the machine below."]
+  T1649: [Steal or forge authentication certificates, "Certificates are used to sign in as someone else."]
+  T1621: [MFA request generation, "The user receives prompts until one is approved."]
+  T1072: [Software deployment tools, "The tools that manage the machines are used to spread the attack."]
+  T1210: [Exploitation of remote services, "A flaw in an internal service is used to reach another machine."]
+  T1491: [Defacement, "Content is changed so that everyone sees the attack."]
+  T1660: [Phishing (mobile), "A message or page targets the phone."]
+  T0836: [Modify parameter, "Settings of an industrial process are changed."]
+  T0855: [Unauthorized command message, "A controller receives an order from someone who should not give it."]
+  T0883: [Internet accessible device, "An industrial device can be reached from the internet."]
+  T0831: [Manipulation of control, "The attacker changes how the physical process behaves."]
+  T0832: [Manipulation of view, "Operators see false values on their screens."]
+  T0888: [Remote system information discovery, "The attacker reads what a controller is and how it is set up."]
+  T0846: [Remote system discovery, "The attacker looks for controllers on the network."]
+  T0826: [Loss of availability, "The industrial process or its service stops."]
+terms:
+  AiTM: "Adversary-in-the-middle: a page that relays your sign-in to the real service and keeps the session."
+  MFA: "Multi-factor authentication: a second proof besides the password."
+  C2: "Command and control: the channel an attacker uses to give orders to a compromised machine."
+  EDR: "Endpoint detection and response: the security agent that watches what runs on a machine."
+  RCE: "Remote code execution: running code on a machine you have no account on."
+  KEV: "CISA's list of vulnerabilities that are known to be exploited in real attacks."
+  CVE: "The public identifier of a known vulnerability."
+  CVSS: "A score from 0 to 10 for how severe a vulnerability is."
+  BYOVD: "Bring your own vulnerable driver: loading a signed but flawed driver to get into the Windows kernel."
+  LSASS: "The Windows process that holds the credentials of signed-in users."
+  NTDS: "The database with every account of a Windows domain."
+  DCSync: "Asking a domain controller for password hashes by pretending to be another controller."
+  OAuth: "The standard that lets an app act on your behalf without your password."
+  OIDC: "A sign-in standard on top of OAuth. Build systems also use it to prove who they are."
+  JWT: "A signed token that says who you are."
+  SAML: "A standard that passes a sign-in from one company system to another."
+  RMM: "Remote monitoring and management: tools that IT teams use to run many machines."
+  ClickFix: "A fake error or check that asks you to paste a command yourself."
+  RAT: "Remote access trojan: malware that gives full control of a machine."
+  SSRF: "Making a server send a request that the attacker cannot send directly."
+  LDAP: "The protocol used to query a company directory."
+  SMB: "The Windows file sharing protocol."
+  RDP: "Windows remote desktop."
+  WMI: "A Windows feature to query and manage machines."
+  ESXi: "VMware's system for running many virtual machines on one server."
+  DLL: "A Windows library that programs load when they run."
+  SOCKS5: "A generic proxy that forwards any traffic."
+  LaunchAgent: "The macOS way to start a program when the user signs in."
+  IAB: "Initial access broker: someone who sells ways into companies."
+  RaaS: "Ransomware as a service: a gang rents its tools to affiliates."
+  OT: "Operational technology: systems that control physical equipment."
+  PLC: "The controller that runs an industrial machine."
+  SCADA: "The software operators use to watch and control a plant."
+  IOC: "Indicator of compromise: a hash, address or name left by an attack."
+  PoC: "Proof of concept: code that shows a vulnerability works."
+  Entra: "Microsoft's cloud identity service, formerly Azure AD."
+  VirusTotal: "A service that scans a file with dozens of antivirus engines."
+  provenance: "Signed proof of where and how a package was built."
+  LLM: "Large language model, the technology behind AI assistants."
+  PRT: "Primary Refresh Token: the Entra token that keeps a device signed in."

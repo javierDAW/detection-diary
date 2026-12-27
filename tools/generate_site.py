@@ -6,7 +6,7 @@ Reads the YAML frontmatter + TL;DR of every day's README.md (recursing under
 days/), copies each kill_chain.svg as a thumbnail, folds in the CISA KEV overlay
 (feeds/kev_overlay.csv), and emits a self-contained, build-free site:
 
-    docs/index.html      single-file gallery (inline CSS + JS), adaptive light/dark
+    docs/gallery.html    single-file gallery (inline CSS + JS), adaptive light/dark
     docs/data.json       one record per case (driven by frontmatter + KEV overlay)
     docs/thumbs/<slug>.svg
     docs/.nojekyll
@@ -410,12 +410,12 @@ def main():
     if not cases:
         print("no cases found"); return 1
     (DOCS / "data.json").write_text(json.dumps(cases, ensure_ascii=False, indent=1), encoding="utf-8")
-    (DOCS / "index.html").write_text(INDEX_HTML, encoding="utf-8")
+    (DOCS / "gallery.html").write_text(INDEX_HTML, encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     kev_cases = sum(1 for c in cases if c["kev_count"] > 0)
     print(f"Built docs/ site: {len(cases)} case(s), {len(list(THUMBS.glob('*.svg')))} thumbnail(s).")
     print(f"  KEV surfaced on {kev_cases} case(s) (badge + lightbox + filter).")
-    print("  wrote docs/index.html, docs/data.json, docs/thumbs/*.svg, docs/.nojekyll")
+    print("  wrote docs/gallery.html, docs/data.json, docs/thumbs/*.svg, docs/.nojekyll")
     return 0
 
 
