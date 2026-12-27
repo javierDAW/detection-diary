@@ -1,0 +1,276 @@
+# Scripts for 9 to 13 May 2026
+
+@ 2026-05-13 | Where a filter becomes an order
+u usr "A visitor" 1,1
+d doc "A document" 1,3
+a ai "AI agent" 3,1
+f gate "Search filter" 4,1
+p cmd "Python" 5,1
+s srv "The server" 5,3
+k key "Cloud pass" 3,3
+> A hotel has an assistant that looks for rooms. You write to it, and it turns what you say into a search.
+u>a talk "a hotel in Paris"
+a>f ask "city = Paris"
+f+ok
+f>a ok
+= A search, like thousands.
+> To filter, the program writes a line of Python with your word inside. And it runs it.
+f>p cmd
+p>f ok
+$ lambda x: x.city == 'Paris'
+? What if the city is not a city, but the end of the line and another order? | It finds nothing | *Python runs it: for it, it was all one line | It asks again || It is the same mistake as always, with new clothes. A text from outside has been pasted inside an order.
+> The programmers had thought of it. They forbade some words. But in Python you can reach the same place by another path.
+f-ok
+u>a talk "a city ' ..."
+a>f ask
+f>p bug
+p+evil
+! ().__class__.__bases__[0].__subclasses__()
+> And it does not even have to be written by the visitor. It can be in a document that the agent reads.
+d>a file
+d+evil
+a+x
+a>f ask
+f>p bug
+> The process of the agent opens a shell. With the permissions of the agent, which are usually many.
+p>s cmd
+s+evil
+s>k ask
+k>s key
+k+x
+= The assistant started a shell.
+~ The process of an AI agent that opens a shell. Looking for hotels does not need it.
+signal cmd | The process of the agent opens a shell or recognition tools | Processes | sigma/sk_agent_host, kql/sk_host_spawns | It is the best rule of the case, and it works for any agent made in Python or .NET.
+signal file | The agent writes in the startup folder | Files on disk | sigma/sk_agent_writes, kql/sk_host_writes | It is the other flaw: a function that the model should not be able to use.
+signal doc | Texts with __class__ or __subclasses__ in the conversations | Log of the agent | sigma/sk_prompt, kql/sk_filter | Nobody looks for a hotel like that. You need to keep the conversations.
+signal wave | The same text, travelling through the network | Network | suricata/sk | It only sees it if the traffic is not encrypted.
+blind The departure | What it takes out goes by the same road as its normal work.
+blind The document | It can be in your own store, waiting for somebody to ask about that subject.
+first Look for agents made with Semantic Kernel, and their version.
+first Look for shells opened by those processes.
+first Copy the memory of the process before you restart it.
+first Clean the store of documents: what is poisoned will go off again.
+first Reduce the permissions of the agent to what it needs.
+never Forbid words as the only defence.
+never Run anything that a model has written without a closed box around it.
+
+@ 2026-05-12 | The reader and its false twin
+e crew "Qilin" 1,1
+p srv "Company server" 2,1
+f app "Foxit Reader" 3,1
+l bug "msimg32.dll" 3,3
+d chip "Driver 1" 4,1
+h chip "Driver 2" 4,3
+k kern "Windows kernel" 5,1
+s shield "Security agent" 5,3
+> A PDF reader arrives at a server. It is the real one, signed. And beside it comes a library.
+e>p pkg
+p>f cmd
+p>l& pkg
+= Foxit Reader started.
+> Windows has a library with that same name. But the reader looks first in its own folder.
+f>l ask
+l>f bug
+f+evil
+$ FoxitPDFReader.exe + msimg32.dll
+> The library does nothing strange when it is loaded. It waits for the program to finish, and starts at the goodbye.
+f>f ok
+f>f bug
+? Why does it wait until the end? | It is slow | *Security tools look at the start of programs, and little at the end | To save || Checking everything all the time is expensive. That is why they look at the moments that are usually bad, and the attackers use the others.
+> It brings a driver from a known tool, that lets you read and write any part of the memory.
+f>d pkg
+d+mask
+d>k bug
+k+evil
+$ rwdrv.sys  (ThrottleStop, signed)
+= A driver with a valid signature.
+> The security agent has asked the kernel to warn it of everything. The driver deletes that request.
+k>s no
+s+zz
+n 300 security products on its list
+> And a second driver finishes them off, one by one.
+f>h pkg
+h>s no
+s+x
+p+evil
+~ msimg32.dll loaded from a folder that is not that of Windows. After that, the agent begins to say less.
+signal imp | msimg32.dll from outside the system folder | Loaded libraries | sigma/msimg32, kql/qilin_msimg32 | It is the first step, and the last one that your agent sees well.
+signal chip | The drivers rwdrv.sys, hlpdrv.sys or ThrottleStop.sys | Drivers loaded | sigma/qilin_byovd | The third has honest users, on the computers of people who play. Not on your servers.
+signal cmd | A new service of the driver type with those names | Processes and registry | sigma/qilin_driver | Block it with the Windows list of forbidden drivers.
+signal no | A driver is loaded, and then that computer tells you much less | Number of events per computer | kql/qilin_driver_load | It is the rule that you were missing: it looks for silence, and not for noise.
+signal app | Foxit running from a strange folder | Processes | kql/qilin_foxit | And on a server, where nobody reads PDFs.
+blind The four stages | They happen in the memory, one inside the other. No rule here follows them.
+blind After the driver | The agent is on and gives a green light. It has gone blind.
+first Isolate without turning off. The list of what they close is in the memory.
+first Copy the memory.
+first Find the exact hour at which the agent began to say less.
+first From that hour on, look for what they did in other logs.
+first Look for the two drivers on all the servers.
+never Trust the green light of an agent if there is a strange driver.
+never Reinstall the agent on top. Reinstall the machine.
+
+@ 2026-05-11 | Borrowed tools
+e evil "UAT-8302" 1,1
+q box "Shared arsenal" 1,3
+p pc "Ministry PC" 3,1
+t clock "Maps task" 3,3
+g cloud "OneDrive" 5,1
+b page "Game website" 5,2
+a srv "Domain control" 5,3
+o adm "Analyst" 2,2
+> Researchers give a name to each group, according to its tools. This group makes it hard: it uses those of others.
+q>e pkg
+q>e pkg
+e+mask
+? You find a tool that belonged to group A. Who has come in? | Group A | *You cannot know: tools are lent, copied and sold | Nobody || It is like finding a hammer. It tells you what it can do, and not whose hand it was in.
+> They get into a ministry. A signed program, a false library and an encrypted file. The usual trio.
+e>p pkg
+p+evil
+$ C:\ProgramData\Microsoft\Microsoft\Appunion.exe
+= Look at the folder: Microsoft, twice.
+> To come back, a task among those of Windows Maps.
+p>t cmd
+t+mask
+= A Maps task.
+> One of the tools takes its orders from a OneDrive folder.
+g>p cmd
+p>g data
+g+mask
+> Another reads a page about video games. In a user's profile there is a text that only it understands.
+p>b ask
+b>p wave "an address"
+= Somebody looked at a page about games.
+> And they take the passwords from where nobody looks: from the program that joins your directory with the cloud.
+p>a ask
+a>p key
+a+x
+o+eye
+n 2 continents, with the same method
+~ A folder called Microsoft inside another called Microsoft. And a Maps task that nobody needs.
+signal clock | Tasks in the Maps folder, or with their names | Scheduled tasks | sigma/uat8302_recon | On a server, nobody uses Maps. Look at what they start.
+signal imp | mspdb60.dll or wininet.dll from outside the system | Loaded libraries | sigma/uat8302_side, kql/uat8302_dll | The names change from one group to another. The idea of looking at the folder does not.
+signal cloud | A strange program talks to Microsoft Graph | Network connections by process | kql/uat8302_netdraft | OneDrive has its own program. If it is another, ask.
+signal wave | It looks at GitHub or at a games website, and connects somewhere new | Network | kql/uat8302_dead | Five minutes between the two. The page gave it the address.
+signal key | Tools that take a photo of the whole directory | Processes | sigma/uat8302_oss | They are free, and they are on GitHub. Your own team uses them too: agree on when.
+blind The name | Do not lose days discussing who it was. Look at what they did.
+blind The first door | It has not been told. Think of the machines that face the internet.
+first Isolate the computer, without turning it off.
+first Look at the tasks in the Maps folder of all the servers.
+first Look at the double Microsoft folder.
+first Change the account that joins your directory with the cloud.
+first Look for the same trio on the rest of the computers.
+never Close the case because "that tool belongs to a group that does not attack us".
+never Change passwords before you have cut the access.
+
+@ 2026-05-10 | It sees what the attacker did not
+o evil "One person" 1,1
+c ai "AI model 1" 2,1
+g ai "AI model 2" 2,3
+i srv "Office network" 3,1
+v ctl "SCADA gateway" 4,1
+w plant "Water plant" 5,1
+d db "Public records" 4,3
+b srv "Their server" 1,3
+> One single person decides to attack several public bodies in Mexico. They do not know much about industrial systems.
+o>c talk "I have permission to test"
+c+x
+> They ask two AI models for help. They tell them that it is an authorized test. One writes and runs, and the other one reads and sums up.
+c>o file "a program"
+o>g doc
+g>o doc "summary"
+n 17000 lines of code, written by the AI
+= Nothing yet. It is all happening outside.
+> With that program they enter the office network of a water company.
+o>i bug
+i+evil
+i>b wave
+> The program reports back everything that it finds. And the model notices something that the person had not asked for.
+c>i ask
+i>c doc
+c>v ask
+v+alarm
+c>o talk "this controls water"
+? What has changed here? | The flaws are new | *Somebody without knowledge of plants now has an assistant who recognizes them | Nothing || The flaws were the same as always. What has gone down is how much you need to know in order to find what matters.
+> The gateway has a page with one single password. The program tries many, twice.
+i>v key
+v>i no
+i>v key
+v>i no
+v+ok
+= Many failed attempts, from the office to the plant.
+> It does not open. The water is not touched. But the records of thousands of people had already left.
+i>d ask
+d>b data
+d+x
+w+ok
+~ A computer in the office that tries passwords on the page of the plant. From there, nobody should even be able to see it.
+signal key | Many sign-in attempts to a page of the plant, from the office | Network | sigma/internal, suricata/internal | It was the step that failed. If your networks are separated, it cannot even begin.
+signal data | Python talks to dozens of internal machines in five minutes | Processes and network | sigma/python, kql/python | A person does not go so fast. Except for your scanning tools: make a list of them.
+signal ai | A server that talks to an AI service without a reason | Network | kql/llm | Some will do it because of their work. The others need an explanation.
+signal file | Attack programs with an "AI style" | File scanner | yara/llm | It is a clue, and a weak one. Good programs are also written like this today.
+blind The conversation | It took place on the attacker's computer. It is known because it was found later.
+blind If it was a person or a machine | For your network, an attempt is an attempt. You do not need to know in order to stop it.
+first Isolate without turning off. The program may be only in the memory.
+first Do not touch the machines of the plant: only listen.
+first Check that from the office you cannot reach the plant.
+first Change the password of that page, and give each person their own.
+first Look at which data left, and warn those affected.
+never Trust that nobody will recognize your industrial system.
+never Reuse passwords between different organizations. Here they jumped from one to another.
+
+@ 2026-05-09 | It reads you the screen
+e evil "Renter" 1,1
+m talk "SMS with offer" 2,1
+v vic "Bank client" 3,1
+p ph "Her phone" 4,1
+a app "False shop app" 4,2
+b bank "Bank app" 5,1
+c srv "Remote control" 1,3
+k sms "The code" 5,3
+> A supermarket offer arrives by SMS. To get the discount, you have to install the application.
+e>m cmd
+m>v sms "20% off"
+v>p pkg
+p+alarm
+= An application from outside the store.
+> The application asks for the permission of accessibility: to help people who cannot see the screen.
+p>a ok
+a+evil
+> With that, it presses the other permissions by itself. Messages, notices, administrator.
+a>p cmd
+a>p cmd
+p+evil
+n 400 banking applications on its list
+> The bank's application is well made. It does not let anybody take pictures of its screen.
+a>b img
+b>a no
+b+lock
+$ FLAG_SECURE = black screen
+= The bank blocks the captures.
+? The picture comes out black. How does it see the balance? | It does not see it | *It asks the phone to read the screen aloud, as for a blind person | It guesses || A screen reader does not need the picture: it receives the text and the position of each button. With that you can draw the screen again somewhere else.
+> It draws the screen again on its own computer. It sees the buttons, the amounts and the names.
+b>a doc
+a>c data
+c+eye
+b-lock
+b+x
+> And it presses them. From her phone, with her connection, in her application. The code arrives, and it reads it too.
+c>a cmd
+a>b cmd
+k>a sms
+a>b sms
+= A transfer, from her usual phone.
+~ A shop application with permission to read the screen and the messages. Shops do not need it.
+signal eye | An application from outside the store has accessibility permission | Phone management | sigma/albiriox_acc, kql/albiriox_side | It is the key to everything else. On a work phone, block it.
+signal sms | The messages application changes | Phone management | sigma/albiriox_def | Hardly anybody changes it. If it is a shop, there is no doubt.
+signal ph | An application reads notices and messages at the same time | Phone management | kql/albiriox_notif | With the two together, it sees all your codes.
+signal wave | Traffic without encryption that repeats itself, from the phones' network | Network | suricata/albiriox | It is the heartbeat. It only works on your wifi.
+blind The bank | It sees her phone, her connection and her application. Everything is right.
+blind The black screen | The bank was protected against pictures. This is not a picture.
+first Call the bank first, from another phone.
+first Close the person's work sessions.
+first Do not reset the phone yet. Save what there is.
+first Look at which applications have accessibility.
+first Put it in airplane mode so that it stops receiving orders.
+never Give accessibility permission to an application that is not for that.
+never Install applications from an SMS, not even with a discount.
