@@ -1,0 +1,330 @@
+# Scripts for 25 to 30 June 2026
+
+@ 2026-06-30 | First, forget everything
+e crew "Dire Wolf" 1,1
+s srv "Company server" 2,1
+b disk "Backups" 3,1
+v disk "Shadow copies" 3,2
+r clock "Repair at start" 3,3
+l log "Event log" 4,1
+f file "Your files" 5,1
+m doc "The mark" 5,3
+> The group already has the server. It has a program ready, but it does not start by encrypting.
+e>s pkg
+s+evil
+= A new program on the server.
+? If you wanted to be paid, what would you do before you encrypt? | Write the note | *Take away any way of getting the files back alone | Make a backup || Nobody pays for something that they can get back. That is why the first minutes are for the copies, and not for the files.
+> It deletes the copies of the backup system, those of Windows, and the automatic repair.
+s>b no
+s>v& no
+s>r& no
+b+x
+v+x
+r+x
+! vssadmin delete shadows /all /quiet
+! wbadmin delete backup -keepVersions:0
+! bcdedit /set {default} recoveryenabled No
+> And the log. Windows starts it again if it falls, so the program knocks it down in a loop.
+s>l no
+l+x
+s>l no
+s>l no
+= The log keeps stopping.
+> Now it does encrypt. To go faster, of the large files it only encrypts the beginning.
+s>f lock
+f+lock
+$ database.bak   first 1 MB of 80 GB
+n 1 MB is enough to make a file useless
+> At the end it leaves a mark so as not to repeat itself, restarts the server and deletes itself.
+s>m doc
+m+ok
+s+off
+$ C:\runfinish.exe
+~ Three orders against your copies, one after another. After them, there are seconds left.
+signal no | Orders to delete copies and turn off the repair | Processes | sigma/direwolf_inhibit, kql/direwolf_inhibit | Any one of them is rare. Two in the same minute are a fire. Let the rule isolate the server by itself.
+signal log | The event log stops again and again | Processes | sigma/direwolf_event, kql/direwolf_eventlog | If you send the logs outside, the last ones will tell you which computer it was.
+signal file | C:\runfinish.exe, or the note | Files on disk | sigma/direwolf_marker, kql/direwolf_marker | The mark tells you that there it has already finished. Use it to count the damage.
+signal clock | A forced restart in ten seconds, and a file that deletes itself | Processes | kql/direwolf_forced | It is the end. It helps to put the servers in order of time.
+blind The way in | It is only suspected: VPN, bought passwords. If you do not find it, it is still open.
+blind The large files | They look encrypted, but only the beginning is. A specialist may recover a part.
+first Isolate the servers that have files ending in .direwolf.
+first Look for the first server where they deleted the copies. That one is nearer the entrance.
+first Look at the logs that you had outside.
+first Protect the copies that are left, and do not connect them yet.
+first Look for the mark on all the servers.
+never Delete the large files. They may have a solution.
+never Connect the backups to check whether they work.
+
+@ 2026-06-29 | The program that reads the note beside it
+e evil "CL-STA-1062" 1,1
+w web "Public website" 2,1
+v pc "Ministry PC" 3,1
+a app "Signed program" 4,1
+n doc "Settings note" 4,2
+l bug "The library" 4,3
+t bug "TinyRCT" 5,1
+c srv "Their server" 1,3
+> A public website has a flaw. Through it they enter the network of a ministry.
+e>w bug
+w+evil
+w>v key
+v+alarm
+= Somebody uses the website.
+> They bring a zip file. Inside there is a real program, signed, and a small text file.
+w>v pkg "chrome_setup.zip"
+v>a cmd
+a+ok
+= A signed program started.
+> Many Windows programs read, when they start, a note with their settings. Next to them, with the same name.
+a>n ask
+$ program.exe  +  program.exe.config
+? Who writes that note? | Microsoft | *Anyone who can leave a file next to the program | Nobody || The program is signed, the note is not. And the note can say: before you start, load this library.
+> The note says that. The program obeys, and the strange code runs inside a trusted program.
+n>a cmd
+a>l ask
+l>a bug
+a+evil
+! <appDomainManagerType value="MyAppDomainManager" />
+> It brings the spy, called like a Visual Studio tool, and leaves it a false Google task.
+a>t cmd
+t+evil
+t+mask
+$ PerfWatson2.exe   GoogleUpdaterTaskSystem140...
+= A Visual Studio process. A Google task.
+> Every ten seconds it asks if there is work. When they finish, it deletes itself.
+t>c ask
+c>t cmd
+t>c img
+t+hide
+n 10 organizations in three months
+~ PerfWatson2 on a computer without Visual Studio. And in the user's folder.
+signal imp | A library called AppDomainManager in a user folder | Loaded libraries | sigma/tinyrct_app, kql/tinyrct_app | It is a function that hardly any normal program uses. You can watch it for ever.
+signal app | PerfWatson2 runs from AppData | Processes | sigma/tinyrct_perf, kql/tinyrct_perf | First ask yourself if that person programs. Then look at the folder.
+signal clock | A Google task, and traffic to a bare address | Tasks and network | kql/tinyrct_pers | Google does not use bare addresses. The two things together leave no doubt.
+signal cmd | choice.exe used as a clock, and then a deletion | Processes | sigma/tinyrct_choice, kql/tinyrct_choice | It is an old trick for deleting oneself. Good programs do not need it.
+blind The signed program | It is good. Its signature says nothing about the note beside it.
+blind After it deletes itself | If you do not have the process log, there is nothing left on the disk.
+first Check which program loaded that library, and from where.
+first Isolate the computer from the network, and copy its memory.
+first Save the false task before you delete it.
+first Look for connections to the two published addresses.
+first Look on your public websites for pages that you did not put there.
+never Trust a program only because it is signed.
+never Clean the computer and leave the website as it was.
+
+@ 2026-06-28 | When you turn it off, it turns on
+u usr "Home user" 1,1
+v app "Free VPN" 2,1
+p pc "Her computer" 3,1
+d srv "The director" 3,3
+x crew "Paying client" 1,3
+w web "Any website" 5,1
+b tower "TV box" 5,3
+> She installs a free VPN. It works well: when she turns it on, she goes out through another country.
+u>v ask
+v>p ok
+p>w wave
+v+ok
+= A person is using a VPN.
+? Who pays for a free VPN? | Nobody | *You, with something that you do not see | The government || It has servers, people and bills. If you do not pay with money, look for what they are charging you.
+> She turns it off. And at that moment, another part of the program turns on.
+u>v lock
+v+zz
+v>d ask
+p+alarm
+$ OpenPeer()   when: disconnected
+= The VPN is off.
+> Now it is the others who go out through her house. A company sells her address by the hour.
+x>d coin
+d>p cmd
+p>w ask
+w>p ok
+p+evil
+> For the website, it is she who visits it. If somebody commits a fraud, they will find her address.
+x+mask
+p>w ask
+p>w key
+w+alarm
+= A visit from a normal home.
+> And with a trick, a stranger can also reach the devices of the house.
+d>p cmd "0.0.0.0:5555"
+p>b bug
+b+evil
+n 360 relay servers
+~ A computer with the VPN off which does not stop talking to port 6000.
+signal link | Repeated connections to port 6000 | Network connections by process | sigma/proxyware, kql/proxyware | Hardly any normal program uses it. Look at it, above all, when the VPN is off.
+signal wave | It signs up with its director | Proxy and DNS | sigma/neunative_director, kql/neunative_director | It presents itself with the name "SDK" and asks for a page called /regdev.
+signal imp | A Neunative library inside a program | Loaded libraries | sigma/neunative_proxy, kql/neunative_dll | It is a piece that travels in several applications, and not only in this one.
+signal tower | Something talks to port 5555 of the device itself | Network connections | kql/adb | It is the door for programmers of an Android. From there, they jump to the television.
+blind For the user | It works, does not show adverts and does not slow down. She will never complain.
+blind The permission | It is probably written in the conditions. That is why many antivirus programs do not mark it.
+first Look for that library on your computers, and in which application it comes.
+first Look at the traffic to port 6000, with the VPN off.
+first Uninstall the application, and check that the traffic stops.
+first Review the televisions and boxes that are on the same network.
+first Decide which VPNs are allowed in your company.
+never Say "it is off" as proof that it does nothing.
+never Accuse the owner of an address of a fraud without thinking of this.
+
+@ 2026-06-27 | It writes down the name wrong
+e evil "Attacker" 1,1
+b tower "The translator" 3,1
+l log "Failure log" 3,3
+s cmd "System shell" 4,3
+p plc "Old machine" 5,1
+o ctl "Control room" 1,3
+> In a factory there are old machines that speak through a cable. A small box translates for them, so that they can be seen on the network.
+p>b data
+b>o data
+b+ok
+= Temperature: 41 degrees.
+> The box has a page with a password. If you make a mistake, it writes down your name in a log.
+e>b key "admin"
+b>l doc
+b>e no
+= A failed sign-in.
+> To write it down, it asks the system for help. It gives it an order with your name inside.
+b>s cmd
+s>l doc
+$ logger "failed login: admin"
+? What name would you give? | administrator | *One that ends the first order and starts another | None || If your name goes inside an order, your name can be an order. Failing is exactly what you want.
+> The attacker fails on purpose. With a very strange name.
+e>b key "x; order"
+b>s cmd
+s+evil
+b+evil
+b>e no
+! logger "failed login: x" ; order
+= Another failed sign-in.
+> The box is now theirs, as root. And it is just between the machine and those who look at it.
+e>b cmd
+> The machine says 97 degrees. The box tells the control room: 41.
+p+alarm
+p>b data "97"
+b>o data "41"
+o+ok
+= Temperature: 41 degrees.
+~ A failed sign-in, with a name that has a semicolon. And a translator box that goes out to the internet.
+signal key | A user name with punctuation of the system | Web log or firewall | sigma/eds5000_username, kql/eds5000_user | Nobody has a semicolon in their name. It works for all the boxes of this type.
+signal call | The box starts a conversation with the outside | Firewall | sigma/serial, kql/eds5000_anom | It speaks with a machine and with the control room. If it calls another place, cut it.
+signal cmd | A failed sign-in, and an order right after | System log of the box | sigma/eds5000_syslog, kql/eds5000_shell | Two minutes between them. It needs the box to send its log.
+signal eye | Somebody from outside is asking for the administration page | Firewall | kql/serial | It is what comes before. In this case they went directly to this brand.
+blind The false reading | The control room sees a normal number. Only another thermometer, or a person who goes there, can deny it.
+blind The box | It is not in the computer inventory, nor in that of the machines. It is nobody's.
+first Look for these boxes. Ask the maintenance team, who know where they are.
+first Take off the internet any that you find.
+first Look in the logs for names with strange signs.
+first Compare some measurements by hand.
+first Update them, and put them on a network of their own.
+never Trust the screen while the box is under suspicion.
+never Restart it without telling whoever is in charge of the process.
+
+@ 2026-06-26 | The guard who opens the door to the thief
+e crew "The Gentlemen" 1,1
+g wall "Firewall" 2,1
+p srv "Company server" 3,1
+d chip "Old driver" 4,1
+k kern "Windows kernel" 5,1
+s shield "Security agent" 5,2
+o eye "Your console" 5,3
+f doc "Collection" 3,3
+> They enter through a badly configured firewall. Behind there is a security agent watching.
+e>g bug
+g>p key
+p+alarm
+s+eye
+> The gang gives its partners a folder with everything that they need. It is called, without shame, GentlemenCollection.
+e>p pkg
+p>f file
+= A folder with a curious name.
+> Inside there is a driver from a known company. It is old, it is signed, and it has a flaw.
+f>d pkg
+d+mask
+$ sc create ... type= kernel  binPath= %TEMP%\...sys
+= A driver was installed. Signed.
+? The agent protects itself: nobody can close it. Who can? | The administrator | *Somebody who is lower down than it: the kernel | Nobody || Programs live on the first floor, and drivers in the basement. From the basement, you can cut the electricity to everybody.
+> The driver obeys whoever asks it. They ask it to close programs, from a list with more than four hundred names.
+p>d cmd
+d>k bug
+k+evil
+k>s no
+s+x
+n 400 security programs on the list
+> In your console there is no red light. There is silence.
+s>o wave
+o+ok
+= The server is not reporting. Perhaps it is off.
+> They take the passwords of the browsers, and then encrypt.
+p>e key
+p+evil
+p+lock
+~ A server that is still working, but whose agent has gone silent. That silence is the best alarm that you have.
+signal chip | A new driver that does not come from its usual folder | Services and registry | sigma/byovd, kql/byovd | Drivers live in System32. From Temp or ProgramData, never.
+signal no | Several security programs fall in a minute | Processes | sigma/edr, kql/edr | One may fail. Three at once, somebody is closing them.
+signal file | A folder called GentlemenCollection | Files on disk | sigma/gentlemen, kql/gentlemen | Free, quick, and without false alarms. Until they change the name.
+signal key | A program goes through the passwords of the browsers | Processes | kql/oxide | It carries a list of computers. It is not only for this one.
+blind The computer in silence | From that moment, no rule that depends on its agent works. You need to look from another place.
+blind The good signature | The driver is authentic. Windows has a list of forbidden ones, but it is always a little behind.
+first Look for servers that are switched on and do not report.
+first Isolate them from the network switch, because the agent no longer obeys.
+first Look for the folder and for the new drivers on all the computers.
+first Turn on the Windows list of forbidden drivers.
+first Correct the firewall, which is where they came in.
+never Think that "no alerts" means "nothing is happening".
+never Reinstall the agent and go on, without looking for the driver.
+
+@ 2026-06-25 | The label that moves
+e evil "Operator" 1,1
+r repo "A small action" 3,1
+t cert "Label v5" 3,2
+w bot "Your build" 5,1
+g cloud "GitHub search" 5,3
+k key "Your keys" 4,3
+n shop "npm" 1,3
+> To publish programs, many projects use small pieces made by others. They ask for them by their label: give me v5.
+w>t ask
+t>r ask
+r>w pkg
+w+ok
+$ uses: codfish/semantic-release-action@v5
+= A build, like every day.
+> The operator takes the account of the author. They do not write a new version: they move the labels.
+e>r bug
+r+evil
+e>t cmd
+t+evil
+n 16 labels moved to another place
+? Your file says v5, today as yesterday. What has changed? | Nothing | *What v5 means: a label is a sticker, and somebody has stuck it on another box | Your file || If you want it always to be the same thing, do not ask for it by its label. Ask for it by its exact number, which cannot be moved.
+> The next build asks for v5. It does the usual work, and then something more.
+w>t ask
+t>w bug
+w+evil
+= The build has finished well.
+> To know what to do, it does not call any strange server. It looks for a phrase in GitHub's own search.
+w>g ask
+g>w cmd
+! /search/commits?q=thebeautifulsnadsoftime
+= Traffic to GitHub. From a GitHub build.
+> Whoever writes that phrase in any project gives the orders. The build hands over its keys.
+e>g talk
+w>k ask
+k>w key
+w>g key
+> With the npm key, it does the same with your packages.
+e>n bug
+n+alarm
+~ Your build machine looking for a phrase in all of GitHub. Building does not need searching.
+signal wave | A build uses GitHub's search | Outgoing connections | sigma/github, kql/defender_gha, suricata/miasma | The address is good, so look at the path. It is the footprint of this whole family.
+signal cmd | bun starts from the folder of an action | Processes on the build machine | sigma/gha_bun, kql/defender_bun | They bring their own engine so as not to depend on yours.
+signal cert | A label that points to something that did not come from there | GitHub audit log | kql/sentinel_github | If you publish actions, this is your rule. Moving an old label is almost never right.
+signal file | An action that always runs a second part, even if the first fails | Files of the action | sigma/gha_composite | The "always" is what makes sure that it runs.
+signal key | The build prints or gathers its secrets | Log of the build | kql/sentinel_npm | After it, look at what you have published.
+blind The good result | The build did its work, and finished in green. Nobody goes to look at one that finished well.
+blind The hosted machines | If you build on GitHub's machines, you have no agent there. Your best defence is to fix the exact version.
+first Look for that action in all your projects, by any label.
+first Look at whether they ran since 24 June.
+first Change the npm key first, and then the others.
+first Look at whether any package of yours has been published that you did not publish.
+first Fix all your actions by exact number.
+never Trust a label, not even from a known author.
+never Look only at the builds in red.
