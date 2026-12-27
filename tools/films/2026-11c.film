@@ -1,0 +1,383 @@
+# Scripts for 12 to 18 November 2026
+
+@ 2026-11-18 | The thief who works with your bill
+e crew "ARTEX operators" 1,1
+a ai "AI agents" 2,1
+g app "Your AI gateway" 4,1
+k key "Provider key" 4,3
+l cloud "AI provider" 5,2
+c cloud "Your cloud" 5,3
+p wallet "Key pool" 1,3
+> A gateway for AI holds the key that pays for the model. Many companies put one on the internet to try it, and forget it.
+g>l ask
+l>g talk
+= Your application asks questions to a model.
+> Some agents look for these gateways all day. When they recognize the product, they open its instructions sheet.
+e>a cmd
+a>g ask "who are you?"
+g+alarm
+> They try what usually works: the password from the manual, a page without a password, a flaw that is already public.
+a>g key "default key"
+g+x
+$ Langflow, LiteLLM, RAGFlow, Dify
+= A visit with the correct password.
+> And they ask the application for its settings. The provider's key is there.
+g>k ask
+k>a key
+? A stolen password has to be sold. What can they do directly with this key? | Read your mail | *Use it: the bill goes to you | Nothing without your phone || An AI key is not a door, it is a paid meter. Whoever has it can spend, and you will find out from the invoice.
+> First they check that it works, and they give it a mark. The good ones go to a common pool.
+a>p key
+p+ok
+a>l ask "does it work?"
+= One small question to the model.
+> And here is the clever part. The agents think with the stolen keys, so each victim pays for the search for the next one.
+p>a coin
+a>l talk
+a>l talk
+l>g coin "the bill"
+g+x
+> The last step is to look for a bigger key: the one of your cloud.
+a>c ask "who am I?"
+c+alarm
+n 11 addresses published by Amazon
+~ The meter of your AI provider going up at night, from an address that is not your server's.
+signal link | Someone asks your gateway for its insides | Web log or proxy | sigma/01, suricata/artex | These are requests that a user never makes. You need the proxy to record the headers, and many do not by default.
+signal cmd | The AI application opens a shell and reads its variables | Processes on the server | sigma/02 | The keys are usually kept there. The application already knows them, so it does not need to ask.
+signal cloud | One cloud identity asks who it is, and then lists everything | AWS audit log | kql/k2 | It is what you do when you find a key in the street: first see whose it is, and then what it opens.
+signal wave | A connection with the published addresses | Firewall | sigma/03, kql/k1 | They last a short time. Use them to look back, not to sleep well.
+blind The spending | No rule of the case sees the use of the key, because it happens between the thief and your provider. Turn on the provider's spending alert today.
+blind The gateway that somebody set up to try | If it is not in your inventory, it has no logs, no owner and no fixes.
+first Find all your AI applications on the internet, and put them behind a sign-in.
+first Change every provider key that they held.
+first Look at the usage of the last 60 days: addresses, models and peaks.
+first Update Langflow and RAGFlow, and change the default keys.
+first Set a spending limit for each key.
+never Change the key and leave the application open. They will come back for the new one.
+
+@ 2026-11-17 | The second remote control
+e evil "SCKit operator" 1,1
+m srv "MSP panel" 2,1
+p pc "Client PC 1" 4,1
+q pc "Client PC 2" 4,2
+r pc "Client PC 3" 4,3
+s tower "Second control" 2,3
+t adm "Technician" 5,2
+> A technical services company manages the computers of its clients from one panel. Whoever sits at that panel gives orders to all of them.
+m>p cmd
+m>q& cmd
+m>r& cmd
+= Normal maintenance.
+> Somebody sits down who is not from the company. Nobody signed in, and it is not confirmed how they did it.
+e>m key
+m+evil
+? The panel log shows no sign-in. What does that suggest? | That nothing happened | *That they may have entered by a door that does not ask who you are | That the technician forgot || The researchers suspect an extension that accepted an empty key. An access without a sign-in leaves no user to look for.
+> They send one order to everybody: install this. And the order has all the permissions, because it comes from support.
+m>p pkg "sc.msi"
+m>q& pkg
+m>r& pkg
+p+evil
+q+evil
+r+evil
+n 288 computers in 90 minutes
+> What they install is another remote control, the same brand, but it obeys somebody else.
+p>s wave
+q>s& wave
+r>s& wave
+s+evil
+= ScreenConnect. You already had it.
+> The computers also get a trap. It waits for a technician to connect, to steal the cookie of their session and to jump to the panel.
+q>q cookie
+q+eye
+t+alarm
+> The researchers did not see the trap work. But if you go in to help through the same panel, you are going into the trap.
+t>q ask
+q>t no
+~ Two ScreenConnect clients on the same computer. Nobody needs two.
+signal tower | A second remote control of the same brand | Services and installed programs | kql/k1, sigma/01 | You will not see it if you only look for unknown programs. Look at which server each one talks to.
+signal cmd | One order to hundreds of computers in a few minutes | Panel log and processes | kql/k3 | Compare it with your maintenance calendar. If it is not there, stop everything.
+signal clock | A folder called RelayTrap, and its task | Files, tasks and registry | sigma/02, sigma/03, kql/k2 | It is the trap for the technician. It also adds antivirus exclusions, and makes the good client stop starting by itself.
+blind The entry into the panel | There is no sign-in to look for, and it is not confirmed how they got in. If you do not see anything there, do not relax.
+blind The computers that are not yours | If your supplier has the panel, you only see an order from someone you trust. Ask them for the history.
+first Do not connect through the panel. Use another way.
+first From a clean computer, close the sessions of the panel and change its passwords.
+first Export the history of orders, and mark the ones that nobody sent.
+first List the remote controls of each computer, and the server that they obey.
+first Isolate the affected computers until they are clean.
+never Uninstall the good client by mistake. The false one has the same name.
+never Think that isolating is cleaning. The trap stays there.
+
+@ 2026-11-16 | One workshop, three crews
+w box "CopperDragon" 1,1
+a crew "SilentDelivery" 2,1
+b crew "OceanGate" 2,2
+c crew "DarkWire" 2,3
+v web "Normal website" 3,1
+u vic "Visitor" 5,1
+l srv "Linux server" 3,2
+d pc "Windows PC" 5,2
+t tower "Phone company" 5,3
+> Three groups attack in different ways, but their tools come out of the same place. The researchers think of a workshop that makes tools for others.
+w>a pkg
+w>b& pkg
+w>c& pkg
+? What does it mean for you that three groups share the tools? | They are one group | *Finding the tool does not tell you who used it | The tools are bad || The report itself warns about it. That is why it is better to look for what the tool does than to argue about the name.
+> The first crew breaks into normal websites. The visitor sees a warning from Chrome about a bad certificate.
+a>v bug
+v+evil
+v>u cert "error"
+u+alarm
+= A visit to a website you know.
+> The page offers the solution: a certificate fix. It is the spy, and the visitor installs it.
+v>u pkg "Certificate Fix"
+u+evil
+> The second starts with a Linux server on the internet. There it learns passwords, and then tries them on Windows.
+b>l bug
+l+evil
+l>d key
+l>d key
+l>d key
+d+alarm
+= Many remote desktop attempts from inside.
+> On Windows it creates an administrator that is not seen. Its name ends with a dollar sign.
+d+evil
+! net user admin$ /add
+> The third works at phone companies. It hides its messages inside questions about mail servers.
+c>t wave "DNS"
+t+evil
+t>c& data
+= DNS questions, many of them.
+~ An account called admin$, and system programs that load their libraries from strange folders. That does not change with the crew.
+signal key | A new administrator that ends in a dollar sign | Accounts and firewall rules | sigma/02, kql/k3 | Windows hides these names in some lists, because it uses them for computers. An account for a person should not have one.
+signal imp | A known program loads its library from another folder | Loaded libraries | sigma/03_, sigma/03b | The pairs are published, and they are the same for several groups. That is why they last longer than a hash.
+signal cmd | Somebody copies the memory of passwords and calls it 1.png | Processes | sigma/04, kql/k3 | It uses a library that Windows brings. The file says that it is a picture, and it weighs too much.
+signal file | A shortcut that uses ftp.exe | Processes | sigma/01, kql/k1 | Almost nobody has used that program for years, and it can run orders from a file.
+blind The website where it starts | It belongs to somebody else and has a good reputation. Your filter lets it pass.
+blind The Linux server | The rules of this case look at Windows. The server where the second crew begins is only covered by the traces for a file scanner.
+first Isolate the computers with the admin$ account or the strange firewall rules, without turning them off.
+first On Linux, save what is in memory before you restart.
+first Review remote desktop sessions and new accounts of the last 90 days.
+first Look for the domains, but treat a hit as a clue.
+first Change the passwords of whoever used those computers.
+never Decide who attacked you from the tool alone.
+never Install a certificate because a page asks you to. Browsers do not work like that.
+
+@ 2026-11-15 | The day nobody attacked
+t adm "Technicians" 1,1
+r srv "Router A" 3,1
+q srv "Router B" 3,2
+p srv "Router C" 3,3
+c tower "Control centre" 4,2
+a plane "Flights" 5,2
+i eye "Investigators" 1,3
+> The air traffic network of the United States uses routers that are around twenty years old. They work, so nobody touches them.
+r>c data
+q>c& data
+p>c& data
+c>a ok
+= Everything is green.
+> According to the authorities, new patches and equipment arrive on that network. It is a normal change, with good intentions.
+t>r pkg "update"
+t>q& pkg
+t>p& pkg
+= A planned change.
+> The old machines receive more data than they can handle. Some restart, and others go silent.
+r+x
+q+x
+p+x
+r>c data
+q>c& data
+r+alarm
+! %SYS-5-RESTART
+> Controllers hear noise on the line, and some screens go black. They choose to stop, because it is the safe thing to do.
+c+alarm
+c>a no "ground stop"
+a+off
+n 9159 flights cancelled that day
+? You are the first to arrive. What do you do before anything else? | Restart everything | *Freeze the changes and save the logs of the machines that failed | Say that it was a cyberattack || Each restart erases the reason for the previous one. And if you change something else, you will no longer know which change was the cause.
+> The question that everybody asks is whether it was an attack. You cannot answer it with a feeling.
+i>t ask "what changed?"
+i>r ask "who entered?"
+i+eye
+> You need three lists: what changed, which machines failed, and who had entered. If the failures follow the change and not a person, the answer points to the change.
+i>q ask
+i+ok
+= A change, and then the failures. No unexplained access.
+~ A change, and within the hour a restart on the same machine. And if it happens in many places at once, look at the change calendar before the door.
+signal cert | A change of configuration, followed by a restart | Router logs | kql/k2, sigma/02 | Sixty minutes between them, on the same machine. It is the first thing to look for, whether it was an accident or not.
+signal no | Many machines restart at the same time | Router logs | kql/k1, sigma/01 | One is a breakdown. Many, and of the same model, are a common cause.
+signal wave | Machines that used to speak and have gone silent | Central log server | kql/k3 | The worst failure does not send a message. You see it because something is missing.
+signal chip | They complain about memory and processor before they fall | Router logs | sigma/03 | They warn some time before. Almost nobody reads these messages.
+blind The cause | It is not confirmed, and the sources contradict one another. This case teaches how to ask, not how to accuse.
+blind An attacker with a good password | A malicious change and a mistake leave the same line. The difference is in who made it and why.
+first Treat it as an incident, and stop all other changes.
+first Ask for the changes of the last 72 hours, also those of the contractors.
+first List the machines that fell, by place, model and version.
+first Check who had entered and what they wrote.
+first Save the logs and the memory of a failed machine before you restart it.
+never Restart everything at once. You will be left without evidence.
+never Say in public that it was an attack, or that it was not, before you have the logs.
+
+@ 2026-11-14 | The door that opens while you change the lock
+e evil "Attacker" 1,1
+w web "Your website" 3,1
+u box "Update folder" 3,3
+i app "Installer" 5,3
+a adm "You" 5,1
+d db "Their database" 1,3
+> Your website uses WordPress, and there is an important fix. You do the right thing, and press the button.
+a>w ok "update"
+w+ok
+= An update has started.
+> WordPress unpacks the new version in a folder, before it puts it in place. Inside there is a complete installer, as if the site were new.
+w>u pkg
+u>i pkg
+i+alarm
+? How does the attacker know the name of that folder? | Somebody tells them | *It is always built from the name of the package | They try millions || In these versions, the name has nothing random. Anyone who knows which version you are going to install knows the name of the folder.
+> The attacker does not need to guess. They ask for that page again and again, until it exists.
+e>u ask
+u>e no
+e>u ask
+u>e no
+e>u ask
+! GET /wp-content/upgrade/<package>/wp-admin/setup-config.php
+= Requests for a page that does not exist. Then one that does.
+> For a moment, the installer answers. And an installer asks the first one who arrives how to set up the site.
+u>e ok
+e>i key
+i+evil
+> In the published research, it answers that the database is in another place: the attacker's.
+i>w file "new settings"
+w>d ask
+d>w key
+w+evil
+d+evil
+> Your website now believes in the attacker's list of users. They enter as the administrator, and add their code.
+e>w bug
+a+alarm
+> The curious part is that the fix uses the old updater to arrive. The day you repair it is the day of most risk.
+n 9 minutes until the first attempt on a new alert
+~ Requests to a folder called upgrade. No visitor should ever go in there.
+signal link | Somebody asks for pages inside the upgrade folder | Web log | sigma/01, kql/k1, suricata/wordpress | It is a workshop, not a shop window. You can block it completely and nothing will break.
+signal file | The settings file changes, or appears in the workshop | Files on the server | sigma/02, kql/k2 | wp-config.php hardly ever changes. Keep a copy and compare them.
+signal cmd | The web server opens a shell | Processes | sigma/03 | It is the end of almost all stories with a website. If you only have one rule, make it this one.
+blind A website without logs | Many sites are on shared hosting, and you do not see files or processes. The web log is often the only thing that you can ask for.
+blind The race | It lasts moments. If you do not find anything in the log, check the settings, the administrators and the plugins.
+first Block access to the upgrade folder, and check that it answers 403.
+first Look for requests to it since 28 October.
+first Compare your wp-config.php with a good copy.
+first Review administrators and plugins.
+first Make a copy of the server, and then clean.
+never Update without closing the folder first.
+never Put the block inside the upgrade folder itself. The updater deletes it.
+
+@ 2026-11-13 | Eleven passes from the ticket machine
+e evil "False support" 1,1
+u usr "Employee" 2,1
+p pc "Work PC" 3,1
+c cert "Certificate CA" 5,1
+d srv "Domain control" 5,2
+f srv "File server" 5,3
+x cloud "Their SFTP" 1,3
+s shield "Auto defence" 3,3
+> A message arrives in Teams, and then a call. It is the help desk, or that is what the name says. It comes from another organization.
+e>u talk "help desk"
+e>u call
+u+alarm
+= A chat with an outside organization.
+> The support asks the employee to open Quick Assist, a Windows tool, and to read a code out loud.
+u>e sms "the code"
+e>p cmd
+p+evil
+= A support session. Everything is from Microsoft.
+> It brings its own programs in a folder that looks like an update. They are not viruses, only languages for programmers.
+e>p pkg "KB folder"
+p+mask
+> The company has a machine that makes certificates. You ask for one, and with it you can sign in. One of its forms has a bad detail.
+p>c ask
+c+eye
+? What was wrong with the form? | It was very slow | *It lets you write the name of the person the certificate is for | It asked for a photo || A normal employee can ask for a certificate in the name of the administrator. The machine signs it, because the form allows it. It is known as ESC1.
+> The attacker asks for three. Ninety minutes later, eight more. All in the name of people with power.
+c>p cert "admin 1"
+c>p cert "admin 2"
+c>p cert "admin 3"
+n 11 passes for privileged accounts
+= Certificates issued correctly.
+> With a pass in the hand, they ask the domain controller for a copy of all the passwords. It takes seconds.
+p>d cert
+d>p key
+d+evil
+> The automatic defence starts to turn off accounts. But there is one that somebody had excluded, and the files leave through it.
+s>p no
+s+ok
+f>x data
+f+alarm
+$ SearchApp.exe  (it is rclone)
+~ A certificate requested by one person in the name of another. The machine writes it down each time, and almost nobody reads it.
+signal cert | Somebody asks for a pass in another person's name | Log of the certificate server | kql/k3 | Event 4887 says who asked and for whom. If the two names are different, you have to know why.
+signal call | A chat from outside, and then Quick Assist | Teams and processes | kql/k1, sigma/01 | Less than an hour between them. If your support does not use Quick Assist, you can remove it from the computers.
+signal key | A person's account asks for a copy of the domain | Domain controller log | sigma/05, sigma/04 | Only the controllers do this among themselves. There is hardly any false alarm.
+signal data | A renamed program copies a whole folder to the outside | Processes and firewall | sigma/03, suricata/helpdesk | It says that it is the Windows search. Its original name is still inside the file.
+blind The conversation | Your rules see the chat and the tool, but not what was said. The employee knows it.
+blind The certificate that already exists | It is still valid after you change the password. You have to look for it and revoke it, and even so the open tickets last a while.
+first Isolate the computer where Quick Assist was opened, and leave it on.
+first Make a list of everybody who received a certificate in those hours. Treat them all as compromised.
+first Contain those accounts, also the excluded ones.
+first Look for copies of the domain, and for files that left by SFTP.
+first Correct the form, so that nobody can choose the name.
+never Think that changing the password is enough. The certificate does not use it.
+never Leave accounts out of the automatic defence without writing down why.
+
+@ 2026-11-12 | The stamp was authentic
+e evil "Attacker" 1,1
+b bot "Release robot" 2,1
+r repo "bee-js" 3,1
+s shop "npm" 4,1
+u usr "Programmer" 5,1
+d app "Desktop app" 5,3
+h srv "Command hub" 1,3
+c coin "Ethereum" 3,3
+> A project publishes its library by itself. A robot has permission: when it makes a new version, everything else happens without anybody.
+b>r file
+r>s pkg
+s+ok
+= A new version, with its certificate of origin.
+> One night, somebody uses the robot's account. They do not break anything. They only press the button.
+e>b key
+b+evil
+b>r bug
+r+evil
+r>s pkg "13.3.0"
+s+evil
+? The package has a valid certificate. What does it prove? | That it is safe | *That it came out of the project's own factory | That somebody reviewed it || The certificate says where it was made and with which recipe. It does not say who asked for it or why. Here everything was true, and it was bad.
+> When you install the library, npm runs a small script. It is allowed, and many packages do it.
+u>s ask
+s>u pkg
+u+evil
+$ postinstall: node scripts/generate-version.cjs
+= An installation without errors. The script hides them.
+> The script looks for the wallet of the network and its settings, and sends them away.
+u>e data "keystore"
+> Half an hour later, the desktop program also updates itself. It is signed too.
+b>d pkg "0.56.2"
+d+evil
+= A signed update.
+> To know who to obey, the back door reads an address written on Ethereum. If somebody closes the server, they write another one.
+d>c ask
+c>d wave
+d>h ask
+h>d cmd
+n 75 minutes on npm
+~ An installation that talks to the internet with somebody who is not npm. And a new folder called .solidity in your home.
+signal cmd | Installing a library downloads something else | Network connections and DNS | sigma/01, sigma/04, kql/k1 | The domain is published, and it is the quick check. The idea that lasts: an installation script should not talk to strangers.
+signal lock | A .solidity folder, and a service that starts by itself | Files on Linux and Mac | sigma/02, kql/k2 | It sounds like a tool for programming contracts, and the victims program contracts. That is why nobody finds it strange.
+signal tower | A ScreenConnect that nobody asked for | Installed programs on Windows | sigma/03, kql/k2 | On Windows they do not bring a back door of their own. They install a support program.
+signal data | Version 13.3.0 in your lock files | Inventory | kql/k3 | It may come inside another library. Look for it also as a dependency of a dependency.
+blind The clean log | The script hides its errors, so the installation log says that all went well even if the thief ran.
+blind The order to publish | It happened in somebody else's house. You only see a correct package.
+first Look for version 13.3.0 in lock files, caches and internal copies.
+first Check if installation scripts were allowed on that machine.
+first Look for the folder, the service and ScreenConnect.
+first Isolate the machine, and save memory and disk before you clean.
+first Move the funds to new keys, and leave the old ones.
+never Trust a valid stamp as proof that something is good.
+never Use the old wallet again after cleaning.
