@@ -213,7 +213,7 @@ first Call the legal team. This may end in a court.
 never Change the password and leave the account alive.
 never Restore on top before you save the evidence.
 
-@ 2026-07-27 | Three weeks of conversation
+@ 2026-07-27 | Weeks of conversation
 e evil "APT42" 1,1
 w ph "WhatsApp" 2,1
 v vic "Official" 3,1
@@ -232,8 +232,7 @@ v>w talk
 w>v talk
 w+mask
 = A private conversation. It is not yours.
-n 20 days, or more, without asking for anything
-? Why spend weeks on a single person? | They have time to spare | *Because at the end she will open what he sends, without looking | To learn the language || Haste gives the thief away. Patience does not. After three weeks, he is not a stranger: he is the one from the conference.
+? Why spend weeks on a single person? | They have time to spare | *Because at the end she will open what he sends, without looking | To learn the language || Haste gives the thief away. Patience does not. After weeks, he is not a stranger: he is the one from the conference.
 > And then comes the document of the conference. The page asks for permission to open the Explorer of Windows.
 w>v link
 v>p ok
@@ -257,7 +256,7 @@ signal cmd | PowerShell that hides which order it uses | PowerShell log | sigma/
 signal link | Windows opens a folder over the internet, and then downloads | Processes | sigma/webdav, kql/tamecat_webdav | It is the moment of the deception. It starts with rundll32 and davclnt.
 signal clock | A startup value called Renovation, or a sign-in script | Windows registry | sigma/tamecat_pers, kql/tamecat_pers | The second one, UserInitMprLogonScript, is hardly ever used. It is a good place to look.
 signal cloud | PowerShell talks to Telegram, Discord or Workers | Network connections by process | kql/tamecat_cloud | They are normal services. What is not normal is who is calling.
-blind The three weeks | They happened on her phone. Only she can tell you, if she knows that this exists.
+blind The weeks of talk | They happened on her phone. Only she can tell you, if she knows that this exists.
 blind Her family | They also write to her relatives. They do not have your protection, nor do they know that they need it.
 first Ask her who has written to her in the last few months.
 first Look for the remote folder and what was downloaded afterwards.

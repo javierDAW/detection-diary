@@ -243,7 +243,6 @@ b+x
 > Until she finds the note.
 p>t doc
 t+alarm
-n 300 files, with the same name as yesterday
 ~ One single program that writes on hundreds of files in a minute, without changing their name.
 signal data | One process modifies many files in a row | Files on disk | kql/k4 | It does not look at the name. It works with this one and with those that do not exist yet.
 signal no | Orders to delete the shadow copies | Processes | sigma/01, kql/k1 | It comes before the encryption. If it isolates the computer by itself, you save the rest.

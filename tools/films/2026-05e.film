@@ -232,38 +232,38 @@ s shield "Security agent" 4,3
 b disk "Backups" 5,3
 f file "Files" 5,1
 c cloud "MEGA" 1,3
-> It is nine at night. Somebody signs in to the VPN with the account of a person who no longer works there.
+> At night, somebody signs in to the VPN with the account of a person who no longer works there.
 u>e key
 e>g key
 g>e ok
 g+x
 = A correct sign-in, from a hosting company.
 ? The company did install the fix last year. How do they get in? | With another flaw | *With passwords that were stolen before: the fix does not change them | They do not get in || A fix closes the hole. What went out through it is still outside. After patching a door, you have to change the keys.
-> At half past nine they already have the map of the network.
+> Soon they already have the map of the network.
 e>n ask
 e>d ask
 n+alarm
 = One address of the VPN is asking every server.
-> At ten, passwords from memory and a tool for coming back. Two, in case one is discovered.
+> Then, passwords from memory and a tool for coming back. Two, in case one is discovered.
 e>n pkg "AnyDesk"
 e>n pkg "RustDesk"
 n>e key
 n+evil
-> At eleven, an old driver turns off the security agent. And the files start to leave.
+> An old driver turns off the security agent. And the files start to leave.
 n>s bug
 s+x
 n>c data
 n>c data
 d+evil
-> At half past twelve, no copies and no repair. And the encryption, only in part, so that it goes faster.
+> And then, no copies and no repair. And the encryption, only in part, so that it goes faster.
 n>b no
 b+x
 n>f lock
 f+lock
 ! vssadmin delete shadows   ->   .akira
 n 4 hours, from beginning to end
-> The team arrives at eight in the morning.
-~ A VPN sign-in from a hosting company, for an account that never connects from there. At nine at night there was still time.
+> The team will arrive in the morning.
+~ A VPN sign-in from a hosting company, for an account that never connects from there. At that moment there was still time.
 signal key | A user enters the VPN from a hosting company for the first time | VPN log | kql/sonicwall, sigma/sonicwall | Compare each person with their last thirty days. It is the only one that gives you hours.
 signal link | From the VPN, a computer asks all the others | Network connections | kql/akira | Five minutes after signing in. People open one or two things.
 signal key | The memory of the passwords is saved to a file | Processes | sigma/lsass | With a library of Windows itself. It works against almost everybody.
@@ -379,7 +379,7 @@ h+ok
 t>s pkg
 s+evil
 p>s ok
-n 44818 is the port that should not be seen from outside
+n 44818 is the port that must not face the internet
 ~ An SSH server that answers from a controller. No manufacturer puts it there.
 signal app | The engineers' program talks to an address on the internet | Network connections | sigma/rockwell, kql/engineering | Inside your network, it is work. Outwards, it is a mistake or an attack.
 signal link | An SSH that answers from the plant's network | Network | suricata/bauxite | Look for the word Dropbear in the greeting.
@@ -549,7 +549,7 @@ l+evil
 f+ok
 a+ok
 = Firewall up to date and restarted.
-n 1 way of stopping it: pull out the plug. And even that is dangerous
+n 1 way of stopping it: pull out the plug
 ~ A very large visit to the VPN page and, soon after, a restart. Or the other way round.
 signal link | A very large shipment to the VPN page, that does not come from the official program | Web log or proxy | sigma/cisco | More than eight kilobytes. The official program sends little.
 signal clock | A restart and one of those shipments within half an hour | Logs of the firewall | kql/cisco | It is the moment when they check whether they are still in.

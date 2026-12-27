@@ -147,7 +147,7 @@ o>w cmd
 o>d ask
 w-x
 w+ok
-n 30 water systems in one weekend
+n 30 water systems in two days, at least
 ~ A visit from the internet to port 44818. An operator does not come from there.
 signal link | Somebody from the internet reaches the controller | Firewall and modem | kql/k3, suricata/micrologix | If this can happen, it is already urgent. You do not have to wait for them to do anything.
 signal pc | A computer that is not from engineering talks to a controller | Internal network | sigma/02, kql/k1 | It is for the attacks that come from inside.
@@ -254,7 +254,7 @@ b+evil
 b>e no
 s>w ask
 w+alarm
-n 1 day between the explanation and the attacks, at most
+n 1 day, at most, until the first attacks
 ~ A user name made of quotation marks. And the administration service starting a shell.
 signal link | A user name of four quotation marks | Web log or proxy | kql/accessv2, suricata/kemp | It is the exact footprint. Look for it since the end of June.
 signal cmd | The administration service starts a shell | Processes on the appliance | sigma/proc_loadmaster, kql/loadmaster_access | It should never do it. If the appliance lets you see it, there are no false alarms.
@@ -270,7 +270,7 @@ first After that, change certificates and passwords.
 never Change the certificates before you rebuild. They would take the new ones.
 never Try to clean it. Install it again.
 
-@ 2026-08-12 | Every eight hours, for months
+@ 2026-08-12 | Every eight hours
 e evil "Payroll Pirates" 1,1
 m mail "Voicemail" 2,1
 v vic "Employee" 3,1
@@ -317,7 +317,7 @@ signal mail | Somebody reads mail with a rare pair of applications | Mail audit 
 signal eye | A script asks who works in payroll | Log of the directory | kql/graph | People look for a colleague. Programs ask for the entire list.
 signal key | Failed sign-ins with error 90014 | Entra sign-in log | sigma/entra_office | It is the noise of the tool in the middle. Alone it means little, but it helps you to look back.
 blind The link | It starts in Google, so your filter trusts it. The bad page is six steps further on.
-blind The silence | They do not send anything or break anything. You can have them inside for months without a single complaint.
+blind The silence | They do not send anything or break anything. You can have them inside for a long time without a single complaint.
 first Confirm: one session in several networks, or the rare pair of applications.
 first Close all the sessions of that person.
 first Then change the password and the second factors.
@@ -333,7 +333,7 @@ p pc "Client PC" 3,1
 q srv "Client server" 4,1
 t link "Cloudflare" 3,3
 k key "Passwords" 5,1
-x lock "StormEncryptor" 5,3
+x lock "Storm Encryptor" 5,3
 > A services company looks after the computers of others with a program called N-central. It has a button: take control.
 n>p cmd
 n>q& cmd
