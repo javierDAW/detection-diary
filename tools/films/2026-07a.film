@@ -1,0 +1,320 @@
+# Scripts for 26 to 31 July 2026
+
+@ 2026-07-31 | Look at root, says the thief
+e evil "Botnet" 1,1
+p usr "Partner account" 2,1
+s srv "Linux server" 3,1
+r adm "root" 4,1
+a usr "backup" 5,1
+b usr "games" 5,2
+c usr "news" 5,3
+m chip "Miner" 3,3
+l log "The log" 1,3
+> A partner company has an account to work on your server. Somebody uses it.
+e>p key
+p+mask
+p>s ok
+= The partner has come in, as usual.
+> They climb up to root. Until now, it is the same as ever. But then they do something strange: they come down.
+s>r cmd
+r+evil
+? Why would someone who is already root become a nobody? | They made a mistake | *Everybody watches root, and nobody watches the small accounts | To use less memory || Investigators start with the most powerful account. If what is bad is in twenty others, they will take time to look there.
+> On Linux, root can become any other user without a password. It is normal, and that is how services start.
+r>a cmd
+r>b cmd
+r>c cmd
+a+evil
+b+evil
+c+evil
+! su -s /bin/sh games
+= Sessions that are opened from root.
+> In each account they leave a timed task. If you delete one, another puts it back.
+a>m cmd
+b>m& cmd
+c>m& cmd
+m+evil
+> They stop the log and cut out the lines.
+r>l no
+l+x
+> The program starts and deletes its own file. It goes on working from memory, and says that it is called ssh.
+m+hide
+m>e coin
+$ /proc/4122/exe -> /tmp/x (deleted)
+= The disk scan is clean.
+~ root becoming many users in a row. And a process whose file no longer exists.
+signal adm | root becomes several users in a short time | Processes on Linux | sigma/pam, kql/defender_su | Once is maintenance. Five different accounts in a minute is somebody hiding.
+signal bug | A process whose file has been deleted | Processes on Linux | sigma/proc_running, kql/defender_deleted | It also happens after an update. If it uses the whole processor as well, you already know.
+signal no | The log service stops | Processes on Linux | sigma/linux_logging, kql/defender_logging | It has few innocent explanations.
+signal wave | It speaks like a Java agent, but it is not Java | Network | suricata/xmrig, kql/defender_deleted | It is mining disguised as another thing. Look at which process is talking.
+blind The partner's account | It was correct. To know that it was not them, you have to know their hours and addresses.
+blind Your disk scan | There is no file to scan. Look at the memory and at the processes.
+first Do not restart. Everything is in memory.
+first Write down processes, deleted files and connections.
+first Look at the timed tasks of all the users, and not only those of root.
+first Get the logs out of the server before they delete the rest.
+first Call the partner, and cancel that account.
+never Clean only root. That is what they are expecting.
+never Trust a clean disk scan.
+
+@ 2026-07-30 | It does not go off when you install it
+e evil "Attacker" 1,1
+n shop "npm" 2,1
+d pc "Developer PC" 3,1
+s shield "Safe install" 3,2
+t app "A test" 4,1
+b coin "Two blockchains" 5,1
+c srv "Command server" 5,3
+w box "npm itself" 4,3
+> Many programmers know the trick already: a package can attack when you install it. That is why they install without running anything.
+d>n ask
+n>s pkg
+s>d ok
+d+ok
+$ npm install --ignore-scripts
+= A careful installation.
+> But this package has nothing in the installation. What is bad is mixed with the good code.
+e>n bug
+n+evil
+? When does it go off, then? | On a fixed date | *When your program uses it, for example in a test | Never, it was stopped || Installing is putting the book on the shelf. Importing is reading it aloud. And you installed it in order to use it.
+> The programmer runs the tests. The test loads the library, and the library wakes up.
+d>t cmd
+t>d bug
+d+evil
+$ import ... from "@joyfill/components"
+= The tests pass.
+> It looks for its boss's address in one blockchain, which leads to another one. Nobody can delete it from there.
+d>b ask
+b>d wave
+= node asks a blockchain service.
+> With the address, it opens a remote control and looks for passwords, wallets and keys.
+d>c ask
+c>d cmd
+d>c data
+> And it gets inside npm itself. The next time that you use it, it is already there.
+d>w bug
+w+evil
+n 5 stages, all in memory
+~ node asking a blockchain in the middle of some tests of web forms.
+signal coin | node asks for data from a blockchain | Network connections by process | sigma/01, kql/joyfill_node | If your company does not work with coins, it is almost certain. If it does, make a list of who should.
+signal cmd | node installs packages while it is running | Processes | sigma/02, kql/joyfill_runtime | A program does not usually go shopping in the middle of its work.
+signal bug | Somebody writes inside npm, or in Discord or GitHub Desktop | Files on disk | sigma/03, kql/joyfill_worm | They only change when they are updated. It is how it survives when you delete the project.
+signal link | Unencrypted traffic to its servers | Network | suricata/joyfill | It is one of the few recent cases where the network can read it.
+blind The safe installation | The option --ignore-scripts worked well, and it was of no use. Keep it, but do not rely on it alone.
+blind The change in the code | It was only in the published package, and not in the public project. Whoever read the project saw nothing.
+first Look for versions with 2773 in your lock files.
+first If any was imported, consider that computer compromised.
+first Look inside npm, VS Code, Discord and GitHub Desktop.
+first Change the passwords of the browser, SSH, GitHub and wallets.
+first Check whether you have published something since then.
+never Think that it was not run because the installation was silent.
+never Delete the project and leave npm as it is.
+
+@ 2026-07-29 | The answer is in the error
+e evil "Attacker" 1,1
+l doc "Password list" 1,3
+g app "Invented app" 2,1
+i id "Entra" 4,1
+o log "Sign-in log" 5,1
+q log "The other log" 5,3
+u usr "Anna" 4,3
+> Somebody has bought a list of names and passwords. They want to know which ones still work, without anybody noticing.
+e>l ask
+l>e key "10,000 pairs"
+> If they try to enter in the normal way, each success is written down, and an alarm may go off.
+i>o doc
+o+eye
+> So they ask through an application that does not exist. They invent its number.
+e>g cmd
+g>i key "anna / Spring26"
+i+alarm
+$ client_id = 7f3a...  (nobody has it)
+? If the application does not exist, will it always fail? | Yes, and it is useless | *It will always fail, but not always for the same reason | No, it will get in || The door does not open. But the doorman, when he says no, explains why. And that explanation is what they came for.
+> With a wrong password, it says: wrong password. With the correct one, it says: I do not know that application.
+i>g no "wrong password"
+g>i key "anna / Summer26"
+i>g no "unknown app"
+g>e ok
+! AADSTS50126 ... AADSTS700016
+= Two errors. Nobody has come in.
+> There is no successful sign-in in the log. For the company, nothing has happened.
+o+ok
+> But there is another log, for sign-ins that are not made by a person. There, the error is written down, with an empty application name.
+i>q doc
+q+eye
+> Days later, they come in through the front door. With the correct password.
+e>i key
+u+x
+~ Error 700016 with an empty application name. It means: the password was good.
+signal key | Error 700016, without an application name | Entra log of sign-ins without a person | sigma/01, kql/entra_ropc_blank | Each line is a person whose password is known by somebody. Change it today.
+signal data | One address uses many applications that do not exist | The same log | sigma/02, kql/entra_clientid | They change the number of the application so as not to repeat themselves. That is what gives them away.
+signal cmd | Sign-ins made with python-requests from a cloud | The same log | sigma/03, kql/entra_ropc_user | Easy to change, but many do not bother.
+blind Your normal log | It says nothing. If you do not collect the one for sign-ins without a person, this case does not exist for you.
+blind Your rules for each application | They only act on applications that you know. This one was not on any list.
+first Check that you are collecting that log.
+first Look back 30 days for the three errors with the name empty.
+first Change the password of everybody who gave 700016.
+first Look for normal sign-ins afterwards from those accounts.
+first Turn off the old way of signing in with only a name and a password.
+never Ignore a failed sign-in because it failed.
+never Count only the successful sign-ins when you say that there was no intrusion.
+
+@ 2026-07-28 | Dismissed at half past four
+u usr "Employee" 1,1
+b adm "The company" 1,3
+v gate "Remote access" 2,1
+d db "Database 1" 4,1
+f db "Database 2" 4,2
+g db "Database 3" 4,3
+l log "The records" 5,1
+r disk "Copies" 5,3
+> A company looks after databases of many public bodies. One employee has permission to all of them.
+u>v key
+v>d ok
+v>f& ok
+v>g& ok
+= A normal working day.
+> The company calls him to a remote meeting. He is dismissed.
+b>u call "you are dismissed"
+u+x
+? What should have happened during that call? | Nothing until the next day | *His access should have been closed at that very moment | A copy of his mail || The meeting and the closing of the access have to go together. If there are minutes in between, those minutes are his.
+> Nobody has closed the door. Minutes later, he comes in again with his password of always.
+u>v key
+v>u ok
+v+alarm
+u+evil
+= The employee signed in. He still can.
+> First he blocks the databases, so that nobody else can write. Then he deletes them, one after another, for hours.
+u>d cmd
+d+x
+u>f cmd
+f+x
+u>g cmd
+g+x
+! DROP DATABASE ...
+n 96 databases
+> And at the end, he tries to delete what tells the story.
+u>l no
+l+x
+> There was no flaw and no virus. There was a person with permission, and a list that nobody checked off in time.
+b>r ask
+b+eye
+~ An account that works after its owner has left. The personnel department knew it, and the systems did not.
+signal key | Someone who no longer works here signs in | Sign-in log, and the list of leavers | kql/post_term | You need a list that personnel keeps up to date. Without it, this rule does nothing.
+signal db | Three databases deleted in an hour | Processes on the servers | sigma/proc_mass, kql/mass | Deleting one is planned and has a date. Three in a row is stopped first, and asked about later.
+signal disk | Somebody deletes the copies | Files on disk | sigma/file | It is the difference between a bad day and a disaster.
+signal no | Somebody empties the records | Processes | sigma/proc_evid, kql/evidence | It is done last. If you see it, look at what happened before.
+blind The person | They had permission. No system can tell the difference between their work and their revenge.
+blind The orders inside the database | If they use a graphical tool, or the application itself, the process is not seen. Turn on the database's own log.
+first Ask personnel for the exact hour of the dismissal.
+first Close the account everywhere, and cut the open sessions.
+first Save the records of the databases and of the disks before they are overwritten.
+first Find out what was deleted, and which copies are out of their reach.
+first Call the legal team. This may end in a court.
+never Change the password and leave the account alive.
+never Restore on top before you save the evidence.
+
+@ 2026-07-27 | Three weeks of conversation
+e evil "APT42" 1,1
+w ph "WhatsApp" 2,1
+v vic "Official" 3,1
+f crew "Her family" 3,3
+p pc "Her computer" 4,1
+x web "Shared folder" 4,3
+c cloud "Workers, Telegram" 5,1
+> The group studies her. Where she works, who her relatives are, which conferences she goes to.
+e>v ask
+e>f& ask
+e+eye
+> A conference organizer writes to her on WhatsApp. They talk about work. For weeks, nothing strange.
+e>w talk
+w>v talk
+v>w talk
+w>v talk
+w+mask
+= A private conversation. It is not yours.
+n 20 days, or more, without asking for anything
+? Why spend weeks on a single person? | They have time to spare | *Because at the end she will open what he sends, without looking | To learn the language || Haste gives the thief away. Patience does not. After three weeks, he is not a stranger: he is the one from the conference.
+> And then comes the document of the conference. The page asks for permission to open the Explorer of Windows.
+w>v link
+v>p ok
+p>x ask
+= A folder that is opened over the internet.
+> A folder appears with a PDF. It is not a PDF, it is a shortcut.
+x>p file "agenda.pdf"
+p+alarm
+$ agenda.pdf.lnk
+> The spy lives in PowerShell and in the memory. It writes its orders in pieces, so that no word gives it away.
+p>c ask
+c>p cmd
+p+evil
+! &(gcm i*x)
+= Traffic to Cloudflare, Telegram, Discord.
+> It takes her mail, her passwords, and fifty pictures of the screen in each session.
+p>c data
+p>c img
+~ A PowerShell that looks for its own order by a riddle: gcm i*x. Nobody writes like that so as to be understood.
+signal cmd | PowerShell that hides which order it uses | PowerShell log | sigma/tamecat_in | It has to look for the forbidden word, and the way of looking for it is very recognizable.
+signal link | Windows opens a folder over the internet, and then downloads | Processes | sigma/webdav, kql/tamecat_webdav | It is the moment of the deception. It starts with rundll32 and davclnt.
+signal clock | A startup value called Renovation, or a sign-in script | Windows registry | sigma/tamecat_pers, kql/tamecat_pers | The second one, UserInitMprLogonScript, is hardly ever used. It is a good place to look.
+signal cloud | PowerShell talks to Telegram, Discord or Workers | Network connections by process | kql/tamecat_cloud | They are normal services. What is not normal is who is calling.
+blind The three weeks | They happened on her phone. Only she can tell you, if she knows that this exists.
+blind Her family | They also write to her relatives. They do not have your protection, nor do they know that they need it.
+first Ask her who has written to her in the last few months.
+first Look for the remote folder and what was downloaded afterwards.
+first Read the PowerShell log of that person.
+first Look at the startup keys and at the open connections.
+first Warn her family as well.
+never Tell her on the same WhatsApp.
+never Blame her. They dedicated weeks to deceiving one person.
+
+@ 2026-07-26 | More than electricity goes through the cable
+e evil "Visitor" 1,1
+k chip "Small computer" 2,1
+c link "Charging cable" 3,1
+g ctl "Charger" 4,1
+r car "Electric car" 2,3
+o srv "The company" 5,1
+w wall "Firewall" 5,2
+> When you plug in a car, the car and the charger talk. How much power, up to when, who pays.
+r>c wave
+c>g wave
+g>r ok
+g+ok
+= A car is charging.
+> For that they use a small network, inside the same cable. With addresses, like any other.
+? Who can connect to that network? | Only cars | *Anybody with the plug and a small computer | Only the technician || The charger does not see a car. It sees something that speaks like a car. That can be bought for about 130 dollars.
+> Somebody plugs in a small computer. The charger gives it an address.
+e>k cmd
+k>c wave
+c>g wave
+g>k ok "your address"
+= Another car is charging.
+> The computer looks at what else the charger offers. And there is the technician's door, open to the parking.
+k>g ask
+g+alarm
+$ 22/tcp open ssh   23/tcp open telnet
+> The password is that of the factory. The user is called root, and the password is root.
+k>g key "root / root"
+g+evil
+= A sign-in from the side of the cable.
+> The charger accepts any new program, because it does not check who signs it. And behind it is the company.
+g>g bug
+g>o ask
+o+alarm
+> The company has a firewall. But it was looking at the internet, and they came in from the car park.
+w+ok
+w+zz
+n 130 dollars of material
+~ A sign-in of root on a charger, when no technician was there.
+signal key | root signs in on the charger | System log of the charger | sigma/xcharge_c6_default, kql/k2 | Compare it with the visits of the technicians. It only works if the charger sends you its logs.
+signal link | Somebody uses SSH or Telnet from the side of the cable | Network of the charger | sigma/xcharge_c6_admin, kql/k1, suricata/xcharge | From that side there should only be cars, and cars do not use SSH.
+signal pkg | A new program without a checked signature | Update log | sigma/xcharge_c6_ota, kql/k3 | Two lines have to go together: sent and checked. If the second is missing, stop it.
+blind Inside the cable | Almost nobody has a sensor there. What happens between the plug and the charger is not seen.
+blind The firewall | It is in the wrong place for this. It separates networks, and not people with a plug.
+first List your chargers of this model, and their version. The ones from before 22 May 2026 are affected.
+first Ask whether SSH and Telnet answer from the side of the cable.
+first Look for sign-ins of root in the logs.
+first Update, and change the factory passwords.
+first Limit what the charger can reach inside your network.
+never Leave it "until the next maintenance". The only thing needed is a cable.
+never Think that it is safe because it is not on the internet.
