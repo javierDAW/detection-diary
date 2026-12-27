@@ -38,6 +38,18 @@ n 300 controllers, and more
 c>t cmd
 t+alarm
 ~ Connections to port 44818 from anything that is not an engineering station, and values that no longer match the approved copy.
+signal link | Someone on the internet reaches the controller | Firewall and cellular router | sigma/04, kql/k2 | You do not have to wait for an attack. Any connection from a public address that is allowed to ports 44818 or 2222 is already the problem, because the controller will obey whoever arrives.
+signal cmd | A Python script talks to the controller | Network connections of Windows computers | sigma/02, kql/k1 | Engineers use closed applications made for this. A Python interpreter speaking the same language is rare in a plant. It only sees attacks from inside: in July the group worked from the internet.
+signal bug | An order to write that does not come from engineering | Monitoring of the industrial network | suricata/turntag | Reading is common, and many systems do it. Writing is not. The rules also recognize the default signature of the library that the group used.
+blind The value that changed | The controller takes the order as a normal one and keeps working. No rule compares what it holds now with what it should hold. Only a comparison with a saved copy shows it.
+blind The controller that seems healthy | It gives no error and does not stop. That is exactly what the second wave wanted.
+first Close the way in from the internet to ports 44818 and 2222, with the operators informed.
+first Check the physical protections, and send people to look. Some alarms may be silenced.
+first Export the current values before touching anything. They are the evidence.
+first Compare them with the last good copy: timers, bypasses, limits and notifications.
+first Look for every outside address that has connected since 26 July.
+never Restart the controller or load the program again as a first move.
+never Think that it is fine because it is running.
 
 @ 2026-12-11 | The screen you cannot see
 v usr "Crypto trader" 1,1

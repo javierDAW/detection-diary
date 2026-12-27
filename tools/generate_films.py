@@ -19,11 +19,21 @@ One script per case, in plain text:
     ? Question | option | *right | option || why       asked when the step ends
     ~ The clue that gives the attack away.
 
+After the film, what the reader does with it (optional, all or none):
+
+    signal key | Headline | Where you see it | sigma/02, kql/k2 | Why it gives them away.
+    blind Headline | What no rule of the case can see.
+    first One thing to do, in order.
+    never One mistake to avoid.
+
+The first field of a signal is an icon. Rules are named by folder and the start
+of the file name; their text is copied to docs/rules/<case>.json.
+
 Kinds and icons are listed at the top of tools/film.js. Every fact comes from
 the README of the case. Use --check to validate without writing.
 """
 from __future__ import annotations
-import json, re, sys
+import json, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +45,13 @@ MOVE = re.compile(r'^(\w+)>(\w+)(&?) (\w+)(?: "([^"]*)")?$')
 def kit():
     js = (ROOT / "tools" / "film.js").read_text(encoding="utf-8")
     return tuple(set(re.search(rf"{w}: (.+)", js).group(1).split()) for w in ("kinds", "icons"))
+
+
+def case_folder(key):
+    date, n = key[:10], key[11:]
+    found = sorted((ROOT / "days").glob(f"{date[:4]}/{date[5:7]}/{date}_*"), key=lambda p: p.name, reverse=True)
+    index = int(n) - 1 if n else 0
+    return found[index] if index < len(found) else None
 
 
 def parse(path, kinds, icons, films, errors):
@@ -52,7 +69,7 @@ def parse(path, kinds, icons, films, errors):
             key, _, title = line[1:].partition("|")
             if key.strip() in films:
                 bad("second script for this case")
-            film, step, ids = {"t": title.strip(), "a": [], "s": [], "e": ""}, None, set()
+            film, step, ids = {"id": key.strip(), "t": title.strip(), "a": [], "s": [], "e": ""}, None, set()
             films[key.strip()] = film
         elif film is None:
             bad("text before the first @")
@@ -61,6 +78,23 @@ def parse(path, kinds, icons, films, errors):
             film["s"].append(step)
         elif line.startswith("~ "):
             film["e"] = line[2:]
+        elif line.startswith("signal "):
+            part = [x.strip() for x in line[7:].split("|")]
+            if len(part) != 5: bad("a signal needs five fields"); continue
+            if part[0] not in icons: bad(f"unknown icon {part[0]}")
+            folder, files = case_folder(film["id"]), []
+            for ref in filter(None, (x.strip() for x in part[3].split(","))):
+                hit = sorted(folder.glob(ref + "*")) if folder else []
+                if len(hit) != 1: bad(f"rule {ref} matches {len(hit)} files")
+                else: files.append(hit[0].relative_to(folder).as_posix())
+            film.setdefault("sig", []).append([part[0], part[1], part[2], files, part[4]])
+        elif line.startswith("blind "):
+            head, _, text = line[6:].partition("|")
+            film.setdefault("bl", []).append([head.strip(), text.strip()])
+        elif line.startswith("first "):
+            film.setdefault("do", []).append(line[6:])
+        elif line.startswith("never "):
+            film.setdefault("no", []).append(line[6:])
         elif m := ACTOR.match(line):
             plus, i, kind, label, x, y = m.groups()
             if kind not in kinds: bad(f"unknown kind {kind}")
@@ -118,6 +152,8 @@ def main(argv):
         if not f["e"]: errors.append(f"{key}: no ~ clue")
         if not any("q" in s for s in f["s"]): errors.append(f"{key}: no question")
         if "q" in f["s"][-1]: errors.append(f"{key}: question on the last step")
+        part = [k for k in ("sig", "bl", "do", "no") if f.get(k)]
+        if part and len(part) < 4: errors.append(f"{key}: signal, blind, first and never go together")
         cells = [tuple(a[3:5]) for a in f["a"]] + [tuple(o[4:6]) for s in f["s"] for o in s["o"] if o[0] == "+"]
         if len(cells) != len(set(cells)): errors.append(f"{key}: two actors in one place")
     for e in errors:
@@ -126,8 +162,17 @@ def main(argv):
     if "--check" not in argv and not errors:
         rows = ",\n".join(json.dumps(k) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in sorted(films.items(), reverse=True))
         (ROOT / "docs" / "films.json").write_text("{\n" + rows + "\n}\n", encoding="utf-8")
+        out = ROOT / "docs" / "rules"
+        shutil.rmtree(out, ignore_errors=True)
+        out.mkdir(parents=True)
+        for key, f in films.items():
+            names = sorted({n for x in f.get("sig", []) for n in x[3]})
+            if names:
+                folder = case_folder(key)
+                text = {n: (folder / n).read_text(encoding="utf-8") for n in names}
+                (out / f"{key}.json").write_text(json.dumps(text, ensure_ascii=False, indent=0), encoding="utf-8")
         (ROOT / "docs" / "film.js").write_text((ROOT / "tools" / "film.js").read_text(encoding="utf-8"), encoding="utf-8")
-        print("  wrote docs/films.json, docs/film.js")
+        print("  wrote docs/films.json, docs/film.js, docs/rules/")
     return 1 if errors else 0
 
 
