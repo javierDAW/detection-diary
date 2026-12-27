@@ -90,6 +90,7 @@ header .name{font:900 28px/44px var(--serif);color:var(--ink);text-decoration:no
 .brief{display:grid;gap:26px 56px}.brief p.t{font-size:18px;line-height:1.65;max-width:40em}.brief dl{margin:0;background:var(--pale);border-radius:14px;padding:10px 20px;align-self:start}.brief dl div:last-child{border:0!important}.brief dl div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid var(--line)}.brief dt{color:var(--soft)}.brief dd{margin:0;text-align:right;font-weight:700;overflow-wrap:anywhere}@media(min-width:900px){.brief{grid-template-columns:1.6fr 1fr}}
 .tm{font:inherit;padding:0;border:0;background:none;border-bottom:2px dotted var(--link);line-height:1.2;text-align:left}.off .tm{border:0;pointer-events:none}.off .ln{display:none}
 #tip{border-radius:12px;position:fixed;z-index:20;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 18px;font-size:16px;line-height:1.5}
+.an{color:var(--teal)}#film{padding-top:34px;padding-bottom:0}.filmin{display:flex}.filmin>div{flex:1}@media(min-width:900px){.fm{max-width:860px!important}}
 #tale{background:var(--slate)}#tale .in{display:grid;gap:0 4vw}
 #pane{position:sticky;top:0;z-index:2;margin-inline:calc(-1*max(16px,4vw));padding:8px 16px 12px;border-bottom:1px solid var(--line)}#pane svg{max-height:41vh}#pane .cap{font-size:15px;line-height:1.4;margin:0 0 10px;min-height:2.8em}
 #art{display:none}.st{padding-block:26px;min-height:46vh}.st>div{border-radius:14px;box-shadow:0 14px 34px #0006;background:var(--pale);padding:22px 22px 24px}.st h2{font-size:clamp(34px,3.6vw,46px);margin-bottom:10px;overflow-wrap:anywhere}.st p{overflow-wrap:anywhere}
@@ -106,6 +107,7 @@ header .name{font:900 28px/44px var(--serif);color:var(--ink);text-decoration:no
 <style>footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--soft);font-size:16px}footer p{max-width:46em}footer p+p{margin-top:8px}</style>
 <footer><div class="in"><p>Detection Diary by Jarmi. Rules, hunting hypotheses and the full analysis of every case are in the <a href="https://github.com/javierDAW/detection-diary">GitHub repository</a>, under the MIT licence.</p><p>The diagrams are schematic. They place each step by its ATT&amp;CK technique and do not show the victim's real network. A rule counts as watching a step when both carry the same technique, which does not prove that it fires.</p></div></footer>
 
+<script src="film.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`);
@@ -133,7 +135,7 @@ ph:'<rect x="-17" y="-30" width="34" height="60" rx="7" fill="#4a3358"/><rect x=
 const TR={lure:'mail',exploit:'bolt',supply:'pkg',account:'key',scout:'ask',move:'imp',control:'sig',collect:'box',exfil:'box',ics:'sig'};
 Object.assign(I,{bolt:'<circle r="16" fill="#ff5b36"/><path fill="#170d1f" d="M3-11L-8 2h6l-2 9L8-2H2z"/>',pkg:'<path fill="#d99a5b" d="M-16-12h32v26h-32z"/><path stroke="#5b2f1c" stroke-width="4" d="M0-12v26M-16-4h32"/>',imp:'<use href="#dv" transform="translate(0 17) scale(.2)" fill="#ff5b36"/>',sig:'<circle r="16" fill="#7fd6cb"/><path fill="none" stroke="#170d1f" stroke-width="3.500" stroke-linecap="round" d="M-8 3a9 9 0 0 1 16 0M0 7v.1"/>'});
 Object.assign(N,{id:'<rect x="-28" y="-22" width="56" height="44" rx="6" fill="#f7ecdc"/><circle cx="-12" cy="-5" r="7" fill="#4a3358"/><path fill="#4a3358" d="M-24 14a12 11 0 0 1 24 0z"/><path stroke="#ff5b36" stroke-width="5" d="M6-8h15M6 4h15"/>',web:'<circle r="26" fill="#2f6f73"/><path fill="none" stroke="#7fd6cb" stroke-width="3" d="M-26 0h52M0-26q-20 26 0 52 20-26 0-52M-22-13h44M-22 13h44"/>',usr:'<circle cy="-12" r="13" fill="#d99a7a"/><path fill="#2f6f73" d="M-25 26a25 23 0 0 1 50 0z"/>',db:'<path fill="#4a3358" d="M-23-18v36a23 9 0 0 0 46 0v-36z"/><ellipse cy="-18" rx="23" ry="9" fill="#cdbbd0"/><path fill="none" stroke="#cdbbd0" stroke-width="3" d="M-23 0a23 9 0 0 0 46 0"/>',plc:'<path fill="#4a3358" d="M-28 26V-6l16 10V-6L4 4V-26h20v52z"/><path stroke="#ffd9a8" stroke-width="5" d="M-18 14h8M-2 14h8"/>',crate:'<path fill="#d99a5b" d="M-26-20h52v42h-52z"/><path stroke="#5b2f1c" stroke-width="5" d="M0-20v42M-26-7h52"/>',rack:'<rect x="-22" y="-28" width="44" height="17" rx="3" fill="#4a3358"/><rect x="-22" y="-8" width="44" height="17" rx="3" fill="#4a3358"/><rect x="-22" y="12" width="44" height="17" rx="3" fill="#4a3358"/><path stroke="#7fd6cb" stroke-width="4" stroke-linecap="round" d="M-14-19h.1M-14 1h.1M-14 21h.1"/>'});
-let A=[],TECH={},TERM={},RX=null;
+let FM={},A=[],TECH={},TERM={},RX=null;
 // prose with `code` and, once per block, glossary terms that open a note
 const md=(s,g=true)=>{const seen=new Set();return s.split(/(`[^`]+`)/).map(p=>p[0]==='`'&&p.length>2?`<code>${esc(p.slice(1,-1))}</code>`:esc(p).replace(RX&&g?RX:/$^/g,w=>seen.has(w)?w:(seen.add(w),`<button class="tm" data-t="${w}">${w}</button>`))).join('')};
 const day=d=>new Date(d.slice(0,10)+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
@@ -176,7 +178,7 @@ const bar=c=>{const g=c.stages.filter(s=>s[2].length&&!s[3].length).length;retur
 
 let show=15,io=null,tm=0;
 const list=()=>{const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),k=$('cat').value,h=A.filter(c=>(!k||c.cat===k)&&q.every(w=>c.q.includes(w)));
- $('list').innerHTML=h.slice(0,show).map(c=>`<a class="row" href="#${c.id}"><small>${day(c.id)}<br>${CAT[c.cat]}</small><div><h3>${esc(c.name)}</h3><p>${md(c.hook,false)}</p></div>${bar(c)}</a>`).join('');
+ $('list').innerHTML=h.slice(0,show).map(c=>`<a class="row" href="#${c.id}"><small>${day(c.id)}<br>${CAT[c.cat]}${FM[c.id]?'<br><b class="an">Animated</b>':''}</small><div><h3>${esc(c.name)}</h3><p>${md(c.hook,false)}</p></div>${bar(c)}</a>`).join('');
  $('none').hidden=!!h.length;$('more').hidden=h.length<=show;$('allh').textContent=h.length===A.length?`All ${A.length} cases`:`${h.length} ${h.length===1?'case':'cases'}`};
 // the building: a fixed pattern of windows, one of them occupied by the wrong person
 const wins=()=>{let h='';for(let y=0;y<8;y++)for(let x=0;x<6;x++){const X=694+x*70,Y=124+y*74,k=(x*7+y*5)%11;if(x===3&&y===3)h+=`<rect x="${X-6}" y="${Y-6}" width="62" height="64" fill="#ff5b36"/><rect class="lit" x="${X-6}" y="${Y-6}" width="62" height="64" fill="#ff8a4c"/><use href="#dv" transform="translate(${X+25} ${Y+58}) scale(.26)" fill="#170d1f"/><use href="#face" transform="translate(${X+25} ${Y+58}) scale(.26)" fill="#ffd9a8"/>`;else h+=`<rect x="${X}" y="${Y}" width="50" height="52" fill="#241433"/>`+(k===2||k===9?`<rect x="${X}" y="${Y}" width="50" height="52" fill="#ffd9a8" opacity="${k===2?.85:.5}"/><path fill="#241433" d="M${X+8} ${Y+52}v-14h20v14zM${X+34} ${Y}h3v52h-3z"/>`:k===5?`<rect class="bl" style="animation-delay:-${x*3+y}s" x="${X}" y="${Y}" width="50" height="52" fill="#7fd6cb"/>`:'')}$('wins').innerHTML=h};wins();
@@ -188,12 +190,13 @@ const story=c=>{
  const i=A.indexOf(c),nx=A[(i+1)%A.length],b=GH+'blob/main/'+c.path+'/',t=GH+'tree/main/'+c.path+'/',el=$('case'),gap=c.stages.filter(s=>s[2].length&&!s[3].length).length;
  const n=[['sigma','Sigma rules',c.rules.filter(r=>r[0]==='Sigma').length],['kql','KQL queries',c.rules.filter(r=>r[0]==='KQL').length],['yara','YARA files',c.yara],['suricata','Suricata files',c.suricata],['hunts','Hunts',c.hunts]].filter(x=>x[2]);
  const tq=(x,k,l)=>{const g=TECH[x.slice(0,5)],one=l.findIndex(y=>y.slice(0,5)===x.slice(0,5))===k,u='https://attack.mitre.org/techniques/'+x.replace('.','/')+'/';return `<li><a href="${u}">${x}</a>${g?` ${esc(g[0])}${one?`<span class="ln">${esc(g[1])}</span>`:''}`:''}</li>`};
- el.innerHTML=`<section class="hd"><div class="in"><small>${day(c.id)}, ${CAT[c.cat]}</small><h1>${esc(c.name)}</h1><p class="dek">${md(c.hook)}</p>${c.play?`<p style="margin-top:22px"><a class="go" href="play/${c.id}.html">Play this case</a></p>`:''}</div></section>
+ el.innerHTML=`<section class="hd"><div class="in"><small>${day(c.id)}, ${CAT[c.cat]}</small><h1>${esc(c.name)}</h1><p class="dek">${md(c.hook)}</p>${c.play?`<p style="margin-top:22px"><a class="go" href="play/${c.id}.html">Play this case</a></p>`:''}</div></section>${FM[c.id]?'<section class="sec" id="film"><div class="in filmin"><div id="fm"></div></div></section>':''}
  <section class="sec"><div class="in brief"><p class="t">${md(c.tldr)}</p><dl><div><dt>Actor</dt><dd>${esc(c.actor)}</dd></div><div><dt>Steps</dt><dd>${c.stages.length}</dd></div><div><dt>Steps without a rule</dt><dd>${gap}</dd></div><div><dt>Rules and queries</dt><dd>${c.rules.length+c.yara+c.suricata}</dd></div></dl></div></section>
  <section id="tale"><div class="in"><div id="pane" class="map"><div id="draw"></div><p class="cap ln" id="cap"></p><div class="strip" id="stp"></div><div id="art"></div></div><div>${c.stages.map((s,j)=>`<article class="st" data-j="${j}"><div><h2>${esc(s[0])}</h2><p>${md(s[1])}</p>${s[2].length?`<ul class="tq">${s[2].map(tq).join('')}</ul>`:''}${s[3].length?`<details><summary>${s[3].length} ${s[3].length>1?'rules watch':'rule watches'} this step</summary><ul>${s[3].map(r=>`<li><a href="${esc(b+c.rules[r][2])}">${esc(c.rules[r][1])}</a> (${c.rules[r][0]})</li>`).join('')}</ul></details>`:s[2].length?'<p class="gap">No Sigma or KQL rule is tagged for this step.</p>':''}</div></article>`).join('')}</div></div></section>
  <section class="sec less"><div class="in"><h2 class="big">What to take away</h2><ol>${c.lessons.map(l=>`<li>${md(l)}</li>`).join('')}</ol></div></section>
  <section class="sec kit"><div class="in"><h2 class="big">Rules and evidence</h2><div class="n">${n.map(x=>`<a href="${esc(t+x[0])}"><b>${x[2]}</b>${x[1]}</a>`).join('')}</div><p><a href="${esc(b)}README.md">Full analysis on GitHub</a>, with the response playbook and the indicators.</p><h3>Sources</h3><ul>${c.sources.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ul></div></section>
  <a id="next" href="#${nx.id}"><div class="in sec"><span>Next case</span><h3>${esc(nx.name)}</h3><p>${md(nx.hook,false)}</p></div></a>`;
+ if(FM[c.id]&&window.ddFilm)ddFilm($('fm'),FM[c.id]);
  const arts=c.stages.map(s=>[...new Set([...s[1].matchAll(/`([^`]+)`/g)].map(m=>m[1]))]);
  let cur=-1;const set=j=>{if(j===cur)return;cur=j;$('draw').innerHTML=map(c,j);$('stp').innerHTML=strip(c,j);$('cap').textContent=KIND[kind(c.stages[j])][2];
   const h=[];arts.forEach((a,x)=>x<=j&&a.forEach(v=>h.push(`<span class="${x===j?'new':''}">${esc(v)}</span>`)));$('art').innerHTML=arts.some(a=>a.length)?'<b>Artifacts so far</b>'+(h.join('')||'<span>None named yet</span>'):''};
@@ -208,11 +211,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('.tm');if(b&&nt.c
 addEventListener('scroll',()=>$('tip').hidden=true,{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('tip').hidden=true});
 
-fetch('stories.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+const films=fetch('films.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+fetch('stories.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>{
+ FM=await films;
  A=d.cases;TECH=d.tech;TERM=d.terms;RX=new RegExp('\\b(?:'+Object.keys(TERM).sort((a,b)=>b.length-a.length).join('|')+')\\b(?![-\\w])','g');
  for(const c of A)c.q=[c.name,c.hook,c.title,c.actor,c.tldr,CAT[c.cat],...c.stages.flatMap(s=>[s[0],s[1],...s[2]])].join(' ').toLowerCase();
  $('cat').innerHTML='<option value="">All topics</option>'+Object.keys(CAT).filter(k=>A.some(c=>c.cat===k)).map(k=>`<option value="${k}">${CAT[k]}</option>`).join('');
- $('top').innerHTML=A.filter(c=>!c.play).slice(0,4).map(c=>`<a href="#${c.id}"><small>${CAT[c.cat]}</small><h3>${esc(c.name)}</h3><p>${md(c.hook,false)}</p>${bar(c)}</a>`).join('');
+ $('top').innerHTML=A.filter(c=>!c.play).slice(0,4).map(c=>`<a href="#${c.id}"><small>${CAT[c.cat]}${FM[c.id]?', <b class="an">animated</b>':''}</small><h3>${esc(c.name)}</h3><p>${md(c.hook,false)}</p>${bar(c)}</a>`).join('');
  cover();list();route();addEventListener('hashchange',route);
  $('q').oninput=$('cat').onchange=()=>{show=15;list()};$('more').onclick=()=>{show+=30;list()};
 }).catch(()=>{$('allh').textContent='The cases did not load. Reload the page to try again.'});

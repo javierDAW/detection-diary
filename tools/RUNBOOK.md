@@ -32,6 +32,11 @@ python3 tools/generate_site.py
 #     each case. Optional: a plain-language name and hook in tools/web_hooks.yml.
 python3 tools/generate_web.py
 
+# 4c. Animations: one script per case in tools/films/*.film (format at the top
+#     of generate_films.py). Writes docs/films.json. A case without a script
+#     still gets its page and its automatic map.
+python3 tools/generate_films.py
+
 # 5. Aggregated IOC feed (cumulative — whole tree, but fast)
 #    feeds/iocs_all.csv + STIX 2.1 bundle + blocklists/*.txt
 python3 tools/generate_ioc_feed.py

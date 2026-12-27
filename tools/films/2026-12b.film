@@ -1,0 +1,444 @@
+# Scripts for 13 to 24 December 2026
+
+@ 2026-12-24 | The robot that released the thief
+r bot "Release robot" 1,1
+g repo "Project code" 2,1
+w bot "Publish workflow" 3,1
+s shop "PyPI" 4,1
+d pc "Developer" 5,1
+e evil "Attacker" 1,2
+> pymilvus has about 3.3 million downloads a month. Nobody uploads it by hand: when a release appears, a workflow builds the package and publishes it.
+r>g ok
+g>w file
+w>s pkg
+> At 06:59 someone else is using the project's robot account. How they got it is still unknown.
+e>r key
+r+evil
+= A known automation account is active. That is normal.
+> It pushes one commit straight to the main branch, with no signature and no review.
+r>g bug "89eb3cd"
+g+evil
+$ 07:06  push to master, unsigned, no pull request
+= One change that skipped the review.
+? The attacker never had a PyPI password. How does the bad version get published? | They guess the password | *They only need to create a release | They ask PyPI support || PyPI trusts the workflow, and the workflow runs when a release appears. Trusted publishing proves where a package was built, not who decided to release it.
+> The robot creates release 3.0.6. The workflow does its job perfectly, and PyPI accepts the package.
+r>g cmd "v3.0.6"
+g>w file
+w>s pkg "3.0.6"
+s+evil
+= A release built in the right place.
+> Installing it does nothing. The thief wakes up when a program imports the library.
+s>d pkg
+$ import pymilvus
+d+evil
+> It gathers cloud keys, git tokens and even the credentials of AI coding tools.
+$$
+$ ~/.aws   ~/.kube   ~/.git-credentials
+! ~/.claude   ~/.codex   ~/.openai
+> Then it tries to send them, and fails. Two programming mistakes break it before anything leaves.
+d>e no
+= No traffic to the collector. That does not prove the package never ran.
+~ An automation account that pushes to the main branch without a pull request, minutes before a release.
+
+@ 2026-12-23 | The link that would not die
+e evil "Attacker" 1,1
+m mail "Mailbox" 2,1
+c cal "Calendar" 3,1
+u vic "Employee" 4,1
+f fake "Fake page" 3,2
+o cloud "Microsoft" 5,2
+> A funding agreement to sign. The email carries a PDF and a calendar invitation, and both hide the same link.
+e>m mail
+m>c file "invite"
+= One inbound email with a PDF and an .ics file.
+> The security team finds the email and deletes it. Case closed.
+m+x
+m+off
+= Email removed from the mailbox.
+? Is the danger over? | Yes, the email is gone | *No, the calendar may still have the link | Yes, if nobody clicked || Deleting an email does not always delete the event it created, above all if the user added it by hand.
+> Two days later the calendar rings by itself, 15 minutes before the event.
+c+alarm
+c>u link "Join"
+> The page shows a nine-character code. It looks like Microsoft's sign-in by code, but the browser has made it up.
+u>f mail
+f+evil
+$ generateCodeClientSide()
+$ verifyClientSide()
+= Device code requests in Entra: 0
+> Then comes a copy of the sign-in page that passes everything on. The MFA is real, and so is the session it wins.
+u>f key
+f>o key
+o>f cookie
+> A second sign-in follows, from the operator's own panel.
+f>e cookie
+e>o cookie "94.154.32.198"
+o+evil
+= Same account, second sign-in close behind, from another address.
+~ Two sign-ins close together for one account, the second from the panel's address. And a calendar event that outlived its email.
+
+@ 2026-12-22 | A weapon made to measure
+p page "Affiliate panel" 1,1
+b bot "Build server" 2,1
+w pc "Windows PC" 3,1
+s shield "Antivirus" 4,1
+k disk "Backups" 5,1
+l srv "Linux server" 3,2
+> This gang works like a company. Its panel has a build server that compiles an encryptor for one single victim.
+p>b file "victim"
+b+alarm
+b>w pkg "Windows"
+b>l pkg "Linux"
+= A file hash that nobody has seen before.
+> On Windows it does not fight the antivirus. It brings a driver with a known flaw.
+w>s drv "pxscan.sys"
+$ C:\Windows\Temp\pxscan<sha256>
+= A new driver, loaded from the Temp folder.
+? Why bring a driver? | To print the ransom note | *The kernel can kill what the antivirus protects | To encrypt faster || A normal program cannot stop a protected antivirus. A driver runs in the kernel, and this one obeys whoever asks.
+> The driver kills Bitdefender from below. On Linux the agents are frozen instead: still there, but not moving.
+s+x
+s+off
+$ kill -STOP <agent>
+= The agent stops reporting. No alert says why.
+> Before encrypting, it removes every way back: shadow copies, backups and snapshots.
+w>k cmd
+k+x
+k+off
+> Then the files. Sometimes only a part of each one.
+w+lock
+l+lock
+$$
+$ report.docx  ->  report.docx.wa
+> On Linux it also changes the boot settings, so that the machine starts nothing.
+! init=/bin/false
+l+off
+> And here is the trap. With partial encryption the data may be lost even if the victim pays.
+w+x
+~ A driver called pxscan loaded from a Temp folder, and security agents that go quiet, come before the first encrypted file.
+
+@ 2026-12-21 | Prove you are human
+e evil "Operator" 1,1
+p page "Meeting page" 2,1
+v usr "Policy expert" 3,1
+m mac "Mac" 4,1
+c srv "Command server" 2,2
+w pc "Windows" 4,2
+> The targets are think-tank fellows and former officials. The bait is what they do every week: a meeting, a television interview.
+e>v talk "CBS News"
+v>p link
+= A visit to a site that looks like the Atlantic Council.
+> The page asks for a check: prove that you are human. It copies something and says where to paste it.
+p+evil
+p>v cmd
+? What is the visitor really pasting? | A verification code | *A command that installs a program | Their password || The page cannot install anything by itself. It needs the visitor to do it, and a command pasted by hand skips the browser's warnings.
+> The visitor pastes it. There is no exploit here: a person ran it with their own hands.
+v>m cmd
+m+evil
+v>w cmd
+w+evil
+= Terminal, or the Run box, starts a download.
+> To stay, it hides behind words nobody questions. On the Mac it is an update checker that runs every 300 seconds.
+$ com.updatechecker.myrandapp   StartInterval 300
+m+mask
+> On Windows it is a task called Check System Updates, every five minutes, plus a hijacked system component.
+$ Task: Check System Updates   every 5 min
+w+mask
+= A scheduled task with a boring name.
+> From then on it asks for work, runs it and returns the result.
+c>m cmd
+m>c data
+> In December, 59 antivirus engines looked at the Mac version and found nothing.
+n 59 engines, no detections
+~ A terminal that starts right after a web page, and a new job that repeats every five minutes.
+
+@ 2026-12-20 | The stranger who offered to help
+e evil "New account" 1,1
+g repo "Open-source project" 3,1
+t bot "Trusted build robot" 4,1
+k key "Secrets" 5,1
+a doc "Public artifact" 3,2
+> Anyone can offer a change to an open project. One account offers 20 in about 23 hours.
+e>g file "pull request"
+n 20 pull requests, 11 projects
+= A new contributor. That is what open source is for.
+> Reviewers watch for changes to the workflow files, because those can run code. This change does not touch them.
+$ .github/workflows/   0 files changed
+! package.json          1 file changed
+? If the workflow is untouched, how does the attack get in? | It cannot | *The workflow runs scripts that the change can edit | It waits for a reviewer to run it || The recipe is the same, but one ingredient was swapped. The robot follows trusted steps that call code from the stranger.
+> The robot has permission to see secrets. It fetches the stranger's code and runs it, as it was told.
+g>t file
+t+evil
+> The code reads the keys that the robot was carrying.
+k>t key "API key"
+$$
+$ GEMINI_API_KEY=********
+> Now they have to get out. It encrypts them and leaves them in plain sight, in a public file that only the attacker can open.
+t>a lock
+a+lock
+= A public build artifact with unreadable contents.
+> Finally it breaks the build on purpose. A failed job looks like a clumsy change, not like a robbery.
+t+x
+! process.exit(1)
+a>e key
+= Build failed.
+~ A pull request from a new account that edits a build script, and a privileged job that ran it.
+
+@ 2026-12-19 | The guard erases the tape
+e evil "Attacker" 1,1
+g gate "Email gateway" 3,1
+l log "Its own log" 4,1
+o eye "Outside logs" 2,2
+r web "Web page that reads it" 4,2
+> This appliance checks the email of the whole company. Its administration page can be reached from outside.
+e>g ask
+g+eye
+> The attacker sends something that the gateway writes down in its mail log. So far, writing it down is harmless.
+e>g mail
+g>l file
+= One more line in a mail log.
+? When does that line become dangerous? | When it is written | *When another program reads it and runs it | When the log is full || The log is only the hiding place. The flaw is in the web page that takes the line and hands it to the system as a command.
+> A web page of the appliance reads the log and runs what it finds. Nobody asked for a password.
+l>r file
+r+evil
+r>g cmd
+g+evil
+> From there the attackers become root and leave files that will still be there after the update.
+$ root@gateway#
+g>g bug
+> Then they do what a burglar does with the camera. They delete the entries that tell the story.
+l+x
+l+off
+= A gap in the appliance's log.
+> The patch closes the door. It does not take out whoever is already inside.
+g+ok
+= Patched. Still compromised.
+> What others saw cannot be erased: connections noted by the firewall, copies sent to another server.
+g>o data
+o+ok
+~ Unexplained gaps in the appliance's logs, compared with copies that live somewhere else.
+
+@ 2026-12-18 | The file that never changed
+u usr "Ordinary user" 1,1
+k kern "Kernel" 2,1
+d disk "/bin/su on disk" 4,1
+c eye "Integrity check" 5,1
+m mem "/bin/su in memory" 3,2
+> su is the program that turns you into root. An ordinary user can read it, but not write to it.
+u>d no
+d+lock
+> Linux keeps a copy in memory of the files it uses, so that it does not go to the disk each time. Everybody runs the copy.
+d>m file "copy"
+> The bug lives in the part of the kernel that sends encrypted traffic. The user mixes the file and a message in the same record.
+u>k file
+u>k data
+$ splice(file) + send(data)
+= A local program sends encrypted traffic. Nothing odd.
+> The kernel loses count of where to write, and writes on top of the copy in memory.
+k+alarm
+k>m bug
+m+evil
+? The integrity check now compares /bin/su with the original. What does it say? | It has changed | *It is identical | It cannot be read || The check reads the disk, and the disk was never touched. Only the copy in memory is different.
+> The check goes to the disk and finds everything in order.
+c>d ask
+d>c ok
+= /bin/su: hash correct.
+> The next time su runs, the system uses the copy. The door is open.
+m>u key
+$$
+$ $ su
+! root#
+u+evil
+> A restart cleans the memory. It restores the file, and destroys the evidence.
+m-evil
+m+off
+~ Do not look at the file. Look for an unprivileged process that becomes root, and for the tls module where nobody needs it.
+
+@ 2026-12-17 | Always the latest version
+m vic "Maintainer" 1,1
+g repo "Project" 2,1
+s shop "PyPI" 3,1
+t app "Library tool" 4,1
+a ai "AI assistant" 5,1
+e evil "Attacker" 1,2
+p pc "Your PC" 5,2
+> Your AI assistant uses a small tool to read your library of papers. Each time it starts, it asks for the newest version.
+a>s ask "latest?"
+s>t pkg
+t>a ok
+> Someone gets into the project with the maintainer's account, probably with stolen credentials, and adds two commits.
+e>m key
+m+evil
+m>g bug
+= Commits from the usual author.
+> The project's own workflow publishes version 0.18.1. The certificate of origin is correct.
+g>s pkg "0.18.1"
+s+evil
+= Valid provenance.
+? You did nothing today except restart the assistant. Are you affected? | No, I did not install anything | *Yes, it fetched the newest version by itself | Only if I approved it || Without a fixed version, each restart is an installation. Pinning the version turns this attack into something that happens to others.
+> The assistant starts, asks for the newest version, and gets that one.
+a>s ask "latest?"
+s>t pkg "0.18.1"
+t+evil
+> The tool downloads a second program from the project's own page: one for Windows, another for Mac.
+g>p file
+p+evil
+$ curl  rich-cf-2.exe
+$ curl  rich-cf-2-mac.zip
+= curl downloads from the project's page.
+> In the researchers' tests both programs failed. The door was open all the same, so any run counts as a compromise.
+p+x
+~ curl started by a tool that only had to read a library. And launchers without a pinned version.
+
+@ 2026-12-16 | Eighteen seconds
+c mail "A real contact" 1,1
+v vic "Employee" 2,1
+f fake "Fake page" 3,1
+o cloud "Microsoft 365" 5,1
+e evil "Kit" 3,2
+k ph "NO_DEVICE" 5,2
+k2 ph "Her phone" 1,2
+> The email comes from someone you know, because their account was already stolen. It is an invoice, or a document to sign.
+c+evil
+c>v mail
+= Mail from a known partner.
+> Some links go first to Microsoft's own sign-in address, which bounces the visitor to the attacker. The link looks clean because it is.
+v>o link
+o>f link
+= A visit to Microsoft's sign-in service.
+> The password goes out through a home connection near the victim, so the place looks right.
+v>f key
+f>e key
+e>o key "nearby home IP"
+= Sign-in from the usual area.
+> The victim approves a real MFA prompt, and the kit keeps the session.
+o>k2 ask
+k2>o ok
+o>e cookie
+o+evil
+? The company resets the password. Does that throw the attacker out? | Yes | *No, they have added their own MFA method | Only at night || As little as 18 seconds after the first sign-in, a script registers a new authenticator. The attacker no longer needs the victim's phone.
+> A script is already working. In as little as 18 seconds the account has another authenticator, called NO_DEVICE.
+e>o cmd
+o>k key
+k+evil
+n 18 seconds
+= New MFA method registered: NO_DEVICE
+> Inside, it makes mailbox rules with names that nobody notices in a list.
+$ Inbox rules:   .    ..    ...
+= Three rules named with dots.
+> So the clean-up needs a third question: password, sessions, and which MFA methods are registered.
+k+x
+k+off
+o-evil
+o+ok
+~ A new authenticator called NO_DEVICE seconds after a sign-in, and mailbox rules whose names are only dots.
+
+@ 2026-12-15 | The account that comes back
+e evil "Affiliate" 1,1
+f wall "FortiGate" 3,1
+a id "forticloud-sync" 4,1
+d adm "Defender" 5,1
+v srv "ESXi servers" 2,2
+t clock "Automation" 4,2
+> A ransomware affiliate left a folder open on the internet. Inside were sessions for 238 firewalls in 27 countries.
+e>f cookie
+f+evil
+n 238 firewalls
+> He creates an administrator with a name that sounds like part of the product.
+f>a key
+a+mask
+= Administrator: forticloud-sync
+> A defender finds it and deletes it. Good work.
+d>a no
+a+x
+a+off
+= Account deleted.
+? What happens the next day at 15:30? | Nothing | *The account is back | The firewall restarts || The firewall has a feature that runs tasks by itself. The attacker used it to recreate the account every day.
+> The firewall's own automation brings it back, every day at 15:30.
+t+alarm
+t>a key
+a-x
+a-off
+a-mask
+a+evil
+$ stitch "Automatically Syncing"   daily 15:30
+= The same account again. Nobody signed in from outside.
+> The firewall's configuration holds saved passwords. They open the VPN, and then the servers.
+f>e key
+e>v key
+v+evil
+> In one textile company, 14 virtualization servers were ready to be encrypted.
+v+lock
+n 14 servers staged
+> To get him out, delete the task first. Then the account.
+d>t no
+t+x
+t+off
+d>a no
+a-evil
+a+off
+~ Automation tasks on the firewall that nobody remembers creating. Audit those, not only the list of administrators.
+
+@ 2026-12-14 | Clean, patched and still inside
+e evil "PLUME CASTLE" 1,1
+n1 gate "NetScaler gateway" 2,1
+s srv "SharePoint" 4,1
+k key "Machine keys" 5,1
+b chip "Boot loader" 2,2
+m mem "Memory only" 4,2
+> The gateway that lets people work from home, and the SharePoint server. A suspected China-nexus group enters through both.
+e>n1 bug
+e>s bug
+n1+evil
+> On the gateway it changes one of the first programs that run when the machine starts.
+n1>b bug
+b+evil
+$ /flash/boot/loader   replaced
+= Nothing. This runs before the system does.
+? The administrator restarts the gateway to clean it. What happens? | It is clean | *The back doors come back by themselves | It does not start || The restart runs the infected loader again, and the loader plants the web shells again.
+> Each restart puts the back doors back. Even the tar tool is a fake that carries the infection through updates.
+b>n1 bug
+$ /usr/bin/tar   also replaced
+= Restart completed. All services up.
+> In SharePoint it does the opposite: it lives inside the web server's memory and leaves the disk alone.
+s>m bug
+m+evil
+= w3wp.exe is running, as always.
+> It is after the small keys that the server uses to sign its own messages.
+k>e key
+> With them the group can write messages that the server believes. After the patch and after the restart, it walks back in.
+s+ok
+e>s cert "signed"
+s-ok
+s+evil
+= Server patched. A correctly signed request arrives.
+~ After an intrusion like this, patching is half the job. Change the machine keys, and check the boot files too.
+
+@ 2026-12-13 | The window on top
+o page "Operator's panel" 1,1
+p pc "Victim's PC" 3,1
+w app "Phone Link" 4,1
+h ph "Victim's phone" 5,1
+r eye "Researchers" 1,2
+f fake "Fake error" 4,2
+> Researchers find an operator's panel with a weak lock, and look inside. It lists more than 30,000 machines.
+r>o key
+n 30000 agents listed
+> Most are laboratories that were analyzing the malware. The researchers count about 200 real victims.
+o="About 200 real victims"
+n 200 real computers
+> On a victim's PC the agent installs itself and tells the antivirus not to look in its folder.
+o>p pkg
+p+evil
+$ C:\ProgramData\WinServiceCache
+= Defender: new exclusion added.
+> The operator has the passwords, but the second factor is on the phone. And Windows has an app that mirrors the phone.
+h>w sms "code"
+w+eye
+? How does the operator read the code without the victim noticing? | He steals the phone | *He covers what is happening with a fake error | He turns off the phone || The victim sees a sync error. Meanwhile, the operator is using the real app.
+> A fake error appears: Phone Link has a sync problem. The victim waits.
+f+alarm
+f+evil
+$ PhoneLinkSyncNotice.exe
+> Meanwhile the operator reads the code and approves the prompt. No phishing page needed.
+w>o sms "code"
+= MFA approved with the user's own phone, through the user's own computer.
+~ PhoneLinkSyncNotice.exe on screen, new antivirus exclusions, and remote access that nobody asked for.

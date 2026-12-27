@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""
+tools/generate_films.py — turn the scripts in tools/films/*.film into docs/films.json.
+
+One script per case, in plain text:
+
+    @ 2026-12-18 | Title of the film
+    su disk "/bin/su on disk" 3,1        actor: id, kind, "label" (wraps by itself), column 1-5, row 1-3
+    > What the viewer reads in this step.
+    a>b key "text"                       an icon travels from a to b ("text" is optional)
+    a>b& key                             same, together with the previous one
+    a+evil   a-evil                      switch a state on or off:
+                                         evil lock off hide alarm ok x zz mask eye
+    a="New label"                        change a label
+    +a kind "label" 2,1                  an actor appears in this step
+    $ text        ! text                 terminal line, and highlighted line ($$ clears)
+    = text                               what the defender sees
+    n 2890 logins                        a number counts up
+    ? Question | option | *right | option || why       asked when the step ends
+    ~ The clue that gives the attack away.
+
+Kinds and icons are listed at the top of tools/film.js. Every fact comes from
+the README of the case. Use --check to validate without writing.
+"""
+from __future__ import annotations
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STATES = {"evil", "lock", "off", "hide", "alarm", "ok", "x", "zz", "mask", "eye"}
+ACTOR = re.compile(r'^(\+?)(\w+) (\w+) "([^"]*)" (\d),(\d)$')
+MOVE = re.compile(r'^(\w+)>(\w+)(&?) (\w+)(?: "([^"]*)")?$')
+
+
+def kit():
+    js = (ROOT / "tools" / "film.js").read_text(encoding="utf-8")
+    return tuple(set(re.search(rf"{w}: (.+)", js).group(1).split()) for w in ("kinds", "icons"))
+
+
+def parse(path, kinds, icons, films, errors):
+    film = step = None
+    ids = set()
+    for no, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+
+        def bad(msg):
+            errors.append(f"{path.name}:{no}: {msg}: {line[:80]}")
+
+        if line.startswith("@"):
+            key, _, title = line[1:].partition("|")
+            if key.strip() in films:
+                bad("second script for this case")
+            film, step, ids = {"t": title.strip(), "a": [], "s": [], "e": ""}, None, set()
+            films[key.strip()] = film
+        elif film is None:
+            bad("text before the first @")
+        elif line.startswith("> "):
+            step = {"c": line[2:], "o": []}
+            film["s"].append(step)
+        elif line.startswith("~ "):
+            film["e"] = line[2:]
+        elif m := ACTOR.match(line):
+            plus, i, kind, label, x, y = m.groups()
+            if kind not in kinds: bad(f"unknown kind {kind}")
+            if i in ids: bad(f"actor {i} twice")
+            if not (1 <= int(x) <= 5 and 1 <= int(y) <= 3): bad("position out of range")
+            if any(len(w) > 15 for w in label.split()): bad("label word too long")
+            ids.add(i)
+            if plus and step:
+                step["o"].append(["+", i, kind, label, int(x), int(y)])
+            elif plus or step:
+                bad("+ is for actors that appear after the first step")
+            else:
+                film["a"].append([i, kind, label, int(x), int(y)])
+        elif step is None:
+            bad("action before the first step")
+        elif m := MOVE.match(line):
+            a, b, amp, icon, text = m.groups()
+            if a not in ids or b not in ids: bad("unknown actor")
+            if icon not in icons: bad(f"unknown icon {icon}")
+            step["o"].append(["&" if amp else ">", a, b, icon, text or ""])
+        elif m := re.match(r"^(\w+)([+-])(\w+)$", line):
+            if m[1] not in ids: bad("unknown actor")
+            if m[3] not in STATES: bad(f"unknown state {m[3]}")
+            step["o"].append(["s", m[1], m[3], 1 if m[2] == "+" else 0])
+        elif m := re.match(r'^(\w+)="([^"]*)"$', line):
+            if m[1] not in ids: bad("unknown actor")
+            step["o"].append(["l", m[1], m[2]])
+        elif line == "$$":
+            step["o"].append(["c"])
+        elif line[:2] in ("$ ", "! "):
+            step["o"].append(["$", line[2:], 1 if line[0] == "!" else 0])
+        elif line.startswith("= "):
+            step["o"].append(["=", line[2:]])
+        elif m := re.match(r"^n (\d+) (.+)$", line):
+            step["o"].append(["n", int(m[1]), m[2]])
+        elif line.startswith("? "):
+            left, _, why = line[2:].partition("||")
+            q, *opts = [x.strip() for x in left.split("|")]
+            right = [k for k, o in enumerate(opts) if o.startswith("*")]
+            if len(right) != 1 or not why.strip():
+                bad("a question needs one *right option and a reason")
+            else:
+                step["q"] = {"q": q, "o": [o.lstrip("*") for o in opts], "k": right[0], "w": why.strip()}
+        else:
+            bad("cannot read this line")
+
+
+def main(argv):
+    kinds, icons = kit()
+    films, errors = {}, []
+    for path in sorted((ROOT / "tools" / "films").glob("*.film")):
+        parse(path, kinds, icons, films, errors)
+    for key, f in films.items():
+        if len(f["s"]) < 4: errors.append(f"{key}: fewer than 4 steps")
+        if not f["e"]: errors.append(f"{key}: no ~ clue")
+        if not any("q" in s for s in f["s"]): errors.append(f"{key}: no question")
+        if "q" in f["s"][-1]: errors.append(f"{key}: question on the last step")
+        cells = [tuple(a[3:5]) for a in f["a"]] + [tuple(o[4:6]) for s in f["s"] for o in s["o"] if o[0] == "+"]
+        if len(cells) != len(set(cells)): errors.append(f"{key}: two actors in one place")
+    for e in errors:
+        print("  [FAIL]", e)
+    print(f"Films: {len(films)} script(s), {sum(len(f['s']) for f in films.values())} steps, {len(errors)} error(s).")
+    if "--check" not in argv and not errors:
+        rows = ",\n".join(json.dumps(k) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in sorted(films.items(), reverse=True))
+        (ROOT / "docs" / "films.json").write_text("{\n" + rows + "\n}\n", encoding="utf-8")
+        (ROOT / "docs" / "film.js").write_text((ROOT / "tools" / "film.js").read_text(encoding="utf-8"), encoding="utf-8")
+        print("  wrote docs/films.json, docs/film.js")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
