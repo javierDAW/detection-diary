@@ -1,0 +1,328 @@
+# Scripts for 6 to 11 November 2026
+
+@ 2026-11-11 | Five minutes from the drawer to the safe
+e evil "Operator" 1,1
+a ai "AI agent" 2,1
+r repo "Public code" 1,3
+i id "Entra sign-in" 3,1
+z cloud "Azure" 4,1
+v bank "Key Vault" 5,1
+m srv "Virtual machine" 5,3
+u usr "Programmer" 2,3
+> A programmer uploads a project to GitHub. In one file there is the password of an application. Not of a person: of a program.
+u>r file "with a secret"
+r+alarm
+= A public repository, one of millions.
+> An agent spends the day searching GitHub for words: the name of a company, "secret", "azure".
+e>a cmd
+a>r ask
+r>a key "app secret"
+? Why is the password of a program better than a person's? | It is longer | *There is nobody who can receive a call for a second factor | It never expires || A program cannot look at a phone. If its password leaks, it is usually enough to get in.
+> It signs in as that application. For the company, a program has started to work, as it does every day.
+a>i key
+i>a cert
+i+mask
+= A service principal signed in.
+> It asks Azure for lists: storage keys, settings, connections. Each list brings more keys.
+a>z ask "listKeys"
+z>a key
+z>a key
+z+alarm
+> Once it gets a call wrong. In less than a minute and a half it reads the error, corrects itself and tries again.
+a>z ask
+z>a no "400"
+a>z ask
+z>a ok "200"
+! 400 wrong api-version ... 200
+> With one of those keys, it opens the safe where all the others are kept. It can also give orders to the machines.
+a>v key
+v>a key "secrets"
+v+evil
+a>m cmd
+m+evil
+n 5 minutes from GitHub to the safe
+~ An application that signs in from an address where it does not live. Programs do not travel.
+signal key | One address signs in as several applications | Entra sign-in log | kql/k1, sigma/01, sigma/03 | Each program has its own house. If three of them arrive from the same new address, somebody has their passwords. Remember that this log is separate from the one for people.
+signal data | A program asks for lists of keys | Azure activity log | kql/k2, sigma/02 | Operations that begin with "list" and give back passwords. Most of your applications never need them.
+signal clock | A call fails, and the same one works seconds later | Azure activity log | kql/k2 | A person takes longer, and a normal program repeats the same mistake. This one learns.
+signal bank | The safe is emptied, secret by secret | Key Vault log | kql/k3 | An application reads the two secrets that it needs. Reading them all is taking an inventory.
+blind The search in GitHub | It happens outside, and nobody warns you. Search for your own secrets before others do.
+blind The permits already given | They are valid until they expire, even if you change the password.
+first Look for the two published addresses in the sign-ins of applications, also in the failed ones.
+first Remove all the passwords and certificates of the affected application, also those that you did not add.
+first Review what it did in Azure, Key Vault, Storage and DevOps.
+first Change every secret in any safe that it could open.
+first Look for secrets in your public repositories, history included.
+never Delete the file from GitHub and call it solved. If it was public, it was read.
+never Rely on blocking two addresses.
+
+@ 2026-11-10 | The back door that works in safe mode
+e crew "Hawkmoth" 1,1
+s db "SQL Server 1" 3,1
+q db "SQL Server 2" 3,2
+c srv "Command server" 1,3
+d chip "Old drivers" 5,1
+v shield "Security agent" 5,2
+r tower "AnyDesk" 5,3
+x lock "The locker" 3,3
+> The first thing that the investigators find is a back door on two servers. They are the only two database servers among the affected ones.
+s+evil
+q+evil
+s>c wave
+q>c& wave
+= A new service. Traffic on port 443.
+> An hour later, the suitcase arrives: at least thirteen programs and five drivers.
+c>s pkg
+c>q& pkg
+n 13 programs in about an hour
+> The drivers are real and signed, but old and with flaws. Inside Windows, a driver has more power than the antivirus.
+s>d pkg
+d+mask
+? Why use a real driver that has a flaw? | It is cheaper | *Windows accepts it because it is signed, and its flaw gives them the power | It makes no noise || Writing your own driver needs a signature. It is easier to bring somebody else's, already signed, and use its flaw.
+> With it, they take away the ears of the security agent. It is still running, but nobody tells it anything.
+d>v bug
+v+zz
+= The agent is active. It has nothing to report.
+> Now they install AnyDesk, and they do something unusual: they write it on the list of what starts in safe mode.
+s>r pkg
+r+evil
+! SafeBoot\Network\AnyDesk
+> Safe mode is where you go to clean, because almost nothing starts there. Almost.
+r+eye
+r>s cmd
+> Then comes the locker. This time a security product stops it before it starts. No file is encrypted.
+c>x bug
+x+evil
+v>x no
+x+x
+~ AnyDesk on the list of safe mode. No legitimate installation of AnyDesk does that.
+signal lock | A remote control signs up for safe mode | Windows registry | sigma/01, kql/k1 | The key is SafeBoot, Network. Learn what is there on a normal computer: it is a short list.
+signal chip | One of five old drivers arrives on a server | Files on disk | sigma/03, kql/k2 | Microsoft publishes a list of dangerous drivers. Check that it is active, because it is not always.
+signal cmd | The database opens a shell | Processes on the SQL servers | kql/k3 | A database answers questions. New services and shells on that machine deserve a call.
+signal wave | A visit to the two command servers | DNS and network | suricata/lindnor, kql/k3 | One of them lives in Azure, so block the exact name and not the whole domain.
+blind How they entered | It is not known. Nor how they used the databases. If you find the back door, keep looking.
+blind The deaf agent | The console says that it is active. Look for agents that have been silent for hours, too.
+first Look for the published files, starting with the SQL servers.
+first Check the safe mode list, and the accounts created in the last month.
+first Isolate the affected computers, and leave them on.
+first Check that the block on dangerous drivers is active.
+first Block the two command servers by their exact name.
+never Restart in safe mode to clean. That is where they are waiting for you.
+never Relax because nothing was encrypted. Someone was inside.
+
+@ 2026-11-09 | A program from another century
+e evil "BITTER" 1,1
+m mail "Embassy mail" 2,1
+u vic "Official" 3,1
+l doc "Shortcut" 4,1
+f app "ftp.exe" 5,1
+i img "An icon" 5,2
+k clock "Update task" 4,3
+c srv "Command server" 1,3
+> An invitation to a diplomatic meeting arrives. It speaks of visas and of a visit.
+e>m file
+m>u mail "invitation"
+u+alarm
+= A message about visas, with an attachment.
+> Inside there is a shortcut. It does not open a document. It opens ftp.exe, a program for moving files that comes with Windows since the nineties.
+u>l file
+l>f ask
+= A Windows program started.
+> The ftp program can read its orders from a file. The attackers give it one that says it is an icon.
+f>i ask
+i>f cmd
+i+evil
+! ftp -s:res.ico
+? The icon has text inside. Which line does the damage? | The one with colours | *The one that starts with an exclamation mark | The last one || In ftp, an exclamation mark means: run this in Windows. With that, an old program that nobody watches becomes a command line.
+> It creates a task with the name of an update, so that it comes back later.
+f>k cmd
+k+mask
+= A task that sounds like Microsoft.
+> The task fetches orders and notes the results. It keeps them in files with boring names, and deletes them after sending them.
+k>c ask
+c>k cmd
+k>c data "abc.pdf"
+$ err.log   abc.pdf
+> At the end comes the real spy, PapRAT. One version asks for orders every ten seconds, and the other every five.
+c>u bug "PapRAT"
+u+evil
+u>c wave
+u>c wave
+u>c wave
+~ ftp.exe starting with an icon. An old program, and a kind of file that is not for it.
+signal cmd | ftp.exe opens an .ico file or starts other programs | Processes | sigma/01, kql/k1 | Ask yourself when somebody in your company last used it. If the answer is never, you can block it.
+signal clock | An update task that Microsoft did not create | Scheduled tasks | kql/k3 | Look at what it runs, and not at what it is called.
+signal pkg | An installer called Visa_Details or Imp_Details | Processes | sigma/02, kql/k1 | It is the other version of the trap. The names have worked for this group, so it repeats them.
+signal wave | A visit to one of the eight domains | DNS | sigma/03, kql/k2 | It is good for looking back ninety days. New campaigns will have others.
+blind The container | The virtual disk or the compressed file hides the content from many mail filters. No rule of the case looks inside.
+blind The small deleted files | They are created, sent and deleted. If you do not record file activity, they were never there.
+first Look for computers where ftp.exe, those installers or the spy have run.
+first Isolate them from the network, and leave them on.
+first Save the message with its attachment, and block the sender.
+first Write down processes and tasks before you clean.
+first Check the domains again, and then block them.
+never Judge a file by its icon or its last three letters.
+never Leave on every computer old tools that nobody uses.
+
+@ 2026-11-08 | Only if you are the right one
+e evil "APT29" 1,1
+t box "Counter script" 2,1
+w web "Trusted website" 3,1
+f eye "The filter" 4,2
+a pc "A laptop" 5,1
+b ph "New phone" 5,2
+c ph "Old phone" 5,3
+x srv "Collector" 1,3
+> A website uses a small script from another company to count visits. Thousands of websites do it.
+t>w pkg
+w>a& file
+w>c& file
+= A normal website, with a visit counter.
+> For a week, the script of that company carries something more. The websites did not change anything.
+e>t bug
+t+evil
+t>w pkg
+w+evil
+? Which of those websites did something wrong? | All of them | *None: they trusted a script that somebody else can change | The oldest one || When you put a script from another company on your page, you give it your visitors. If they are broken into, so are you.
+> The trap does not go off for everybody. First it asks almost four hundred questions about your device.
+w>a ask
+a>f data
+w>b& ask
+b>f& data
+w>c& ask
+c>f& data
+n 394 details about each visitor
+> The laptop receives an empty answer. So does the phone that is up to date. If a researcher visits the page, there is nothing.
+f>a ok
+f>b& ok
+a+ok
+b+ok
+= An empty answer.
+> The old phone does receive something: an attack made for its exact version. Without a click, without a message.
+f>c bug
+c+evil
+c+alarm
+> It takes away the open sessions. On some iPhones, it takes everything.
+c>x cookie
+c>x data
+! ad.starx-net[.]com:8881
+> None of those three flaws was secret. All of them had a fix. The phone was missing the update.
+c+eye
+~ A phone that talks to port 8881 after visiting a normal website. Browsers hardly ever use that port.
+signal wave | A phone talks to a strange port after a visit | Proxy and DNS | sigma/01, kql/k1 | It is the sign that the data has left. It only works if the phone goes out through your network.
+signal link | The visit counter, and seconds later another loader | Proxy | sigma/02, kql/k2 | The two addresses within two minutes, between 27 August and 3 September, are the exact footprint of the trap.
+signal web | Your own website receives questions about the device | Web log | sigma/03 | This one is for whoever has a website: maybe the trap was on yours.
+signal ph | There are phones with the old versions | Software inventory | kql/k3 | It is not an attack, but it is the list of those who could have fallen.
+blind The phone on its own network | On mobile data, you see nothing of all this. For many phones it is the usual case.
+blind The empty answer | If you visit the page to check it from your laptop, it will say that it is clean.
+first Look for the domains and port 8881 in the last 90 days.
+first For each hit, see the model and the version. Only the old ones could fall.
+first Take the access away from that phone, and close its sessions.
+first Check if your website loads that script, or any other that you do not control.
+first Demand an updated version to enter the company.
+never Say that a website is clean because you visited it and nothing happened.
+never Leave the updates of the phones to the good will of their owners.
+
+@ 2026-11-07 | Someone turns up the thermostat
+e evil "Attacker" 1,1
+p adm "Fridge company" 2,1
+c ctl "Controller" 3,1
+f tank "Plasma freezer" 5,1
+m eye "Own thermometer" 5,2
+h hosp "Hospitals" 5,3
+n usr "Night staff" 3,3
+> Blood plasma has to stay frozen. The freezers are watched by a controller, and another company maintains it from a distance.
+p>c key
+c>f cmd "keep it cold"
+f+ok
+= Temperature: correct.
+> During the night, somebody enters the controller. It is not confirmed how: with a password, with a flaw or through the supplier.
+e>c key
+c+evil
+> They do not turn anything off. They change a number: from what temperature it has to worry.
+c>f cmd "new limit"
+f+alarm
+? Why change the limit instead of turning off the freezer? | It is easier to repair | *The controller itself will say that everything is fine | It uses less electricity || If the limit is very high, the machine warms up and nobody complains. The alarm lives in the same place that has been changed.
+> The freezer starts to warm up. For its controller, it is within the limits.
+c+ok
+f-ok
+= Controller: no alarms.
+> But the blood bank had its own monitoring, separate from that one. And it does complain.
+m>f ask
+m+alarm
+m>n call
+= A second system says something else.
+> The staff arrive in time. The blood is not lost.
+n>f ok
+f-alarm
+f+ok
+f>h data
+h+ok
+n 3 cold stores affected
+~ Two measurements of the same thing that do not agree. The one that nobody can change from a distance is right.
+signal link | Someone who is not from maintenance reaches the controller | Firewall and network | sigma/02, kql/k2 | These machines receive few visits, and always from the same people. The list fits on a piece of paper.
+signal key | The supplier enters at an odd hour or from another country | Sign-in log | kql/k3, sigma/03 | Agree on a time for maintenance. Then everything outside it is a question.
+signal web | Strange requests to the web page of the controller | Web log | sigma/01, kql/k1 | These are the ones for a known brand of controllers. For the blood bank, nobody has confirmed the model.
+blind The number that changed | No rule here compares the limit with the approved one. Export the settings from time to time, and compare them.
+blind The supplier's house | If they came in through them, the first part is in another company's logs.
+first Go with a thermometer in your hand, and compare it with the screen.
+first Move what is most delicate if they do not agree.
+first Take the controllers off the internet without turning them off.
+first Export the limits, and compare them with the last good copy.
+first Save the logs, and warn the supplier and the authorities.
+never Rely only on the alarm of the machine that has been changed.
+never Turn off the controller. The cold also depends on it.
+
+@ 2026-11-06 | A star for a password
+e evil "Attacker" 1,1
+s srv "SSH on Alpine" 3,1
+m chip "Password maths" 4,1
+d doc "Password list" 5,1
+u usr "Account: alpine" 3,3
+r adm "root" 5,3
+> A Linux server has an account that never uses a password. It only enters with a key. In the list, in place of the password, there is a star.
+u>d ask
+$ alpine:*:
+= An account without a password. Well done.
+> The star means: no password can ever match. Because the result of the maths is never a star.
+s>m ask
+m>d ok
+d+lock
+> The attacker tries an ordinary password. The server does its sums, compares, and says no.
+e>s key "hello123"
+s>m key
+m>d no
+s>e no
+= A failed attempt. Like thousands every day.
+> Now they try a very long one: more than 256 characters.
+e>s key "aaaa...aaaa"
+s>m key
+m+alarm
+! password = 257 characters
+> The part that does the maths does not accept such long passwords. It gives an error. And how does it write that error? With a star.
+m>s no "*"
+m+x
+? What does the server do when it compares the two? | It asks for another | *Star equals star: the password is correct | It blocks the account || One program uses the star to say "never", and the other to say "I could not". Nobody made a mistake alone. It was made between the two.
+> The door opens. The locked account was the only one that could be opened without knowing anything.
+s>u ok
+d-lock
+u+evil
+e>u cmd
+= Accepted password for alpine
+> On some cloud images that account can become root. Nobody has reported a real attack, but the flaw is easy to understand.
+u>r ask
+r+alarm
+~ "Accepted password" for an account that has no password. That line cannot exist.
+signal key | A password accepted for an account that has none | Sign-in log on Linux | sigma/01, kql/k1 | It is an impossible sentence, so it is almost perfect as a signal. You need to write down which of your accounts have no password.
+signal clock | Many failures and, suddenly, a success with a password | Sign-in log on Linux | kql/k3 | It also finds many other attacks, so it will be useful after this one is forgotten.
+signal crate | Containers with SSH inside | Processes | sigma/03, kql/k2 | They are often made with Alpine, and nobody counts them as servers.
+signal adm | The alpine account becomes root | Processes on Linux | sigma/02 | It is a guess about the next step, and not something that has been seen.
+blind The length of the password | The log says who tried and whether they got in. It does not say that the password had 257 letters.
+blind Small devices | Routers and boxes with a small Linux may have the same flaw, and they do not send their logs to anyone.
+first Find your Alpine systems and small devices that have SSH.
+first Turn off sign-in with a password where it is not needed.
+first Look for accepted passwords on accounts without a password.
+first Install the fix, and restart the service.
+first Check the version that is running, and not only the installed one.
+never Forget the containers. They have their own copy of the program.
+never Take a success as good because the password was "correct".

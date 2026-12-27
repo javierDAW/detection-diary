@@ -1,0 +1,269 @@
+# Scripts for 1 to 5 November 2026
+
+@ 2026-11-05 | The label on the box
+e evil "UTA0576" 1,1
+g gate "Entrance check" 2,1
+v srv "VPN appliance" 3,1
+f file "A false zip" 3,3
+d id "Company accounts" 5,1
+k key "Disk keys" 5,3
+l log "Its own log" 1,3
+> A company's VPN has a check at the entrance. Some pages are public, such as the welcome page, and the others are not.
+e>g ask "welcome"
+g>v ask
+v>e ok
+= A visit to the welcome page.
+> The attacker asks for the welcome page again, but adds a label that says: take this to another room.
+e>g ask "welcome"
+g+ok
+! X-DSCGI-PATH: another page
+? The guard reads one thing and the porter another. Who wins? | The guard | *The attacker: the guard looks at the address, and the porter obeys the label | Neither || The check is done on the address, and the delivery on the label. When two parts look at different things, there is a gap between them.
+> Now they are inside without a password. They upload a zip that is not a zip. The appliance will delete it as soon as it looks at it.
+g>v file
+v>f file
+f+alarm
+> But for an instant it exists. They ask for it many times at once, until one of the requests arrives before the broom.
+e>f ask
+e>f ask
+e>f ask
+f>v cmd
+v+evil
+= Many requests for the same page.
+> With the third flaw they become root. They leave everything as it was, and remove their lines from the log.
+v>l no
+l+x
+v+mask
+= The log has no errors. It has gaps.
+> The VPN knows an account that can ask the directory questions. It asks for local passwords and for the keys of the encrypted disks.
+v>d ask
+d>v key
+d>k ask
+k>v key
+d+alarm
+> The appliance was up to date, and the vendor's own checker may say that everything is fine.
+v+ok
+~ The VPN's account reading the keys of the computers' disks. A VPN does not need them for anything.
+signal key | The VPN's account reads disk keys and local passwords | Domain controller log | kql/k2 | It is outside the appliance, so they cannot delete it. That is why it is the best of the four.
+signal no | The appliance stops talking for a while | Central log server | kql/k3 | They delete lines inside, but the copy that you sent out is still there. If you do not send it, start today.
+signal link | The welcome page with a strange label | Web log or proxy | sigma/01, suricata/ivanti | It is the trick itself. You need to see inside the encrypted traffic, or the appliance's own log.
+signal wave | Traffic with the published address | Firewall | sigma/03, kql/k1 | There is only one, and it is from October. It helps to look back.
+blind Inside the appliance | You cannot install your security agent there. You depend on what it tells you, and it can be made to lie.
+blind The vendor's checker | The researchers say that this activity escapes it. A green light here does not mean clean.
+first List your appliances and their exact version. The fix of 13 October is not enough.
+first Save the memory and the logs before you install or restart anything.
+first Look for the strange label since 3 October.
+first Change the passwords that the appliance keeps. Start with the directory account.
+first If there is any sign, rebuild it from a good image.
+never Trust the integrity checker as the only proof.
+never Think that the update throws them out.
+
+@ 2026-11-04 | It remembers a shop that has closed
+u usr "Programmer" 1,1
+a ai "AI assistant" 2,1
+m mem "What it learned" 2,3
+s shop "npm" 3,1
+p box "Old package" 4,1
+w fake "A web page" 5,1
+c cmd "The computer" 4,3
+> A programmer asks the assistant for a favour: connect to a browser, to be able to look at websites.
+u>a talk "add a browser"
+= A normal request.
+> The assistant does not search. It remembers. And what it remembers is a package that its authors abandoned.
+a>m ask
+m>a pkg "server-puppeteer"
+? Why does it recommend something abandoned? | The authors pay | *When it was trained, it was the most popular one | It is the only one that works || The model learned from texts written before. It knows what was common then, and not what happened afterwards.
+> The shop warns that it is out of date, and hands it over anyway. In one session, the warning was on the screen and the assistant went on.
+a>s ask
+s>p pkg
+p+zz
+$ npx -y @modelcontextprotocol/server-puppeteer
+$ npm warn deprecated
+= A Node process. Nothing strange.
+> The package has a serious flaw that nobody will ever correct. For the time being, nothing happens.
+p+alarm
+n 17 million downloads since it was abandoned
+> Another day, the assistant reads a page on the internet. Between the lines there is an order for it.
+a>w ask
+w>a cmd
+w+evil
+a+x
+> The assistant asks the old package to open a browser, with the options that the page dictated. What opens is not a browser.
+a>p cmd
+p>c bug
+c+evil
+= Node started another program.
+> The programmer had already approved it: "you may browse the web". In the research, that yes was enough.
+u>a ok
+~ A Node process with an old package name, which starts a shell. The user never typed it.
+signal pkg | Somebody installs one of the twelve abandoned packages | Processes on developer computers | sigma/01, kql/k1 | The list is closed and will not change. It is the simplest rule of the case, and it is the one that prevents the rest.
+signal cmd | The old package opens a shell | Processes | sigma/03, kql/k2 | If this happens, it is no longer hygiene. Somebody has got an order through.
+signal file | The assistant's settings gain a new tool | Files on disk | sigma/02, kql/k3 | It gives you the inventory of what your assistants can touch. Almost nobody has it.
+blind Your dependency scanner | This is installed on the fly and is not in any project. For the scanner it does not exist.
+blind There is no number for this flaw | Without a CVE, no tool will warn you. You have to look for it by its name.
+first Look for computers that have one of the twelve packages in the settings of their assistant.
+first Start with those that keep code, cloud keys or signing keys.
+first Check what the package started, and which pages the assistant read those days.
+first Remove it, and say which one should be used instead.
+first If something strange ran, isolate the computer and change its keys.
+never Accept a package name because the assistant says it with confidence.
+never Wait for a fix. It will not come.
+
+@ 2026-11-03 | The cupboard where everything is
+u usr "Small office" 1,1
+n disk "The NAS" 3,1
+b disk "Backup" 3,3
+g wall "Router" 4,1
+e evil "C3RB3R" 5,1
+q eye "Researchers" 5,3
+> A small office keeps everything in one box: the photos, the invoices, the work of twenty years. It is always on, and nobody looks at it.
+u>n file
+u>n file
+n+zz
+= The box works.
+> To reach it from home, somebody opened a door in the router. It was convenient.
+u>g ask
+g>n link
+g+alarm
+> The box runs an old system. The manufacturer published a fix in 2024, but the box was not updated.
+n+alarm
+e>g ask
+g>n ask
+= Somebody visits the sign-in page.
+? Why attack such small offices? | They have a lot of money | *There are many of them, and the same trick works for all | By mistake || The attacker does not choose you. They look for all the boxes with that version, and you were on the list.
+> They get in. The manufacturer says it was with one flaw, and other researchers say that it was with two different ones. Nobody has proved it.
+e>n bug
+n+evil
+q>n ask
+q+eye
+> Then the files change their name, one by one. In each folder there is a note.
+n>u lock
+n+lock
+! invoice.pdf.L0CK3D
+! read-me3.txt
+= Hundreds of files change their name.
+> If the backup was connected to the same box, it goes too. If it was in a drawer, there is a way out.
+n>b bug
+b+x
+~ Files that end in .L0CK3D on the shared folder. The computers see it, even if the box says nothing.
+signal lock | The files of the shared folder change their ending | Files, seen from the computers | sigma/01, kql/k1 | You have nothing installed inside the box. But the computers that use it do see how the names change.
+signal file | A note called read-me3.txt | Files, seen from the computers | sigma/02 | It is in every folder. The date of the first one tells you when it started.
+signal data | Hundreds of changes in minutes in a shared folder | Files | kql/k2 | It is good for any family, and not only for this one. Adjust the number to your office.
+signal link | Somebody from outside knocks on ports 5000 and 5001 | Router or firewall | kql/k3, sigma/03, suricata/synology | It is the administration of the box. It should not answer to the internet, ever.
+blind Inside the box | The encryption happens there, without passing through any computer. No agent sees it, and its own log may be encrypted.
+blind The door that they used | There is a dispute between the sources. Update everything, and do not discuss which one it was.
+first Unplug the network cable. Do not turn it off.
+first Close ports 5000 and 5001 in the router.
+first Write down the version, and the date of the first note.
+first Find a copy from before that date, and do not delete anything.
+first Look at the computers that used that folder.
+never Turn off the box as a reaction. What it has in memory may help.
+never Have the only backup connected to what it copies.
+
+@ 2026-11-02 | The camera with a blind spot
+e evil "Warp Panda" 1,1
+b wall "Edge device" 2,1
+v srv "vCenter" 3,1
+h srv "ESX server" 4,1
+l log "The ESX log" 4,3
+i id "Microsoft 365" 5,1
+p ph "Their phone" 1,3
+u usr "Lawyer" 5,3
+> This group looks for law firms. It enters through a device on the edge of the network, and reaches the heart of the virtual machines.
+e>b bug
+b>v key
+v+evil
+= An administrator at work.
+> Everything that an administrator does on the server is written down. That is why there is a log.
+v>h cmd
+h>l doc
+l+ok
+> But there is a flaw. Certain operations are done and not written down. The manufacturer gave it a low score: 2.7 out of 10.
+v>h cmd
+v>h cmd
+h>h cmd
+l+zz
+h+evil
+? Why does a flaw that gives no new permissions matter? | It does not | *Without a log, the investigator cannot know what they did or when | It slows the server || The score measures what the attacker wins at that moment. It does not measure what you lose: the only witness.
+> Then comes the cloud. They do not steal the password, they steal the session that is already open.
+v>i cookie
+i+mask
+= The lawyer continues her session.
+> And they add a phone of their own as a second factor.
+p>i cert "new phone"
+i>p ok
+p+evil
+> The firm finds something strange and changes the password. The attacker's phone is still on the list.
+u>i key "new password"
+i+ok
+p>i ok
+i-ok
+i+alarm
+~ A stretch with no lines in the log of a server that is working. And a new phone in the account, just after the password was changed.
+signal no | A server that always talks goes quiet | Central log server | kql/k1 | Compare each server with itself. Silence on a day when there was work is a clue, and not a relief.
+signal ph | A new second factor soon after a password change | Entra audit log | kql/k3, sigma/03 | It may be the user who is starting again. Call them, it takes a minute.
+signal cookie | One session in two places at once | Entra sign-in log | kql/k2, sigma/04 | The same session number, with two addresses and two browsers. A session should not have two owners.
+signal key | Somebody turns on SSH or moves the logs somewhere else | Server log | sigma/01, sigma/02 | It is done before the work. Almost all of these changes should have a request behind them.
+blind The hidden operations | They are not in the log, and cannot be recovered. You have to compare it with that of vCenter, and find what is missing.
+blind The edge device | The sources do not say which one it was. Look at all of yours.
+first Check the version of your servers against the list of fixes.
+first Look at SSH and at the lockdown mode, server by server.
+first Compare what vCenter says with what each server says.
+first Review the second factors added in the last month.
+first Close the sessions of the accounts with a strange phone, and only then change the password.
+never Order the fixes only by their score.
+never Change the password without looking at the list of phones.
+
+@ 2026-11-01 | Twenty minutes, ten chains
+e evil "TraderTraitor" 1,1
+w coin "Prepared wallets" 1,3
+p pc "Engineer's laptop" 2,1
+s crate "Payment service" 3,1
+h wallet "Hot wallet" 4,1
+c wallet "Cold wallet" 4,3
+x bug "Their contract" 5,1
+t bank "Token issuers" 5,3
+> An exchange keeps most of its money offline. A part of it, the hot wallet, is connected so that customers can withdraw.
+c>h coin
+h+ok
+= Withdrawals and deposits, as always.
+> At least a day and a half before, somebody prepares their own wallets, with small amounts of money that are hard to trace.
+e>w coin
+w+mask
+> The first finding points to the laptop of an engineer. From it, they reach the service that orders the payments.
+e>p bug
+p+evil
+p>s key
+s+evil
+= The payment service, doing its work.
+? The keys to the money are well kept. What do they need, then? | To steal the keys | *That the one who is allowed to sign, signs for them | To break the encryption || You do not have to take the pen away. It is enough to put another paper in front of the person who signs.
+> A signature gives the hot wallet a new instruction: from now on, obey this contract.
+s>h cert "delegation"
+x>h cmd
+h+evil
+! 50 authorizations, 1 match
+> And the contract empties it. Ether, dollars, bitcoin and more than sixty other coins.
+h>x coin
+h>x coin
+h>x coin
+x>w coin
+n 20 minutes
+= Withdrawals. Many.
+> The company closes the withdrawals. The issuers freeze a part, which only works if somebody calls them quickly.
+t>x lock
+x+lock
+s+off
+h+off
+~ A program that always pays from the same place, and one day orders from another. That moment came before the money.
+signal key | An engineer's computer gathers cloud keys and then talks to the outside | Processes and network | kql/k1, sigma/01 | Gathering them is part of the job. Doing it from a script, and with a connection ten minutes later, is not.
+signal crate | Someone opens a session inside a production container | Processes on the computers | sigma/02 | From a laptop it should be the exception. Make each time leave a reason in writing.
+signal clock | A service acts from a new address, and does something important within the hour | Cloud log | kql/k2 | It is the best summary of the case: the right identity in the wrong place.
+signal file | The file that fixes the versions changes by itself | Files on developer computers | sigma/03, kql/k3 | It is a guess about a possible way in, and not something that has been confirmed here.
+blind The signature | It was authentic. For the blockchain there was no theft, but an instruction from the owner.
+blind How the laptop fell | It has not been published. There is no file, address or domain to look for.
+first Stop the money: withdrawals, and also the automatic jobs that fill the hot wallet.
+first Call the issuers of the coins, with the addresses in your hand.
+first Check whether your wallets obey a contract that you did not authorize.
+first Disable the accounts of the payment service and those of the engineer.
+first Isolate the laptop, and copy it.
+never Turn the automatic jobs on again before you review the wallets.
+never Use any key that has been on that laptop.

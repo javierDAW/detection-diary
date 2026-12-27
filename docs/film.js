@@ -88,6 +88,8 @@ link:`<g fill="none" stroke="${T}" stroke-width="5" stroke-linecap="round"><path
 drv:p('M0-19v38M-19 0h38M-13-13l26 26M13-13l-26 26','none',L,6)+c(0,0,13,L)+c(0,0,5,K),
 wave:p('M-14-8q7 8 0 16M-5-11q10 11 0 22M5-14q13 14 0 28','none',T,3.5),
 talk:p('M-17-12h34v20H3l-9 8V8h-11z',P)+p('M-9-5H9M-9 2H4','none',K,2.6)};
+// an icon can be an actor, and an actor can travel
+const IK=Object.keys(I),NK=Object.keys(N);IK.forEach(k=>N[k]=N[k]||`<g transform="scale(1.6)">${I[k]}</g>`);NK.forEach(k=>I[k]=I[k]||`<g transform="scale(.6)">${N[k]}</g>`);
 const hat=`<g transform="translate(0 -20)">${p('M-27 0h54l-9-5-4-15h-28l-4 15z',K,L,1.5)}${p('M-13-7h26v3h-26z',P)}</g>`+p('M-14-10h11v8h-11zM3-10h11v8H3zM-3-7h6','#ffffffaa',K,2.5);
 const badge={lock:c(0,0,13,K)+r(-8,-2,16,11,P,2)+p('M-5-2v-3a5 5 0 0 1 10 0v3','none',P),ok:I.ok,x:I.no,alarm:c(0,0,13,P)+p('M0-7V1M0 6v.1','none',K,4),zz:`<text y="5" style="font-size:17px;fill:${L}">zzz</text>`,eye:c(0,0,13,T)+p('M-8 0s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z',K)+c(0,0,2.5,T)};
 const css=`.fm{background:#0e0714;border-radius:16px;padding:20px;box-shadow:0 18px 44px #0006;color:#f7ecdc;max-width:760px}.fm h3{font:900 clamp(28px,4vw,40px)/1 var(--serif,Impact,sans-serif);margin:0 0 6px}.fm svg{display:block;width:100%;height:auto}.fm svg text{font:16.5px "Atkinson Hyperlegible",system-ui,sans-serif;fill:#f7ecdc;text-anchor:middle;paint-order:stroke;stroke:#0e0714;stroke-width:5px}

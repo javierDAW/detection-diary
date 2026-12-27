@@ -30,7 +30,7 @@ The first field of a signal is an icon or a kind of actor. `@+ 2026-12-18` adds 
 written in an earlier file. Rules are named by folder and the start
 of the file name; their text is copied to docs/rules/<case>.json.
 
-Kinds and icons are listed at the top of tools/film.js. Every fact comes from
+Kinds and icons are listed at the top of tools/film.js; any of them works in both places. Every fact comes from
 the README of the case. Use --check to validate without writing.
 """
 from __future__ import annotations
@@ -147,7 +147,7 @@ def parse(path, kinds, icons, films, errors):
 
 
 def main(argv):
-    kinds, icons = kit()
+    kinds = icons = set().union(*kit())
     films, errors = {}, []
     for path in sorted((ROOT / "tools" / "films").glob("*.film")):
         parse(path, kinds, icons, films, errors)
