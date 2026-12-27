@@ -32,7 +32,7 @@ header{background:var(--deep)}header .in{display:flex;flex-wrap:wrap;justify-con
 header .name{font:900 28px/44px var(--serif);color:var(--ink);text-decoration:none}header nav{display:flex;align-items:center;gap:20px}header nav a{color:var(--ink);text-decoration:none;line-height:44px}
 .sw{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}.sw input{appearance:none;width:38px;height:22px;border-radius:22px;background:var(--soft);margin:0;position:relative;cursor:pointer}.sw input::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--deep);top:3px;left:3px;transition:left .15s}.sw input:checked{background:var(--link)}.sw input:checked::after{left:19px}
 </style>
-<header><div class="in"><a class="name" href="#">Detection Diary</a><nav><a href="#cases">Cases</a><a href="https://github.com/javierDAW/detection-diary">GitHub</a><label class="sw"><input type="checkbox" id="notes" checked>Learner notes</label></nav></div></header>
+<header><div class="in"><a class="name" href="#">Detection Diary</a><nav><a href="#attacks" id="na"><span>Daily </span>attacks</a><a href="#games" id="ng"><span>Weekly </span>games</a><a href="https://github.com/javierDAW/detection-diary" class="gh">GitHub</a><label class="sw"><input type="checkbox" id="notes" checked><span style="margin-right:-4px">Learner</span>notes</label></nav></div></header>
 
 <style>
 /* the attack map, used on the cover and in every case */
@@ -52,13 +52,27 @@ header .name{font:900 28px/44px var(--serif);color:var(--ink);text-decoration:no
 @media(max-width:860px){#lead>svg{height:46vh;min-height:320px}#lead .t{position:static;background:var(--deep);padding-block:24px 38px}}
 </style>
 <section id="lead"><svg viewBox="0 0 1200 740" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An office block at night. Almost every window is dark. In one of them someone with horns is working late."><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160c26"/><stop offset=".7" stop-color="#4a2150"/><stop offset="1" stop-color="#a8434a"/></linearGradient></defs><path fill="url(#sky)" d="M-400 0h2000v740H-400z"/><circle cx="470" cy="120" r="46" fill="#f7ecdc"/><circle cx="488" cy="110" r="42" fill="#1d1030"/><path fill="#2a1438" d="M-400 740V470h120v-80h110v130H-60V340H60v150h90V400h130v110h90V430h110v90h120v220z"/><path fill="#1d0f2a" d="M-400 740V590h200v-60h130v90H90v-70h150v60h160v-40h160v170zM1130 740V420h120v-60h120v90h230v290z"/><path fill="#120a1c" d="M600 96h520v644H600z"/><path fill="#1d1029" d="M600 96h70v644h-70z"/><path fill="#3a2149" d="M588 84h544v14H588z"/><path fill="#120a1c" d="M940 40h12v46h-12zM960 58h8v28h-8z"/><g id="wins"></g><path fill="#0b0510" d="M-400 712h2000v28H-400z"/></svg>
-<div class="t"><div class="in"><h1>Take the night shift</h1><p>Investigate real attacks from the evidence, then see what the attacker was doing while you looked.</p><a class="go" id="hero" href="#plays">Play this week's case</a></div></div></section>
+<div class="t"><div class="in"><h1>Take the night shift</h1><p>Every day, a real attack to read. Every week, one of them becomes a game.</p></div></div></section>
 
 <style>
-.feat{display:grid;background:var(--deep);border-radius:18px;overflow:hidden;color:var(--ink);text-decoration:none;box-shadow:0 20px 50px #0006}.feat img{display:block;width:100%;height:100%;min-height:280px;max-height:470px;object-fit:cover}.feat div{padding:28px 26px 32px;align-self:center}.feat h3{font-size:clamp(46px,6vw,76px);margin-bottom:12px}.feat p{font-size:19px;line-height:1.5;margin-bottom:22px}.feat small{color:var(--link);font-size:16px;font-weight:700}@media(min-width:860px){.feat{grid-template-columns:1.1fr 1fr}.feat div{padding:40px}}
+/* teal is for reading, orange is for playing: here, in the menu and in the buttons */
+.two{display:grid;gap:22px}.dr{position:relative;display:flex;flex-direction:column;background:var(--deep);border-radius:18px;overflow:hidden;color:var(--ink);text-decoration:none;border-top:6px solid var(--teal);box-shadow:0 20px 50px #0006}.dr.pl{border-color:var(--hot)}
+.dr .tg{padding:13px 22px;font-size:17px;color:var(--soft)}.dr .tg b{font:900 27px/1 var(--serif);color:var(--teal);margin-right:8px}.dr.pl .tg b{color:var(--hot)}
+.dr>i{display:block;height:clamp(150px,21vw,250px);background:#13262b;overflow:hidden}.dr>i svg{display:block;width:100%;height:100%}.dr>i img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}.dr>div{padding:20px 22px 26px;display:flex;flex-direction:column;align-items:flex-start;flex:1}.dr small{color:var(--link);font-size:16px;font-weight:700}.dr h2{font-size:clamp(38px,4.3vw,58px);margin:6px 0 10px;overflow-wrap:anywhere}.dr p{line-height:1.5;margin-bottom:20px}.dr .go{margin-top:auto}.dr:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.rdg{background:var(--teal)}.rdg:hover{background:#a3e6dd}.doors{padding-bottom:8px}.all{margin-top:28px}
+.ln7{display:grid;grid-template-columns:104px 1fr auto;gap:4px 20px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.ln7 small{color:var(--teal);font-weight:700;font-size:16px}.ln7 h3{font-size:clamp(25px,2.8vw,32px);overflow-wrap:anywhere}.ln7 p{color:var(--soft);font-size:16px}.ln7 em{font-style:normal;font-size:15px;color:var(--hot);font-weight:700}.nw{display:inline-block;vertical-align:.2em;background:var(--teal);color:#170d1f;border-radius:5px;padding:2px 8px;font:700 13px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
+@media(max-width:600px){.ln7{grid-template-columns:1fr auto}.ln7 div{grid-column:1/-1;grid-row:2}}
+.vw{font-size:clamp(50px,8vw,96px);text-transform:uppercase;margin-bottom:24px}.kd{color:var(--teal);margin-right:6px}
+header nav a.cur{box-shadow:inset 0 -3px var(--teal)}header nav #ng.cur{box-shadow:inset 0 -3px var(--hot)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pn a{background:var(--pale);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--ink)}.pn small{display:block;color:var(--teal);font-weight:700;font-size:15px}.pn b{font:900 clamp(22px,2.6vw,31px)/1.05 var(--serif)}
+#lead>svg{height:min(46vh,400px)!important;min-height:330px!important}#lead h1{font-size:clamp(50px,7.6vw,104px)!important;max-width:7em!important}#lead .t{padding-bottom:30px!important}#lead p{margin-bottom:0!important}
+@media(max-width:860px){#lead>svg{height:84px!important;min-height:0!important}#lead .t{padding-block:18px 20px!important}#lead h1{font-size:44px!important;max-width:none!important}.doors{padding-top:20px}.two{gap:16px}.dr>i{height:112px}.dr p{display:none}.dr>div{padding:14px 18px 18px}.dr h2{font-size:33px;margin-bottom:14px}.dr .go{padding:11px 22px;min-height:46px}header .gh,header nav span{display:none}header nav a,header nav .sw{text-transform:capitalize}header nav{gap:16px;font-size:16px}}
 </style>
-<section class="sec" id="plays"><div class="in"><h2 class="big">This week's case</h2><a class="feat" id="feat"></a>
-<h2 class="big" style="margin-top:72px">One case a week</h2><p class="lede">Each week, one real attack becomes a case that you can play. They take about five minutes, and you do not need to have read the previous one.</p><div class="wall" id="wall"></div><button class="go" id="older" style="margin-top:28px">Show the older ones</button></div></section>
+<section class="sec doors"><div class="in two">
+<a class="dr rd" id="today"></a><a class="dr pl" id="feat"></a></div></section>
+<section class="sec wk"><div class="in"><h2 class="big">The days before</h2><p class="lede" id="fresh"></p><div id="week"></div><p class="all"><a class="go rdg" href="#attacks">See all the attacks</a></p></div></section>
+<section class="sec" id="plays"><div class="in"><h2 class="big">More games</h2><p class="lede">You take the shift, look at the evidence and decide. About five minutes each, in any order.</p><div class="wall" id="wall"></div><p class="all"><a class="go" href="#games">See all the games</a></p></div></section>
 
 
 <style>
@@ -70,10 +84,12 @@ header .name{font:900 28px/44px var(--serif);color:var(--ink);text-decoration:no
 @media(min-width:800px){.row{grid-template-columns:150px 1fr 200px}.row .strip{margin-top:12px}}
 #more{border-radius:8px;border:1px solid var(--ink);background:none;padding:0 22px;height:48px;font-weight:700;margin-top:20px}
 </style>
-<section class="sec"><div class="in"><h2 class="big">Recent attacks</h2><div class="four" id="top"></div></div></section>
+</main>
+<main id="games" hidden><section class="sec"><div class="in"><h1 class="vw">Weekly games</h1><p class="lede" id="done"></p><div class="wall" id="wallall"></div></div></section></main>
+<main id="attacks" hidden>
+<section class="sec" id="cases"><div class="in"><h1 class="vw" id="allh">Daily attacks</h1><p class="lede" id="cnt"></p><div class="find"><input id="q" type="search" placeholder="Actor, technique, product or CVE" aria-label="Search the attacks"><select id="cat" aria-label="Topic"></select></div>
+<p style="color:var(--soft);font-size:16px;margin-bottom:12px">Each bar is one step of the attack: filled if a rule watches it, outlined in orange if none does.</p><div id="list"></div><p id="none" hidden>No attack matches. Try another word or choose all topics.</p><button id="more">Show more</button></div></section>
 <section class="sec cov"><div class="in g"><div><p class="n" id="cn"></p><p id="cp"></p></div><div><h2 style="font-size:34px;margin-bottom:12px">Techniques most often left without a rule</h2><ul id="cl"></ul></div></div></section>
-<section class="sec" id="cases"><div class="in"><h2 class="big" id="allh">Cases</h2><div class="find"><input id="q" type="search" placeholder="Actor, technique, product or CVE" aria-label="Search the cases"><select id="cat" aria-label="Topic"></select></div>
-<p style="color:var(--soft);font-size:16px;margin-bottom:12px">Each bar is one step of the attack: filled if a rule watches it, outlined in orange if none does.</p><div id="list"></div><p id="none" hidden>No case matches. Try another word or choose all topics.</p><button id="more">Show more</button></div></section>
 </main>
 
 <style>
@@ -175,7 +191,7 @@ const bar=c=>{const g=c.stages.filter(s=>s[2].length&&!s[3].length).length;retur
 let show=15,io=null,tm=0;
 const list=()=>{const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),k=$('cat').value,h=A.filter(c=>(!k||c.cat===k)&&q.every(w=>c.q.includes(w)));
  $('list').innerHTML=h.slice(0,show).map(c=>`<a class="row" href="#${c.id}"><small>${day(c.id)}<br>${CAT[c.cat]}${FM[c.id]?'<br><b class="an">Animated</b>':''}</small><div><h3>${esc(c.name)}</h3><p>${md(c.hook,false)}</p></div>${bar(c)}</a>`).join('');
- $('none').hidden=!!h.length;$('more').hidden=h.length<=show;$('allh').textContent=h.length===A.length?`All ${A.length} cases`:`${h.length} ${h.length===1?'case':'cases'}`};
+ $('none').hidden=!!h.length;$('more').hidden=h.length<=show;$('allh').textContent=q.length||k?`${h.length} ${h.length===1?'attack':'attacks'}`:'Daily attacks'};
 // the building: a fixed pattern of windows, one of them occupied by the wrong person
 const wins=()=>{let h='';for(let y=0;y<8;y++)for(let x=0;x<6;x++){const X=694+x*70,Y=124+y*74,k=(x*7+y*5)%11;if(x===3&&y===3)h+=`<rect x="${X-6}" y="${Y-6}" width="62" height="64" fill="#ff5b36"/><rect class="lit" x="${X-6}" y="${Y-6}" width="62" height="64" fill="#ff8a4c"/><use href="#dv" transform="translate(${X+25} ${Y+58}) scale(.26)" fill="#170d1f"/><use href="#face" transform="translate(${X+25} ${Y+58}) scale(.26)" fill="#ffd9a8"/>`;else h+=`<rect x="${X}" y="${Y}" width="50" height="52" fill="#241433"/>`+(k===2||k===9?`<rect x="${X}" y="${Y}" width="50" height="52" fill="#ffd9a8" opacity="${k===2?.85:.5}"/><path fill="#241433" d="M${X+8} ${Y+52}v-14h20v14zM${X+34} ${Y}h3v52h-3z"/>`:k===5?`<rect class="bl" style="animation-delay:-${x*3+y}s" x="${X}" y="${Y}" width="50" height="52" fill="#7fd6cb"/>`:'')}$('wins').innerHTML=h};wins();
 const cover=()=>{let m=0,k=0;const b={};for(const c of A)for(const s of c.stages)if(s[2].length){m++;if(s[3].length)k++;else for(const t of new Set(s[2].map(x=>x.slice(0,5))))b[t]=(b[t]||0)+1}
@@ -201,12 +217,11 @@ const story=c=>{
  const n=[['sigma','Sigma rules',c.rules.filter(r=>r[0]==='Sigma').length],['kql','KQL queries',c.rules.filter(r=>r[0]==='KQL').length],['yara','YARA files',c.yara],['suricata','Suricata files',c.suricata],['hunts','Hunts',c.hunts]].filter(x=>x[2]);
  const tq=(x,k,l)=>{const g=TECH[x.slice(0,5)],one=l.findIndex(y=>y.slice(0,5)===x.slice(0,5))===k,u='https://attack.mitre.org/techniques/'+x.replace('.','/')+'/';return `<li><a href="${u}">${x}</a>${g?` ${esc(g[0])}${one?`<span class="ln">${esc(g[1])}</span>`:''}`:''}</li>`};
  const F=FM[c.id];
- el.innerHTML=`<section class="hd"><div class="in"><small>${day(c.id)}, ${CAT[c.cat]}</small><h1>${esc(c.name)}</h1><p class="dek">${md(c.hook)}</p>${c.play?`<p style="margin-top:22px"><a class="go" href="play/${c.id}.html">Play this case</a></p>`:''}</div></section>${FM[c.id]?'<section class="sec" id="film"><div class="in filmin"><div id="fm"></div></div></section>':''}
+ el.innerHTML=`<section class="hd"><div class="in"><small><b class="kd">Daily attack</b> ${day(c.id)}, ${CAT[c.cat]}</small><h1>${esc(c.name)}</h1><p class="dek">${md(c.hook)}</p>${c.play?`<p style="margin-top:22px"><a class="go" href="play/${c.id}.html">Play it as a game</a></p>`:''}</div></section>${FM[c.id]?'<section class="sec" id="film"><div class="in filmin"><div id="fm"></div></div></section>':''}
  ${F&&F.sig?use(c,F,b,t,n,tq):` <section class="sec"><div class="in brief"><p class="t">${md(c.tldr)}</p><dl><div><dt>Actor</dt><dd>${esc(c.actor)}</dd></div><div><dt>Steps</dt><dd>${c.stages.length}</dd></div><div><dt>Steps without a rule</dt><dd>${gap}</dd></div><div><dt>Rules and queries</dt><dd>${c.rules.length+c.yara+c.suricata}</dd></div></dl></div></section>
  <section id="tale"><div class="in"><div id="pane" class="map"><div id="draw"></div><p class="cap ln" id="cap"></p><div class="strip" id="stp"></div><div id="art"></div></div><div>${c.stages.map((s,j)=>`<article class="st" data-j="${j}"><div><h2>${esc(s[0])}</h2><p>${md(s[1])}</p>${s[2].length?`<ul class="tq">${s[2].map(tq).join('')}</ul>`:''}${s[3].length?`<details><summary>${s[3].length} ${s[3].length>1?'rules watch':'rule watches'} this step</summary><ul>${s[3].map(r=>`<li><a href="${esc(b+c.rules[r][2])}">${esc(c.rules[r][1])}</a> (${c.rules[r][0]})</li>`).join('')}</ul></details>`:s[2].length?'<p class="gap">No Sigma or KQL rule is tagged for this step.</p>':''}</div></article>`).join('')}</div></div></section>
  <section class="sec less"><div class="in"><h2 class="big">What to take away</h2><ol>${c.lessons.map(l=>`<li>${md(l)}</li>`).join('')}</ol></div></section>
- <section class="sec kit"><div class="in"><h2 class="big">Rules and evidence</h2><div class="n">${n.map(x=>`<a href="${esc(t+x[0])}"><b>${x[2]}</b>${x[1]}</a>`).join('')}</div><p><a href="${esc(b)}README.md">Full analysis on GitHub</a>, with the response playbook and the indicators.</p><h3>Sources</h3><ul>${c.sources.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ul></div></section>`}
- <a id="next" href="#${nx.id}"><div class="in sec"><span>Next case</span><h3>${esc(nx.name)}</h3><p>${md(nx.hook,false)}</p></div></a>`;
+ <section class="sec kit"><div class="in"><h2 class="big">Rules and evidence</h2><div class="n">${n.map(x=>`<a href="${esc(t+x[0])}"><b>${x[2]}</b>${x[1]}</a>`).join('')}</div><p><a href="${esc(b)}README.md">Full analysis on GitHub</a>, with the response playbook and the indicators.</p><h3>Sources</h3><ul>${c.sources.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ul></div></section>`}`;
  if(FM[c.id]&&window.ddFilm)ddFilm($('fm'),FM[c.id]);
  if(F&&F.sig){wire(c,F,b);return}
  const arts=c.stages.map(s=>[...new Set([...s[1].matchAll(/`([^`]+)`/g)].map(m=>m[1]))]);
@@ -214,8 +229,10 @@ const story=c=>{
   const h=[];arts.forEach((a,x)=>x<=j&&a.forEach(v=>h.push(`<span class="${x===j?'new':''}">${esc(v)}</span>`)));$('art').innerHTML=arts.some(a=>a.length)?'<b>Artifacts so far</b>'+(h.join('')||'<span>None named yet</span>'):''};
  set(0);io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&set(+e.target.dataset.j)),{rootMargin:'-62% 0px -37% 0px'});el.querySelectorAll('.st').forEach(x=>io.observe(x));
 };
-const route=()=>{const h=location.hash.slice(1),c=A.find(x=>x.id===h);if(io){io.disconnect();io=null}$('tip').hidden=true;$('home').hidden=!!c;$('case').hidden=!c;
- if(c){document.title=c.name;story(c);scrollTo(0,0)}else{$('case').innerHTML='';document.title='Detection Diary';if(h==='cases')$('cases').scrollIntoView();else scrollTo(0,0)}};
+const route=()=>{let h=location.hash.slice(1);if(h==='cases')h='attacks';const c=A.find(x=>x.id===h),v=c?'case':h==='attacks'||h==='games'?h:'home';if(io){io.disconnect();io=null}$('tip').hidden=true;
+ for(const x of['home','case','attacks','games'])$(x).hidden=x!==v;$('na').classList.toggle('cur',v==='attacks'||v==='case');$('ng').classList.toggle('cur',v==='games');
+ $('case').innerHTML='';document.title=c?c.name:{attacks:'Daily attacks, Detection Diary',games:'Weekly games, Detection Diary'}[v]||'Detection Diary';
+ if(c){story(c);const i=A.indexOf(c),k=(x,t)=>x?`<a href="#${x.id}"><small>${t}</small><b>${esc(FM[x.id]?.t||x.name)}</b></a>`:'<span></span>';$('case').insertAdjacentHTML('beforeend',`<section class="sec"><div class="in pn">${k(A[i+1],'The attack before')}${k(A[i-1],'The next attack')}</div></section>`)}scrollTo(0,0)};
 
 const nt=$('notes');try{if(localStorage.getItem('dd-notes')==='0')nt.checked=false}catch{}
 const sn=()=>{document.body.classList.toggle('off',!nt.checked);$('tip').hidden=true;try{localStorage.setItem('dd-notes',nt.checked?'1':'0')}catch{}};sn();nt.onchange=sn;
@@ -230,14 +247,22 @@ fetch('stories.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>
  for(const c of A)c.q=[c.name,c.hook,c.title,c.actor,c.tldr,CAT[c.cat],...c.stages.flatMap(s=>[s[0],s[1],...s[2]])].join(' ').toLowerCase();
  $('cat').innerHTML='<option value="">All topics</option>'+Object.keys(CAT).filter(k=>A.some(c=>c.cat===k)).map(k=>`<option value="${k}">${CAT[k]}</option>`).join('');
  const PL=A.filter(c=>c.play),st=c=>{try{const s=JSON.parse(localStorage.getItem('dd-'+c.id));return!s?'':s.step>4?'Played':s.step?'Started':''}catch{return''}},ti=c=>esc(c.game||c.name),p0=PL[0];
- if(p0){$('hero').href=`play/${p0.id}.html`;$('hero').textContent='Play '+(p0.game||p0.name);
-  $('feat').href=`play/${p0.id}.html`;$('feat').innerHTML=`<img src="play/covers/${p0.id}.svg" alt=""><div><small>${day(p0.id)}, about five minutes</small><h3>${ti(p0)}</h3><p>${md(p0.dek||p0.hook,false)}</p><span class="go">Take the case</span></div>`;
-  const wall=n=>{$('wall').innerHTML=PL.slice(1,n).map(c=>{const x=st(c);return`<a href="play/${c.id}.html"><i><img src="play/covers/${c.id}.svg" alt="" loading="lazy" width="600" height="600">${x?`<b>${x}</b>`:''}</i><h3>${ti(c)}</h3><small>${day(c.id)}</small></a>`}).join('');$('older').hidden=n>=PL.length};
-  wall(13);$('older').onclick=()=>wall(99)}else $('plays').hidden=true;
- $('top').innerHTML=A.filter(c=>!c.play).slice(0,4).map(c=>`<a href="#${c.id}"><small>${CAT[c.cat]}${FM[c.id]?', <b class="an">animated</b>':''}</small><h3>${esc(c.name)}</h3><p>${md(c.hook,false)}</p>${bar(c)}</a>`).join('');
+ const now=new Date(),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),ago=c=>Math.round((new Date(iso(now))-new Date(c.id.slice(0,10)))/864e5),a0=A[0];
+ // what is new for somebody who comes back: everything after the newest attack of the last visit of another day
+ let last='';try{const v=JSON.parse(localStorage.getItem('dd-visit')||'{}');last=v.day===iso(now)?v.prev||'':v.top||'';localStorage.setItem('dd-visit',JSON.stringify({day:iso(now),top:a0.id,prev:last}))}catch{}
+ const fresh=c=>last&&c.id>last,head=c=>esc(FM[c.id]?.t||c.name),wd=c=>new Date(c.id.slice(0,10)+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ const pic=c=>{const a=FM[c.id]?.a;if(!a)return'';const e=a.find(x=>x[1]==='evil')||a[0],o=a.filter(x=>x!==e).slice(0,3);return`<svg viewBox="0 0 440 150" aria-hidden="true"><path d="M60 75H380" stroke="#7fd6cb" stroke-width="4" stroke-dasharray="1 13" stroke-linecap="round"/>${[e,...o].map((x,i,l)=>`<g transform="translate(${60+i*320/(l.length-1||1)} 75) scale(1.12)"><circle r="40" fill="#1d3a40"/>${ddFilmKit.N[x[1]]||''}</g>`).join('')}</svg>`};
+ $('today').href='#'+a0.id;$('today').innerHTML=`<span class="tg"><b>Every day</b> Read, 3 minutes</span><i>${pic(a0)}</i><div><small>${ago(a0)<1?"Today's attack":'Latest attack'}, ${wd(a0)}</small><h2>${head(a0)}</h2><p>${md(a0.hook,false)}</p><span class="go rdg">Read the attack</span></div>`;
+ const wk=A.slice(1,8),n=A.filter(fresh).length;$('fresh').textContent=n?`${n} new ${n>1?'attacks':'attack'} since your last visit.`:'Each one has an animation, the rules to detect it and what to do if it happens to you.';
+ const line=c=>`<a class="ln7" href="#${c.id}"><small>${new Date(c.id.slice(0,10)+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</small><div><h3>${head(c)}${fresh(c)?' <b class="nw">New</b>':''}</h3><p>${esc(c.name)}${CAT[c.cat]==='Other'?'':', '+CAT[c.cat].toLowerCase()}</p></div>${c.play?'<em>Also a game</em>':''}</a>`;
+ $('week').innerHTML=wk.map(line).join('');$('cnt').textContent=`${A.length} real attacks since April. Search them, or start with the last one.`;
+ const card=c=>{const x=st(c);return`<a href="play/${c.id}.html"><i><img src="play/covers/${c.id}.svg" alt="" loading="lazy" width="600" height="600">${x?`<b>${x}</b>`:''}</i><h3>${ti(c)}</h3><small>${day(c.id)}</small></a>`};
+ if(p0){$('feat').href=`play/${p0.id}.html`;$('feat').innerHTML=`<span class="tg"><b>Every week</b> Play, 5 minutes</span><i><img src="play/covers/${p0.id}.svg" alt=""></i><div><small>${ago(p0)<7?"This week's game":'Latest game'}, ${wd(p0)}</small><h2>${ti(p0)}</h2><p>${md(p0.dek||p0.hook,false)}</p><span class="go">Play the game</span></div>`;
+  $('wall').innerHTML=PL.slice(1,9).map(card).join('');$('wallall').innerHTML=PL.map(card).join('');const k=PL.filter(c=>st(c)==='Played').length;
+  $('done').textContent=`${PL.length} real attacks that you can play, a new one each week. `+(k?`You have finished ${k}.`:'Your progress is kept in this browser.')}else $('plays').hidden=$('feat').hidden=true;
  cover();list();route();addEventListener('hashchange',route);
  $('q').oninput=$('cat').onchange=()=>{show=15;list()};$('more').onclick=()=>{show+=30;list()};
-}).catch(()=>{$('allh').textContent='The cases did not load. Reload the page to try again.'});
+}).catch(()=>{$('fresh').textContent='The attacks did not load. Reload the page to try again.'});
 }
 </script>
 </body>
