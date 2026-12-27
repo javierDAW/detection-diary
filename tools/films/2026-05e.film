@@ -526,7 +526,7 @@ l>s bug
 s+evil
 f-ok
 = Nothing. It writes in no log.
-> It does not write on the disk. If you look for it there, it does not exist.
+> While it works, it lives only in the memory. If you look on the disk for the program that is running, you will not find it.
 a>f ask
 f>a ok
 s+hide
@@ -554,7 +554,7 @@ n 1 way of stopping it: pull out the plug
 signal link | A very large shipment to the VPN page, that does not come from the official program | Web log or proxy | sigma/cisco | More than eight kilobytes. The official program sends little.
 signal clock | A restart and one of those shipments within half an hour | Logs of the firewall | kql/cisco | It is the moment when they check whether they are still in.
 signal bug | The program, in a copy of the memory | File scanner | yara/FIRE | You need the copy. Ask the manufacturer how to take it.
-signal eye | Attempts with many passwords, that come from the firewall itself | Logs of your servers | kql/internal | Your firewall should not sign in anywhere.
+signal eye | Attempts on many accounts, that come from the firewall itself | Logs of your servers | kql/internal | Your firewall should not sign in anywhere.
 blind Its silence | It does not write in any log. The device will not tell you.
 blind "Up to date" | The fix closes the door, with the intruder inside.
 first Do not restart it. That is exactly what it is waiting for.

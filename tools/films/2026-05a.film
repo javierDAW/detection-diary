@@ -248,7 +248,7 @@ s>e data
 s>e data
 s>e data
 s+alarm
-! FileAccessed  x 4,800   agent: python-requests
+! FileAccessed, thousands of times   agent: python-requests
 ~ Thousands of files "opened" in a few minutes. Nobody reads so quickly.
 signal data | Many files opened by a program and not by a person | Audit log of Microsoft 365 | kql/k1, kql/k2 | Count accesses as well as downloads. And look at the agent: python-requests is not Office.
 signal ph | A new phone, just after a failed second factor | Entra audit log | kql/k3 | Five minutes between the two. Call her, on the number that you have.
