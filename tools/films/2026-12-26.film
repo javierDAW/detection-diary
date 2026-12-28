@@ -1,0 +1,80 @@
+# Script for 26 December 2026
+
+@ 2026-12-26 | The web shell that came back
+o evil "Operator" 1,1
+f wall "University firewall" 2,1
+q web "Updated sites" 3,1
+s web "Site with an old plugin" 4,1
+a adm "Administrator" 5,1
+t ph "Telegram" 1,2
+u disk "Upload folder" 4,2
+c clock "Hourly cleanup" 5,2
+> Someone keeps a set of attack tools on a firewall that belongs to a university in Indonesia. Nobody has explained how they got into it.
+o>f pkg "tools"
+f+evil
+$ scripts, scanners, target lists, web shells
+n 1103 files on the firewall
+> The operator looks for WordPress sites that use certain plugins, most of them for uploading files. One plugin alone is searched for on more than 351,000 sites.
+o>q ask
+o>s& ask
+n 351000 sites scanned for one plugin
+= The report does not say where the scans came from.
+> Many sites have a corrected version, and the attack fails there. An old plugin accepts a request from anyone, with no password.
+o>q link
+q+ok
+o>s link "no password"
+s+evil
+$$
+$ web shells found: 6 sites, 5 organizations
+= The update did more than any alert.
+> The operator leaves a web shell, a page that takes orders. On some sites, a small settings file called .htaccess lets the upload folder run PHP code again.
++h doc "Web shell" 3,2
+s>u file ".htaccess"
+u+alarm
+s>h cmd
+h+evil
+$$
+! .htaccess in the upload folder
+? A cleanup job deletes the web shell. Is the site clean now? | Yes, the harmful file is gone | Yes, if the job runs every hour | *Not yet, it may come back || Deleting the file does not close the way in, and there may be another copy. On one site, an hourly cleanup removed the shell and the operator uploaded it again.
+> On one site a cleanup job runs every hour. It removes the shell, and the operator puts it back.
+c>h no
+h+x
+o>s link
+s>h file "again"
+h-x
+= The same kind of file, deleted and back again.
+> The operator also puts copies outside the plugin folders, where a plugin cleanup does not look. The details of each site reach the operator through Telegram.
++k doc "Second copy" 3,3
+s>k file
+k+hide
+t>o talk "site details"
+$$
+$ /wp-content/
+> The administrator saves the disk and the logs first. Then they find every copy, close the way in and change the passwords.
+s>a data "disk and logs"
+k-hide
+a>k no
+k+x
+a>h no
+h+x
+a>u no ".htaccess"
+u-alarm
+a>s ok "update"
+s-evil
+~ A new .htaccess file in the upload folder, and a deleted PHP file that returns.
+signal file | A new .htaccess file under wp-content | Files on the Linux web server | sigma/01, kql/k2 | It can let the upload folder run code. Security plugins also write this file to protect a folder, so read it before you decide.
+signal doc | A PHP file in uploads or at the top of wp-content | Files on the Linux web server | sigma/02, kql/k2 | The web server itself wrote it, in a place where the shells were left. Some plugins do this too.
+signal clock | A PHP file that is written again and again | Files on the Linux web server | kql/k2 | One write can be normal. Writes in three or more different hours look like something that comes back after cleaning.
+signal wave | Contact with the two firewall addresses | Web, firewall and network logs | sigma/04, kql/k1, suricata/wp_operator | The tools and the listeners were there from 22 December. A server of yours that calls them is the stronger lead. Check them again before a lasting block.
+signal link | Requests to the upload plugins | Web server logs | sigma/03, kql/k1 | This is a weak clue, because normal visitors use these plugins. Look for one client that tries many sites.
+blind The exact attack request | The addresses inside the plugins that were attacked are not published. The rules know the plugin folders, not the attack.
+blind The name of the shell | No file names or hashes of the shells were published. A shell with a normal name, such as index.php, is missed by the file rule.
+blind The scans | We do not know which addresses scanned the sites. No contact with the firewall does not mean that nobody tried.
+first List the plugins and versions of every WordPress site you run, and compare them with the list in the case.
+first Search the web logs since 22 December for the two addresses and for requests to those plugins.
+first Search wp-content for .htaccess files, and for PHP files in uploads or at the top level.
+first Save the disk and the logs before you clean anything.
+first Update or remove the plugins, and remove every copy of the shell.
+first Change the WordPress salts, the administrator passwords and the database password.
+never Delete only the web shell. Find out first how it comes back.
+never Say that the university attacked you, or that the scans came from its firewall. It hosted the tools, and that is all we know.
