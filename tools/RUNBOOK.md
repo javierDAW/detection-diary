@@ -28,16 +28,12 @@ python3 tools/generate_index.py
 # 4. Pages gallery (docs/) — now with category colour accent + actor overlay
 python3 tools/generate_site.py
 
-# 4b. Story website (docs/index.html + docs/stories.json) from the README of
-#     each case. Optional: a plain-language name and hook in tools/web_hooks.yml.
-#     Write also one line per case in tools/web_lines.txt: who it affects and
-#     what the reader will learn. Without it the site shows neither.
-python3 tools/generate_web.py
-
-# 4c. Animations: one script per case in tools/films/*.film (format at the top
-#     of generate_films.py). Writes docs/films.json. A case without a script
-#     still gets its page and its automatic map.
+# 4b. Website: write the texts, the animation and, once a week, the game.
+#     Everything is explained in tools/WEB_GUIDE.md. Then build and check:
 python3 tools/generate_films.py
+python3 tools/generate_web.py
+python3 tools/generate_games.py
+python3 tools/check_web.py YYYY-MM-DD      # must end with WEB GATE OK
 
 # 5. Aggregated IOC feed (cumulative — whole tree, but fast)
 #    feeds/iocs_all.csv + STIX 2.1 bundle + blocklists/*.txt
