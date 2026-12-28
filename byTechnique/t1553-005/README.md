@@ -4,9 +4,10 @@
 
 # Techniques: T1553.005
 
-1 day(s) covering this technique.
+2 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-28 | StormBamboo: a hijacked Nepalese government mailbox sends flood-victim appeals that deliver the HEADACHE loader and a Sliver implant | StormBamboo | [`2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/`](../../days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/) |
 | 2026-08-01 | SourTrade: malvertising that assembles a unique Windows executable inside the victim's browser | SourTrade | [`2026-08-01_SourTrade-Browser-Assembled-Malware-Malvertising/`](../../days/2026/08/2026-08-01_SourTrade-Browser-Assembled-Malware-Malvertising/) |

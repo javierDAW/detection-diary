@@ -1,0 +1,28 @@
+title: StormBamboo VShell Persistence via Run Key Value MgsRegRoot
+id: ea791d9e-b61f-489d-ae51-b14e49a646a6
+status: experimental
+description: |
+  Detects the per-user Run value MgsRegRoot, reported by Volexity (2026-12-10) as VShell persistence in the July 2026 strategic web
+  compromise of a Tibetan news site. The key is matched without its hive prefix because Sysmon writes HKCU as HKU\<SID> while other
+  sensors use HKCU or HKEY_CURRENT_USER. The data of the value is not published, so it is not matched: read Details to find the
+  executable that starts at logon. High confidence on match; the operator can change the name at no cost.
+references:
+  - https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html
+  - https://attack.mitre.org/techniques/T1547/001/
+author: Jarmi
+date: 2026/12/28
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith: '\Software\Microsoft\Windows\CurrentVersion\Run\MgsRegRoot'
+  condition: selection
+falsepositives:
+  - None known. Explain any occurrence of this value name before closing the alert
+
+level: high

@@ -1,3 +1,21 @@
+## 2026.12.28 — Day 185 — StormBamboo: flood-victim appeals from a hijacked Nepalese government mailbox deliver HEADACHE and Sliver
+
+### Added
+- `days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/` — Volexity (2026-12-10): China-nexus StormBamboo mailed 200+ Tibetan and Nepalese targets from a compromised Bagmati Provincial Government account; a nested TAR.GZ/ZIP launches the HEADACHE loader, which fetches Donut-packed shellcode with Sliver and beacons to one domain. Includes the VShell and NIMPLANT chains of June and July.
+- Sigma (4): HEADACHE/Sliver domain lookups; lure archive written to disk; Run value MgsRegRoot; MpDlpService.exe outside Defender folders (medium confidence).
+- KQL (3): network and DNS contacts; senders, attachments and links; archives, Run value and sideload.
+- YARA (1 file, 3 rules): HEADACHE config strings, large OLE object in DOCX, lure container names; all low confidence.
+- Suricata (1 file, 8 sids 3185000001-3185000008): DNS, SNI, host, shellcode URI, lure URI, three addresses.
+- PEAK hunts (3): trusted sender and lure; nested archive and sideloading; 60 s beacon and VShell persistence.
+- `iocs.csv` (29 entries, no hashes: source tables not reachable). No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, `acc-espionage` accent.
+- Website: film `2026-12e`, hook, line and 10 glossary terms.
+
+### Pedagogy
+- A trusted sender is not a trusted file: detect on the file chain and the beacon.
+- Nested archives lose Mark of the Web cheaply; a Defender binary in a user folder is a sideload until proven otherwise.
+- Open-source implants weaken attribution by malware; infrastructure and victimology carry more weight.
+
 ## 2026.12.24 — Day 184 — pymilvus 3.0.6: credential stealer published through the project's own trusted-publishing pipeline
 
 ### Added

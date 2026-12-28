@@ -1,0 +1,26 @@
+# Title: StormBamboo - HEADACHE delivery, Sliver C2, fake sites and VShell or NIMPLANT addresses
+# Author: Jarmi
+# Date: 2026-12-28
+# Reference: https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html (Volexity, 2026-12-10)
+# Variables (standard suricata.yaml address groups):
+#   $HOME_NET      address group - internal clients; add the resolver addresses if DNS is only visible behind the resolver
+#   $EXTERNAL_NET  address group - everything outside the organization
+# Coverage:
+#   3185000001 DNS query, 3185000002 TLS SNI, 3185000003 HTTP host: delivery, C2 and fake site names
+#   3185000004 HEADACHE request for the shellcode (host blog.tibetanmonasteries.com and /?=21763)
+#   3185000005 HTTP download with the flood lure archive name, from any host
+#   3185000006 and 3185000007 connection to an implant address on its published port; 3185000008 address with no published port
+# Notes: Sliver C2 is reported on port 443, so the HTTP rules (003, 004, 005) are expected to need TLS inspection. Without it use 001 and 002.
+#        http.uri is normalized, so the encoded spaces of the lure link are matched as plain spaces.
+#        The transport of the published ports is not stated; 006 and 007 assume TCP.
+#        The compromised Indian delivery sites are left out on purpose: they are real services and an alert on them alone is noise.
+# Confidence: 001-004 high for contact with the names in the period of the report; 005 medium; 006 and 007 medium; 008 low.
+#             Contact does not prove execution. Names and addresses age: re-validate before blocking.
+alert dns $HOME_NET any -> any any (msg:"JARMI StormBamboo - DNS query for HEADACHE, Sliver C2 or fake site domain"; dns.query; pcre:"/(^|\.)((blog|file)\.tibetanmonasteries\.com|cdn\.cloudshare\.sbs|lantern\.it\.com|tibet-library\.shop)$/i"; reference:url,thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html; classtype:trojan-activity; sid:3185000001; rev:1; metadata:created_at 2026_12_28, confidence high;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI StormBamboo - TLS SNI for HEADACHE, Sliver C2 or fake site domain"; flow:established,to_server; tls.sni; pcre:"/(^|\.)((blog|file)\.tibetanmonasteries\.com|cdn\.cloudshare\.sbs|lantern\.it\.com|tibet-library\.shop)$/i"; reference:url,thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html; classtype:trojan-activity; sid:3185000002; rev:1; metadata:created_at 2026_12_28, confidence high;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI StormBamboo - HTTP host for HEADACHE, Sliver C2 or fake site domain"; flow:established,to_server; http.host; pcre:"/(^|\.)((blog|file)\.tibetanmonasteries\.com|cdn\.cloudshare\.sbs|lantern\.it\.com|tibet-library\.shop)$/"; reference:url,thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html; classtype:trojan-activity; sid:3185000003; rev:1; metadata:created_at 2026_12_28, confidence high;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI StormBamboo - HEADACHE request for Donut packed Sliver shellcode"; flow:established,to_server; http.host; content:"blog.tibetanmonasteries.com"; fast_pattern; http.uri; content:"/?=21763"; reference:url,thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html; classtype:trojan-activity; sid:3185000004; rev:1; metadata:created_at 2026_12_28, confidence high;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI StormBamboo - HTTP request for flood lure archive Information on the deceased"; flow:established,to_server; http.uri; content:"Information on the deceased"; nocase; fast_pattern; reference:url,thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html; classtype:trojan-activity; sid:3185000005; rev:1; metadata:created_at 2026_12_28, confidence medium;)
+alert tcp $HOME_NET any -> 92.38.178.53 65532 (msg:"JARMI StormBamboo - connection attempt to VShell or NIMPLANT address on port 65532"; flow:to_server; flags:S,CE; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html; classtype:trojan-activity; sid:3185000006; rev:1; metadata:created_at 2026_12_28, confidence medium;)
+alert tcp $HOME_NET any -> 38.180.190.94 55662 (msg:"JARMI StormBamboo - connection attempt to VShell or NIMPLANT address on port 55662"; flow:to_server; flags:S,CE; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html; classtype:trojan-activity; sid:3185000007; rev:1; metadata:created_at 2026_12_28, confidence medium;)
+alert ip $HOME_NET any -> 13.215.177.53 any (msg:"JARMI StormBamboo - traffic to VShell or NIMPLANT address with no published port (weak)"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html; classtype:trojan-activity; sid:3185000008; rev:1; metadata:created_at 2026_12_28, confidence low;)

@@ -1,0 +1,52 @@
+// Title: StormBamboo - mail from published senders, lure attachment names and links to delivery hosts
+// Id: 05d1bd1e-cd71-489e-a719-b0d04d015ad6
+// MITRE: T1566.001 (Spearphishing Attachment), T1566.002 (Spearphishing Link), T1586.002 (Compromise Accounts: Email Accounts)
+// Reference: https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html (Volexity, 2026-12-10)
+// Author: Jarmi
+// Date: 2026-12-28
+// Tested on: syntax review only, not run on live data (Microsoft Defender XDR advanced hunting schema, Defender for Office 365)
+// Confidence: high for sender_published, url_flood_lure and url_campaign_host, medium for attachment_lure_name, low for the other rows.
+// FP notes: b1788@tpech.gov.tw is a compromised account of a real hospital, so older or later mail from it can be genuine. The compromised
+//           Indian sites are real; their links count as weak unless the link ends in an archive name. The address of the abused Bagmati
+//           mailbox and the exact subjects are not in the material used here: hunts/peak_h1 covers that gap.
+let lookback = 30d;
+let senders = dynamic(["itdalailama@proton.me", "dalailamasoffice@proton.me", "dalailamait@proton.me", "abhishek.gaurav@echelonedge.com", "b1788@tpech.gov.tw"]);
+let campaignHosts = @"(^|\.)(blog\.tibetanmonasteries\.com|file\.tibetanmonasteries\.com|cdn\.cloudshare\.sbs|lantern\.it\.com|tibet-library\.shop)$";
+let compromised = @"(^|\.)(aiimsraipur\.edu\.in|oorja\.bsnl\.in|cdn\.jazenetworks\.com|vizagcitypolice\.gov\.in|doca\.gov\.in|nird\.gov\.in)$";
+let bySender = EmailEvents
+    | where Timestamp > ago(lookback)
+    | where SenderFromAddress in~ (senders) or SenderMailFromAddress in~ (senders)
+    | project NetworkMessageId, Signal = "sender_published", Detail = SenderFromAddress;
+let byAttachment = EmailAttachmentInfo
+    | where Timestamp > ago(lookback)
+    | extend Signal = case(
+        FileName contains "Information on the deceased" or FileName contains "Personal Resume - Xu Yiqing", "attachment_lure_name",
+        FileName =~ "Application Form.zip", "attachment_generic_name",
+        "none")
+    | where Signal != "none"
+    | project NetworkMessageId, Signal, Detail = FileName;
+let byUrl = EmailUrlInfo
+    | where Timestamp > ago(lookback)
+    | extend HostName = tolower(coalesce(UrlDomain, extract(@"^(?:[A-Za-z]+:\/\/)?([^\/:?#]+)", 1, Url)))
+    | extend Signal = case(
+        url_decode(Url) contains "Information on the deceased", "url_flood_lure",
+        HostName matches regex campaignHosts, "url_campaign_host",
+        HostName matches regex compromised and Url matches regex @"(?i)\.(tar\.gz|tgz|zip|rar|7z)($|[?#])", "url_compromised_site_archive",
+        HostName matches regex compromised, "url_compromised_site_weak",
+        "none")
+    | where Signal != "none"
+    | project NetworkMessageId, Signal, Detail = Url;
+union bySender, byAttachment, byUrl
+| summarize Signals = make_set(Signal), Details = make_set(Detail, 20) by NetworkMessageId
+| join kind=inner (EmailEvents
+    | where Timestamp > ago(lookback)
+    | project Timestamp, NetworkMessageId, SenderFromAddress, SenderMailFromAddress, SenderIPv4, RecipientEmailAddress, Subject, DeliveryAction,
+              LatestDeliveryLocation, AuthenticationDetails)
+    on NetworkMessageId
+| extend Priority = case(
+    set_has_element(Signals, "sender_published") or set_has_element(Signals, "url_flood_lure") or set_has_element(Signals, "url_campaign_host"), 1,
+    set_has_element(Signals, "attachment_lure_name") or set_has_element(Signals, "url_compromised_site_archive"), 2,
+    3)
+| project Priority, Timestamp, Signals, Details, SenderFromAddress, SenderMailFromAddress, SenderIPv4, RecipientEmailAddress, Subject,
+          DeliveryAction, LatestDeliveryLocation, AuthenticationDetails, NetworkMessageId
+| order by Priority asc, Timestamp desc

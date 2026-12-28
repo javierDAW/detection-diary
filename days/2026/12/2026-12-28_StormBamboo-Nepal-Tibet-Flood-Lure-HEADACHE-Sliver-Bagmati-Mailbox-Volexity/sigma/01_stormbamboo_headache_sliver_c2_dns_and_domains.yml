@@ -1,0 +1,44 @@
+title: StormBamboo HEADACHE and Sliver Domain Lookup
+id: 92a998b8-34d7-408e-b063-094d4636c3e5
+status: experimental
+description: |
+  Detects DNS queries for names that Volexity (2026-12-10) ties to StormBamboo: the HEADACHE delivery and Sliver C2 names
+  blog.tibetanmonasteries.com, file.tibetanmonasteries.com and cdn.cloudshare.sbs, the fake Lantern VPN site lantern.it.com and the
+  fake library site tibet-library.shop. High confidence for the period of the report (March to September 2026); re-validate the names
+  before treating a later hit as live C2. A lookup of the two fake sites shows exposure, not execution.
+  The compromised Indian delivery sites are deliberately NOT matched because they are real public services; see kql/k1 and kql/k2.
+  The parent tibetanmonasteries.com is not matched because the reporting names only the two subdomains.
+references:
+  - https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html
+  - https://securityonline.info/stormbamboo-nepal-flood-spear-phishing/
+  - https://attack.mitre.org/techniques/T1071/001/
+author: Jarmi
+date: 2026/12/28
+tags:
+  - attack.command-and-control
+  - attack.t1071.001
+  - attack.t1105
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+      - 'blog.tibetanmonasteries.com'
+      - 'file.tibetanmonasteries.com'
+      - 'cdn.cloudshare.sbs'
+      - 'lantern.it.com'
+      - 'tibet-library.shop'
+  selection_subdomain:
+    QueryName|endswith:
+      - '.blog.tibetanmonasteries.com'
+      - '.file.tibetanmonasteries.com'
+      - '.cdn.cloudshare.sbs'
+      - '.lantern.it.com'
+      - '.tibet-library.shop'
+  condition: selection_exact or selection_subdomain
+falsepositives:
+  - Security staff, URL scanners or sandboxes that open the published indicators
+  - Later re-registration or sinkholing of a listed name
+
+level: high

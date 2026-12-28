@@ -1,0 +1,38 @@
+title: StormBamboo MpDlpService Executed Outside Microsoft Defender Directories
+id: 6bc7733c-b2e1-4c0e-8681-13c40762d5ce
+status: experimental
+description: |
+  Detects the Microsoft Defender binary MpDlpService.exe running outside the Defender directories. In the July 2026 chain reported by
+  Volexity (2026-12-10) video.zip carried a renamed MpDlpService.exe next to mpclient.dll, and running the EXE launched VShell. The
+  point is the sideload: a genuine binary loads a malicious mpclient.dll from its own folder. The reporting does not give the name on
+  disk, so the rule matches the file name and also the OriginalFileName in the version resource, which survives a rename.
+  Medium confidence: process creation does not show the DLL load. Confirm mpclient.dll in the same folder (kql/k3).
+references:
+  - https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html
+  - https://attack.mitre.org/techniques/T1574/002/
+author: Jarmi
+date: 2026/12/28
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.defense-evasion
+  - attack.t1574.002
+  - attack.t1036
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\MpDlpService.exe'
+  selection_original_name:
+    OriginalFileName: 'MpDlpService.exe'
+  filter_defender_paths:
+    Image|startswith:
+      - 'C:\Program Files\Windows Defender\'
+      - 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
+  condition: (selection_image or selection_original_name) and not filter_defender_paths
+falsepositives:
+  - Systems with Windows or ProgramData on a drive other than C (adapt the filter)
+  - Defender platform packages unpacked for testing, imaging or offline servicing
+
+level: high

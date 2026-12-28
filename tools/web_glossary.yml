@@ -110,6 +110,7 @@ techniques:
   T0888: [Remote system information discovery, "The attacker reads what a controller is and how it is set up."]
   T0846: [Remote system discovery, "The attacker looks for controllers on the network."]
   T0826: [Loss of availability, "The industrial process or its service stops."]
+  T1586: [Compromise accounts, "The attacker takes over somebody else's real account and uses it for the attack."]
 terms:
   AiTM: "Adversary-in-the-middle: a page that relays your sign-in to the real service and keeps the session."
   MFA: "Multi-factor authentication: a second proof besides the password."
@@ -151,3 +152,13 @@ terms:
   provenance: "Signed proof of where and how a package was built."
   LLM: "Large language model, the technology behind AI assistants."
   PRT: "Primary Refresh Token: the Entra token that keeps a device signed in."
+  Mark of the Web: "A label that Windows puts on files from the internet, so that it can warn you before you open them."
+  Sliver: "An open-source remote control tool that lets an operator give orders to a machine."
+  DLL side-loading: "A trusted program is made to load a malicious library that sits in the same folder."
+  sideload: "Making a trusted program load a malicious library that sits in the same folder."
+  loader: "A small program whose job is to fetch or start the next piece of malware."
+  shellcode: "A small block of raw machine code that can run directly in memory."
+  Donut: "A public tool that turns a program into code that runs directly in memory."
+  implant: "Malware that stays on a machine and waits for orders."
+  beacon: "The regular call that malware makes to its server to ask for orders."
+  jitter: "A random change in the time between calls, so that the rhythm is harder to notice."

@@ -1,0 +1,42 @@
+// Title: StormBamboo - contact with HEADACHE and Sliver domains, fake sites, VShell or NIMPLANT addresses and compromised delivery sites
+// Id: 94cc412c-9ce9-4299-89bd-aea04496808a
+// MITRE: T1071.001 (Web Protocols), T1105 (Ingress Tool Transfer), T1189 (Drive-by Compromise), T1566.002 (Spearphishing Link)
+// Reference: https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html (Volexity, 2026-12-10)
+// Author: Jarmi
+// Date: 2026-12-28
+// Tested on: syntax review only, not run on live data (Microsoft Defender XDR advanced hunting schema)
+// Confidence: high for c2_domain, medium for fake_site and ip_and_port, low for ip_only and compromised_legit_site.
+// FP notes: the compromised Indian sites are real public services. Do NOT block or escalate on them alone; they are kept as exposure context.
+//           IP addresses can be reassigned. No port is published for 13.215.177.53, so it can only reach ip_only.
+//           The flood wave dates to 2026-09-02; Defender XDR keeps 30 days, so use Sentinel or proxy archives for that window.
+let lookback = 30d;
+let c2 = @"(^|\.)(blog\.tibetanmonasteries\.com|file\.tibetanmonasteries\.com|cdn\.cloudshare\.sbs)$";
+let fakeSites = @"(^|\.)(lantern\.it\.com|tibet-library\.shop)$";
+let compromised = @"(^|\.)(aiimsraipur\.edu\.in|oorja\.bsnl\.in|cdn\.jazenetworks\.com|vizagcitypolice\.gov\.in|doca\.gov\.in|nird\.gov\.in)$";
+let implantIps = dynamic(["92.38.178.53", "38.180.190.94", "13.215.177.53"]);
+let net = DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | extend Extra = parse_json(tostring(AdditionalFields))
+    | extend HostName = tolower(coalesce(tostring(Extra.query), extract(@"^(?:[A-Za-z]+:\/\/)?([^\/:?#]+)", 1, RemoteUrl)))
+    | project Timestamp, DeviceName, HostName, RemoteIP, RemotePort, RemoteUrl, ActionType,
+              Initiator = InitiatingProcessFileName, InitiatorPath = InitiatingProcessFolderPath, Account = InitiatingProcessAccountName;
+let dns = DeviceEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType == "DnsQueryResponse"
+    | extend HostName = tolower(tostring(parse_json(tostring(AdditionalFields)).DnsQueryString))
+    | project Timestamp, DeviceName, HostName, RemoteIP = "", RemotePort = int(null), RemoteUrl = "", ActionType,
+              Initiator = InitiatingProcessFileName, InitiatorPath = InitiatingProcessFolderPath, Account = InitiatingProcessAccountName;
+union net, dns
+| extend Match = case(
+    HostName matches regex c2, "c2_domain",
+    (RemoteIP == "92.38.178.53" and RemotePort == 65532) or (RemoteIP == "38.180.190.94" and RemotePort == 55662), "ip_and_port",
+    HostName matches regex fakeSites, "fake_site",
+    RemoteIP in (implantIps), "ip_only",
+    HostName matches regex compromised, "compromised_legit_site",
+    "none")
+| where Match != "none"
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(), Hosts = make_set(HostName, 20), IPs = make_set(RemoteIP, 20),
+            Ports = make_set(RemotePort, 10), Urls = make_set(RemoteUrl, 20), InitiatorPaths = make_set(InitiatorPath, 10)
+    by DeviceName, Account, Initiator, Match
+| extend Priority = case(Match == "c2_domain", 1, Match == "ip_and_port", 2, Match == "fake_site", 3, Match == "ip_only", 4, 5)
+| order by Priority asc, FirstSeen asc

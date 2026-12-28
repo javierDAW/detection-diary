@@ -1,0 +1,75 @@
+# Script for 28 December 2026
+
+@ 2026-12-28 | A real sender, a false appeal
+e evil "StormBamboo" 1,1
+m mail "Government mailbox" 2,1
+v vic "Recipient" 3,1
+p pc "Their PC" 4,1
+c srv "Command server" 5,1
+d adm "Defender" 1,2
+w web "Real Indian site" 2,2
+z box "TAR.GZ archive" 3,2
+> Floods hit Nepal and Tibet. About a week later, an urgent message asks people to verify the dead and the missing. It comes from a real government mailbox.
+e>m key
+m+evil
+m>v mail "urgent appeal"
+n 200 targets, and more
+= An email from a real government account.
+> The link goes to a real site in India that has also been broken into. There the archive is waiting.
+e>w file
+w+evil
+v>w ask
+w>z file
+$ Information on the deceased.tar.gz
+= A download from a real site.
+> The archive arrives on the PC. Inside there is not a document but a second archive, a ZIP.
+z>p file "ZIP inside"
+z+alarm
+$ TAR.GZ  ->  ZIP
+? What do the researchers suspect the second archive is for? | To make the download smaller | *To lose the warning mark | To keep the names private || Windows puts a mark on files from the internet, so that it can warn you. The researchers suspect that the mark is lost when Explorer extracts one archive from inside another.
+> When the ZIP is extracted, a small program called HEADACHE starts. Its job is to bring the next piece.
++h app "HEADACHE" 4,2
+p>h cmd
+h+evil
+h>c ask
+$$
+! blog.tibetanmonasteries[.]com/?=21763
+= A request to a name that sounds like a monastery.
+> What comes back is Sliver, a remote control tool that anyone can get. HEADACHE runs it in memory.
++x mem "Sliver in memory" 5,2
+c>h pkg
+h>x bug
+x+evil
+p+evil
+> Sliver calls the same server about once a minute. Its settings are a 60 second beacon and 30 seconds of jitter, which makes the rhythm less regular.
+x>c wave "port 443"
+c>x cmd
+x>c wave
+c+alarm
+$$
+$ beacon 60 s   jitter 30 s
+= One name, again and again, about every minute.
+> The defender isolates the PC and saves its memory before any restart. Then the server and the exact link are blocked, and not the whole Indian site.
+d>p lock
+p+lock
+p>d data "memory"
+d>w no "exact link"
+d>c no
+c+x
+~ An archive called Information on the deceased, and soon after a PC that calls one rare name about every minute.
+signal mail | A link to the flood archive | Links in email | kql/k2 | The sender is real, so look at the link. This query looks for the name of the archive, also when the spaces are written as %20.
+signal file | The archive is saved on a PC | Files on Windows | sigma/02, kql/k3 | It tells you who went further than reading the message. The name is easy to change, so finding nothing does not clear you.
+signal wave | A PC looks for the command server | DNS and network | sigma/01, kql/k1, suricata/stormbamboo | HEADACHE and Sliver use the same name. A hit is a reason to isolate the PC. Check the name again before you treat an old address as live.
+signal clock | One rare name, about once a minute | Proxy and firewall logs | | A person does not browse like that. No rule of the case measures the rhythm; the third hunt explains how to look for it.
+signal shield | A Defender program outside its folder | Processes on Windows | sigma/04, kql/k3 | This is from the July wave of the same group. The program is genuine, and it loads a false library that sits beside it.
+blind The real mailbox | The message comes from a real government account, and its address is not in the sources of this case. No rule can look for it by sender.
+blind The files inside the ZIP | Their names were not published in the sources we used, and we have no hashes. No rule names them.
+blind Inside the memory and the traffic | The rules see the name that Sliver calls. They do not see the program in memory, or the orders inside the connection.
+first Look in the mail for the link and the archive, and list who received it and who clicked.
+first Look for the command server in the DNS and proxy logs.
+first On each PC that appears, look for the archive and for what started from its folder.
+first Isolate the PCs with a confirmed contact, and save their memory before any restart.
+first Block the exact link and the command server.
+first Tell the real owner of the mailbox that it may be compromised.
+never Block the hacked Indian sites as a whole without checking. They are real sites that people use.
+never Trust a message only because it comes from a government address.

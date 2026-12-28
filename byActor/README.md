@@ -161,6 +161,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Storm-1849](./storm-1849/) | 1 |
 | [Storm-2945](./storm-2945/) | 1 |
 | [Storm-2949](./storm-2949/) | 1 |
+| [StormBamboo](./stormbamboo/) | 1 |
 | [SwimSnake](./swimsnake/) | 1 |
 | [T-APT-17](./t-apt-17/) | 1 |
 | [TA419](./ta419/) | 1 |

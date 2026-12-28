@@ -1,0 +1,41 @@
+title: StormBamboo Lure Archive or Resume Document Written to Disk
+id: f850a61f-297a-46d6-b5c8-4632a715b5b1
+status: experimental
+description: |
+  Detects file names from two StormBamboo delivery chains reported by Volexity (2026-12-10): the Nepal-Tibet flood lure
+  "Information on the deceased.tar.gz" (a tar.gz that holds a ZIP, which leads to HEADACHE) and the Taiwan chain, where a Word resume
+  with an embedded OLE object extracts "Application Form.zip", which writes HEADACHE. The first name and the resume title are specific.
+  "Application Form.zip" alone is a generic name and is low confidence, so the rule as a whole is medium: check the source, the
+  writing process and the next files on the host. File names are trivial for the operator to change.
+references:
+  - https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html
+  - https://securityonline.info/stormbamboo-nepal-flood-spear-phishing/
+author: Jarmi
+date: 2026/12/28
+tags:
+  - attack.initial-access
+  - attack.execution
+  - attack.defense-evasion
+  - attack.t1566.001
+  - attack.t1566.002
+  - attack.t1204.002
+  - attack.t1553.005
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_flood_lure:
+    TargetFilename|contains:
+      - 'Information on the deceased'
+      - 'Information%20on%20the%20deceased'
+  selection_resume_chain:
+    TargetFilename|contains:
+      - 'Application Form.zip'
+      - 'Personal Resume - Xu Yiqing'
+  condition: selection_flood_lure or selection_resume_chain
+falsepositives:
+  - Human resources, school or public office staff who handle a legitimate file named Application Form.zip
+  - Relief or civil registry staff with unrelated documents about deceased persons
+  - Analysts who store the sample or a report about it
+
+level: medium

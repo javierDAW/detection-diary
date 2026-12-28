@@ -27,4 +27,4 @@ Source of truth: each day's `README.md` frontmatter.
 | [saas](./saas/) | 1 |
 | [supply-chain](./supply-chain/) | 36 |
 | [vmware-esxi](./vmware-esxi/) | 2 |
-| [windows](./windows/) | 104 |
+| [windows](./windows/) | 105 |

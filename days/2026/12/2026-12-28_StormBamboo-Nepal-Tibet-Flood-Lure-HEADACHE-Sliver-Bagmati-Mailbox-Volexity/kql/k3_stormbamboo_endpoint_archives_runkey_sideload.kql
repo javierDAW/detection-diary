@@ -1,0 +1,51 @@
+// Title: StormBamboo - lure archives, VShell Run value MgsRegRoot and MpDlpService.exe with mpclient.dll outside Defender directories
+// Id: 041860f9-3bb1-4b31-83b1-01a864a929f0
+// MITRE: T1204.002 (Malicious File), T1547.001 (Registry Run Keys), T1574.002 (DLL Side-Loading), T1553.005 (Mark-of-the-Web Bypass)
+// Reference: https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html (Volexity, 2026-12-10)
+// Author: Jarmi
+// Date: 2026-12-28
+// Tested on: syntax review only, not run on live data (Microsoft Defender XDR advanced hunting schema)
+// Confidence: high for run_value_mgsregroot, medium for the MpDlpService and mpclient rows and lure_file_name, low for generic_file_name.
+// FP notes: Application Form.zip, video.zip and Dilemma.rar are weak names on their own. video.zip is matched only in a Downloads folder.
+//           Component store, update and imaging jobs can touch mpclient.dll; the Windows directory is excluded for that reason.
+//           Hashes exist in the vendor repository but could not be retrieved, so none are used.
+let lookback = 30d;
+let defenderPaths = @"(?i)^[a-z]:\\(Program Files( \(x86\))?\\Windows Defender|ProgramData\\Microsoft\\Windows Defender\\Platform|Windows)\\";
+let files = DeviceFileEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType in ("FileCreated", "FileRenamed", "FileModified")
+    | extend Signal = case(
+        FileName contains "Information on the deceased" or FileName contains "Information%20on%20the%20deceased"
+            or FileName contains "Personal Resume - Xu Yiqing", "lure_file_name",
+        FileName =~ "Application Form.zip" or FileName =~ "Dilemma.rar", "generic_file_name",
+        FileName =~ "video.zip" and FolderPath contains @"\Downloads\", "generic_file_name",
+        FileName =~ "mpclient.dll" and not(FolderPath matches regex defenderPaths), "mpclient_dll_written",
+        "none")
+    | where Signal != "none"
+    | project Timestamp, DeviceName, Signal, Detail = strcat(FolderPath, " origin=", FileOriginUrl),
+              Initiator = InitiatingProcessFileName, InitiatorCmd = InitiatingProcessCommandLine;
+let reg = DeviceRegistryEvents
+    | where Timestamp > ago(lookback)
+    | where RegistryValueName =~ "MgsRegRoot" and RegistryKey contains @"\CurrentVersion\Run"
+    | project Timestamp, DeviceName, Signal = "run_value_mgsregroot", Detail = strcat(RegistryKey, " = ", RegistryValueData),
+              Initiator = InitiatingProcessFileName, InitiatorCmd = InitiatingProcessCommandLine;
+let proc = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where FileName =~ "MpDlpService.exe" or ProcessVersionInfoOriginalFileName =~ "MpDlpService.exe"
+    | where not(FolderPath matches regex defenderPaths)
+    | project Timestamp, DeviceName, Signal = "mpdlpservice_unusual_path", Detail = strcat(FolderPath, " ", ProcessCommandLine),
+              Initiator = InitiatingProcessFileName, InitiatorCmd = InitiatingProcessCommandLine;
+let load = DeviceImageLoadEvents
+    | where Timestamp > ago(lookback)
+    | where FileName =~ "mpclient.dll" and not(FolderPath matches regex defenderPaths)
+    | project Timestamp, DeviceName, Signal = "mpclient_dll_loaded", Detail = strcat(FolderPath, " loaded by ", InitiatingProcessFolderPath),
+              Initiator = InitiatingProcessFileName, InitiatorCmd = InitiatingProcessCommandLine;
+union files, reg, proc, load
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Signals = make_set(Signal), Details = make_set(Detail, 20),
+            Initiators = make_set(Initiator, 10), InitiatorCmds = make_set(InitiatorCmd, 10) by DeviceName
+| extend SignalCount = array_length(Signals)
+| extend Priority = case(
+    set_has_element(Signals, "run_value_mgsregroot") or set_has_element(Signals, "mpdlpservice_unusual_path") or set_has_element(Signals, "mpclient_dll_loaded"), 1,
+    set_has_element(Signals, "lure_file_name") or set_has_element(Signals, "mpclient_dll_written"), 2,
+    3)
+| order by Priority asc, SignalCount desc, FirstSeen asc
