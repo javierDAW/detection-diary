@@ -1,0 +1,34 @@
+title: SUOMIRAT Host Binary vclreg.exe Run From the Themes Folder
+id: d9bbca6e-f8c3-46a8-9936-fbbed5f1fc51
+status: experimental
+description: |
+  Detects the SUOMIRAT host process reported by Elastic Security Labs (2026-12-18): a renamed, signed Embarcadero binary saved as
+  vclreg.exe under %APPDATA%\Microsoft\Windows\Themes\ and run with -q, which loads the module and calls DllRegisterServer.
+  The second branch matches a command line that names the vclx370 module.
+  The signature on the host binary is valid, so do not close the alert because the file is signed.
+  The .bpl name follows the Embarcadero runtime package naming style, so paths of an Embarcadero installation are filtered.
+references:
+  - https://elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke
+  - https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html
+author: Jarmi
+date: 2026/12/25
+tags:
+  - attack.defense-evasion
+  - attack.t1574.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_host:
+    Image|endswith: '\vclreg.exe'
+    Image|contains: '\AppData\Roaming\Microsoft\Windows\Themes\'
+  selection_module:
+    CommandLine|contains: 'vclx370'
+  filter_embarcadero:
+    Image|contains: '\Embarcadero\'
+  condition: selection_host or (selection_module and not filter_embarcadero)
+falsepositives:
+  - Delphi or C++Builder build and packaging scripts outside the Embarcadero folder that name a vclx370 package (second branch)
+  - Analysts who handle the sample
+
+level: high

@@ -1,0 +1,77 @@
+// Title: SUOMIRAT - files, hashes and persistence (query 1) and generated domain shape hunt (query 2)
+// Id: b6d92c1c-71a2-47d8-a463-dfc429316e1e
+// MITRE: T1574.002 (DLL Side-Loading), T1547.001 (Registry Run Keys / Startup Folder), T1053.005 (Scheduled Task), T1021.002 (SMB/Windows Admin Shares), T1568.002 (Domain Generation Algorithms)
+// Reference: https://elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke (Elastic Security Labs, 2026-12-18)
+// Author: Jarmi
+// Date: 2026-12-25
+// Tested on: syntax review only, not run on live data (Microsoft Defender XDR advanced hunting schema)
+// Confidence: query 1 high for published_hash, specific_file and themecache_run_value; medium for task_reference; low for generic_name.
+//             Query 2 is a HUNT ONLY, noisy and low confidence.
+// FP notes: vclx370.bpl and vclimg370.bpl follow the Embarcadero package naming style, so they count only inside the Themes folder.
+//           Many harmless domains end in four digits. In query 2, start with hosts that contact two or more such names.
+// Mutex:    Defender XDR has no mutex table. The name is Global\<hash>, an FNV-1a hash of "suomi_com_guard_" plus the computer name, so it
+//           differs per host. Check it with live response or a memory image; do not use one published value as a fleet-wide indicator.
+// Usage:    run the two queries one at a time.
+
+// Query 1: files, hashes and persistence
+let lookback = 30d;
+let hashes = dynamic([
+    "2e6d1fbb7b63f4f284931d61a4fe8d7ca796812d14350289e5cab82e9862b48f",
+    "8232e7c54717dd64532a0942a2e16d59c9713ba73ad4028922b039527515d0b1",
+    "182464195b349309998c3eb07ae16e5fcaa12867f16089c6d946880c9a3ea87c",
+    "ed3c5de5a9a9a3082b3e66d3138e866d26435b3a9eb518ebc05d4242ea77cfa0",
+    "8b2658a47e119be434d91ef43784de82426265541f871adf2d28f03a1f3418ce"]);
+let files = DeviceFileEvents
+    | where Timestamp > ago(lookback)
+    | extend InThemes = FolderPath has @"\Microsoft\Windows\Themes"
+    | extend Match = case(
+        SHA256 in (hashes), "published_hash",
+        FileName in~ ("vclx370.dat", "vclimg370-host.exe", "ThemeCache.cmd", "somedaysomeyear.VON") or FileName endswith ".vclimg370.tmp", "specific_file",
+        InThemes and FileName in~ ("vclreg.exe", "vclx370.bpl", "vclimg370.bpl", "v.txt"), "specific_file",
+        FileName =~ "thumbcache_idx.db" and FolderPath has @"\Explorer\b0", "specific_file",
+        InThemes and FileName in~ ("t", "success.txt"), "generic_name",
+        "none")
+    | where Match != "none"
+    | project Timestamp, DeviceName, Match, ActionType, Item = FolderPath, Data = SHA256, Initiator = InitiatingProcessFileName,
+              Account = coalesce(RequestAccountName, InitiatingProcessAccountName), RemoteSource = RequestSourceIP;
+let runvalue = DeviceRegistryEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType == "RegistryValueSet" and RegistryValueName =~ "ThemeCache" and RegistryKey endswith @"\CurrentVersion\Run"
+    | project Timestamp, DeviceName, Match = "themecache_run_value", ActionType, Item = RegistryKey, Data = RegistryValueData, Initiator = InitiatingProcessFileName,
+              Account = InitiatingProcessAccountName, RemoteSource = "";
+let tasks = DeviceEvents
+    | where Timestamp > ago(lookback)
+    | where ActionType in ("ScheduledTaskCreated", "ScheduledTaskUpdated")
+    | extend Details = tostring(AdditionalFields)
+    | where Details has_any ("vclreg", "vclx370", "vclimg370", "ThemeCache")
+    | project Timestamp, DeviceName, Match = "task_reference", ActionType, Item = "scheduled task", Data = Details, Initiator = InitiatingProcessFileName,
+              Account = InitiatingProcessAccountName, RemoteSource = "";
+union files, runvalue, tasks
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(), Actions = make_set(ActionType, 5), Items = make_set(Item, 20),
+            Data = make_set(Data, 20), Initiators = make_set(Initiator, 10), RemoteSources = make_set(RemoteSource, 10)
+    by DeviceName, Account, Match
+| extend Priority = case(Match in ("published_hash", "specific_file"), 1, Match == "themecache_run_value", 2, Match == "task_reference", 3, 4)
+| order by Priority asc, FirstSeen asc
+
+// Query 2: HUNT ONLY - low prevalence lookups that have the shape of the generated domains
+// The shape is inferred from the published names: 6 to 12 letters, four digits, .com or .net. The regex allows a small margin.
+// KnownWord marks names that start with a word seen in a published name. That word list is incomplete.
+let shape = @"^[a-z]{5,13}[0-9]{4}\.(com|net)$";
+let words = @"^(sync|cdn|link|web|auth|global|micro|stat|core|base)";
+DeviceEvents
+| where Timestamp > ago(14d)
+| where ActionType == "DnsQueryResponse"
+| extend Domain = tolower(tostring(parse_json(tostring(AdditionalFields)).DnsQueryString))
+| where Domain matches regex shape
+| extend KnownWord = Domain matches regex words
+| join kind=inner (DeviceEvents
+    | where Timestamp > ago(14d)
+    | where ActionType == "DnsQueryResponse"
+    | extend Domain = tolower(tostring(parse_json(tostring(AdditionalFields)).DnsQueryString))
+    | where Domain matches regex shape
+    | summarize Prevalence = dcount(DeviceId) by Domain
+    | where Prevalence <= 5) on Domain
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), DistinctNames = dcount(Domain), WithKnownWord = dcountif(Domain, KnownWord),
+            Names = make_set(Domain, 30), Initiators = make_set(InitiatingProcessFileName, 10)
+    by DeviceId, DeviceName
+| order by WithKnownWord desc, DistinctNames desc

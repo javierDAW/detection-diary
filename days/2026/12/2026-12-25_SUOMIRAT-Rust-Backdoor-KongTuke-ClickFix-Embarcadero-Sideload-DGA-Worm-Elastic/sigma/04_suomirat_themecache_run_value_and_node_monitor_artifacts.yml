@@ -1,0 +1,35 @@
+title: SUOMIRAT ThemeCache Run Value or Node.js Monitor Log
+id: 0d1897e6-6a38-4b61-99f9-8cffc5ad81e0
+status: experimental
+description: |
+  Detects two host artifacts of SUOMIRAT reported by Elastic Security Labs (2026-12-18): the fallback persistence value ThemeCache
+  under the user Run key, and the Node.js monitoring log thumbcache_idx.db in %LOCALAPPDATA%\Microsoft\Windows\Explorer\b0\.
+  Windows keeps its own thumbcache_idx.db one level higher, in the Explorer folder, so the b0 folder is the anomaly.
+  The rule reads two Sysmon event types (13 registry value set, 11 file create), so it uses the sysmon service instead of one
+  generic category. Split it into registry_set and file_event if your backend maps categories only.
+  The implant also supports many other persistence points on operator request; they are not covered here.
+references:
+  - https://elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke
+  - https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html
+author: Jarmi
+date: 2026/12/25
+tags:
+  - attack.persistence
+  - attack.defense-evasion
+  - attack.t1547.001
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  selection_run_value:
+    EventID: 13
+    TargetObject|endswith: '\CurrentVersion\Run\ThemeCache'
+  selection_node_monitor_log:
+    EventID: 11
+    TargetFilename|endswith: '\Microsoft\Windows\Explorer\b0\thumbcache_idx.db'
+  condition: selection_run_value or selection_node_monitor_log
+falsepositives:
+  - A desktop customization tool that registers a Run value with the same name
+  - Analysts who detonate the sample
+
+level: high

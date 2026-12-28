@@ -1,0 +1,41 @@
+// Title: SUOMIRAT - ClickFix command from the Run dialog, bootstrap download and start of vclreg.exe
+// Id: aa1d52bd-d51c-4f8f-8029-a0c75c502452
+// MITRE: T1204.004 (Malicious Copy and Paste), T1059.003 (Windows Command Shell), T1105 (Ingress Tool Transfer), T1574.002 (DLL Side-Loading)
+// Reference: https://elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke (Elastic Security Labs, 2026-12-18)
+// Author: Jarmi
+// Date: 2026-12-25
+// Tested on: syntax review only, not run on live data (Microsoft Defender XDR advanced hunting schema)
+// Confidence: high for host_binary and published_domain, medium for ue_route, low for generic_run_dialog.
+// FP notes: generic_run_dialog is a hunting clue for any ClickFix lure and also hits administrators who paste curl or bitsadmin commands.
+//           RunMRU rows appear only if your sensor records that key. No RunMRU row does not mean that the dialog was not used.
+//           "cmd /v" enables delayed expansion, which can hide the URL or the tool name from a text match.
+let lookback = 30d;
+let route = @"(?i)\/ue\/[cxb]\/";
+let domains = @"(?i)(syncservice9638|cdnbox7258|linktrust1611|syncjob4080)\.com";
+let proc = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | extend Match = case(
+        FileName =~ "vclreg.exe" and FolderPath has @"\Microsoft\Windows\Themes", "host_binary",
+        ProcessCommandLine matches regex domains, "published_domain",
+        ProcessCommandLine matches regex route, "ue_route",
+        InitiatingProcessFileName =~ "explorer.exe" and FileName in~ ("curl.exe", "bitsadmin.exe") and ProcessCommandLine contains "http", "generic_run_dialog",
+        InitiatingProcessFileName =~ "explorer.exe" and FileName =~ "cmd.exe" and ProcessCommandLine matches regex @"(?i)\/v.*\/c" and ProcessCommandLine has_any ("curl", "bitsadmin", "http"), "generic_run_dialog",
+        "none")
+    | where Match != "none"
+    | project Timestamp, DeviceName, Source = "process", Match, Account = AccountName, Parent = InitiatingProcessFileName, Item = FolderPath, Data = ProcessCommandLine;
+let mru = DeviceRegistryEvents
+    | where Timestamp > ago(lookback)
+    | where RegistryKey has "RunMRU" and ActionType == "RegistryValueSet"
+    | extend Match = case(
+        RegistryValueData matches regex domains, "published_domain",
+        RegistryValueData matches regex route, "ue_route",
+        RegistryValueData has_any ("curl", "bitsadmin"), "generic_run_dialog",
+        "none")
+    | where Match != "none"
+    | project Timestamp, DeviceName, Source = "run_mru", Match, Account = InitiatingProcessAccountName, Parent = InitiatingProcessFileName, Item = RegistryKey, Data = RegistryValueData;
+union proc, mru
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(), Sources = make_set(Source, 2), Parents = make_set(Parent, 10),
+            Items = make_set(Item, 10), Commands = make_set(Data, 10)
+    by DeviceName, Account, Match
+| extend Priority = case(Match == "host_binary", 1, Match == "published_domain", 2, Match == "ue_route", 3, 4)
+| order by Priority asc, FirstSeen asc

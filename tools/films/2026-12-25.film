@@ -1,0 +1,83 @@
+# Script for 25 December 2026
+
+@ 2026-12-25 | The signature was real
+w web "Hacked WordPress site" 1,1
+v vic "Visitor" 2,1
+p pc "Their PC" 3,1
+d srv "Delivery server" 4,1
+c srv "Command server" 5,1
+a adm "Defender" 1,2
+> A person visits a WordPress site that has been broken into. A hidden script studies each visitor first. Then it shows a page that asks them to paste a command.
+w+evil
+v>w ask
+w>v cmd "paste this"
+= A page asks for a command in the Run box.
+> The visitor pastes it into the Run box of Windows. The command downloads a small script, and the script brings the rest.
+v>p cmd
+p>d ask
+d>p file "script"
+$ Run box -> curl.exe | bitsadmin | cmd /v /c
+! /ue/c/<id>
+= A download that starts from the Run box.
+> Two files land in the Themes folder. One is a genuine signed program with a new name, vclreg.exe. The other is an encrypted module.
++h app "vclreg.exe" 3,2
++k box "Encrypted module" 4,2
+d>h pkg
+d>k& lock
+h+ok
+$$
+$ %APPDATA%\Microsoft\Windows\Themes\
+! vclreg.exe   vclx370.dat
+? The signature of vclreg.exe is valid. What does that tell you? | That the program is safe here | That the download came from its maker | *Who made it, not what it will load || The program is genuine, so its signature is valid. The signature says nothing about the encrypted module in the same folder, and that is where the backdoor is.
+> The signed program loads the module. The module decrypts the backdoor and places it in memory by hand, so the Windows loader never sees it.
++m mem "Backdoor in memory" 5,2
+h>k cmd
+k>m bug
+m+evil
+p+evil
+$$
+$ vclreg.exe -q
+= On disk: a signed program and a file nobody can read.
+> The backdoor calls its server. It works out the server names from the date, and the names change every two days.
+m>c wave "HTTPS"
+c>m cmd
+c="New server name"
+m>c wave
+$$
+$ cdnhash8202[.]com   syncjob4080[.]com
+$ webupdate6281[.]net
+= Researchers took over three such names.
+n 170 addresses that called them in two weeks
+> The operator can also order it to copy itself to other PCs through shared folders. That order is in the code. The researchers have not seen it used.
++o pc "Other PC" 3,3
+c>m cmd "if ordered"
+p>o file "Themes folder"
+o+eye
+$$
+$ \\host\C$\Users\*\...\Themes\
+= Worth a search, even with no known case.
+> The defender isolates the PC and saves its memory before any restart. Then they look for the same folder and the same names on every other PC.
+a>p lock
+p+lock
+p>a data "memory"
+a>o ask
+a>c no
+c+x
+~ A download that starts from the Run box, and minutes later a program called vclreg.exe in the Themes folder.
+signal cmd | A download that starts from the Run box | Process creation on Windows | sigma/01, kql/k2 | This is the first thing the attack does on the PC. A command can be written so that its text is hidden, so finding nothing does not clear you.
+signal app | vclreg.exe runs from the Themes folder | Process creation on Windows | sigma/02, kql/k2 | The signature is valid, so look at the folder and the name. Do not close the alert because the file is signed.
+signal file | The module or its start script is saved | Files on Windows | sigma/03, kql/k3 | The names are vclx370.dat, vclimg370.bpl and ThemeCache.cmd. On another PC, they can mean that the worm was used.
+signal key | A start entry called ThemeCache | Run key in the Windows registry | sigma/04, kql/k3 | It starts the backdoor again at sign-in. It is only the fallback method, so a PC without it can still be infected.
+signal wave | A PC looks for a published server name | DNS and network | sigma/05, kql/k1, suricata/suomirat | Three of the names now belong to researchers. A call to one of them does not reach the attacker, but the PC is probably infected.
+signal link | Rare names made of a word and four digits | DNS | kql/k3 | This is how you look for names that nobody has published yet. It is noisy: many harmless names look the same.
+blind The backdoor in memory | It is decrypted only there, and it can also run inside the Edge browser. A scan of the disk usually sees only the program that loads it.
+blind The names of tomorrow | New server names appear every two days. A list of known names is always late, and the search by shape is only a hint.
+blind The worm in action | It was not seen in use. The rules know the file names it would leave, but nobody has tested them against a real spread.
+first Search every PC for vclreg.exe in the Themes folder, vclx370 files and ThemeCache.
+first Search the DNS and proxy logs for the published names, and then for the shape of a word and four digits.
+first For each hit, find the website and the pasted command in the minutes before the first download.
+first Check the other PCs for files written to their Themes folder over the network.
+first Isolate the confirmed PCs and save their memory before any restart.
+first Rebuild each PC where the backdoor ran, and change the passwords and tokens that its user could reach.
+never Restart the PC before you save its memory.
+never Treat the six IP addresses inside the malware as its command servers. They are a list of things it watches for.

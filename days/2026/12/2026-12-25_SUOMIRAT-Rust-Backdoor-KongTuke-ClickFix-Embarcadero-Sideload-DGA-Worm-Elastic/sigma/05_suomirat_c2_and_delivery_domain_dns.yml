@@ -1,0 +1,60 @@
+title: SUOMIRAT and KongTuke Domain Lookup
+id: d621922b-cff5-4210-8170-5e2f5545189c
+status: experimental
+description: |
+  Detects DNS queries for the names that Elastic Security Labs (2026-12-18) publishes for SUOMIRAT: delivery and C2 domains, sample
+  output of the domain generation algorithm for 2026-11-30, the KongTuke controller glegchner.com and three generated names that
+  Elastic sinkholed (stattoken7426.com, corecrypt2705.net, basebyte4241.com).
+  A lookup of a sinkholed name does not reach the attacker, but it still points to an infected host.
+  A lookup of glegchner.com is expected from a compromised WordPress server, not from a workstation.
+  The algorithm produces new names every two days, so this list ages fast. Use the shape hunt in kql/k3 for later windows.
+references:
+  - https://elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke
+  - https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html
+author: Jarmi
+date: 2026/12/25
+tags:
+  - attack.command-and-control
+  - attack.t1568.002
+  - attack.t1071.001
+  - attack.t1105
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName:
+      - 'syncservice9638.com'
+      - 'cdnbox7258.com'
+      - 'linktrust1611.com'
+      - 'syncjob4080.com'
+      - 'webupdate6281.net'
+      - 'authmail8781.net'
+      - 'cdnhash8202.com'
+      - 'globalupdate7834.net'
+      - 'microrun2689.net'
+      - 'stattoken7426.com'
+      - 'corecrypt2705.net'
+      - 'basebyte4241.com'
+      - 'glegchner.com'
+  selection_subdomain:
+    QueryName|endswith:
+      - '.syncservice9638.com'
+      - '.cdnbox7258.com'
+      - '.linktrust1611.com'
+      - '.syncjob4080.com'
+      - '.webupdate6281.net'
+      - '.authmail8781.net'
+      - '.cdnhash8202.com'
+      - '.globalupdate7834.net'
+      - '.microrun2689.net'
+      - '.stattoken7426.com'
+      - '.corecrypt2705.net'
+      - '.basebyte4241.com'
+      - '.glegchner.com'
+  condition: selection_exact or selection_subdomain
+falsepositives:
+  - Security staff, URL scanners or sandboxes that open the published indicators
+  - Later re-registration of a listed name
+
+level: high

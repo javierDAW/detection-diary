@@ -1,0 +1,45 @@
+title: SUOMIRAT Payload, Startup Script and Marker Files
+id: 7364899b-3d8f-4da2-9b88-50cdd4d3250a
+status: experimental
+description: |
+  Detects creation of files that Elastic Security Labs (2026-12-18) ties to SUOMIRAT: the encrypted agent vclx370.dat, the modules
+  vclx370.bpl and vclimg370.bpl, vclimg370-host.exe, .vclimg370.tmp, the startup script ThemeCache.cmd, the debug log v.txt in the
+  Themes folder and the marker C:\somedaysomeyear.VON.
+  The .bpl names follow the Embarcadero runtime package naming style, so they are matched only inside the Themes folder.
+  A write to a Themes or Startup path by a remote session can be worm staging. Elastic describes the worm as operator-triggered and
+  did not see it in telemetry. The generic names "t" and success.txt are left to kql/k3.
+references:
+  - https://elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke
+  - https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html
+author: Jarmi
+date: 2026/12/25
+tags:
+  - attack.defense-evasion
+  - attack.persistence
+  - attack.command-and-control
+  - attack.t1574.002
+  - attack.t1547.001
+  - attack.t1105
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_specific_name:
+    TargetFilename|endswith:
+      - '\vclx370.dat'
+      - '\vclimg370-host.exe'
+      - '.vclimg370.tmp'
+      - '\ThemeCache.cmd'
+      - ':\somedaysomeyear.VON'
+  selection_themes_folder:
+    TargetFilename|endswith:
+      - '\Microsoft\Windows\Themes\vclreg.exe'
+      - '\Microsoft\Windows\Themes\vclx370.bpl'
+      - '\Microsoft\Windows\Themes\vclimg370.bpl'
+      - '\Microsoft\Windows\Themes\v.txt'
+  condition: selection_specific_name or selection_themes_folder
+falsepositives:
+  - Analysts who store or detonate the sample
+  - An in-house script that happens to be named ThemeCache.cmd
+
+level: high

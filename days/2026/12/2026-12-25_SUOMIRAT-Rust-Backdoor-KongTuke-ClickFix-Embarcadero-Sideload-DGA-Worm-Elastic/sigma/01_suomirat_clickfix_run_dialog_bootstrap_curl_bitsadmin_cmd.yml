@@ -1,0 +1,60 @@
+title: SUOMIRAT ClickFix Bootstrap Fetch With Curl, Bitsadmin or Cmd
+id: 62759505-9e45-45b4-b1a4-6b81a33106dd
+status: experimental
+description: |
+  Detects the ClickFix paste-and-run stage that Elastic Security Labs (2026-12-18) describes for SUOMIRAT (cluster REF1732, delivered
+  through KongTuke). The Run dialog command uses curl.exe, bitsadmin or "cmd /v /c" to fetch a bootstrap script.
+  Published routes are /ue/c/ (script), /ue/x/ (host executable) and /ue/b/ (module).
+  Branch 1 needs a published route and any parent, because the bootstrap script itself can fetch the later routes.
+  Branch 2 needs explorer.exe as parent and a published delivery domain.
+  Branch 3 is a generic clue and is low confidence on its own: explorer.exe starts "cmd /v ... /c" with curl or bitsadmin in the line.
+  Exact lure command lines are not reproduced here. Delayed expansion (/v) can split strings, so a lure can evade all three branches.
+references:
+  - https://elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke
+  - https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html
+author: Jarmi
+date: 2026/12/25
+tags:
+  - attack.execution
+  - attack.command-and-control
+  - attack.t1204.004
+  - attack.t1059.003
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_tool:
+    Image|endswith:
+      - '\curl.exe'
+      - '\bitsadmin.exe'
+      - '\cmd.exe'
+  selection_route:
+    CommandLine|contains:
+      - '/ue/c/'
+      - '/ue/x/'
+      - '/ue/b/'
+  selection_explorer:
+    ParentImage|endswith: '\explorer.exe'
+  selection_domain:
+    CommandLine|contains:
+      - 'syncservice9638.com'
+      - 'cdnbox7258.com'
+      - 'linktrust1611.com'
+      - 'syncjob4080.com'
+  selection_cmd_switches:
+    Image|endswith: '\cmd.exe'
+    CommandLine|contains|all:
+      - '/v'
+      - '/c'
+  selection_cmd_downloader:
+    CommandLine|contains:
+      - 'curl'
+      - 'bitsadmin'
+  condition: (selection_tool and selection_route) or (selection_explorer and selection_tool and selection_domain) or (selection_explorer and selection_cmd_switches and selection_cmd_downloader)
+falsepositives:
+  - Unrelated web services whose URL contains a short /ue/ path
+  - Administrators or shortcuts that start cmd with delayed expansion and curl from the desktop (branch 3)
+  - Analysts who replay the published commands
+
+level: medium
