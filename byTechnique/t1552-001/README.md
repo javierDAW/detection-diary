@@ -4,11 +4,12 @@
 
 # Techniques: T1552.001
 
-34 day(s) covering this technique.
+35 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-27 | NemesIIS (CVE-2026-142748): one unauthenticated request runs code in IIS, then machine keys, web shells and sometimes ransomware | Multiple unattributed operators | [`2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/`](../../days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/) |
 | 2026-12-24 | pymilvus 3.0.6: a credential stealer published to PyPI through the project's own trusted-publishing pipeline | Unattributed (compromised sre-ci-robot automation account) | [`2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/`](../../days/2026/12/2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/) |
 | 2026-12-10 | HashiCorp CI compromise: two hijacked bot accounts push secret-stealing workflows to 12 repos and release-signing credentials are reported exposed | Unattributed (HashiCorp CI machine-user compromise) | [`2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/`](../../days/2026/12/2026-12-10_HashiCorp-CI-Bot-Compromise-12-Repos-Release-Signing-Secrets-Aikido-StepSecurity/) |
 | 2026-12-02 | Docker Sandboxes CVE-2026-136998: an approved credential binding is reused by a swapped kit version | No threat actor (vulnerability research, Endor Labs) | [`2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/`](../../days/2026/12/2026-12-02_Docker-Sandboxes-CVE-2026-136998-Credential-Binding-Kit-Version-Swap-Endor-Labs/) |

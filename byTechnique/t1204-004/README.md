@@ -4,11 +4,12 @@
 
 # Techniques: T1204.004
 
-5 day(s) covering this technique.
+6 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-25 | SUOMIRAT: a Rust backdoor delivered by ClickFix through KongTuke, hidden behind a signed Embarcadero binary, with an operator-triggered worm | REF1732 (Elastic cluster, unattributed) | [`2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/`](../../days/2026/12/2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/) |
 | 2026-12-21 | RandApp: suspected Iran-nexus espionage uses fake Atlantic Council and CBS News pages to deliver DotNetAgent and a Windows backdoor | Unnamed suspected Iran-nexus cluster (RandApp) | [`2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/`](../../days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/) |
 | 2026-11-27 | PavinLoader: MSBuild UsingTask loader with a trojanized phone-number library and a custom virtual machine | PavinLoader (unattributed loader family; Loader-as-a-Service hypothesis) | [`2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/`](../../days/2026/11/2026-11-27_PavinLoader-NovosUpdater-MSBuild-UsingTask-PhoneNumbers-dll-Custom-VM-Loader-Netskope/) |
 | 2026-08-10 | CaptiveCrunch: Midnight Blizzard (Storm-2945) turns hotel captive portals into an AitM malware and credential-theft channel | Storm-2945 | [`2026-08-10_CaptiveCrunch-MidnightBlizzard-CaptivePortal-AitM/`](../../days/2026/08/2026-08-10_CaptiveCrunch-MidnightBlizzard-CaptivePortal-AitM/) |

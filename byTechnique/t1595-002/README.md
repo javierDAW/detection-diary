@@ -4,11 +4,12 @@
 
 # Techniques: T1595.002
 
-20 day(s) covering this technique.
+21 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-26 | WordPress plugin exploitation run from a university firewall: 351,000 sites scanned, Alfa Team web shells on six | Unattributed WordPress operator (Censys) | [`2026-12-26_Censys-WordPress-Plugin-Exploit-Operator-University-OPNsense-Firewall-AlfaTeam-Webshell/`](../../days/2026/12/2026-12-26_Censys-WordPress-Plugin-Exploit-Operator-University-OPNsense-Firewall-AlfaTeam-Webshell/) |
 | 2026-12-12 | TURNTAG: STRUVITE's pylogix tool rewrites tag values on internet-exposed CompactLogix controllers | STRUVITE | [`2026-12-12_TURNTAG-STRUVITE-Pylogix-CIP-Tag-Writes-CompactLogix-Water-Utilities-Dragos/`](../../days/2026/12/2026-12-12_TURNTAG-STRUVITE-Pylogix-CIP-Tag-Writes-CompactLogix-Water-Utilities-Dragos/) |
 | 2026-11-29 | GeoServer unauthenticated RCE chain: x/WFS service bypass, XInclude file read and forged remember-me admin sessions | Unattributed (opportunistic exploitation) | [`2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/`](../../days/2026/11/2026-11-29_GeoServer-WFS-Chain-CVE-2026-120705-129243-129245-Unauth-RCE-KEV-watchTowr/) |
 | 2026-11-22 | Cairn: Chinese-nexus operator uses autonomous AI agents to find and exploit a MONAI Label zero-day (path traversal to sitecustomize.py root shell) | Unnamed China-nexus operator (Cairn framework) | [`2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/`](../../days/2026/11/2026-11-22_Cairn-AI-Agents-MONAI-Label-Zero-Day-Path-Traversal-sitecustomize-Root-Amazon/) |

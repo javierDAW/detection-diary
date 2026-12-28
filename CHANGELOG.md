@@ -1,4 +1,4 @@
-## 2026.12.28 — Day 185 — StormBamboo: flood-victim appeals from a hijacked Nepalese government mailbox deliver HEADACHE and Sliver
+## 2026.12.28 — Day 188 — StormBamboo: flood-victim appeals from a hijacked Nepalese government mailbox deliver HEADACHE and Sliver
 
 ### Added
 - `days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/` — Volexity (2026-12-10): China-nexus StormBamboo mailed 200+ Tibetan and Nepalese targets from a compromised Bagmati Provincial Government account; a nested TAR.GZ/ZIP launches the HEADACHE loader, which fetches Donut-packed shellcode with Sliver and beacons to one domain. Includes the VShell and NIMPLANT chains of June and July.
@@ -15,6 +15,47 @@
 - A trusted sender is not a trusted file: detect on the file chain and the beacon.
 - Nested archives lose Mark of the Web cheaply; a Defender binary in a user folder is a sideload until proven otherwise.
 - Open-source implants weaken attribution by malware; infrastructure and victimology carry more weight.
+
+## 2026.12.27 — Day 187 — NemesIIS (CVE-2026-142748): one unauthenticated request runs code in IIS, then machine keys, web shells and sometimes ransomware
+
+### Added
+- `days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/` — Huntress and others: exploitation of the ASP.NET runtime-compilation flaw from 2026-12-09, a day after the patch; w3wp.exe children, machine-key theft, web shells and ransomware on unpatched Server 2012 R2. Operators unattributed.
+- Sigma (4), KQL (3), YARA (1 file), Suricata (1 file, sids 3184000006-3184000011), PEAK hunts (3), `iocs.csv`, `kill_chain.svg` (template A).
+- `kev.md` — 0/3 CVEs on the cached KEV catalog; analyst note: reports say CVE-2026-142748 was added on 2026-12-09, not verified against the live catalog.
+- Website: film, hook, line and glossary terms.
+
+### Pedagogy
+- A 500 status code does not mean the exploit failed.
+- Patching closes the hole, not the web shell or the copied machine key: rotate keys and look for persistence.
+
+## 2026.12.26 — Day 186 — WordPress plugin exploitation run from a university firewall: 351,000 sites scanned, Alfa Team web shells on six
+
+### Added
+- `days/2026/12/2026-12-26_Censys-WordPress-Plugin-Exploit-Operator-University-OPNsense-Firewall-AlfaTeam-Webshell/` — Censys (via The Hacker News, 2026-12-25): an unidentified operator hosted tools and listeners on a university OPNsense firewall (103.69.197[.]43/44) and scanned upload plugins; six sites at five organizations got an Alfa Team shell, with `.htaccess` re-enabling PHP and re-upload after cleanup.
+- Sigma (4): `.htaccess` under wp-content; PHP in uploads or wp-content root; plugin paths (low); operator addresses.
+- KQL (3): web logs; Linux file events; plugin inventory against the published list.
+- YARA (1 file, 2 rules): generic Alfa Team shell; operator build paths (both low confidence).
+- Suricata (1 file, 6 sids 3186100001-3186100006).
+- PEAK hunts (3). `iocs.csv` (20 entries). `kev.md` — 1/9 CVEs on the cached KEV catalog (CVE-2026-87902).
+- `kill_chain.svg` — template A, canonical palette, `acc-other` accent.
+- Website: film, hook, line and glossary terms.
+
+### Pedagogy
+- Hosting the toolkit is not the same as launching the scans: do not attribute from an address.
+- Cleaning is not recovery: find how the shell returns.
+
+## 2026.12.25 — Day 185 — SUOMIRAT: a Rust backdoor delivered by ClickFix through KongTuke, with an operator-triggered worm
+
+### Added
+- `days/2026/12/2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/` — Elastic Security Labs (2026-12-18, cluster REF1732): ClickFix lures on compromised WordPress sites, a renamed signed Embarcadero host binary, an agent decrypted and mapped in memory, DGA, and a worm module that only the operator triggers.
+- Sigma (5), KQL (3 files), YARA (1 file, 3 rules), Suricata (1 file, 8 sids 3185100001-3185100008), PEAK hunts (3).
+- `iocs.csv` (31 entries, with the published hashes). No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, `acc-malware-re` accent.
+- Website: film, hook, line and glossary terms.
+
+### Pedagogy
+- ClickFix makes the user the execution step: detect the pasted command first.
+- Watchlists inside malware are intelligence about goals, not indicators.
 
 ## 2026.12.24 — Day 184 — pymilvus 3.0.6: credential stealer published through the project's own trusted-publishing pipeline
 

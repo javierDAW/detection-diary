@@ -4,12 +4,14 @@
 
 # Techniques: T1547.001
 
-20 day(s) covering this technique.
+22 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
 | 2026-12-28 | StormBamboo: a hijacked Nepalese government mailbox sends flood-victim appeals that deliver the HEADACHE loader and a Sliver implant | StormBamboo | [`2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/`](../../days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/) |
+| 2026-12-27 | NemesIIS (CVE-2026-142748): one unauthenticated request runs code in IIS, then machine keys, web shells and sometimes ransomware | Multiple unattributed operators | [`2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/`](../../days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/) |
+| 2026-12-25 | SUOMIRAT: a Rust backdoor delivered by ClickFix through KongTuke, hidden behind a signed Embarcadero binary, with an operator-triggered worm | REF1732 (Elastic cluster, unattributed) | [`2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/`](../../days/2026/12/2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/) |
 | 2026-12-22 | WhiteArmor ransomware: affiliate panel exposes per-victim Rust encryptors, a pxscan.sys BYOVD driver and destructive Linux preparation | WhiteArmor (new ransomware brand) | [`2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/`](../../days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/) |
 | 2026-12-15 | Contracon: an exposed staging server shows 238 FortiGate firewalls with a self-restoring forticloud-sync admin and ESXi lockers | Contracon affiliate (unattributed) | [`2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/`](../../days/2026/12/2026-12-15_Contracon-FortiGate-238-Forticloud-Sync-Automation-Stitch-Krybit-Gentlemen-ESXi-SOCRadar/) |
 | 2026-12-13 | Inside an exposed RMM malware panel: Native AOT agent, hidden RDP and a Phone Link locker that hands over MFA codes | Unattributed studiogalaktika RMM operator | [`2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/`](../../days/2026/12/2026-12-13_Studiogalaktika-NativeAOT-RMM-Panel-Hidden-RDP-PhoneLink-MFA-Locker-Cyderes/) |

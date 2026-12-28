@@ -4,11 +4,12 @@
 
 # Techniques: T1552.004
 
-11 day(s) covering this technique.
+12 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-27 | NemesIIS (CVE-2026-142748): one unauthenticated request runs code in IIS, then machine keys, web shells and sometimes ransomware | Multiple unattributed operators | [`2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/`](../../days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/) |
 | 2026-12-24 | pymilvus 3.0.6: a credential stealer published to PyPI through the project's own trusted-publishing pipeline | Unattributed (compromised sre-ci-robot automation account) | [`2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/`](../../days/2026/12/2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/) |
 | 2026-12-14 | PLUME CASTLE: FLASHHILL bootkit on NetScaler, SharePoint zero-day CVE-2026-56164 and the memory-only COLDSTART framework | PLUME CASTLE | [`2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/`](../../days/2026/12/2026-12-14_PLUME-CASTLE-UNC6851-FLASHHILL-NetScaler-Bootkit-SharePoint-CVE-2026-56164-COLDSTART-GTIG/) |
 | 2026-12-03 | GT13 inside Check Point management servers: CVE-2026-16232 driven through a hijacked Rejetto HFS relay | GT13 (GreyNoise Threat 13, unattributed) | [`2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/`](../../days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/) |

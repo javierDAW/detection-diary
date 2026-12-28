@@ -1,0 +1,68 @@
+# Script for 27 December 2026
+
+@ 2026-12-27 | One request, then the server's secrets
+e evil "Attacker" 1,1
+s srv "IIS web server" 3,1
+l log "IIS log" 5,1
+a adm "Administrator" 1,2
+k key "Machine key" 3,2
+> On Tuesday 8 December Microsoft fixes a flaw in classic ASP.NET, a part of Windows web servers that builds pages. The next day attackers are already using it.
+e>s link "one request"
+s+alarm
+n 3722 servers broken into by 15 December
+> The request is a very long web address with a curly quote in it. The server hands it to the page builder, and the quote breaks out of the code that the builder was writing.
+e>s link
+s>l data
+$ path over 259 characters, a curly quote, a cookieless-session token
+= The log shows an odd path. No file was uploaded.
+? The server answers with an error 500. Was the attack stopped? | Yes, 500 means it failed | *Not necessarily | Yes, because no file was uploaded || In one log, 66 of 128 exploit requests returned 500 and 47 returned 200. The code does not tell you if the attack worked, and this attack does not need to upload a file.
+> The attacker's code runs inside w3wp.exe, the program that serves the site, with the rights of the application.
+s-alarm
+s+evil
+$$
+$ w3wp.exe > cmd.exe > whoami
+= A web server program starts a shell.
+> Next it looks for secrets: the machine key that protects the site's sign-in cookies, database passwords and cloud keys.
+s>k ask
+k>e key "copied key"
+k+evil
+$$
+$ findstr machineKey connectionString ...
+= A search for machineKey, started by w3wp.exe.
+> Different attackers do different things next. Some leave a web shell, which is a page that takes orders. Others install a coin miner.
++h doc "Web shell" 4,2
+s>h cmd
+h+evil
+$$
+! _vti_<6 hex>.aspx in aspnet_client
+> Some old servers, Windows Server 2012 R2, have no fix. On those, ransomware was seen about 22 hours after the first request.
++o srv "Server 2012 R2" 5,2
+e>o link
+e>o lock
+o+evil
+o+lock
+$$
+$ files renamed to .sorry
+> On the other server, the administrator installs the update and restarts. The hole is closed, but the web shell and the copied key still work.
+a>s ok "update"
+s-evil
+s+ok
+h+eye
+k+eye
+= Fixed version confirmed. The key is still the old one.
+~ A web server program that starts a shell, often with a pair of vbc.exe compiler processes near it.
+signal cmd | The web server program starts a shell | Process creation on the web server | sigma/01, kql/k1 | Few websites need to run whoami or ipconfig. Some applications start a shell by design, so learn what is normal on yours.
+signal key | A search for machine keys | Process creation on the web server | sigma/02, kql/k1 | findstr looking for machineKey is what the attackers ran. An administrator who is changing the keys can do the same.
+signal file | Web shells and command results on disk | Web folders and C:\Windows\Temp | sigma/03 | The names to look for are _vti_ with six characters, and text files that begin with o_. Different attackers use different names.
+signal link | The request itself | IIS logs and network | kql/k2, suricata/nemesiis | A long path with a curly quote and pieces of code. A hit is an attempt and does not prove that the code ran.
+signal clock | Tasks that imitate the Edge updater | Process creation on the web server | sigma/04 | Some attackers use names like MicrosoftEdgeUpdateTask and four characters to come back. A task made without schtasks.exe is not seen.
+blind A key read from memory | PowerShell can read the keys from the running configuration and start no other program. No rule of the case sees it, so change the keys anyway.
+blind Requests that never reach the IIS log | Windows rejects many odd paths before IIS sees them. They are only in the HTTPERR log, and the log query does not read it. Search it by hand.
+first Compare the System.Web version of each server with the fixed versions. Limit access to the ones that are not fixed.
+first Search the IIS and HTTPERR logs from 8 December for the long path, and look for programs started by w3wp.exe.
+first Isolate the servers where code ran, and keep their memory and web folder.
+first Install the update and restart the server. Restarting only the site is not enough.
+first Remove web shells and tasks, or rebuild the server from a trusted image.
+first Change the machine keys, database passwords and cloud keys that the site could read.
+never Treat the update as the end of the response.
+never Use the status code to decide whether a server was broken into.

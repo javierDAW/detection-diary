@@ -97,6 +97,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Microsoft Defender Security Research (vulnerability disclosure, no threat actor)](./microsoft-defender-security-research-vulnerability-disclosure-no-threat-actor/) | 1 |
 | [Mini Shai-Hulud](./mini-shai-hulud/) | 1 |
 | [Multiple GNSS/AIS spoofing operators](./multiple-gnss-ais-spoofing-operators/) | 1 |
+| [Multiple unattributed operators](./multiple-unattributed-operators/) | 1 |
 | [NFCMultiPay](./nfcmultipay/) | 1 |
 | [Nexcorium](./nexcorium/) | 1 |
 | [Nexus Team](./nexus-team/) | 1 |
@@ -131,6 +132,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Qilin (Spikey Scorpius)](./qilin-spikey-scorpius/) | 1 |
 | [Qilin ransomware affiliate (Check Point CPR, medium confidence)](./qilin-ransomware-affiliate-check-point-cpr-medium-confidence/) | 1 |
 | [Quasar Linux](./quasar-linux/) | 1 |
+| [REF1732 (Elastic cluster, unattributed)](./ref1732-elastic-cluster-unattributed/) | 1 |
 | [REF7707](./ref7707/) | 1 |
 | [Red Lamassu](./red-lamassu/) | 1 |
 | [RedHook](./redhook/) | 1 |
@@ -235,6 +237,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [Unattributed NetScaler zero-day operators (suspected state-sponsored per Mandiant)](./unattributed-netscaler-zero-day-operators-suspected-state-sponsored-per-mandiant/) | 1 |
 | [Unattributed Plex2Shell exploitation](./unattributed-plex2shell-exploitation/) | 1 |
 | [Unattributed WWS PLC Reconfiguration Cluster](./unattributed-wws-plc-reconfiguration-cluster/) | 1 |
+| [Unattributed WordPress operator (Censys)](./unattributed-wordpress-operator-censys/) | 1 |
 | [Unattributed ccTLD registry hijack operator (Google disclosure 2026-10-06)](./unattributed-cctld-registry-hijack-operator-google-disclosure-2026-10-06/) | 1 |
 | [Unattributed e-crime (BumbleBee -> AdaptixC2 -> Akira)](./unattributed-e-crime-bumblebee-adaptixc2-akira/) | 1 |
 | [Unattributed fake-invitation phish-kit operator (ANY.RUN-tracked)](./unattributed-fake-invitation-phish-kit-operator-any-run-tracked/) | 1 |
