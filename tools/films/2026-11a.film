@@ -268,46 +268,73 @@ v vic "Employee" 3,1
 i id "Okta" 5,1
 s cloud "Company apps" 5,3
 l page "Leak site" 1,3
-> The day before, somebody buys a domain with the word legal and the name of your company. In minutes it has a page.
-e>f file
+> First, somebody buys a domain with the word legal and the name of your company. Within minutes it is behind Cloudflare, with a copy of your sign-in page.
+e>f file "copied page"
 f+mask
-= A new domain. There are thousands every day.
-> The phone rings. It is the legal department, there is something urgent, and the employee has to sign in on this page.
+$ legal-yourfirm.com   yourfirm.legal
+$ legaldept-yourfirm.com
+! no mail records: it is made for a call
+= A new domain with your name in it.
+> The phone rings. It is the legal department, there is something urgent, and the employee has to sign in on this page. Other visitors are sent to the real one, so they see nothing strange.
 e>v call "legal"
 v+alarm
+v>f ask "opens the page"
+$$
+$ the right visitor: the copy
+$ anybody else: the real sign-in page
+= One visit to that domain, during a call from outside.
+> She types her password. The caller uses it at once on the real page, and Okta asks for the second factor.
 v>f key "password"
-> The page asks for the password, and the caller uses it on the real one at the same time.
-f>i key
+f>e key
+e>i key "the same password"
 i>v ask "approve?"
-= A sign-in that waits for approval.
-> The employee has doubts about the notice on the phone. The voice explains that it is normal.
+$$
+$ password: correct
+$ second factor: waiting
+> The employee has doubts about the notice on her phone. The voice explains that it is normal, and she approves it.
 e>v talk "just approve"
 v>i ok
 i+x
-? The company has a second factor. Why does it not help? | It was badly configured | *The person approved it, because a voice asked her to | The caller broke it || A notice or a code can be passed to another person. A passkey cannot, because it checks the address of the page, and this one was false.
-> Now the attacker is inside, as the employee. The report recommends looking at whether they add their own phone, to come back later.
-i>e cert
+$$
+! user.authentication.auth_via_mfa  SUCCESS
+$ the person: right. The network: never seen
+= For Okta it is a perfect sign-in.
+? The company has a second factor. Why does it not help? | It was badly configured | *The person approved it, because a voice asked her to | The caller broke it || Okta asked "is it you?", and she said yes. But the sign-in on the other side was not hers. A code or a notice does not say who is going to use it.
+> Now the attacker is inside, as the employee. The next thing to look for is a new phone of his own as a second factor, because with it he does not need her any more.
+i>e cert "session"
 e+mask
+e>i ph "my phone too"
 e>s ask
-= The employee signed in from a new network.
-> They download everything that this account can see.
+$$
+! user.session.start         new network
+! user.mfa.factor.activate   minutes later
+= Two normal events. Together, and so close, they are not normal.
+> They download what this account can reach. With a single sign-on, one login opens many applications.
 s>e data
 s>e data
 s+alarm
-> And the name of the company appears on a page called INCEPTION, with a price.
+$$
+$ one login, all the applications
+! hundreds of downloads in an hour
+= A device that has never been here downloads more than anybody.
+> And the name of the company appears on a page called INCEPTION. They ask for money so that the data is not published.
 e>l data
 l+evil
-n 7 victims on the page
+n 7 companies named on the page
+$$
+$ no malware, no exploit, no CVE
 ~ A second factor approved from a network that the person has never used, and in the following minutes, a new authentication method.
-signal key | A new network, and then a new second factor | Okta or Entra sign-in log | kql/k2, sigma/03 | Half an hour between the two is too little for a coincidence. This is the best moment to cut it.
-signal wave | A visit to a domain with "legal" and your name | DNS and proxy | sigma/01, kql/k1, sigma/02 | Write your company's name in the rule. There are few honest reasons for that combination.
-signal data | Hundreds of downloads in an hour from a new device | Logs of the cloud applications | kql/k3, sigma/04 | It is late for the first file, but there is time for the others.
+tricks Why the second factor said yes | Nothing was broken here. Every system did what it was built to do, and that is what makes this attack interesting.
+trick ctl | The page follows the voice | In another report, Okta describes a panel made for these calls. The victim's browser appears on the operator's screen, and he chooses what she sees next: the password, the code or "approve the notice". That is how a page can agree with the voice. It is not known whether this group uses the same panel. | A visit to a domain with your name and the word legal, in the DNS or proxy logs.
+trick sms | A code works for whoever types it | A code proves that somebody has it, and not where it was typed. She writes it on the false page, and seconds later he writes it on the real one. With a notice it is the same: the phone asks about his sign-in, and she thinks that it is hers. | A correct sign-in, second factor included, from a network that this person has never used.
+trick key | A passkey looks at the address | A passkey belongs to one address, and the browser checks it before using it. On legal-yourfirm.com there is no key to use, however good the copy is. And there is nothing to read aloud on the phone either. Okta says that this kit does not get past it. | Nothing, because the attack stops here. Count how many people can still sign in with a code or a notice.
+signal key | A new network, and then a new second factor | Okta or Entra sign-in log | kql/k2, sigma/03 | Half an hour or less between the two. A new phone or a trip looks the same, so call the person on a number that you already know.
+signal wave | A visit to a domain with "legal" and your name | DNS and proxy | sigma/01, kql/k1, sigma/02 | Write your company's name in the rule before you use it. The law firm that works for you can also appear.
+signal data | Hundreds of downloads in an hour from a new device | Logs of the cloud applications | kql/k3, sigma/04 | It is late for the first file, but there is time for the others. The limit is 200, and it is a guess: adjust it.
 blind The call | It leaves nothing in your systems. Only the employee can tell you, and she will do it if she knows that nobody will punish her.
-blind The numbers and addresses | Almost nothing technical has been published. There is no list to block.
+blind The numbers and addresses | No phone number and no IP address have been published. There is no list to block, and no rule here has been run on real logs.
 first Speak with the person: who called, which page it was, and what she typed and approved.
-first Look at 24 hours of sign-ins, and mark the new networks.
-first Close the sessions, change the password and remove what was added after the call.
+first Close the sessions, change the password and remove every phone or key added after the call.
 first Block the domain, and look for other people who visited it.
 first Warn the staff and the help desk about the excuse of the legal department.
 never Blame the person who approved. Next time she will not call you.
-never Think that any second factor is enough. Passkeys did resist this kit.
