@@ -10,6 +10,8 @@ description: |
   curl to reach C2. Three selections: ftp.exe with an .ico on the command line (incl. -s: script mode),
   ftp.exe parented by explorer.exe with an .ico argument (LNK double-click), and ftp.exe spawning
   cmd.exe / more.com / curl.exe / schtasks.exe.
+  Since 2026-12-29 it also sees ftp.exe reading any script (-s:) when explorer.exe starts it: a renamed copy of ftp.exe with a script that
+  does not end in .ico got past the first version. Legacy jobs run from a scheduler or a batch file, not from explorer.exe.
   Honesty: derived from secondary reports of the FortiGuard Labs (Fortinet) 2026-11-02 research as
   relayed by Infosecurity Magazine, GBHackers, Hackread, Cyberpress, SOC Prime, OffSeq/OTX; the primary
   Fortinet blog was not read; no first-hand sample analysis. The exact LNK command line is not published,
@@ -19,6 +21,7 @@ references:
   - https://lolbas-project.github.io/lolbas/Binaries/Ftp/
 author: Jarmi
 date: 2026/11/09
+modified: 2026/12/29
 tags:
   - attack.execution
   - attack.t1204.002
@@ -42,7 +45,10 @@ detection:
       - '\curl.exe'
       - '\schtasks.exe'
       - '\powershell.exe'
-  condition: (selection_ftp_img and selection_ico_arg) or selection_child
+  selection_script_arg:   # any file name: what matters is that a double click gives ftp a list of orders
+    CommandLine|contains: '-s:'
+    ParentImage|endswith: '\explorer.exe'
+  condition: (selection_ftp_img and (selection_ico_arg or selection_script_arg)) or selection_child
 falsepositives:
   - Legacy batch automation that drives ftp.exe with a script file (-s:) is common, but a script with an .ico extension is not; review the parent (explorer.exe from a LNK is the campaign pattern).
   - Administrators using the ftp "!" shell escape interactively (rare on modern endpoints).

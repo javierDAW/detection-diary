@@ -105,7 +105,7 @@ Single-vessel jumps are noisy; the confirming signal is **spatial**. When **two 
 
 | Engine | File | Logic |
 |---|---|---|
-| Sigma | sigma/ais_position_kinematic_jump.yml | Per-MMSI position jump + implied-speed over threshold (Stage-1 PSE) |
+| Sigma | sigma/ais_position_kinematic_jump.yml | Per-MMSI position jump (1 km, published value 5 km) + implied-speed over threshold (Stage-1 PSE). A slow drift is not seen |
 | Sigma | sigma/ais_placeholder_mmsi_generic_label.yml | Placeholder MMSI (`000000`/`999999`) or generic vessel label |
 | Sigma | sigma/ais_static_identity_mismatch.yml | MID-flag mismatch or spoof-cluster membership (enriched) |
 | KQL | kql/ais_kinematic_jump.kql | Consecutive-fix haversine jump + implied knots over `AisPosition_CL` |

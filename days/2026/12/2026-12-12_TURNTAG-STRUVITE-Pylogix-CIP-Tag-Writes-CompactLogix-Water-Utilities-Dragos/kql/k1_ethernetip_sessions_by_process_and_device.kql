@@ -18,7 +18,8 @@ DeviceNetworkEvents
 | where ActionType in ("ConnectionSuccess", "ConnectionAttempt", "ConnectionRequest")
 | where RemotePort in (44818, 2222)
 | extend Proc = tolower(InitiatingProcessFileName)
-| where Proc !in (engineeringProcs) and DeviceName !in (engineeringHosts)
+| extend InRockwellFolder = InitiatingProcessFolderPath has @"\Rockwell Software\" and InitiatingProcessFolderPath startswith @"C:\Program Files"
+| where not(Proc in (engineeringProcs) and InRockwellFolder) and DeviceName !in (engineeringHosts)
 | summarize Sessions = count(), Controllers = dcount(RemoteIP), ControllerList = make_set(RemoteIP, 50),
             FirstSeen = min(Timestamp), LastSeen = max(Timestamp), CommandLines = make_set(InitiatingProcessCommandLine, 10)
             by DeviceName, Proc, InitiatingProcessAccountName

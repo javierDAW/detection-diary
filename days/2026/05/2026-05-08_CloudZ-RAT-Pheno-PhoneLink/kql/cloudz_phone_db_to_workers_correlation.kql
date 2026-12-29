@@ -1,10 +1,13 @@
-// Title:        CloudZ + Pheno — PhoneExperiences DB read followed by hellohiall.workers.dev or backend-IP egress
+// Title:        CloudZ + Pheno — PhoneExperiences DB copied or changed, followed by hellohiall.workers.dev or backend-IP egress
 // Id:           2dff5ec4-063e-4ac0-a726-860956849d53
 // MITRE:        T1111, T1213, T1071.001, T1090.004
 // Reference:    https://blog.talosintelligence.com/cloudz-pheno-infostealer/
 // Author:       Jarmi
 // Date:         2026-05-08
 // Tested on:    Microsoft Defender XDR — DeviceFileEvents + DeviceNetworkEvents
+// Limits:       DeviceFileEvents records files that are created, changed, renamed or copied. A program that only
+//               opens and reads the database leaves nothing here. For reads use the Sigma rule of this folder
+//               (Security event 4663 with auditing on the folder). Corrected on 2026-12-29.
 // FP notes:     Backup tools may legitimately read AppData; tune by InitiatingProcessFolderPath and signature.
 //               Refresh the FQDN list against the latest Talos IOCs publication if hostnames are rotated.
 let phoneDb =
@@ -13,7 +16,7 @@ DeviceFileEvents
 | where FileName startswith "PhoneExperiences" and FileName endswith ".db"
 | where FolderPath has @"\Microsoft.YourPhone_8wekyb3d8bbwe\LocalState\"
 | where InitiatingProcessFolderPath !has @"\Microsoft.YourPhone_8wekyb3d8bbwe\"
-        and InitiatingProcessFileName !in~ ("YourPhone.exe", "PhoneExperienceHost.exe")
+        and InitiatingProcessFolderPath !startswith @"C:\Program Files\WindowsApps\Microsoft.YourPhone_"
 | project DbTime=Timestamp, DeviceId, DeviceName,
           DbProcId=InitiatingProcessId, DbProcName=InitiatingProcessFileName,
           DbProcSha256=InitiatingProcessSHA256, FolderPath, FileName;

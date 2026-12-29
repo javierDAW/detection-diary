@@ -13,6 +13,7 @@ references:
   - https://industrialcyber.co/industrial-cyber-attacks/dragos-links-struvite-hackers-to-turntag-malware-campaign-manipulating-exposed-industrial-controllers/
 author: Jarmi
 date: 2026/12/12
+modified: 2026/12/29
 tags:
   - attack.t0855
   - attack.t0869
@@ -27,7 +28,11 @@ detection:
     DestinationPort:
       - 44818
       - 2222
-  filter_engineering_software:
+  filter_engineering_software:   # the name and also the folder: anybody can call a program RSLinx.exe
+    Image|startswith:
+      - 'C:\Program Files (x86)\Rockwell Software\'
+      - 'C:\Program Files\Rockwell Software\'
+      - 'C:\Program Files (x86)\Common Files\Rockwell\'
     Image|endswith:
       - '\RSLinx.exe'
       - '\RSLinxNG.exe'
@@ -41,6 +46,7 @@ detection:
       - '192.0.2.0/24'   # placeholder: replace with the engineering workstation and HMI range
   condition: selection and not filter_engineering_software and not filter_engineering_hosts
 falsepositives:
+  - Rockwell software installed in another folder (add it to the filter)
   - Historians, OPC servers, MES or data collectors that poll controllers and are not in the allow-list
   - Asset-inventory tools that send ListIdentity or read tags
   - Integrator laptops during commissioning
