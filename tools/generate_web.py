@@ -18,7 +18,7 @@ Run after generate_site.py. Use --check to validate without writing.
 """
 
 from __future__ import annotations
-import collections, json, re, shutil, sys
+import collections, csv, json, re, shutil, sys
 import yaml
 from pathlib import Path
 
@@ -28,6 +28,7 @@ TEMPLATE = ROOT / "tools" / "web_template.html"
 GLOSSARY = ROOT / "tools" / "web_glossary.yml"
 HOOKS = ROOT / "tools" / "web_hooks.yml"
 LINES = ROOT / "tools" / "web_lines.txt"
+DEEP = ROOT / "tools" / "deep"
 TECH = re.compile(r"(?<!AML\.)\bT[01]\d{3}(?:\.\d{3})?\b")
 SECTION = re.compile(r"^##+ [^\n]*kill.?chain[^\n]*\n(.*?)(?=\n## |\Z)", re.S | re.M | re.I)
 
@@ -40,6 +41,23 @@ def played(js: Path, page: Path) -> dict:
     head = js.read_text(encoding="utf-8")
     get = lambda k: re.search(rf"\b{k}:\s*'((?:[^'\\]|\\.)*)'", head)[1].replace("\\'", "'")
     return {"game": get("title"), "dek": get("dek")}
+
+
+def deep(cid: str, folder: Path) -> dict | None:
+    """The technical part of a page: tools/deep/<case>.yml, with its queries and indicators taken from the case folder."""
+    src = DEEP / f"{cid}.yml"
+    if not src.is_file():
+        return None
+    d = yaml.safe_load(src.read_text(encoding="utf-8"))
+    for tab in d.get("search", {}).get("tabs", []):
+        name, _, n = tab["code"].rpartition(":")
+        blocks = re.findall(r"```(\w*)\n(.*?)```", (folder / name).read_text(encoding="utf-8"), re.S)
+        lang, code = blocks[int(n) - 1]
+        tab.update(lang=lang, code=re.sub(r"(?m)^(?://|#) Author:.*\n", "", code).rstrip(), file=name)
+    with (folder / "iocs.csv").open(encoding="utf-8-sig", newline="") as fh:
+        rows = [[(x.get(k) or "").replace("; historical and transient", "").strip() for k in ("type", "value", "context", "confidence", "source")] for x in csv.DictReader(fh)]
+    d["ioc_text"], d["iocs"] = d.get("iocs", ""), [x for x in rows if x[0] != "note"]
+    return d
 
 
 def plain(s: str) -> str:
@@ -135,7 +153,12 @@ def main(argv) -> int:
         if not rest or len(head) > 48:
             head, rest = title, ""
         h = hooks.get(date, {})
+        more = deep(cid, folder)
+        if more and not check:
+            (DOCS / "deep").mkdir(parents=True, exist_ok=True)
+            (DOCS / "deep" / f"{cid}.json").write_text(json.dumps(more, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
         cases.append({
+            **({"deep": 1} if more else {}),
             "affects": lines.get(cid, ("", ""))[0], "learn": lines.get(cid, ("", ""))[1],
             "id": cid, "title": title, "name": h.get("name", head), "hook": h.get("hook", rest[:1].upper() + rest[1:]),
             "tldr": plain(re.sub(r"\s+", " ", section(text, "TL;DR"))), "play": game.is_file() or gjs.is_file(), **played(gjs, game), "actor": (fm.get("clusters") or [""])[0], "cat": cat,

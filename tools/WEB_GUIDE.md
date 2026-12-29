@@ -57,6 +57,10 @@ It has to be worth following. It tells **how the attack works**, step by step, a
 - At least one `blind` line, and it is honest: what no rule of the case can see.
 - 3 to 6 `first` lines, in the order in which you would do them, and at least one `never`.
 
+### 3b. The technical part (on trial)
+
+A case with `tools/deep/<date>.yml` gets a longer page: what is known, the timeline, how it works inside, false alarms, queries to copy, indicators and response. `2026-12-29.yml` is the first one, and it is a trial: do not write more of them until the author asks for it.
+
 ### 4. Words
 
 If the case uses a term that a beginner does not know and it is not in `web_glossary.yml`, add it with one plain sentence. The same for a new ATT&CK technique.

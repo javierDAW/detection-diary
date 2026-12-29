@@ -2,6 +2,7 @@
 # techniques: ATT&CK id -> [name, one plain sentence]
 # terms: word as written in the cases -> one plain sentence
 techniques:
+  T1580: [Cloud infrastructure discovery, "The attacker lists the servers, disks and services of a cloud account."]
   T1059: [Command and scripting interpreter, "The attacker uses a shell or script engine that is already there, such as PowerShell, Bash or Python."]
   T1190: [Exploit public-facing application, "A flaw in a service reachable from the internet lets the attacker in without tricking anyone."]
   T1078: [Valid accounts, "The attacker logs in with a real account, so the activity looks like a normal user."]
