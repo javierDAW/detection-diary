@@ -1,3 +1,24 @@
+## 2026.12.29 — Day 189 — Orlando Health names ARTEX: a hospital group on paper for a week
+
+### Added
+- `days/2026/12/2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/` — Orlando Health took select IT systems offline on 2026-12-20, named the ARTEX AI framework on 2026-12-24 (BleepingComputer 2026-12-26, Security Affairs 2026-12-27) and began reloading Epic on 2026-12-27; entry vector, data theft and operator are not disclosed. The case pairs the downtime timeline with the public ARTEX indicators (FBI FLASH-20261113-001, FBI PSA 2026-12-05, Unit 42 2026-12-15), all marked historical and not tied to this victim.
+- Sigma (4): ARTEX user agents in web or proxy logs; xcai.pro lookups; FBI-listed addresses; scripting processes resolving LLM API hosts (low).
+- KQL (3 files, 6 queries): network contacts and IIS user agents; LLM API egress from servers; identity bursts and spray.
+- YARA (1 file, 1 rule): ARTEX user-agent strings in logs, pcap extracts or memory (low confidence).
+- Suricata (1 file, 8 sids 3189000001-3189000008): user agents, SNI and DNS, FBI addresses, console port 8787 (hunting aid).
+- PEAK hunts (3): recon user agents and bursts; identity bursts; LLM API egress from servers.
+- `iocs.csv` (25 entries, no hashes published). No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, `acc-other` accent.
+- Website: film `2026-12-29`, hook, line and 11 glossary entries.
+
+### Fixed
+- `2026-12-27` NemesIIS: README and `iocs.csv` now write the logged exploit path with the leading colon (`/:` U+201D `,1)`), as Huntress publishes it and as the rules already had it.
+
+### Pedagogy
+- A tool name tells you the attacker's speed and style, not the entry point.
+- Public indicator lists are historical; vet them before blocking.
+- Downtime procedures and a clean-environment attestation are part of recovery, not an afterthought.
+
 ## 2026.12.28 — Day 188 — StormBamboo: flood-victim appeals from a hijacked Nepalese government mailbox deliver HEADACHE and Sliver
 
 ### Added

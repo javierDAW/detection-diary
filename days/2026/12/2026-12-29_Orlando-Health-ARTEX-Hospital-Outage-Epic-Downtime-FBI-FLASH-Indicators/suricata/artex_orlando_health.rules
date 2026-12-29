@@ -1,0 +1,27 @@
+# Title: ARTEX - user agents, reseller domain, FBI address list and console port (hunting rules)
+# Author: Jarmi
+# Date: 2026-12-29
+# Reference: FBI FLASH-20261113-001 (2026-11-13), FBI PSA I-120526 (2026-12-05), Unit 42 timely threat intel (2026-12-15)
+# Scope: built from public ARTEX indicators. NOT a detection of the Orlando Health intrusion, which has no public indicators.
+# Variables (standard suricata.yaml address groups):
+#   $HOME_NET      address group - internal clients and published servers; add the resolver addresses if DNS is only visible behind the resolver
+#   $EXTERNAL_NET  address group - everything outside the organization
+# Coverage:
+#   3189000001 to 3189000003 ARTEX user agents in requests to internal or published servers, from any source
+#   3189000004 burst of python-requests/2.34.2 from outside (generic library, low priority)
+#   3189000005 TLS SNI and 3189000006 DNS query for the reseller domain xcai.pro
+#   3189000007 outbound traffic to an address in the FBI list (also fires on replies to an inbound connection from that address)
+#   3189000008 established inbound connection to TCP 8787, the default ARTEX console port
+# Notes: the user agent rules see plain HTTP only. Place the sensor behind the TLS terminator or use the web server logs (sigma/01, kql/k1).
+#        The 100 requests in 60 seconds of 004 are an assumption; tune them.
+#        8787 is also the default port of other products, for example RStudio Server. 008 looks for exposed consoles, not for an attack.
+# Confidence: 001-003, 005, 006 and 007 medium; 004 and 008 low. Contact does not prove compromise.
+#             The FBI calls the addresses historical and transient: check current ownership before blocking.
+alert http any any -> $HOME_NET any (msg:"JARMI ARTEX hunt - user agent artex-recon"; flow:established,to_server; http.user_agent; content:"artex-recon"; nocase; fast_pattern; threshold:type limit, track by_src, count 1, seconds 300; reference:url,github.com/PaloAltoNetworks/Unit42-timely-threat-intel; classtype:attempted-recon; sid:3189000001; rev:1; metadata:created_at 2026_12_29, confidence medium;)
+alert http any any -> $HOME_NET any (msg:"JARMI ARTEX hunt - user agent spa-api-recon"; flow:established,to_server; http.user_agent; content:"spa-api-recon"; nocase; fast_pattern; threshold:type limit, track by_src, count 1, seconds 300; reference:url,github.com/PaloAltoNetworks/Unit42-timely-threat-intel; classtype:attempted-recon; sid:3189000002; rev:1; metadata:created_at 2026_12_29, confidence medium;)
+alert http any any -> $HOME_NET any (msg:"JARMI ARTEX hunt - user agent artex-auth-pentest"; flow:established,to_server; http.user_agent; content:"artex-auth-pentest"; nocase; fast_pattern; threshold:type limit, track by_src, count 1, seconds 300; reference:url,www.ic3.gov/PSA/2026/PSA261205; classtype:attempted-recon; sid:3189000003; rev:1; metadata:created_at 2026_12_29, confidence medium;)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"JARMI ARTEX hunt - request burst with generic agent python-requests/2.34.2 (weak)"; flow:established,to_server; http.user_agent; content:"python-requests/2.34.2"; startswith; endswith; fast_pattern; threshold:type both, track by_src, count 100, seconds 60; reference:url,github.com/PaloAltoNetworks/Unit42-timely-threat-intel; classtype:attempted-recon; priority:4; sid:3189000004; rev:1; metadata:created_at 2026_12_29, confidence low;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"JARMI ARTEX hunt - TLS SNI for FBI-listed LLM reseller xcai.pro"; flow:established,to_server; tls.sni; dotprefix; content:".xcai.pro"; nocase; endswith; fast_pattern; reference:url,www.ic3.gov/csa/2026/261113.pdf; classtype:bad-unknown; sid:3189000005; rev:1; metadata:created_at 2026_12_29, confidence medium;)
+alert dns $HOME_NET any -> any any (msg:"JARMI ARTEX hunt - DNS query for FBI-listed LLM reseller xcai.pro"; dns.query; dotprefix; content:".xcai.pro"; nocase; endswith; fast_pattern; reference:url,www.ic3.gov/csa/2026/261113.pdf; classtype:bad-unknown; sid:3189000006; rev:1; metadata:created_at 2026_12_29, confidence medium;)
+alert ip $HOME_NET any -> [38.244.50.120,144.172.64.60,144.172.64.99,144.172.64.128,199.19.95.66,199.19.95.67,199.19.95.68,91.92.240.238,85.11.168.45,178.16.54.129,31.77.229.35,85.11.167.52] any (msg:"JARMI ARTEX hunt - outbound traffic to FBI-listed ARTEX or WISP address (historical)"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,www.ic3.gov/csa/2026/261113.pdf; classtype:bad-unknown; sid:3189000007; rev:1; metadata:created_at 2026_12_29, confidence medium;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 8787 (msg:"JARMI ARTEX hunt - inbound connection to TCP 8787, possible exposed ARTEX console (weak)"; flow:established,to_server; threshold:type limit, track by_dst, count 1, seconds 3600; reference:url,github.com/PaloAltoNetworks/Unit42-timely-threat-intel; classtype:misc-activity; priority:4; sid:3189000008; rev:1; metadata:created_at 2026_12_29, confidence low;)

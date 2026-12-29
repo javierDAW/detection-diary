@@ -4,11 +4,12 @@
 
 # Techniques: T1110.003
 
-10 day(s) covering this technique.
+11 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-29 | Orlando Health names ARTEX: a hospital group on paper for a week, and what the public indicators can and cannot tell you | Unattributed (ARTEX operators) | [`2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/`](../../days/2026/12/2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/) |
 | 2026-12-07 | Patchwork exposed workspaces: BADNEWS and Protego via password-protected RAR, LNK and DLL side-loading against Pakistan | Patchwork | [`2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/`](../../days/2026/12/2026-12-07_Patchwork-BADNEWS-Protego-DLL-Sideload-Pakistan-Exposed-Workspaces-Group-IB/) |
 | 2026-12-03 | GT13 inside Check Point management servers: CVE-2026-16232 driven through a hijacked Rejetto HFS relay | GT13 (GreyNoise Threat 13, unattributed) | [`2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/`](../../days/2026/12/2026-12-03_GT13-Check-Point-Management-Server-CVE-2026-16232-HFS-Relay-Chisel-GreyNoise/) |
 | 2026-11-05 | Ivanti Connect Secure zero-day chain: UTA0576 chains CVE-2026-104935, CVE-2026-118527 and CVE-2026-111357 for unauthenticated root | UTA0576 | [`2026-11-05_Ivanti-Connect-Secure-UTA0576-CVE-2026-104935-111357-118527-Zero-Day-Chain-Volexity/`](../../days/2026/11/2026-11-05_Ivanti-Connect-Secure-UTA0576-CVE-2026-104935-111357-118527-Zero-Day-Chain-Volexity/) |

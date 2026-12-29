@@ -1,0 +1,42 @@
+title: Outbound Connection to ARTEX or WISP Address Listed by the FBI
+id: 8fa79e5f-dd9b-4f15-9826-c42af980f2a7
+status: experimental
+description: |
+  Detects outbound connections to the 12 addresses in iocs.csv, taken from FBI FLASH-20261113-001 (2026-11-13): ARTEX servers, WISP C2
+  nodes, a C2 address and the hosts of the ConnectWise and South Korea campaigns. This is a hunting aid built from public indicators,
+  NOT a detection of the Orlando Health intrusion: Orlando Health has published no technical indicators.
+  The FBI calls these addresses historical and transient. Check current ownership before blocking, and give more weight to matches
+  from around the date of the FLASH than to recent ones. The rule does not see inbound scans from these addresses; use firewall logs.
+references:
+  - https://www.ic3.gov/csa/2026/261113.pdf
+  - https://attack.mitre.org/techniques/T1071/001/
+author: Jarmi
+date: 2026/12/29
+tags:
+  - attack.command-and-control
+  - attack.t1071.001
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Initiated: 'true'
+    DestinationIp:
+      - '38.244.50.120'
+      - '144.172.64.60'
+      - '144.172.64.99'
+      - '144.172.64.128'
+      - '199.19.95.66'
+      - '199.19.95.67'
+      - '199.19.95.68'
+      - '91.92.240.238'
+      - '85.11.168.45'
+      - '178.16.54.129'
+      - '31.77.229.35'
+      - '85.11.167.52'
+  condition: selection
+falsepositives:
+  - Addresses that the hosting provider has given to another customer since the FLASH
+  - Security staff or scanners that check the published indicators
+
+level: medium

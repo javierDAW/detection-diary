@@ -27,6 +27,8 @@ techniques:
   T1573: [Encrypted channel, "The control traffic is encrypted, so its content cannot be inspected."]
   T1543: [Create or modify system process, "A service or daemon is added so that the code starts with the system."]
   T1219: [Remote access tools, "Legitimate support software, such as AnyDesk, is used to control the machine."]
+  T1134: [Access token manipulation, "The attacker borrows the token of another account to act with its rights."]
+  T1074: [Data staged, "Stolen data is gathered in one place before it leaves."]
   T1595: [Active scanning, "The attacker probes addresses and ports to find something to attack."]
   T1574: [Hijack execution flow, "A trusted program is made to load malicious code, often through a planted DLL."]
   T1005: [Data from local system, "Files are collected from the compromised machine."]
@@ -173,3 +175,12 @@ terms:
   plugin: "An add-on that gives a website or program an extra function."
   htaccess: "A small settings file that changes how an Apache web server treats one folder."
   worm: "Malware that copies itself from one machine to another."
+  ARTEX: "An open-source tool in which AI agents carry out the steps of an intrusion."
+  user agent: "The name that a browser or program gives when it asks for a web page. It can be changed to anything."
+  EHR: "Electronic health record: the system where a hospital keeps the notes, orders and results of its patients."
+  Epic: "A company that makes a health record system, and the name people use for that system."
+  downtime procedures: "The plan for working on paper when the computers are not available."
+  attestation: "A formal statement by an expert that something has been checked, for example that the systems are clean."
+  indicator of compromise: "A trace that an attack leaves, such as an address, a file or a name. It can be old or shared with others."
+  leak site: "A page where a gang names its victims and threatens to publish their data."
+  extortion: "Asking for money with a threat, such as publishing stolen data."

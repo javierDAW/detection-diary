@@ -1,0 +1,36 @@
+// Title: LLM API egress from servers, devices with no logged-on user and scripting processes
+// Id: 76f7416d-b162-4cbe-a195-2818aaebc4ee
+// MITRE: T1071.001 (Web Protocols)
+// Reference: https://www.ic3.gov/csa/2026/261113.pdf (FBI FLASH-20261113-001, 2026-11-13)
+// Author: Jarmi
+// Date: 2026-12-29
+// Tested on: Syntax-reviewed, not run against live data (Microsoft Defender XDR advanced hunting schema)
+// Scope: hunting aid built from FBI guidance. NOT a detection of ARTEX itself or of the Orlando Health intrusion, which has no public indicators.
+// Confidence: low. The four hosts are legitimate services. Do NOT block them on this query.
+// FP notes: approved AI tooling, coding assistants and vendor products with LLM features match daily. Replace the placeholder with their
+//           device names. DeviceInfo is a periodic snapshot, so an empty user list can be out of date; it is a sort key, not proof.
+let lookback = 30d;
+let llmHosts = dynamic(["api.deepseek.com", "open.bigmodel.cn", "api.x.ai", "api.anthropic.com"]);
+let scripting = dynamic(["python.exe", "pythonw.exe", "node.exe", "powershell.exe", "pwsh.exe", "curl.exe", "python", "python3", "node", "curl"]);
+let knownAiHosts = dynamic(["<add_known_ai_tooling_hosts>"]);
+let devices = DeviceInfo
+    | where Timestamp > ago(lookback)
+    | summarize arg_max(Timestamp, DeviceType, OSPlatform, LoggedOnUsers) by DeviceId
+    | extend IsServer = DeviceType =~ "Server" or OSPlatform startswith "WindowsServer",
+             NoLoggedOnUser = isempty(tostring(LoggedOnUsers)) or tostring(LoggedOnUsers) == "[]"
+    | project DeviceId, DeviceType, OSPlatform, IsServer, NoLoggedOnUser;
+DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where DeviceName !in~ (knownAiHosts)
+| extend Extra = parse_json(tostring(AdditionalFields))
+| extend HostName = tolower(coalesce(tostring(Extra.query), tostring(Extra.server_name), extract(@"^(?:[A-Za-z]+:\/\/)?([^\/:?#]+)", 1, RemoteUrl)))
+| where HostName in (llmHosts)
+| extend IsScript = InitiatingProcessFileName in~ (scripting) or InitiatingProcessFileName matches regex @"(?i)^python3?\.\d+$"
+| join kind=leftouter devices on DeviceId
+| extend IsServer = coalesce(IsServer, false), NoLoggedOnUser = coalesce(NoLoggedOnUser, false)
+| where IsServer or NoLoggedOnUser or IsScript
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(), ActiveHours = dcount(bin(Timestamp, 1h)), LlmHosts = make_set(HostName, 5),
+            Parents = make_set(InitiatingProcessParentFileName, 10), CommandLines = make_set(InitiatingProcessCommandLine, 10)
+    by DeviceName, DeviceType, OSPlatform, IsServer, NoLoggedOnUser, IsScript, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessAccountName
+| extend Priority = case(IsServer and IsScript, 1, IsServer, 2, NoLoggedOnUser and IsScript, 3, 4)
+| order by Priority asc, FirstSeen desc

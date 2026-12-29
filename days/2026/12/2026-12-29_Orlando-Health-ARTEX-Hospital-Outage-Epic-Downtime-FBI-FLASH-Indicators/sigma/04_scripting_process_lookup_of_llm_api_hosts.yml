@@ -1,0 +1,43 @@
+title: Scripting Process Lookup of LLM API Host
+id: 75e860e7-c9c8-4bde-b4b3-49dcb95f9f01
+status: experimental
+description: |
+  Detects a scripting interpreter or curl that resolves one of four LLM API hosts. The FBI (FLASH-20261113-001, 2026-11-13) says to
+  investigate contact with these hosts from unexpected processes or servers. The services are legitimate: do NOT block them on this
+  rule. This is a noisy hunting aid built from public guidance, NOT a detection of ARTEX itself or of the Orlando Health intrusion:
+  Orlando Health has published no technical indicators. Approved AI tooling, developer scripts and command line assistants will match
+  every day. Level is low for that reason. The useful cases are servers, jump hosts and service accounts, so filter by device role
+  first; kql/k2 does this with an allow list.
+references:
+  - https://www.ic3.gov/csa/2026/261113.pdf
+  - https://attack.mitre.org/techniques/T1071/001/
+author: Jarmi
+date: 2026/12/29
+tags:
+  - attack.command-and-control
+  - attack.t1071.001
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_host:
+    QueryName:
+      - 'api.deepseek.com'
+      - 'open.bigmodel.cn'
+      - 'api.x.ai'
+      - 'api.anthropic.com'
+  selection_process:
+    Image|endswith:
+      - '\python.exe'
+      - '\pythonw.exe'
+      - '\node.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\curl.exe'
+  condition: selection_host and selection_process
+falsepositives:
+  - Approved AI tooling, coding assistants and chat integrations that run on Python or Node.js
+  - Developers and data teams who call an LLM API from scripts
+  - Vendor products with built-in LLM features that bundle an interpreter
+
+level: low

@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1280" role="img" aria-labelledby="t d">
+<title id="t">Orlando Health and ARTEX kill chain</title>
+<desc id="d">Left lane: hospital timeline. Orlando Health took select IT systems offline on the evening of 2026-12-20, worked on paper, named the ARTEX tool on 2026-12-24, required password resets, believed the incident contained on 2026-12-26 and began reloading Epic on 2026-12-27. Right lane: what is public about ARTEX, the FBI and Unit 42 indicators and claims that do not line up. Detection anchors: ARTEX user agents, FBI infrastructure, identity bursts. Entry vector, data theft and operator are not disclosed.</desc>
+<defs>
+<style><![CDATA[
+.bg { fill: #ffffff; }
+.head { font: 700 18px sans-serif; fill: #0a0a0a; }
+.meta { font: 11px sans-serif; fill: #404040; }
+.laneL { fill: #f3f7fb; stroke: #5a7da6; stroke-width: 1.2; }
+.laneR { fill: #faf3ee; stroke: #b07a3a; stroke-width: 1.2; }
+.laneLabelL { font: 700 12px sans-serif; fill: #2a4a6a; }
+.laneLabelR { font: 700 12px sans-serif; fill: #8a5520; }
+.stage { fill: #ffffff; stroke: #5a7da6; stroke-width: 1.1; }
+.stageK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.op { fill: #ffffff; stroke: #b07a3a; stroke-width: 1.1; }
+.opK { fill: #fdecec; stroke: #b03030; stroke-width: 1.4; }
+.band { fill: #f7f1eb; stroke: #c08555; stroke-width: 1.2; }
+.badge { fill: #5a7da6; }
+.badgeK { fill: #b03030; }
+.badgeR { fill: #b07a3a; }
+.badgeText { font: 700 12px sans-serif; fill: #ffffff; text-anchor: middle; }
+.label { font: 700 13px sans-serif; fill: #0a0a0a; }
+.sub { font: 11px sans-serif; fill: #303030; }
+.mono { font: 10.5px ui-monospace, "SFMono-Regular", Consolas, monospace; fill: #303030; }
+.footer { fill: #f6f6f4; stroke: #888; stroke-width: 1; }
+.footerH { font: 700 12px sans-serif; fill: #1a1a1a; }
+.footerT { font: 10.5px sans-serif; fill: #1a1a1a; }
+.arrow { stroke: #2a4a6a; stroke-width: 1.6; fill: none; }
+.arrowX { stroke: #7a3a7a; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+.arrowR { stroke: #8a5520; stroke-width: 1.6; fill: none; }
+
+/* per-theme accent — header bar / pill only; lanes & stages stay frozen */
+.acc-ransomware { fill: #b03030; }
+.acc-espionage { fill: #2a4a6a; }
+.acc-supply-chain { fill: #b07a3a; }
+.acc-identity-cloud { fill: #6a4ca6; }
+.acc-ot-ics { fill: #2f8f4e; }
+.acc-edge-network { fill: #1d7a8c; }
+.acc-mobile { fill: #c2569a; }
+.acc-crypto-defi { fill: #d08a1f; }
+.acc-malware-re { fill: #556070; }
+.acc-other { fill: #6a6a6a; }
+.accLabel { font: 700 11px sans-serif; fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .bg { fill: #0d1117; }
+  .head, .label, .footerH { fill: #f0f0f0; }
+  .meta, .sub, .footerT { fill: #c8c8c8; }
+  .mono { fill: #c0d0e0; }
+  .laneL { fill: #182230; stroke: #7aa6d0; }
+  .laneR { fill: #2a2418; stroke: #d09a5a; }
+  .laneLabelL { fill: #a8c6e2; }
+  .laneLabelR { fill: #e2bf8a; }
+  .stage { fill: #1c2530; stroke: #7aa6d0; }
+  .stageK { fill: #3a1818; stroke: #e06060; }
+  .op { fill: #2a2418; stroke: #d09a5a; }
+  .opK { fill: #3a1818; stroke: #e06060; }
+  .band { fill: #2a2418; stroke: #d09a5a; }
+  .badge { fill: #7aa6d0; }
+  .badgeK { fill: #e06060; }
+  .badgeR { fill: #d09a5a; }
+  .badgeText { fill: #0d1117; }
+  .footer { fill: #1a1d22; stroke: #555; }
+  .arrow { stroke: #a8c6e2; }
+  .arrowX { stroke: #c898d0; }
+  .arrowR { stroke: #e2bf8a; }
+}
+]]></style>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+</marker>
+</defs>
+<rect class="bg" x="0" y="0" width="880" height="1280"/>
+<rect class="acc-other" x="0" y="0" width="880" height="8"/>
+<text class="head" x="20" y="36">Orlando Health names ARTEX: a hospital group on paper for a week</text>
+<text class="meta" x="20" y="58">Vendor: Orlando Health notices via BleepingComputer - Date: 2026-12-26 - Cluster: unattributed - Day 189</text>
+<rect class="laneL" x="20" y="85" width="410" height="1080" rx="8"/>
+<rect class="laneR" x="450" y="85" width="410" height="1080" rx="8"/>
+<text class="laneLabelL" x="32" y="106">TARGET: HEALTH SYSTEM, TIMELINE OF THE OUTAGE</text>
+<text class="laneLabelR" x="462" y="106">ARTEX AND THE PUBLIC INDICATORS</text>
+<rect class="stageK" x="30" y="120" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="140" r="14"/><text class="badgeText" x="50" y="144">1</text>
+<text class="label" x="72" y="144">Sun 20 Dec evening: systems taken offline</text>
+<text class="sub" x="44" y="168">Select IT systems pulled on purpose</text>
+<text class="sub" x="44" y="184">Phones, email, scheduling and MyChart hit</text>
+<text class="sub" x="44" y="200">Emergency rooms stay open</text>
+<text class="mono" x="44" y="226">Entry vector: not disclosed</text>
+<text class="mono" x="44" y="244">No hashes, IPs or domains from this victim</text>
+<rect class="stage" x="30" y="270" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="290" r="14"/><text class="badgeText" x="50" y="294">2</text>
+<text class="label" x="72" y="294">Mon 21 - Tue 22 Dec: first notices</text>
+<text class="sub" x="44" y="318">Called a cyber event</text>
+<text class="sub" x="44" y="334">Imaging needs paper orders or a verbal order</text>
+<text class="sub" x="44" y="350">Staff chart on paper</text>
+<text class="mono" x="44" y="376">Paper charts and phone trees</text>
+<text class="mono" x="44" y="394">Process, not telemetry: no rule sees it</text>
+<rect class="stage" x="30" y="420" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="440" r="14"/><text class="badgeText" x="50" y="444">3</text>
+<text class="label" x="72" y="444">Downtime support</text>
+<text class="sub" x="44" y="468">Watermarked paper prescriptions approved</text>
+<text class="sub" x="44" y="484">Epic supplies 400 Chromebooks</text>
+<text class="sub" x="44" y="500">Payroll runs; timekeeping password reset</text>
+<text class="mono" x="44" y="526">Vendor links: Epic, timekeeping</text>
+<text class="mono" x="44" y="544">Keep vendor links off until cleared</text>
+<rect class="stage" x="30" y="570" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="590" r="14"/><text class="badgeText" x="50" y="594">4</text>
+<text class="label" x="72" y="594">Wed 23 Dec: contained, days to weeks</text>
+<text class="sub" x="44" y="618">Update: threat significantly contained</text>
+<text class="sub" x="44" y="634">Recovery could take days to weeks</text>
+<text class="sub" x="44" y="650">No technical detail given</text>
+<text class="mono" x="44" y="676">Statement of 2026-12-23</text>
+<rect class="stageK" x="30" y="720" width="395" height="135" rx="6"/>
+<circle class="badgeK" cx="50" cy="740" r="14"/><text class="badgeText" x="50" y="744">5</text>
+<text class="label" x="72" y="744">Thu 24 Dec: the tool is named</text>
+<text class="sub" x="44" y="768">Called a cyberattack, then: Artex</text>
+<text class="sub" x="44" y="784">An AI-enabled hacking tool</text>
+<text class="sub" x="44" y="800">Operator, entry and data theft unsaid</text>
+<text class="mono" x="44" y="826">Name of a tool, not of an attacker</text>
+<text class="mono" x="44" y="844">No group named in any report</text>
+<rect class="stage" x="30" y="870" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="890" r="14"/><text class="badgeText" x="50" y="894">6</text>
+<text class="label" x="72" y="894">Fri 25 - Sat 26 Dec: resets and attestation</text>
+<text class="sub" x="44" y="918">Employees must reset passwords</text>
+<text class="sub" x="44" y="934">Believed contained on 26 Dec</text>
+<text class="sub" x="44" y="950">Consultants must attest a clean environment</text>
+<text class="mono" x="44" y="976">Sigma 03, KQL k3 look for the trail</text>
+<text class="mono" x="44" y="994">Attestation before the Epic restore</text>
+<rect class="stage" x="30" y="1020" width="395" height="135" rx="6"/>
+<circle class="badge" cx="50" cy="1040" r="14"/><text class="badgeText" x="50" y="1044">7</text>
+<text class="label" x="72" y="1044">Sun 27 Dec: Epic census reload begins</text>
+<text class="sub" x="44" y="1068">Hospital census reloaded into Epic</text>
+<text class="sub" x="44" y="1084">Testing at one facility first</text>
+<text class="sub" x="44" y="1100">No date given for all sites</text>
+<text class="mono" x="44" y="1126">Reload one site, then the rest</text>
+<text class="mono" x="44" y="1144">Day 8 of the outage</text>
+<rect class="op" x="460" y="125" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="145" r="14"/><text class="badgeText" x="480" y="149">A</text>
+<text class="label" x="502" y="149">ARTEX: open-source AI pentest framework</text>
+<text class="sub" x="474" y="173">Published July 2026; repo pulled 2026-10-08</text>
+<text class="sub" x="474" y="189">Forks and a paid version continue</text>
+<text class="sub" x="474" y="205">AI agents run recon, exploit, escalate, steal</text>
+<text class="mono" x="474" y="251">FBI FLASH-20261113-001</text>
+<text class="mono" x="474" y="269">1,600+ exposed consoles</text>
+<rect class="op" x="460" y="295" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="315" r="14"/><text class="badgeText" x="480" y="319">B</text>
+<text class="label" x="502" y="319">FBI warnings</text>
+<text class="sub" x="474" y="343">FLASH 2026-11-13: TTPs and IPs</text>
+<text class="sub" x="474" y="359">PSA 2026-12-05: user agents, about 150 IPs</text>
+<text class="sub" x="474" y="375">Some intrusions: privileged access in 3 hours</text>
+<text class="mono" x="474" y="421">IPs are historical and transient</text>
+<text class="mono" x="474" y="439">Vet before blocking</text>
+<rect class="op" x="460" y="465" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="485" r="14"/><text class="badgeText" x="480" y="489">C</text>
+<text class="label" x="502" y="489">Unit 42 note, 2026-12-15</text>
+<text class="sub" x="474" y="513">ARTEX seen in an Inception extortion case</text>
+<text class="sub" x="474" y="529">Console briefly exposed on port 8787</text>
+<text class="sub" x="474" y="545">Targets include healthcare</text>
+<text class="mono" x="474" y="591">Mozilla/5.0 (artex-recon)</text>
+<text class="mono" x="474" y="609">Mozilla/5.0 (spa-api-recon)</text>
+<rect class="op" x="460" y="635" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="655" r="14"/><text class="badgeText" x="480" y="659">D</text>
+<text class="label" x="502" y="659">Infrastructure the FBI lists</text>
+<text class="sub" x="474" y="683">ARTEX hosts, WISP C2 nodes, ConnectWise IPs</text>
+<text class="sub" x="474" y="699">LLM reseller domain xcai[.]pro</text>
+<text class="sub" x="474" y="715">LLM APIs: to investigate, not to block</text>
+<text class="mono" x="474" y="761">199.19.95[.]66-68  38.244.50[.]120</text>
+<text class="mono" x="474" y="779">Sigma 02 03, KQL k1, sid 3189000007</text>
+<rect class="op" x="460" y="805" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="825" r="14"/><text class="badgeText" x="480" y="829">E</text>
+<text class="label" x="502" y="829">A claim that does not line up</text>
+<text class="sub" x="474" y="853">Vortex leak-site claim dated about 19 Nov</text>
+<text class="sub" x="474" y="869">10.91 GB, 21,000+ files, unverified</text>
+<text class="sub" x="474" y="885">A month before the outage: do not merge</text>
+<text class="mono" x="474" y="931">Source: lawsuits (Nurse.org)</text>
+<text class="mono" x="474" y="949">Treat as a separate event</text>
+<rect class="op" x="460" y="975" width="395" height="155" rx="6"/>
+<circle class="badgeR" cx="480" cy="995" r="14"/><text class="badgeText" x="480" y="999">F</text>
+<text class="label" x="502" y="999">Assessment</text>
+<text class="sub" x="474" y="1023">Operator, entry and data theft unknown</text>
+<text class="sub" x="474" y="1039">Rules: Sigma 4, KQL 3, YARA 1, sids 8</text>
+<text class="sub" x="474" y="1055">All rules are hunting aids, not proof</text>
+<text class="mono" x="474" y="1101">Suricata not run in an engine</text>
+<text class="mono" x="474" y="1119">Hashes: none published</text>
+<line class="arrow" x1="227" y1="255" x2="227" y2="270" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="405" x2="227" y2="420" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="555" x2="227" y2="570" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="705" x2="227" y2="720" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="855" x2="227" y2="870" marker-end="url(#ah)"/>
+<line class="arrow" x1="227" y1="1005" x2="227" y2="1020" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="190" x2="425" y2="187" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="360" x2="425" y2="337" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="530" x2="425" y2="487" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="700" x2="425" y2="637" marker-end="url(#ah)"/>
+<line class="arrowX" x1="460" y1="870" x2="425" y2="787" marker-end="url(#ah)"/>
+<line class="arrowX" x1="425" y1="937" x2="460" y2="1040" marker-end="url(#ah)"/>
+<rect class="footer" x="20" y="1175" width="840" height="95" rx="6"/>
+<text class="footerH" x="32" y="1196">Detection anchors</text>
+<text class="footerT" x="32" y="1216">Hunting leads only: ARTEX user agents in web or proxy logs, FBI IPs and xcai[.]pro, bursts of new accounts or credentials, LLM API calls from servers.</text>
+<text class="footerT" x="32" y="1234">Response: preserve logs before containment, isolate by identity, keep vendor links off, demand a clean attestation, restore one site first.</text>
+</svg>

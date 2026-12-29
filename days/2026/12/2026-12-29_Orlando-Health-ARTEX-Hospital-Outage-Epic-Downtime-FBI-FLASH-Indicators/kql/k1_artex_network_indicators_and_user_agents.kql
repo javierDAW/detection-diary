@@ -1,0 +1,48 @@
+// Title: ARTEX - contact with FBI-listed addresses or xcai.pro, and ARTEX user agents in IIS logs
+// Id: 58fbbdfb-9cce-444c-84e3-2e3e15db3aa6
+// MITRE: T1071.001 (Web Protocols), T1595 (Active Scanning)
+// Reference: https://www.ic3.gov/csa/2026/261113.pdf (FBI FLASH-20261113-001, 2026-11-13); Unit 42 timely threat intel, 2026-12-15; FBI PSA I-120526, 2026-12-05
+// Author: Jarmi
+// Date: 2026-12-29
+// Tested on: Syntax-reviewed, not run against live data (query A: Defender XDR advanced hunting; query B: Microsoft Sentinel)
+// Scope: hunting aid built from public ARTEX indicators. NOT a detection of the Orlando Health intrusion, which has no public indicators.
+// Confidence: medium for artex_string, xcai.pro and the addresses; low for generic_library.
+// FP notes: the FBI calls the addresses historical and transient; check current ownership before blocking.
+//           xcai.pro is a reseller service that a person may use. python-requests/2.34.2 is a common library string and is kept only when
+//           the source sends many requests; the floor of 300 in 5 minutes is an assumption, tune it.
+//           IIS writes spaces as plus signs, so only the inner part of each user agent is matched.
+// Run the two queries separately.
+
+// Query A - Defender XDR: devices that contacted the published addresses or domain in the last 30 days
+let lookback = 30d;
+let fbiIps = dynamic(["38.244.50.120", "144.172.64.60", "144.172.64.99", "144.172.64.128", "199.19.95.66", "199.19.95.67", "199.19.95.68",
+    "91.92.240.238", "85.11.168.45", "178.16.54.129", "31.77.229.35", "85.11.167.52"]);
+DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| extend Extra = parse_json(tostring(AdditionalFields))
+| extend HostName = tolower(coalesce(tostring(Extra.query), tostring(Extra.server_name), extract(@"^(?:[A-Za-z]+:\/\/)?([^\/:?#]+)", 1, RemoteUrl)))
+| extend Match = case(
+    HostName == "xcai.pro" or HostName endswith ".xcai.pro", "domain_xcai",
+    RemoteIP in (fbiIps), "fbi_ip",
+    "none")
+| where Match != "none"
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Events = count(), Actions = make_set(ActionType, 10), IPs = make_set(RemoteIP, 20),
+            Ports = make_set(RemotePort, 10), Hosts = make_set(HostName, 10), CommandLines = make_set(InitiatingProcessCommandLine, 5)
+    by DeviceName, Match, InitiatingProcessFileName, InitiatingProcessAccountName
+| order by FirstSeen asc
+
+// Query B - Sentinel: ARTEX user agents in IIS logs
+let lookback = 30d;
+let genericFloor = 300;
+W3CIISLog
+| where TimeGenerated > ago(lookback)
+| extend Signal = case(
+    csUserAgent contains "artex-recon" or csUserAgent contains "spa-api-recon" or csUserAgent contains "artex-auth-pentest", "artex_string",
+    csUserAgent contains "python-requests/2.34.2", "generic_library",
+    "none")
+| where Signal != "none"
+| summarize FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated), Requests = count(), Paths = dcount(csUriStem), PathSample = make_set(csUriStem, 20),
+            Statuses = make_set(scStatus, 20), Agents = make_set(csUserAgent, 5)
+    by Signal, cIP, Computer, sSiteName, WindowStart = bin(TimeGenerated, 5m)
+| where Signal == "artex_string" or Requests >= genericFloor
+| order by Signal asc, FirstSeen asc

@@ -1,0 +1,39 @@
+title: ARTEX User-Agent String in Web Server or Proxy Logs
+id: 487c91e9-8908-4455-9b18-5807d5640f06
+status: experimental
+description: |
+  Detects HTTP requests whose User-Agent holds a string that Unit 42 (2026-12-15) or the FBI (PSA I-120526, 2026-12-05) ties to the
+  ARTEX framework: artex-recon, spa-api-recon (also covers "spa-api-recon spider") and artex-auth-pentest.
+  This is a hunting aid built from public ARTEX indicators, NOT a detection of the Orlando Health intrusion: Orlando Health has
+  published no technical indicators. A match shows a request with that string, not a compromise. The operator can change the string
+  at will, so no match proves nothing. python-requests/2.34.2 is left out on purpose because it is a generic library string.
+  The rule is written for web server logs (cs-user-agent). For forward proxy logs, change the category to proxy; the field
+  c-useragent is already included. For a recon burst, group matches by source address and minute in the SIEM.
+references:
+  - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt
+  - https://www.ic3.gov/PSA/2026/PSA261205
+  - https://attack.mitre.org/techniques/T1595/
+author: Jarmi
+date: 2026/12/29
+tags:
+  - attack.reconnaissance
+  - attack.t1595
+logsource:
+  category: webserver
+detection:
+  selection_webserver:
+    cs-user-agent|contains:
+      - 'artex-recon'
+      - 'spa-api-recon'
+      - 'artex-auth-pentest'
+  selection_proxy:
+    c-useragent|contains:
+      - 'artex-recon'
+      - 'spa-api-recon'
+      - 'artex-auth-pentest'
+  condition: selection_webserver or selection_proxy
+falsepositives:
+  - Authorized penetration tests that use ARTEX or a fork of it
+  - Security staff who replay the published strings to test this rule
+
+level: medium

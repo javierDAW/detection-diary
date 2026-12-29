@@ -1,0 +1,30 @@
+title: DNS Lookup of LLM API Reseller Domain Listed by the FBI for ARTEX
+id: 69caa1d8-0c25-475f-b60b-b95b20552614
+status: experimental
+description: |
+  Detects DNS queries for xcai.pro or a subdomain. The FBI lists this LLM API reseller among the ARTEX indicators in
+  FLASH-20261113-001 (2026-11-13). This is a hunting aid built from a public, historical and transient indicator, NOT a detection of
+  the Orlando Health intrusion: Orlando Health has published no technical indicators. The name belongs to a reseller service, so a
+  lookup can also come from a person who uses it. Check the process, the account and the role of the device before escalating.
+references:
+  - https://www.ic3.gov/csa/2026/261113.pdf
+  - https://attack.mitre.org/techniques/T1071/001/
+author: Jarmi
+date: 2026/12/29
+tags:
+  - attack.command-and-control
+  - attack.t1071.001
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_exact:
+    QueryName: 'xcai.pro'
+  selection_subdomain:
+    QueryName|endswith: '.xcai.pro'
+  condition: selection_exact or selection_subdomain
+falsepositives:
+  - Staff or developers who buy LLM API access from the reseller
+  - Security staff, URL scanners or sandboxes that open the published indicator
+
+level: medium

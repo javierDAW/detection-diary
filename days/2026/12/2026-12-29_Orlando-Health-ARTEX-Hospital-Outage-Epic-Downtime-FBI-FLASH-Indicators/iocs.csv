@@ -1,0 +1,26 @@
+type,value,context,confidence,source
+string,Mozilla/5.0 (artex-recon),"ARTEX related user agent seen in an Inception extortion incident; hunting lead, not tied to Orlando Health",medium,Unit 42 timely threat intel 2026-12-15
+string,Mozilla/5.0 (spa-api-recon),ARTEX api-recon user agent,medium,Unit 42 timely threat intel 2026-12-15
+string,Mozilla/5.0 (spa-api-recon spider),ARTEX api-recon spider user agent,medium,Unit 42 timely threat intel 2026-12-15
+string,python-requests/2.34.2,"Generic Python library user agent listed with ARTEX; very noisy, use only with other signals",low,Unit 42 timely threat intel 2026-12-15
+string,artex-auth-pentest,Example ARTEX user agent; the FBI says user agents may also copy domain names or use words such as authorized or security-scan,medium,FBI PSA I-120526 (2026-12-05)
+ipv4,38.244.50.120,ARTEX host in the financially motivated South Korea campaign; historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+ipv4,144.172.64.60,ConnectWise campaign infrastructure; historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+ipv4,144.172.64.99,ConnectWise campaign infrastructure; historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+ipv4,144.172.64.128,ConnectWise campaign infrastructure; historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+ipv4,199.19.95.66,WISP C2 node (Storm-3358); historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+ipv4,199.19.95.67,WISP C2 node (Storm-3358); historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+ipv4,199.19.95.68,WISP C2 node (Storm-3358); historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+ipv4,91.92.240.238,ARTEX server (Storm-3358); historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+ipv4,85.11.168.45,ARTEX server (Storm-3358); historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+ipv4,178.16.54.129,ARTEX server (Storm-3358); historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+ipv4,31.77.229.35,ARTEX server (Storm-3358); historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+ipv4,85.11.167.52,C2 address (Storm-3358); historical and transient,medium,FBI FLASH-20261113-001 (2026-11-13)
+domain,xcai.pro,LLM API reseller named in the FBI indicators,medium,FBI FLASH-20261113-001 (2026-11-13)
+note,TCP 8787,Default port of the ARTEX console; Unit 42 saw one briefly exposed at the source address of an incident. Not a malicious indicator by itself,low,Unit 42 timely threat intel 2026-12-15
+note,api.deepseek.com; open.bigmodel.cn; api.x.ai; api.anthropic.com,"LLM API hosts the FBI says to investigate when contacted by unexpected processes or servers; legitimate services, do not block",low,FBI FLASH-20261113-001 (2026-11-13)
+note,artex<n>@ mailbox prefix and i#### directory prefix,Temporary mailbox prefix and directory naming seen by Unit 42 in the exposed artifacts,low,Unit 42 timely threat intel 2026-12-15
+note,"*.aspx, *.jsp or *.php files in unexpected web application paths",FBI lists web shells of these types as a persistence pattern of ARTEX intrusions,low,FBI FLASH-20261113-001 (2026-11-13)
+note,Orlando Health outage 2026-12-20 evening,"Not an indicator: Orlando Health has published no technical indicators; no hash, IP or domain from this victim is public",high,BleepingComputer 2026-12-26
+note,"Vortex leak-site claim about 2026-11-19 (10.91 GB, 21,000+ files)",Cited in lawsuits; unverified by Orlando Health and a month before the outage; do not treat as part of this incident,low,Nurse.org; Fox 35
+note,FBI IP list limit,Roughly 150 more addresses are in the FBI PSA of 2026-12-05 and proxy and VPN addresses in the FLASH; they are not copied here because the FBI says they are transient; vet them against current telemetry,medium,FBI PSA I-120526 (2026-12-05)

@@ -13,7 +13,7 @@ Source of truth: each day's `README.md` frontmatter.
 |---|---|
 | [active-directory](./active-directory/) | 2 |
 | [android](./android/) | 6 |
-| [cloud-multi](./cloud-multi/) | 58 |
+| [cloud-multi](./cloud-multi/) | 59 |
 | [cryptocurrency](./cryptocurrency/) | 1 |
 | [ios](./ios/) | 1 |
 | [iot](./iot/) | 11 |
@@ -27,4 +27,4 @@ Source of truth: each day's `README.md` frontmatter.
 | [saas](./saas/) | 1 |
 | [supply-chain](./supply-chain/) | 36 |
 | [vmware-esxi](./vmware-esxi/) | 2 |
-| [windows](./windows/) | 107 |
+| [windows](./windows/) | 108 |

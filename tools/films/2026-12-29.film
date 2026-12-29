@@ -1,0 +1,90 @@
+# Script for 29 December 2026
+
+@ 2026-12-29 | The tool had a name, not an entry
+x evil "Unknown attacker" 1,1
+g gate "Way in: not known" 2,1
+h hosp "Orlando Health" 3,1
+r db "Epic records" 5,1
+a adm "Hospital IT" 4,2
+> On the evening of 20 December, Orlando Health, a hospital group in Florida and Alabama, takes part of its systems offline. It does this on purpose, to protect the patients and the systems.
+g+eye
+h>a talk "take it offline"
+a>r lock
+r+off
+$ affected: email, phone lines, scheduling, patient portal
+$ emergency rooms: open
+= The outage is a decision of the defenders.
+> The staff work on paper. Patients bring paper copies of their imaging orders, and prescriptions go out on watermarked paper. Epic, the company behind the record system, lends 400 laptops.
++p doc "Paper charts" 3,2
+h>p file "orders"
+p>h file "prescriptions"
+r>h pkg "laptops"
+n 400 Chromebooks on loan
+= Care goes on, and the notes are on paper.
+> On 24 December the group names the tool: ARTEX. It is an open-source program in which AI agents carry out the steps of an intrusion.
++t ai "ARTEX" 1,2
+x>t cmd
+t+evil
+h>t talk "it was ARTEX"
+$$
+$ tool: ARTEX
+$ way in: not disclosed
+$ data taken: not disclosed
+$ who used it: not disclosed
+? The hospital says it is an AI tool called ARTEX. What does that tell you? | Who the attackers are | *How they work, but not how they got in | Which flaw to fix first || Many different attackers use ARTEX, so the name does not point to one of them. It has no single way in either: the FBI describes known flaws, real accounts and old keys. The name tells you to expect speed and automation.
+> The FBI has described what ARTEX does to other victims. The agents look for weak points, use a known flaw or a real account, take more rights and collect data. Some reached privileged access in under three hours.
++o srv "Other victims" 2,2
+t>o wave "scan"
+t>o bug
+o+evil
+t>o key "more rights"
+o>t data
+$$
+! Mozilla/5.0 (artex-recon)
+$ new account, new account, new account
+= A strange name in the web log, or many new accounts within seconds.
+> The FBI and Unit 42 have published names and addresses to search for. They are old, and they change. None of them is published as an Orlando Health clue.
++i page "Public clues" 4,3
+o>i data "traces"
+i>a file "what to look for"
+a>h ask
+i+zz
+$$
+$ 12 addresses in our list, from November
+= A match is a lead. No match proves nothing.
+> Lawsuits say that a group called Vortex put the hospital on its leak site around 19 November. That is a month before the outage, and Orlando Health has not verified it. Keep the two stories apart.
++w page "Vortex claim" 5,3
+a>w ask "same attack?"
+w+mask
+w>a no "not verified"
+$$
+$ claim: about 19 November
+$ outage: 20 December
+> On 26 December the group says it believes the attack is contained. It waits for consultants to confirm that the systems are clean. The next day it starts to load the list of patients back into Epic, and one site will test it first.
+a>r ok "clean?"
+r-off
+r+alarm
+p>r data "patient list"
+h>g ask
+$$
+$ contained, then confirmed, then reloaded
+= The way in is still not public.
+~ A program that calls itself artex-recon in the web log, or many new accounts within seconds. Both are leads, and neither comes from this hospital.
+signal log | A visitor that says it is ARTEX | Web server and proxy logs | sigma/01, kql/k1, suricata/artex | The names artex-recon, spa-api-recon and artex-auth-pentest were published. Few normal visitors use them, but a security test can, and the attacker can change them.
+signal key | Many new accounts or keys at once | Entra audit and sign-in logs | kql/k3 | Five new users in one minute, or keys added to three applications in ten, looks like a machine at work. Staff onboarding looks the same, so ask who did it.
+signal wave | Contact with a published address | Network and DNS logs | sigma/02, sigma/03, kql/k1, suricata/artex | The FBI list has ARTEX servers and a shop that sells access to AI models. The addresses may belong to somebody else by now, so check them first.
+signal ai | A server that talks to an AI service | DNS and network on Windows | sigma/04, kql/k2 | Few servers have a reason to do it. The services are real and many tools use them, so expect false alarms and do not block them.
+signal file | A new page in a web application folder | Files on the web server | | The FBI lists web shells as one way in which these attackers stay. No rule of the case looks for new files, so compare the folder with a clean copy.
+blind The way in | Orlando Health has not said how the attackers entered. No rule can look for it, and none of these rules is made from its data.
+blind A new name | ARTEX can call itself anything. If the operator changes the user agent, the rules that look for the name see nothing.
+blind The days on paper | An outage is not a trace of an attacker. The rules cannot see it, and they do not see what was written on paper either.
+blind How the rules behave in real life | They come from public reports about other victims. They have not been run on real logs, and the limits in them are our guess.
+first Save the web, proxy, identity and EDR logs before you change anything.
+first Decide with the clinical lead which systems go offline, and write the decision down.
+first End the sessions of suspect accounts, and disable old service accounts and application keys.
+first List every application that can be reached from the internet, also the small ones and those of suppliers.
+first Search the last 30 days for the ARTEX names and the published addresses.
+first Plan with the response firm how to confirm that the systems are clean, before you restore anything.
+never Block only the published addresses and call it done. They are old, and they change.
+never Reconnect Epic or other suppliers before somebody has confirmed that the systems are clean.
+never Treat a claim on a leak site as proof of what was taken.
