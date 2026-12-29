@@ -40,16 +40,18 @@ k>c data
 c>s data
 n 80 kinds of wallet
 ~ CrashReporter running from a hidden folder. Apple's lives in the system, and never asks for your password.
+tricks What does "approved" mean? | The Mac gave no warning, and it was not a failure. It did just what it should.
+trick cert | They looked at the wrapping | Before publishing, an application is sent to Apple, which analyses it by machine. It is called notarization. It says: on that day, we saw nothing bad in it. This one really did not have anything. It brings the thief later, from the internet. | An application that starts another from a hidden folder in /tmp.
+trick lock | A PIN to enter | To download it, you needed a number that came in the invitation. For the victim, it looks more serious. For a robot or an analyst who finds the address, there is nothing to see. | A download page that asks for the PIN of a meeting.
+trick key | It checks it at once | It is called the same as Apple's program for failures, and asks for your password. It tests it with a tool of the system: if it is wrong, it asks again. With the good one it opens the keychain, where all the others are. | dscl used to check a password, from a program that you do not know.
 signal key | A strange program checks a password with dscl | Processes on macOS | sigma/crashstealer_dscl, kql/crashstealer_dscl | It is useful against almost all the thieves for Mac. They need to know if you typed it well.
 signal app | An application that starts from a hidden folder in /tmp | Processes on macOS | sigma/crashstealer_hidden, kql/crashstealer_hidden | Applications live in Applications. That is why the folder is called that.
 signal clock | A startup file called com.apple.crashreporter.helper | Files on macOS | sigma/crashstealer_launch | It carries Apple's name in the user's folder. Apple does not put its own there.
-signal link | Traffic to its server | Network | kql/crashstealer_c2, suricata/crashstealer | The first versions used a bare address. The later ones already hide better.
 blind Apple's check | It gave its approval to the first program, which was clean. The bad one came later.
 blind The page with a PIN | If you visit it to investigate, without a PIN you will see nothing.
 first Ask whether a strange window asked for the password.
 first Isolate the Mac from the network, and write down processes and connections.
 first Look for the false CrashReporter and its startup file. If they are there, it is confirmed.
-first Copy the program before you close it.
 first Change everything in the keychain, from another computer.
 never Think that "notarized" means harmless.
 never Change only the Mac's password. The keychain has already left.

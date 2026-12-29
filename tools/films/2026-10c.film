@@ -37,17 +37,19 @@ n 90 minutes for most of each batch
 > The browser blocks them. Nobody has shown that anybody was deceived, but for a few days it was possible.
 f+x
 ~ A new certificate with your name, from a company that you do not use. It appears on a public list, and you can subscribe to it.
+tricks What does the padlock really say? | It says that you are talking to the owner of that name. The question is who decides who the owner is.
+trick page | One line above everybody | The internet's address book is in levels. That of a country says where the servers of each .gh are. If somebody changes it there, it does not matter how well Google protects its own: nobody arrives at them. The change is made one floor above. | The name servers of your domain are not yours.
+trick cert | A real certificate for a thief | To give you a certificate, the authority asks you to prove that you control the domain, for example by publishing a text in the DNS. Whoever has the book can publish it. The authority does its work well, and gives a valid certificate to the wrong person. | A certificate in your name that you did not ask for.
+trick eye | They could not hide it | Browsers only accept certificates that are written in public lists. It is called Certificate Transparency. Anybody can look at them. That is how they were seen: twelve or more certificates for Google that Google did not ask for. | An alert from a service that watches those lists for your domains. It is free.
 signal cert | A certificate in your name that you have not requested | Public lists of certificates | hunts/peak_h1 | It is the only thing that the attacker cannot hide. There are free services that send you a message.
 signal wave | The address of your domain changes | DNS | kql/k3, kql/k2 | Compare it with the last 30 days. Large services change often, so watch only the domains that matter to you.
 signal ph | Somebody on your network visited the seven names in those days | DNS and network | sigma/01, sigma/02, kql/k1 | It does not say that they were deceived. It gives you the list of whom to ask.
-signal cmd | Somebody asks for certificates from a normal computer | Processes | sigma/04, sigma/03 | This is for your own house: the changes of address that you control.
 blind The registry | It is the company of another company. You have no logs from there, nor anyone to ask for them.
 blind The page with a padlock | For the user everything was correct: the name, the padlock and the page.
 first Make a list of all your domains, also the parked ones and those of old campaigns.
 first Look for certificates of the last 60 days that you did not request.
 first Compare the addresses that the registry gives with yours.
 first If something does not match, call the registry on the number in the contract.
-first Ask the certificate company to cancel the false one.
 never Think that a padlock means that you are in the right place.
 never Forget the domains that you do not use. Nobody is watching them.
 
@@ -93,15 +95,17 @@ b>v mail
 b+eye
 n 5692 messages from the gang
 ~ A remote support tool that is used for the first time by a partner of the firm. And behind it, a program that copies folders.
+tricks Why the antivirus says nothing | Each piece of this attack is a tool that your own company could use.
+trick call | You call them | The email has no link and no attachment, only an invoice and a telephone number. The filter does not find anything to block. And when it is you who calls, you lower your guard: you have looked for them, and they are helping you. | An email about a charge, with a phone number and nothing else.
+trick ctl | A remote control that you allow | They ask you to install a well-known program to share the screen. It has a signature, and millions of people use it. The connection goes from your computer to outside, so the firewall sees it as normal. | A remote support tool that runs for the first time on that computer.
+trick box | They only copy | They do not encrypt. They use WinSCP or rclone, programs for moving files, and take the clients' folders. Without encryption, there is no alarm and nobody notices. The threat is to publish, and a law firm has a great deal to lose. | rclone or WinSCP, sometimes with another name, and a lot of data going out.
 signal eye | The first remote tool on an important person's computer | Processes | kql/k1, sigma/01, sigma/02 | Look at three months of history. Partners and directors do not usually try support tools.
 signal data | rclone or WinSCP copy folders to the outside | Processes and network | sigma/03, sigma/04, kql/k3 | They are good programs, used by technicians. Not by the legal team.
 signal drv | A USB drive, and a program that starts from it | Processes | kql/k2 | Half an hour between the two. It is the trace of the visit.
-signal mail | A sender that mixes your name with "IT" | Mail | kql/k4 | yourfirm-it.com. Buy the most obvious ones yourself, they are cheap.
 blind The visit | A person with a badge and confidence does not appear in any log. That is defended at the reception desk.
 blind The call | It was the victim who called. The phone log shows a normal outgoing call.
 first Ask the person to stop, take off the network and leave the computer on.
 first Write down the number, the time and everything that was said and approved.
-first Find out which tool it was, and when it started and ended.
 first Look at what was reached: files, mail and cloud.
 first Tell reception that nobody from IT comes without an appointment.
 never Wait for an antivirus alert. There is no virus.
@@ -151,17 +155,18 @@ p+evil
 r>t wave
 t+evil
 ~ A file called dbus-authd that is a copy of the shell. And a support account that gives itself more permissions.
+tricks What the patch does not take away | The patch closes the entrance. These three things were already inside.
+trick key | A copy of the shell with superpowers | In Linux, a file can have a mark, SUID: whoever runs it does so with the powers of its owner. They copy the system shell, give it a boring name and put that mark with root as its owner. After that, any small hole gives root again. | A file with SUID that is identical to /bin/sh or bash.
+trick gate | The vault opens from inside | The appliance keeps passwords of many machines, encrypted. To use them, it has its own tool, bt-secrets. Whoever is root runs it as the appliance does, and it gives them in clear text. Encryption protects a stolen disk, not a machine that is turned on. | bt-secrets run by somebody, and not by the product.
+trick usr | They promote themselves | From the console they give a support account permission to enter more computers. After that, they do not need any flaw: they connect like any technician, with sessions that the product itself records as correct. | A change of role, followed by sessions to computers that this person never visits.
 signal key | Someone opens the vault with the product's tool | System log of the appliance | sigma/03, sigma/04, kql/k1 | It is a tool for special days. If that day there was no work planned, it is not your team.
 signal adm | A support account raises its own permissions | Audit log of the console | sigma/09, kql/k3 | It is the step from the appliance to the computers. It is the one that hurts most.
 signal lock | A copy of the shell with another name | Files on the appliance | sigma/01, sigma/02 | Two files with the same content and different names. One of them has too many permissions.
-signal link | Requests to pages that do not exist in the product | Proxy or web log | sigma/08, kql/k2 | mangoapi.php and /uidchanarge. They are from this case, and they help you to look back.
-signal no | The appliance goes quiet | Central log server | kql/k4 | They delete inside. If you have a copy outside, the gap itself is the proof.
 blind An appliance that is closed | You cannot install anything on it. If you do not send its logs out, you only have what it wants to tell you.
 blind The session of the technician | It looks like the rest. You have to compare it with the calls that there were.
 first List your appliances and their version, also those in the cloud.
 first Consider suspicious any that was on the internet since the end of August.
 first Save memory, disk and logs before you update.
-first Review who has raised permissions and which computers they entered.
 first Change all the passwords in the vault, when the appliance is already clean.
 never Restart or update before you save the evidence.
 never Change the passwords while they are still inside. They will read the new ones.
@@ -213,17 +218,18 @@ m-zz
 m>b coin
 n 5 organizations seen in the first day
 ~ Edge running from a temporary folder on a server. And a server that is only slow when nobody is looking.
+tricks A guest that hides when you look | The server that keeps the backups of everybody was working for somebody else.
+trick key | A check that always says yes | The console compares your password in a function. With a certain value in one parameter, the function gives a good answer although there is no password. The details have not been published. For the console, you are the administrator. | Calls to the API of the console with no sign-in before.
+trick eye | It watches the watcher | A script looks every few moments at whether the Task Manager is open. If it is, it stops the miner. You see a quiet processor, and think that it was a coincidence. To see it, look from another machine, or at the history of use. | A script that looks for Taskmgr, and a graph that falls just when you open it.
+trick fake | An Edge that is not in its place | The miner runs as a service with the name of the Edge updater. Everybody has that service, and nobody deletes it. The name is right. What does not fit is the folder: Microsoft's lives in Program Files. | A service called MicrosoftEdge that points to another folder.
 signal cmd | The backup program starts a shell or a download | Processes | sigma/01, kql/k1 | It copies files. It is the first signal, and it does not depend on the name of anything.
 signal app | An Edge that does not live in Edge's folder | Processes and services | sigma/02, sigma/03, kql/k3 | Look at the folder and not at the name. It is useful for a hundred other cases.
-signal file | The console writes new web pages | Files on disk | sigma/07, kql/k4 | It is the other door, and it stays when you delete the miner.
 signal eye | A script that watches the Task Manager | PowerShell log | sigma/06 | Nobody honest needs to know if you are looking.
-signal key | An SSH server appears on the backup machine | Services and PowerShell | sigma/08, kql/k3 | In some cases, they wanted more than coins.
 blind The processor's graph | If you look by hand, it is normal. You need a history that is measured without opening the Task Manager.
 blind What they could have copied | It has not been reported that they took backups. But whoever was there could read them.
 first Find all your consoles, and read the exact version inside each one.
 first Close the administration to the internet today.
 first Save memory, logs and temporary folders before you touch anything.
-first Look for the service, the web pages and the SSH server.
 first Clean, and then change the passwords that the console kept.
 never Delete the miner and close the case.
 never Trust the first version announced as the fix. It was not enough.
@@ -264,16 +270,18 @@ r+evil
 e+mask
 n 19 published domains
 ~ An address bar that you cannot take out of the page. If you drag the window and it does not leave the browser, it is a drawing.
+tricks A window inside a page | You were taught to look at the address before you type your password. Here, the address was painted.
+trick talk | First they talk | A filter looks for bad links and files. The first email has none: it is a polite invitation from somebody well known. The link arrives when you have answered. Then it is a conversation between two people, and many filters trust you, because you wrote. | A famous expert who writes from a free account such as mail.com.
+trick page | The padlock is part of the picture | The page draws a small window, with its bar, its padlock and the address of Microsoft. It is all an image inside the website. Try to drag it out of the browser: a real window goes out, and the drawing stops at the edge. It is called browser-in-the-browser. | The real address is the one at the very top, and it is not Microsoft's.
+trick cookie | It all works, and that is why you do not suspect | What you type goes to the real Microsoft, and the second factor also. You see your documents. The page in the middle has kept a copy of the open session, and it can be used without the password. | Your same session, a moment later, from another network.
 signal cookie | The same session, from two networks | Entra sign-in log | kql/k3 | It lasts even if they change domains. The session has a number, and that number should not have two houses.
 signal mail | A well-known expert writes from a free account | Mail | kql/k4, kql/k1 | Make a list of the names that your people admire. It is what the attackers did.
 signal web | A page that is not Microsoft loads the kit's script | Proxy | sigma/03, sigma/02 | The false window is made with the same pieces each time.
-signal wave | A visit to one of the published domains | DNS | sigma/01, kql/k2 | The first click goes to a link shortener, so a clean DNS does not clear anybody.
 blind The first message | It has nothing to detect. The only defence is that the person asks by another route: is it you?
 blind The painted window | It exists only in her browser. Nobody else sees it.
 first Look for everybody who received a message from those senders, and who answered.
 first Look at the sign-ins since the moment of the click.
 first Close the sessions of whoever reached the page, without waiting for proof.
-first Change the password from a managed computer.
 first Tell the researcher that they used her work to choose her. It is not her fault.
 never Change the password and leave the session open.
 never Ask the "expert" in the same conversation whether it is real.
@@ -319,17 +327,18 @@ w>i wave
 i+alarm
 n+ok
 ~ A 404 that weighs as much as a book. And a log with lines that look like orders.
+tricks Writing where somebody else reads | A failed sign-in seems harmless. This one was the whole attack.
+trick log | The log is the way in | The appliance writes down each failure, with the name that was used. A small script reads that file from time to time and runs with it orders of the system, without cleaning it. If the "name" contains an order, it runs. As root, because the script is root. | User names with quotes, semicolons or the $ sign.
+trick page | A "not found" that says too much | They leave a page that answers 404, as if it did not exist. A scanner sees 404 and goes on. But it has content: a real 404 on that appliance is always the same size, and this one is bigger. The order goes hidden in the request. | 404 answers with a size that is different from the others.
+trick box | It copies itself to its partner | Many companies have two appliances, so that if one falls the other goes on. They synchronize their files. The back door is one of them. You clean one, and its partner gives it back. | The same strange file on the two appliances.
 signal no | "Not found" answers that are too big | Web log or proxy | sigma/05, kql/k3 | A page that does not exist weighs little and always the same. This one brings answers inside.
 signal log | Log lines that contain orders | Logs of the appliance | kql/k2, sigma/06 | Look for punctuation of the system shell in places where there should be a name.
 signal lock | The shell receives permission to be root | Files on the appliance | sigma/02 | /bin/sh with that permission is a master key hanging on the door.
-signal chip | Strange failures in the encryption, and then a crash | Logs of the appliance | kql/k1 | It is the other flaw of the case. Ten minutes between the two things.
-signal file | New files in the public folders | Files on the appliance | sigma/01, sigma/03 | A .php or .sig among the downloads for the client. They will not be there after a clean installation.
 blind Its filter does not protect | For one of the flaws, the traffic reaches the weak part before the appliance's own rules throw it away. You have to stop it before.
 blind The vendor's scanner | It needs old logs, and the vendor warns that it can miss things.
 first List your appliances, their version and whether DTLS is on.
 first Save the memory, the crashes and the logs before you restart.
 first Look for the strange files, the permissions of the shell and the large 404s.
-first If there is anything, isolate it and stop the copy to its partner.
 first Review what could be reached from it.
 never Restart it first. They use the restart to stay, and you lose the evidence.
 never Think that an updated appliance is a clean one.

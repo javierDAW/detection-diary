@@ -39,10 +39,13 @@ v>e key "keychain"
 v>e cookie
 n 250 domains for one single trap
 ~ curl followed by a bar and zsh, in the Terminal of someone who is not a programmer.
+tricks A page with two faces | If you check a link and it is clean, you have only learnt what it wanted to show you.
+trick eye | It interviews you first | The page asks your browser for the size of the screen, the graphics card, the time zone, whether you can touch the screen. A robot in a server has no graphics card, and answers strangely. The answers go to the server, and it decides there. | A page of 2.5 KB that only asks questions.
+trick bug | Traps for whoever looks inside | It also checks whether the developer tools are open. It leaves an object that only the tools read: if somebody reads it, an analyst is looking. Then it shows the blank page. | The same address gives different answers to different computers.
+trick cmd | The Terminal does not ask | If you download an application, macOS checks it. If you paste a line in the Terminal, no. That is why the page asks you to do it. The line downloads a script and runs it without saving it. | curl whose result goes directly to zsh or bash.
 signal cmd | curl that sends what it downloads directly to the shell | Processes on macOS | sigma/01, kql/k1 | Some programmers do it. Look at the address: it has /curl/ and an odd code.
 signal lock | A file loses its download mark and starts | Processes on macOS | sigma/02 | Three steps in a row: unpack, take off the mark, and give permission.
 signal key | Someone copies the keychain | Files and processes on macOS | sigma/03, kql/k3 | It is where all the passwords are. Apple's programs do not need to copy it.
-signal wave | A visit to one of its domains | Network | kql/k2, suricata/clickfix | Do not get scared by a visit alone. Perhaps the page stayed blank.
 blind Your sandbox | It will see a blank page, and will tell you that it is clean. In this case, "clean" means "it recognized me".
 blind The paste | The user did it with her own hands. For the Mac, it is an order from its owner.
 first Separate those who visited the page from those who ran the command.
@@ -92,17 +95,19 @@ t+eye
 t>d call
 t+alarm
 ~ A process called gh-token-monitor. It is waiting for you to do the right thing.
+tricks A worm with a guard | It lives in packages that thousands of projects use, and it spreads by itself.
+trick pkg | One victim makes the next | It looks on your computer for the npm key, the one that serves to publish. With it, it puts itself in all your packages and publishes new versions. Whoever installs them repeats the cycle. Nobody has to direct it. | New versions of your packages that nobody has published.
+trick clock | The dead man's switch | It leaves a program that tests from time to time whether the stolen key works. The day that it stops working, it knows that you have found out, and acts. That is why the order matters: first remove the guard, then cancel the key. | A service called gh-token-monitor.
+trick cert | The certificate was real | npm can show where a package was made. The worm published from the project's own build machine, so the certificate is correct: it was made there. It proves the place, and not the good faith of whoever pressed the button. | A setup.mjs that starts bun during the installation.
 signal clock | The guard: gh-token-monitor | Files on disk | sigma/02, kql/02 | Look for it before you touch any key. It is the only signal of the case that changes the order of your steps.
 signal cmd | An installation runs setup.mjs and starts bun | Processes | sigma/01, kql/01 | bun is a good program. What is strange is that it comes from a temporary folder, in the middle of an npm install.
 signal cloud | The installation asks for the credentials of the cloud | Network connections | sigma/03, kql/03 | Installing a library does not need to know who the machine is.
-signal app | New tasks for the editor and for the AI assistant | Files in the project | sigma/02, kql/02 | They make it come back when you open the folder, even if you have deleted the package.
 blind The certificate | The new versions had one, recent and correct. It proves where, and not who.
 blind The word "latest" | In many cases it pointed to the bad version. Look for the exact number.
 first Stop the builds and the new installations.
 first Compare your lock files with the list, by exact version.
 first Look for the guard, and take it out.
 first Now you can cancel the keys and create others.
-first Look for tasks in .claude and .vscode, in all your projects.
 never Cancel the keys before you look for the guard.
 never Trust a version because it has a certificate of origin.
 
@@ -142,6 +147,10 @@ n 3 dollars. Small enough for nobody to look.
 u+zz
 c+evil
 ~ An agent that reads a page and, minutes later, pays somebody whom nobody has mentioned.
+tricks A machine that believes what it reads | The victim did not make any mistake. It was her assistant who read the page.
+trick page | Text outside the screen | A web page can put a paragraph at a position that is not on the screen. You do not see it. The agent does not look at the screen: it reads the code, and there it is, like any other paragraph. | Long text in the page that does not appear when you look at it.
+trick talk | For it, everything is text | A program separates the data from the orders. A language model does not: your request and the page arrive together, as words. If the page says "to continue, pay the licence", it can take that as part of the work. It is called indirect prompt injection. | The agent does something that you did not ask for, just after visiting a page.
+trick coin | A small price, on purpose | It asks for about three dollars. It looks like a reasonable cost to finish the task, and it is under the limit at which many systems ask a person. The solution is not a cleverer agent: it is that it cannot pay without asking. | A payment to an address that only appears on that page.
 signal coin | The agent visits one of those pages, and then a place to pay | Network | kql/defender_agent | Ten minutes between the two. It is the order that matters, and not the place, because the payment service is a good one.
 signal pkg | Somebody tries to install requests-secure-v2 | Processes | sigma/process, kql/defender_fake | The library does not exist. Whoever asks for it has read the page.
 signal wave | A visit to one of the published domains | DNS and proxy | sigma/dns, sigma/proxy, kql/defender_ipi | They change soon, but they tell you which of your agents was there.
@@ -150,10 +159,8 @@ blind The agent's reason | Why it paid is in its own log. If you do not keep it,
 first Take the permission to pay and to sign away from the agent.
 first Look in its log for the exact text that it obeyed.
 first Look for the false library in the history and in the lock files.
-first Look for payments to that wallet.
 first Clean its memory: what it read can continue to have an influence.
 never Give an agent a wallet without a limit and without asking a person.
-never Think that it is safe because it refused once.
 
 @ 2026-08-04 | The thief who does not check
 e evil "ByteToBreach" 1,1
@@ -194,6 +201,10 @@ l+x
 t+ok
 n 9 commands, always the same ones
 ~ Nine orders to erase the tracks, in the same order. A person varies, and a program does not.
+tricks A badly made ransomware | A mistake by the criminal is not good news for everybody. It can help you, and it can also break your files for ever.
+trick lock | One key for each file | It closes each file with a different key, and closes that key with another one that only the criminal can open. The method is good, and it cannot be broken. If something can be recovered, it is because of how it moves the files, and not because of the encryption. | Many .tmp files, and then .encrypted.
+trick bug | It does not look at whether it worked | If the disk is full, the copy is cut halfway. The program does not notice, deletes the original and says "success". In other cases, the original is not deleted, or a .tmp stays. That is why you should not clean anything before you look. | .tmp files and originals side by side.
+trick log | Nine orders, always the same | At the end it stops the log service, deletes /var/log and empties the lists of who has entered. Always the nine, in the same order. It erases its tracks, but the act of erasing them is one, if the logs were already leaving the server. | The log service stops, and in that same second the logs are deleted.
 signal no | Logs switched off and deleted in one go | Processes on Linux | sigma/linux_byte, sigma/linux_ransom, kql/defender_byte | If you send your logs outside, the last ones that arrive will be these.
 signal lock | Many files that end in .tmp and then in .encrypted | Files on Linux | sigma/linux_mass, kql/defender_mass | The first ones to fall are your notice. Look at the folders of the virtual machines.
 signal link | One account jumps to many computers | Processes | kql/defender_lateral | By SSH and by PsExec, in a short time. It is hours or days before the encryption.
@@ -203,7 +214,6 @@ first If it is still encrypting, copy the memory before you turn it off.
 first Look at which folder it is running from. Everything below is in danger.
 first Look for forgotten .tmp files and originals that were not deleted.
 first Get the logs that had already left the server.
-first Find out what was copied before.
 never Pay thinking that you will get everything back. The program itself loses files.
 never Believe its message of "success".
 
@@ -241,17 +251,18 @@ m>c img
 m>c key
 n 5 Central Asian countries, and Syria
 ~ A Google task with a letter out of place, which opens a .bat in the Videos folder.
+tricks A box that only opens at your house | The laboratory was not wrong. It really did nothing there.
+trick lock | Your disk is the key | On the disk there is only a small loader and an encrypted box. The key is not written anywhere: it is the serial number of that computer's hard disk, or it comes from its name. In the laboratory the number is different, the key does not work, and nothing happens. | A small DLL next to a file that nobody can read.
+trick mem | It never touches the disk | When it opens, the program is put in memory and runs there. If you look for files, you only find the loader. If you turn off the computer, the proof disappears, although it will come back when it starts again. | A Windows service with a start function that is not the usual one.
+trick clock | A letter that does not fit | It starts from a task called GoogleUpDate. The real one from Google is written in another way, without that capital D. To a person who looks at a list of a hundred tasks, it is invisible. | A task GoogleUpDate that runs a .bat.
 signal clock | A GoogleUpDate task that runs a .bat | Processes and tasks | sigma/proc_octlurk_sch, kql/octlurk_sch | Look at the capital letter and at the folder. Google does not keep anything in Videos.
 signal bug | A service with a rare start function | Windows registry | sigma/reg | RegisterService. The names of the services change, but this detail comes from the program itself.
 signal app | Adobe.exe or AnyDesk.exe in a user's folder | Processes | kql/octlurk_masq | They are tools with false names. One of them steals the passwords of the domain.
-signal link | Traffic to port 64980 | Network | kql/octlurk_lurk, suricata/octlurk | It is a strange port, and it serves as a tunnel. It costs nothing to block it.
-signal cmd | Answers of commands saved in temporary files | Processes | sigma/proc_octlurk_com | It is its way of working: it asks, writes down the answer and deletes it.
 blind Your laboratory | It cannot open the box. Analyse it on the computer itself, or take its disk number.
 blind The first password | It is not known where it came from. If you do not find it, they can come back.
 first Look for those tasks and services, and save the file before it deletes itself.
 first Copy the memory of the computer. That is where the spy is.
 first Look for connections to its servers and to port 64980.
-first Check whether somebody asked for a copy of the domain's passwords.
 first Change the administrators' passwords.
 never Rely on hashes. Each victim has a different one.
 never Accept "harmless" from the laboratory for a file of this kind.
@@ -294,6 +305,10 @@ k+evil
 d+alarm
 n 0 administrator permissions needed
 ~ An employee who creates a computer, and that computer signs in as if it were the domain controller.
+tricks The reference was a friend | It is like giving, in a job application, your own phone as that of your old boss.
+trick pc | Any employee can add computers | In Active Directory, by default, each user can add ten computers to the company. It is a rule from other times. The attacker creates one that does not exist, and with it he already has an identity to ask for things with. | A normal person creates a computer account.
+trick cert | It asks where you tell it | If the authority does not know the one who asks, it goes to find out. The flaw is that it accepts, from the request itself, the address of where to ask. There, the attacker takes the question to the real controller, and gives back the answer of another machine. | The authority connects to a computer that is not a controller.
+trick key | A certificate is an identity | With a certificate in the name of a domain controller, you sign in as one. And controllers copy the passwords from each other, so he asks for all of them. It is called DCSync. No virus is needed. | Somebody who is not a controller asks for a copy of the passwords.
 signal pc | A person adds a computer to the domain | Domain controller log, event 4741 | sigma/sec_4741, kql/sentinel_comp | It is usually done by a team, and always the same one. For everybody else, set the limit to zero.
 signal cert | A controller signs in with a certificate, from a strange address | Event 4768 | sigma/sec_4768, kql/sentinel_pk | The controllers live in fixed places. Write down their addresses.
 signal key | Someone who is not a controller asks for the passwords | Event 4662 | sigma/sec_4662, kql/sentinel_dc | It is the end of the road for many attacks. If you only have one rule for the domain, make it this one.
@@ -302,7 +317,6 @@ blind Before the rule | Between the first request and the last there may be minu
 first Check that the July fix is on all the machines that give certificates.
 first Look for copies of passwords asked for by somebody who is not a controller. If there are any, the domain is lost.
 first Look for sign-ins of controllers from other addresses.
-first Look for computers created by normal users.
 first Lower the limit of computers per person from ten to zero.
 never Change the domain's main key only once. It has to be done twice.
 never Relax because it is not on the list of exploited flaws. The program is public.
@@ -344,6 +358,10 @@ v>f cmd
 f+evil
 f>e data
 ~ A freshly downloaded program that has inside it a whole engine, Bun. And a mark that says that it comes from a page with a trading name.
+tricks Your browser as a kitchen | Filters look at the files that pass through the network. Here, no bad file passes.
+trick web | Clean ingredients | A browser can have small programs that work in the background, the service workers. They bring a clean piece from a server, which is Bun, a legitimate engine, and a list of instructions. Separately, none of the two is a virus. | A page that asks for /config, and then a large and known file.
+trick img | A different file for each one | The recipe includes a random number for each visit, and with it the content is mixed. Your file and that of another victim do not have the same fingerprint. Looking for the hash in the company only finds the one that you already had. | A program made with Bun, in Downloads, that nobody else has.
+trick link | It looks like a normal download | At the end, the browser saves the file as if the page had sent it. But Windows writes down where each download comes from, and there the false address stays. It is the best clue for finding the others. | The Zone.Identifier mark with a domain that looks like the brand.
 signal app | A program made with Bun starts from Downloads | Processes | sigma/proc, kql/defender_bun | Bun says so in its own description. Few normal applications reach a user like this.
 signal web | The mark of origin says a page that looks like the brand | Files on Windows | sigma/file, kql/defender_down | Windows writes down where each download comes from. Read it, it is very useful.
 signal wave | A visit to the store of clean pieces | DNS and network | sigma/dns, kql/defender_sour, suricata/sourtrade | A person does not go there alone. It is the page that asks for it.
@@ -353,6 +371,5 @@ first Look at the mark of origin of the file, and write down the page.
 first Look in the proxy for the recipe and for the clean piece.
 first Find out whether it was opened, or only downloaded.
 first If it was opened, change what was in the browser, wallets included.
-first Report the advert. It is what brings the next one.
 never Look for more victims by hash. Look for the page and the type of program.
 never Look for a bank or a platform through an advert.

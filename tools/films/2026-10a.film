@@ -35,17 +35,19 @@ c+evil
 c+eye
 p+alarm
 ~ A program that changes the time and starts a shell. Setting a clock does not need anyone to talk to.
+tricks Two half keys | Nobody has reported an attack with this. It is a good example of how two small flaws are added together.
+trick cmd | A text that becomes an order | To change the time zone, the box builds a line for Linux and puts your text in it. It does not check it. In Linux, a semicolon separates two orders. If your text has one, what comes after is run too. It is called command injection. | The program that sets the time starts a shell.
+trick usr | You do not need to be the boss | The account needs permission to change that setting, and not to be the administrator. That is why the score is not the highest. But in many plants, the same account is shared by several people, and its password has not changed in years. | An operator account that enters from a new machine.
+trick kern | The second half | The first flaw lets you run orders with little power. Inside some versions there is an old Linux, with a known flaw called Dirty Frag, that turns a normal user into root. Neither of the two alone is enough. | Rare network modules that load on a device that never uses them.
 signal cmd | The program for the time starts a shell | Processes on Linux | sigma/01 | It is the flaw itself. You will only see it if the box lets you collect its processes, and many do not.
 signal kern | Someone loads rare network modules, or changes user space | Processes on Linux | sigma/02, kql/k1 | It is the noise of the second flaw, Dirty Frag. It is useful on all your Linux servers, and not only here.
 signal link | Someone new visits the administration of the box | Firewall and network | kql/k3, suricata/coretec | On this type of box, the list of visitors is short. It is your most realistic signal.
-signal key | A program that gives root starts from a temporary folder | Processes on Linux | sigma/04, kql/k2 | su lives in one place. If it starts from /tmp, it is another one.
 blind The text of the setting | No rule of the case reads what somebody wrote in the time zone.
 blind The box itself | Many industrial devices do not accept an agent or send their logs. There, the network and the list of accounts are all that you have.
 first List your CoreTec and TRO600 devices, and their version.
 first Write down who can enter each one, and remove those who should not.
 first Review the visits to their administration in the last 30 days.
 first Update as soon as the plant allows it. Agree on the moment.
-first Change the shared passwords that the box knows.
 never Test the flaw on a device in production.
 never Turn off encryption modules without checking whether the box uses them for its VPN.
 
@@ -88,17 +90,19 @@ i+evil
 i>d key
 d+alarm
 ~ PHP workers that crash in a row, and after that one that starts a shell. The attack fails several times before it works.
+tricks One visitor leaves things for the next | PHP attends to one person after another in the same place. Cleaning well between them is essential.
+trick mem | The table is not cleaned | A PHP worker serves a page, cleans its memory and starts with the next. The first request uses so much memory that it falls halfway. Something is left half done, and points to a place that is not its own any more. The next request, also the attacker's, works on top of that. | Workers that run out of memory again and again.
+trick clock | It fails a lot, and that can be seen | To succeed, the attacker has to know where things are in the memory, and that changes. So he tries, and most of the times the process falls. The server starts another one and goes on. Each attempt is a line in the log. | A series of "Segmentation fault" in the web server in a few minutes.
+trick wall | It is inside other boxes | PHP is not only in websites. The administration page of many appliances is made with it. One group adapted the attack to the page of a firewall. If you only count your web servers, you leave out half of the problem. | A firewall that starts an SSH connection to the outside.
 signal no | PHP workers crash in a row | System log | kql/k3 | It is the sound of the attempts. One alone is an old plugin, and ten in five minutes are something else.
 signal cmd | The web server starts a shell or a download | Processes on Linux | sigma/01, kql/k1 | It does not depend on this flaw, nor on the next. It is the rule that pays off most in a web server.
 signal link | An SSH that opens the way from inside to outside | Processes on Linux | sigma/02, kql/k1 | It uses -R and forwards many ports. On a firewall or a web server, find out who started it.
-signal file | The web server writes a new page | Files on Linux | sigma/03, kql/k2 | It is the way to come back. On a site that is published from another place, nobody should write there.
 blind Your appliances with PHP | They have a web page to be administered, and you do not know what is under it. Ask the manufacturer.
 blind The second request | It looks like a normal one. The trap was in what the first one left.
 first List everything that has PHP: servers, containers and appliances.
 first Update. Take off the network the versions that no longer receive fixes.
 first Look for crashes in a row since 17 October.
 first Look for SSH to the internet from web servers and firewalls.
-first If you find something, isolate the machine, save the memory and change its passwords.
 never Think that a web filter solves it. It makes it harder, and nothing more.
 never Update and call it clean without having looked.
 
@@ -143,16 +147,18 @@ x+mask
 = Traffic to litellm[.]dev. It sounds right.
 n 49000 downloads in under two hours
 ~ A file called cook.pth. And traffic to a website with the name of the product that is not that of the product.
+tricks The long life of a mistake | Between the key and the theft there were almost five months, and three things that nobody closed.
+trick key | Deleting is not cancelling | The file was deleted after three hours. But Git keeps the history, and the key was valid until somebody cancelled it in the service. Deleting it from the project is like throwing away a copy of the key of your house: the lock is the same. | The use of a key from a new address, long after its file disappeared.
+trick crew | One person with three signatures | To publish, two people had to approve. It is a good rule. But the attacker had the access of three engineers, so he approved himself. The rule counts accounts, and not people. | Approvals from several accounts, from the same address.
+trick file | You do not need to use it | The package left files that Python reads each time that it starts: a .pth and sitecustomize.py. From then on, any program in Python on that machine starts the thief, even if it does not use LiteLLM. | cook.pth, cook.py or sitecustomize.py in site-packages.
 signal file | cook.pth or cook.py next to your libraries | Files on disk | sigma/01, sigma/02, kql/k1 | It is specific to this case. The lasting lesson is to know which files run when Python starts.
 signal wave | Someone talks to litellm.dev | DNS and network | sigma/03, kql/k2 | It is not the website of the project. When a name looks like yours, check it letter by letter.
 signal lock | OpenSSL encrypts files in a temporary folder | Processes | sigma/04, sigma/05, kql/k3 | It prepares the suitcase before it leaves. Few normal programs do it like that.
-signal bot | Your build machine talks to webhook.site | Outgoing connections | sigma/06 | This is how the secrets of the project left, days before. If you publish software, look here first.
 blind The key from May | It was public for five months. No rule of the case looks for keys in old commits, and there are tools that do.
 blind Whose hand it is | In the log, three engineers were working. The rule that counts signatures was satisfied.
 first Look for version 1.107.0 in lock files, images and notebooks, from a clean machine.
 first Isolate the machines that have the cook files, and take a copy.
 first Change the cloud keys first, then those of AI, and then GitHub.
-first Look in the cloud log for the two published addresses.
 first Stay on 1.106.2, fixed by its digest.
 never Run python or pip to investigate. You start the thief.
 never Remove a key from the code without cancelling it.
@@ -196,16 +202,18 @@ i>g mail "new account"
 g+alarm
 n 79 organizations in ten weeks
 ~ Second factors that are deleted and added again within three hours. People do not do that without having changed their phone.
+tricks What they steal comes after the password | The second factor did its work. The problem is what is given to you when you pass.
+trick cookie | The wristband of the festival | At the entrance they check your ticket and put a wristband on you. Inside, they only look at the wristband. In Microsoft 365 it is a token. The page in the middle passes on your password and your code, and keeps a copy of the wristband. | The same session, from your address and then from a hosting company.
+trick ph | They change the locks | The wristband expires. Before that, they delete your second factors and add theirs, and register a computer that does not exist. In 19 companies it took less than three hours. If you only change the password, they still have their own second factor. | Second factors deleted and created within minutes.
+trick mail | They hide the answers | They write to payroll from your mailbox, asking for a change of account. So that you do not see the answers, they make a rule called "." that sends them to a folder that nobody opens. | A mailbox rule with one or two characters as its name.
 signal link | A sign-in from a hosting company | Entra sign-in log | sigma/01, sigma/02, kql/k1 | People do not work from a data centre. The addresses expire, but that idea does not.
 signal ph | The second factors are deleted and created in a short time | Entra audit log | kql/k2, sigma/04 | Three hours at most. Call the person: if they have not changed their phone, you have found it.
-signal pc | A computer called DESKTOP- and eight letters | Entra audit log | sigma/03, kql/k2 | It looks like the Windows ones, but it is not the same. Windows uses seven characters and not eight. Even so, confirm before you delete.
 signal mail | A rule with one or two characters that hides mail | Mail audit log | sigma/05, kql/k3 | Its destination is usually the RSS folder. When did you last open it?
 blind The moment in the middle | The sign-in was real, and Microsoft gave the ticket to the right person. The copy leaves no trace.
 blind The call to the outside | The tax adviser does not have your rules. If you do not warn them, nobody will.
 first Close all the sessions. Do it before anything else.
 first Change the password, and ask for the second factors again from a safe network.
 first Remove the devices and methods that nobody recognizes.
-first Look at the mailbox rules, and write down when they were created.
 first Call the payroll, finance and external people who received messages.
 never Change the password and stop there.
 never Accept a change of bank account by mail. Check it by phone.
@@ -253,16 +261,18 @@ h>b bug
 b+x
 n+lock
 ~ A VPN session that starts with a cookie, for a local account, from a hosting company. People arrive with a password first.
+tricks A padlock is not a signature | It is one of the most common confusions about encryption, and here it cost a company its backups.
+trick lock | Closing is not signing | With a public key, anybody can close a message and only the owner can open it. It serves to keep a secret, and not to prove who wrote it. The VPN opened the cookie with its private key and thought: if I can open it, it is mine. | A VPN session that starts with a cookie and has no password before.
+trick cert | The padlock was in the window | The public key was the same as that of the VPN's website, and every website shows its own to whoever visits it. The attacker takes it, writes "administrator", closes it and sends it. Each function should have its own certificate. | The same certificate for the portal and for the authentication cookies.
+trick disk | The domain controller, from below | Once inside, they reach the server of the virtual machines and copy the disk of the domain controller, which is a file. All the passwords are there. Inside that machine nothing has happened, so its security agent says nothing. | A copy of a .vmdk, and execInstalledOnly turned off on an ESXi.
 signal cookie | The administrator enters the VPN with a cookie | VPN log | sigma/01, sigma/02, kql/k1 | Look at the method, the account and the origin. The names of their computers give them away too: kali, GP-CLIENT.
 signal key | A copy of the passwords that says it is a document | Processes | sigma/03, sigma/04, kql/k2 | An .odt file written by a system library. A text processor does not work like that.
-signal cmd | Programs that start from C:\PerfLogs | Processes | sigma/05, kql/k2 | It is an empty folder that is on every Windows. That is why they like it.
 signal shield | ESXi stops demanding approved programs | ESXi log | sigma/06, kql/k3 | It is one line, and it comes before the encryption. Very few administrators have ever touched it.
 blind The disk copied from below | The domain controller has not run anything, and its agent is clean. Do not use it as proof.
 blind Old sessions | The fix closes the door, but whoever is inside stays inside until you throw them out.
 first Check the version, and whether the VPN accepts those cookies.
 first Review 180 days of sessions that started with a cookie.
 first Install the fix, and then cut all the sessions.
-first For each strange session, look at where it went inside.
 first Review vCenter, ESXi and the backup password.
 never Update without closing the open sessions.
 never Restore from Veeam before you check that nobody has touched it.
@@ -307,16 +317,18 @@ j>o wave
 o>j cmd
 n 45 computers of one TV network, at least
 ~ An advert, a visit to a server that nobody knows, and within the hour another one. Each visit alone is nothing.
+tricks Buying the attention of one person | Internet advertising already knew how to find you. Somebody added a virus.
+trick shop | An auction with your name | When a page loads, it asks several companies: who wants to show something to this person? It sends an identifier of your device. Whoever has your identifier can offer more only for you. The advert arrives on a website that has done nothing wrong. | A request to an advertising server that nobody else in your office receives.
+trick eye | An empty answer for the others | The advert carries a small program that asks its server: is it him? For almost everybody the answer has zero bytes. A researcher who visits the same page finds nothing, and the owner of the website does not either. | Answers of 0 bytes, except on one computer.
+trick kern | It lives inside a Windows component | On the computer, the spy changes in the registry which file is loaded when Windows asks for one of its components. The user can do it for himself, without being an administrator. Each time that he signs in, Windows opens it. | An InprocServer32 key that points to the folder of the user.
 signal wave | A computer talks to one of the spy's servers | DNS | sigma/01, sigma/02, kql/k1 | Search as far back as you can. The infections are from 2024 and 2025, and your log may not go back so far.
 signal clock | Advert, validator and command server, in that order | DNS and network | kql/k3 | The three in the same hour. It is the footprint of the whole path.
 signal bug | A Windows component points to the user's folder | Windows registry | sigma/05, kql/k2 | Windows loads it alone each time. It is useful against many other groups.
-signal eye | Your people see adverts from that platform | DNS | sigma/03 | It does not mean that they have been attacked. It means that they were in range.
 blind The advert | It arrives through a page that you trust, inside the encrypted traffic, and it disappears.
 blind What came before your logs | If you keep thirty days, you can only say that nothing happened in thirty days.
 first Isolate the computer without turning it off, and copy its memory.
 first Look for the servers in the longest history that you have.
 first Look at which page was open in the hour before.
 first Consider the person's accounts, sessions and sources exposed.
-first Give them a new computer, or reinstall it from zero.
 never Block the servers before you save the evidence. You warn them.
 never Give back the cleaned computer to somebody who protects sources.

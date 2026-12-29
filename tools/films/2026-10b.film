@@ -40,16 +40,18 @@ f+mask
 w>d ask
 d>w cmd
 ~ inst.exe in a folder called Intel, and a GoogleUpdate that is really another program. After that, the computer itself will lie to you.
+tricks Who guards the one who starts first? | An antivirus starts with Windows. This starts before.
+trick cert | Fixed, but still accepted | Secure Boot only lets signed pieces start. One from Microsoft had a flaw, and was corrected in 2022. But the old one still has its good signature. The attacker brings it with him. To close it, the old signature must be cancelled, and Microsoft has left that as a manual step. | Changes on the start-up partition, the EFI.
+trick key | They join the list | With that flaw they add a key of their own to the list of trusted ones. It is called MOK, and it exists so that the owner of the computer can add his own. From then on, their programs start with Secure Boot on, and nothing gives a warning. | A key in MOK that the company did not add.
+trick eye | If you look, it shows you something else | Its driver lives in the kernel, where all the programs ask for files. If somebody asks for one of the intruder's, it gives him the calculator. Your antivirus analyses the calculator and says that it is clean. | A file whose content is different when you read it from another system.
 signal file | inst.exe appears in ProgramData, Intel | Processes and files | sigma/01, kql/k1 | It is the last moment in which Windows tells you the truth. After the restart, it no longer does.
 signal app | GoogleUpdate that says inside that it is another program | Processes | sigma/02, kql/k3 | The name outside can be changed. The original name is written inside, and almost nobody checks it.
 signal cert | A driver signed by a cancelled certificate | Drivers loaded | sigma/03, kql/k2 | The signature was good on the day that it was made. That is why Windows accepts it.
-signal lock | Somebody opens the start-up partition | Processes | sigma/05 | It is hidden, and is only touched by updates. If a script does it, ask why.
 blind Everything that the computer says about itself | With the driver inside, the answers may be false. You have to read the disk from another computer.
 blind The first door | It is not known how they became administrators. Closing the bootkit does not close that.
 first Do not restart. Isolate the computer from the network, and leave it on.
 first Copy the memory, and then the whole disk, start-up partition included, from outside.
 first Look on the other computers for the folder, the false GoogleUpdate and the certificate.
-first Consider the accounts used on that computer compromised.
 first Plan how to cancel the old signature in the company, with a test first.
 never Accept a clean scan made from the same computer.
 never Cancel the signature everywhere at once. Your old installation discs will stop starting.
@@ -96,17 +98,19 @@ a>k cmd
 > Nobody has reported attacks. You have time, if you use it.
 u+eye
 ~ git with the option --upload-pack inside the robot. Nobody writes that by hand.
+tricks A robot with all the keys | In GitOps, whoever writes in the repository gives orders to the servers. The question is how far.
+trick cmd | A hyphen changes the meaning | In a terminal, what starts with a hyphen is an option. Kustomize passes to git a text that you have written, as if it were the name of a branch. You write one that starts with --upload-pack=, and git understands: use this program. And it runs it. | git with --upload-pack and a file:// address, inside argocd-repo-server.
+trick box | It was enough to be able to look | There is an address to compare your files with what is installed. It builds them, to see the difference, so it also runs what is inside. And for that you only need permission to read an application, not to change it. | Requests to manifestsWithFiles from an account that only reads.
+trick bin | The trap is in the clean-up | A project can say: when you delete me, run this task. The limits of the project were checked when creating things, and not in that task. Whoever deletes a strange application, to clean, is the one who starts it. | A PostDelete hook that creates permissions for the whole cluster.
 signal cmd | git with --upload-pack and a local path | Processes in the robot's container | sigma/01, kql/k1 | It is the flaw itself. For this you need an agent that looks inside containers.
 signal bug | A shell under kustomize, helm or git | Processes in the container | sigma/02, sigma/03, kql/k1 | These tools prepare text. They should not start anybody.
 signal link | Someone uploads files directly to the robot | Web log of Argo CD | sigma/04, kql/k2 | It is the way in for those who can only look. Learn who uses that entrance.
-signal key | The robot creates permissions for the whole cluster | Kubernetes audit log | sigma/05, kql/k3 | It does it when you install something new. On any other day, look at which application asked for it.
 blind Who could write | For the robot, any person with permission in the project is trusted. You can only see that by reviewing the list.
 blind The trap in the clean-up | It does nothing until somebody deletes the application. It can be waiting for months.
 first List your Argo CD instances and their version. The 2.x no longer receive fixes.
 first Check if the Helm option is turned on.
 first Review 30 days of processes in the container that reads the projects.
 first Review who can write in the projects, and who can look at the applications.
-first Before you delete an application, read its deletion tasks.
 never Delete applications to clean. You may fire the trap.
 never Rely on cutting the robot's internet. The trick does not need it.
 
@@ -148,17 +152,19 @@ m+evil
 x+evil
 m>e coin
 ~ A new library in the codecs folder. And a server that goes at full speed when nobody is watching anything.
+tricks How four small ones make a big one | A score of 4 or 5 does not frighten anybody. In a chain, each one opens the next.
+trick srv | The server talks to itself | The first flaw makes Plex send a request where the attacker wants. Alone, it is a nuisance. But Plex trusts what comes from its own house, and it has internal functions without a password. He asks Plex to ask itself. It is called SSRF. | Requests to /player/timeline from the internet, without a session.
+trick file | Leaving a file in the right folder | With another flaw he writes one file on the disk. It cannot be run directly. But he chooses the folder of the codecs, and there Plex keeps small programs that it uses to play video. | A new .so or .dll file among the codecs.
+trick clock | The victim presses play | When a film starts, Plex opens that folder and loads what it finds. It does not check who left it. So the attack finishes hours or days later, with a normal action, and it is difficult to connect the two moments. | Plex starts a shell when somebody starts to watch something.
 signal cmd | Plex starts a shell or a download | Processes | sigma/01, sigma/02, kql/k1 | Plex starts its own programs, and they are few. A shell is not one of them.
 signal file | A new library in the codecs folder | Files on disk | sigma/03, kql/k2 | Plex downloads codecs, so there will be some legitimate ones. Look at the ones that arrive without an update.
 signal chip | myawesomeproxy, or a miner | Processes | sigma/04, kql/k3 | They did not even bother to hide the name. The temperature and the electricity bill also speak.
-signal wave | A visit to the proxy's domain | DNS | sigma/05, suricata/plex2shell | Your home address may be appearing in somebody else's attacks.
 blind It is in an employee's house | It is not in your inventory. But if that house enters by VPN, it is your problem too.
 blind The file that waits | Between writing it and playing a film, days can pass. The two things do not look related.
 first Find all the Plex servers that touch your network, also the domestic ones.
 first Turn off remote access, and close port 32400 in the router.
 first Update to 1.43.3.10861 or later.
 first Look at the codecs folder, the processes and the use of the processor.
-first Save the evidence, and then change the passwords that the server kept.
 never Leave a home server on the internet because it only has films.
 never Delete the miner and forget the file that brought it.
 
@@ -201,16 +207,18 @@ c>s data
 c>s data
 n 94 repositories poisoned
 ~ Node running a file that ends in .woff2. A font is not run, it is drawn.
+tricks Opening is not only looking | A project on your computer can carry orders for your editor.
+trick page | A task when you open the folder | VS Code can start tasks by itself when you open a project: compile, prepare the tests. It is written in .vscode/tasks.json, inside the project. Before, it asks if you trust the folder. That question means "may its orders run?", and almost everybody says yes. | A tasks.json with runOn: folderOpen.
+trick file | A program dressed as a font | The file is called fa-solid-400.woff2, like a well-known font. A reviewer sees it in the list and goes on: nobody opens a font to read it. But Node does not look at the ending, only at the content, and inside there is JavaScript. | node with a .woff2 file as its argument.
+trick key | A permission without a password | The false page of GitHub did not only copy the password. It approved, on your behalf, a program, with the system of codes for devices. That permission does not expire when you change the password. You have to remove it by hand. | An authorized application in your GitHub account that you do not remember.
 signal cmd | Node runs a font | Processes on developer computers | sigma/01, sigma/02, kql/k1 | There is no good reason. If you see it, you have the case.
 signal clock | Node creates a repeated job | Processes on Linux and Mac | sigma/03 | Programs that install themselves in cron without asking do not usually bring good things.
 signal app | A project arrives with a task for the editor, and Node starts | Files and processes | kql/k2 | These tasks are useful, and that is why nobody reviews them. Ten minutes between the two things.
-signal wave | A visit to my-github.com | DNS | sigma/04, kql/k3 | GitHub does not use that domain. Look for the visits of 9 October, which is when the message was sent.
 blind The permit | It does not appear in the list of passwords, and changing the password does not cancel it. You have to look at the authorized applications.
 blind The yes to "do you trust this folder?" | We all press it without reading. In the log, it is a normal opening.
 first From a clean computer, cancel permits and tokens, and close the sessions.
 first Look for the font and the folderOpen task in your projects and in their copies.
 first Isolate the computers where Node has run it, and look at cron.
 first Save the three files before you delete them.
-first Change all the keys that those computers and jobs could read.
 never Clean the project before you cancel the permit. They will write it again.
 never Open an unknown project in trusted mode to see what it has.

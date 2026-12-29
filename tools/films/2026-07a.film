@@ -42,16 +42,18 @@ m>e coin
 $ /proc/4122/exe -> /tmp/x (deleted)
 = The disk scan is clean.
 ~ root becoming many users in a row. And a process whose file no longer exists.
+tricks Coming down to hide | Security teams watch root. This group knew it.
+trick usr | Root can be anybody | In Linux, root can become another user without the password. It is normal: that is how services are started. They use it to jump to several small accounts and leave a scheduled task in each. You clean one, and there are three more. | root changes to many different users in a few seconds.
+trick mem | A program without a file | In Linux, you can delete the file of a program while it is running. The program goes on, because it is already in memory. The disk scan does not find anything. But the system knows it, and marks it with the word "deleted". | A process whose file appears as (deleted) in /proc.
+trick fake | It says that it is called ssh | A program can change the name that appears in the list of processes. It calls itself ssh, and nobody deletes that. When it talks to the network, it presents itself as a Java program. The two things do not fit with each other. | Something called ssh that uses a lot of processor.
 signal adm | root becomes several users in a short time | Processes on Linux | sigma/pam, kql/defender_su | Once is maintenance. Five different accounts in a minute is somebody hiding.
 signal bug | A process whose file has been deleted | Processes on Linux | sigma/proc_running, kql/defender_deleted | It also happens after an update. If it uses the whole processor as well, you already know.
 signal no | The log service stops | Processes on Linux | sigma/linux_logging, kql/defender_logging | It has few innocent explanations.
-signal wave | It speaks like a Java agent, but it is not Java | Network | suricata/xmrig, kql/defender_deleted | It is mining disguised as another thing. Look at which process is talking.
 blind The partner's account | It was correct. To know that it was not them, you have to know their hours and addresses.
 blind Your disk scan | There is no file to scan. Look at the memory and at the processes.
 first Do not restart. Everything is in memory.
 first Write down processes, deleted files and connections.
 first Look at the timed tasks of all the users, and not only those of root.
-first Get the logs out of the server before they delete the rest.
 first Call the partner, and cancel that account.
 never Clean only root. That is what they are expecting.
 never Trust a clean disk scan.
@@ -95,17 +97,19 @@ d>w bug
 w+evil
 n 5 stages, all in memory
 ~ node asking a blockchain in the middle of some tests of web forms.
+tricks The advice that was not enough | "Install without scripts" is good advice, and it stops many attacks. This one was designed for those who follow it.
+trick pkg | It wakes up when used | The bad code is not in the installation: it is inside the library, after three megabytes of good code. It runs when a program loads it. That is what happens in a test, in a build, or when the website starts. | The tests of a project talk to the internet.
+trick coin | An address written in stone | To know where its server is, it reads a transaction in a blockchain. It is public, and nobody can delete it or change it. The operator changes server by writing another transaction. There is no domain that can be seized. | node asks for data from a node of Tron or of another chain.
+trick bin | It moves into your tools | It changes files of npm itself, of Discord and of GitHub Desktop. You delete the project, and the next time that you write npm, it starts again. | Files of npm that are different from those of a clean installation.
 signal coin | node asks for data from a blockchain | Network connections by process | sigma/01, kql/joyfill_node | If your company does not work with coins, it is almost certain. If it does, make a list of who should.
 signal cmd | node installs packages while it is running | Processes | sigma/02, kql/joyfill_runtime | A program does not usually go shopping in the middle of its work.
 signal bug | Somebody writes inside npm, or in Discord or GitHub Desktop | Files on disk | sigma/03, kql/joyfill_worm | They only change when they are updated. It is how it survives when you delete the project.
-signal link | Unencrypted traffic to its servers | Network | suricata/joyfill | It is one of the few recent cases where the network can read it.
 blind The safe installation | The option --ignore-scripts worked well, and it was of no use. Keep it, but do not rely on it alone.
 blind The change in the code | It was only in the published package, and not in the public project. Whoever read the project saw nothing.
 first Look for versions with 2773 in your lock files.
 first If any was imported, consider that computer compromised.
 first Look inside npm, VS Code, Discord and GitHub Desktop.
 first Change the passwords of the browser, SSH, GitHub and wallets.
-first Check whether you have published something since then.
 never Think that it was not run because the installation was silent.
 never Delete the project and leave npm as it is.
 
@@ -145,6 +149,10 @@ q+eye
 e>i key
 u+x
 ~ Error 700016 with an empty application name. It means: the password was good.
+tricks When "no" says too much | A good "no" should always be the same. Microsoft's had several versions.
+trick talk | Three different answers | If the user does not exist, it gives one error. If the password is wrong, another. If the password is right but the application does not exist, a third one. That last one is what they are looking for: it means "correct". | Error AADSTS700016 with a user who exists.
+trick fake | An invented application | Each application has a number. They send one that nobody has registered. So the sign-in can never finish well, and there is no success in the log. The rules that you have for each application do not apply either, because there is no application. | Sign-ins with the name of the application empty.
+trick log | It is in the log that nobody reads | Entra keeps separately the sign-ins of people and those that are done without anybody in front. These go to the second one, and many companies do not even collect it. The proof is there. | Many failures from python-requests in the non-interactive log.
 signal key | Error 700016, without an application name | Entra log of sign-ins without a person | sigma/01, kql/entra_ropc_blank | Each line is a person whose password is known by somebody. Change it today.
 signal data | One address uses many applications that do not exist | The same log | sigma/02, kql/entra_clientid | They change the number of the application so as not to repeat themselves. That is what gives them away.
 signal cmd | Sign-ins made with python-requests from a cloud | The same log | sigma/03, kql/entra_ropc_user | Easy to change, but many do not bother.
@@ -153,7 +161,6 @@ blind Your rules for each application | They only act on applications that you k
 first Check that you are collecting that log.
 first Look back 30 days for the three errors with the name empty.
 first Change the password of everybody who gave 700016.
-first Look for normal sign-ins afterwards from those accounts.
 first Turn off the old way of signing in with only a name and a password.
 never Ignore a failed sign-in because it failed.
 never Count only the successful sign-ins when you say that there was no intrusion.
@@ -199,16 +206,18 @@ l+x
 b>r ask
 b+eye
 ~ An account that works after its owner has left. The personnel department knew it, and the systems did not.
+tricks There was no hacking | A jury has already judged this case. Each step was done with permissions that somebody had given.
+trick clock | Two lists that do not talk | Personnel knew that he had left. The computers did not. Between one and the other there is usually a form, an email, a person who is at lunch. The account must be closed before the meeting ends, and not afterwards. | A sign-in after the hour of the dismissal.
+trick key | Passwords that can be read | Months before, he had looked up a person's password in a database, and it was there in clear text. It should not be possible: what is kept is a fingerprint, which serves to check it but not to read it. Then he tried it in her mail, and it was the same. | A person who asks directly for the column of the passwords.
+trick img | First lock, then delete | Before he deleted, he put the databases in a mode in which nobody else could write. For the system, it is a normal maintenance order. A person with permission to look after them also has permission to destroy them. | Several databases deleted in a short time by the same person.
 signal key | Someone who no longer works here signs in | Sign-in log, and the list of leavers | kql/post_term | You need a list that personnel keeps up to date. Without it, this rule does nothing.
 signal db | Three databases deleted in an hour | Processes on the servers | sigma/proc_mass, kql/mass | Deleting one is planned and has a date. Three in a row is stopped first, and asked about later.
-signal disk | Somebody deletes the copies | Files on disk | sigma/file | It is the difference between a bad day and a disaster.
 signal no | Somebody empties the records | Processes | sigma/proc_evid, kql/evidence | It is done last. If you see it, look at what happened before.
 blind The person | They had permission. No system can tell the difference between their work and their revenge.
 blind The orders inside the database | If they use a graphical tool, or the application itself, the process is not seen. Turn on the database's own log.
 first Ask personnel for the exact hour of the dismissal.
 first Close the account everywhere, and cut the open sessions.
 first Save the records of the databases and of the disks before they are overwritten.
-first Find out what was deleted, and which copies are out of their reach.
 first Call the legal team. This may end in a court.
 never Change the password and leave the account alive.
 never Restore on top before you save the evidence.
@@ -252,16 +261,18 @@ p+evil
 p>c data
 p>c img
 ~ A PowerShell that looks for its own order by a riddle: gcm i*x. Nobody writes like that so as to be understood.
+tricks Patience is the exploit | The technical part is short. What cost work was the friendship.
+trick talk | Outside the company's eyes | The conversation is on WhatsApp, on her own phone. No filter of the company reads it. When the link arrives, she opens it on the work computer, and she is expecting it. | A link that arrives with no email behind it.
+trick link | A folder that is on the internet | Windows can open a remote folder as if it were on your disk. The page asks for permission to open the Explorer, and a folder appears with the "PDF". It is a shortcut, a .lnk, and it runs an order. As the window is that of Windows, nobody thinks of a download. | rundll32 with davclnt.dll and an internet address.
+trick cmd | Words in pieces | Its orders go through PowerShell, which security tools read. That is why it does not write the suspicious words complete: it joins them at the last moment. It only lives in memory. | PowerShell with strange names, full of asterisks and joined pieces.
 signal cmd | PowerShell that hides which order it uses | PowerShell log | sigma/tamecat_in | It has to look for the forbidden word, and the way of looking for it is very recognizable.
 signal link | Windows opens a folder over the internet, and then downloads | Processes | sigma/webdav, kql/tamecat_webdav | It is the moment of the deception. It starts with rundll32 and davclnt.
 signal clock | A startup value called Renovation, or a sign-in script | Windows registry | sigma/tamecat_pers, kql/tamecat_pers | The second one, UserInitMprLogonScript, is hardly ever used. It is a good place to look.
-signal cloud | PowerShell talks to Telegram, Discord or Workers | Network connections by process | kql/tamecat_cloud | They are normal services. What is not normal is who is calling.
 blind The weeks of talk | They happened on her phone. Only she can tell you, if she knows that this exists.
 blind Her family | They also write to her relatives. They do not have your protection, nor do they know that they need it.
 first Ask her who has written to her in the last few months.
 first Look for the remote folder and what was downloaded afterwards.
 first Read the PowerShell log of that person.
-first Look at the startup keys and at the open connections.
 first Warn her family as well.
 never Tell her on the same WhatsApp.
 never Blame her. They dedicated weeks to deceiving one person.
@@ -305,6 +316,10 @@ w+ok
 w+zz
 n 130 dollars of material
 ~ A sign-in of root on a charger, when no technician was there.
+tricks A plug that is also a network | Researchers showed it on a real charger. Nobody has reported an attack.
+trick link | Internet inside the cable | To agree on the power and the payment, the car and the charger build a small network, over the same cable. It works like that of your house: addresses, ports, services. With a Raspberry Pi and a modem of about 70 dollars, you are the car. | A "car" that asks for things that no car asks for.
+trick gate | The door for the technician, on the wrong side | The charger has a network for the technicians and another one for the cars. But its administration programs listen on all of them. It is the difference between opening a door to the office and opening it to the car park. | SSH or Telnet that answer from the side of the cable.
+trick cert | It accepts any program | The user is root and the password is root. And when it receives a new program, it does not check who has signed it. From there, the next step is the network of the company that looks after the chargers. | A firmware installed that the manufacturer has not published.
 signal key | root signs in on the charger | System log of the charger | sigma/xcharge_c6_default, kql/k2 | Compare it with the visits of the technicians. It only works if the charger sends you its logs.
 signal link | Somebody uses SSH or Telnet from the side of the cable | Network of the charger | sigma/xcharge_c6_admin, kql/k1, suricata/xcharge | From that side there should only be cars, and cars do not use SSH.
 signal pkg | A new program without a checked signature | Update log | sigma/xcharge_c6_ota, kql/k3 | Two lines have to go together: sent and checked. If the second is missing, stop it.
@@ -312,7 +327,6 @@ blind Inside the cable | Almost nobody has a sensor there. What happens between 
 blind The firewall | It is in the wrong place for this. It separates networks, and not people with a plug.
 first List your chargers of this model, and their version. The ones from before 22 May 2026 are affected.
 first Ask whether SSH and Telnet answer from the side of the cable.
-first Look for sign-ins of root in the logs.
 first Update, and change the factory passwords.
 first Limit what the charger can reach inside your network.
 never Leave it "until the next maintenance". The only thing needed is a cable.

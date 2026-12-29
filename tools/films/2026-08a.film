@@ -42,6 +42,10 @@ r+zz
 s+zz
 n 14 flaws, all of them already known
 ~ A router or a camera of yours asking for a domain that nobody typed. Those devices should not have interests of their own.
+tricks Why you should not trust the address | Companies block addresses every day. This business was built to make that useless.
+trick web | A chain of houses | Each message passes through several infected devices, and each one only knows the previous and the next. Your log shows a normal home in a normal city. If you block it, tomorrow it is another one. If you report it, you find a person who has a camera. | Your router or camera connects to addresses that have nothing to do with its brand.
+trick srv | A factory of tests | The other half is a system that shares out work: thousands of small tasks, "try this flaw on this address", between many machines. No machine makes noise. Together they go over the whole internet. | The same list of tests against you, from addresses that are not repeated.
+trick key | A name written inside | The devices carried the names of the servers written in their program. The authorities seized those domains, and all stopped obeying at once. It is the weak point of many of these networks. | A device that goes on asking for qtproxy.xyz or qt-team.com. It is infected.
 signal wave | A device of yours looks for one of the seized domains | DNS and network | sigma/01, kql/k1, sigma/03 | First see what kind of device it is. If it is a router or a camera, it was part of the road.
 signal bug | Unknown programs on a Linux device | Processes and files | sigma/02, kql/k3 | They are called agent_linux or client_linux. Many devices do not let you look, and then you only have the DNS.
 signal eye | They were checking your doors | Firewall | kql/k2 | It does not say that they got in. It tells you which product of yours interested them.
@@ -50,7 +54,6 @@ blind Whoever bought the access | The road has been closed, but the clients who 
 first Check whether you have any of the 14 flaws open to the internet. That goes first.
 first Look for the domains in a year of history.
 first For each hit, see which device it is.
-first On Linux, look for the names of the programs.
 first Replace the devices that no longer receive updates.
 never Block the list of addresses and call it done. They change every month.
 
@@ -92,17 +95,19 @@ p>g data
 g+mask
 = Traffic to Google.
 ~ Next to each browser icon, a file that ends in .lnk.backup. The spy kept the original.
+tricks The best alarm clock is you | To stay in a computer, a virus must start again every day. This one makes you do it.
+trick link | An icon is only a sign | The Chrome icon on your desktop is not Chrome. It is a small file, a .lnk, that says which program to open. The installer changes that line: first the spy, and then the browser. You click, the browser opens, and you do not notice anything. | A .lnk.backup file next to the browser's icon.
+trick eye | They know the inside of the company | The false installer has the name of a real internal program, the one for asking for vehicles, and the address of its real page. Nobody from outside should know it. That is why an employee does not doubt. | A program that says it is from the company and does not have the company's signature.
+trick doc | Orders in a spreadsheet | A brother of this program uses Google Sheets. It reads its orders in one cell and writes the answers in another. For the network, it is somebody working with a spreadsheet. | Requests to Google Sheets from a program that is not a browser.
 signal link | Files called .lnk.backup next to the icons | Files on disk | sigma/02, kql/k1 | It is a mark of this group, and it is easy to look for. Keep them: they say what the original icon was.
 signal clock | A startup value called BeaconBrowserHijack | Windows registry | sigma/01, kql/k1 | They gave it the name of what it does. If it appears, there is nothing to discuss.
 signal app | The browser is opened by an unknown program | Processes | sigma/03, kql/k2 | The father of the browser is usually the desktop. Look at who it is in your company.
-signal data | A program that is not a browser reads spreadsheets of Google | Network connections by process | kql/k3 | It is the way of recognizing the brother, which does not use a server of its own.
 blind The false tool | It has the name and logo of the company. If people install their own programs, nobody will find it strange.
 blind The sandbox | The later version looks at whether it is being watched, and sleeps. The result will say that it did nothing.
 first Look for the two startup values. A hit is a confirmed case.
 first Look for .lnk.backup, and check where each browser icon points.
 first Keep those files before you change anything.
 first Look for the server and for "Beacon/1.0.0" in the proxy.
-first Find out from which page the tool was downloaded.
 never Repair the icon and forget the program that it was opening.
 
 @ 2026-08-16 | Locked out of your own pump
@@ -149,14 +154,16 @@ w-x
 w+ok
 n 30 water systems in two days, at least
 ~ A visit from the internet to port 44818. An operator does not come from there.
+tricks Nothing was broken | There was no virus and no unknown flaw. Each step is a normal function of the controller.
+trick wall | A telephone with a public number | The pumps are far away, so they connect with a SIM card. Some cards give the device an address that all the internet can reach. In a search engine for devices, more than 4,000 of this brand appeared with their port open. | Connections from the internet to port 44818.
+trick ctl | It obeys whoever speaks its language | The protocol of these controllers, EtherNet/IP, was made for a closed factory. It does not ask who you are. Whoever speaks it can read the model and, on many of them, change the configuration. | A computer that is not from engineering talks to a controller.
+trick lock | A lock that the thief buys | The controller lets you put a password, and nobody had done it. The attacker puts his own and changes the address. The pump goes on, but the owner cannot enter. In one place they also changed the program. | The controller stops answering at its usual address.
 signal link | Somebody from the internet reaches the controller | Firewall and modem | kql/k3, suricata/micrologix | If this can happen, it is already urgent. You do not have to wait for them to do anything.
 signal pc | A computer that is not from engineering talks to a controller | Internal network | sigma/02, kql/k1 | It is for the attacks that come from inside.
 signal app | The engineering program opens at a strange hour | Processes | sigma/01, kql/k2 | It is used by few people, and on few computers. Learn the hours.
-signal file | A copy of the controller's program outside its folder | Files on disk | sigma/03, kql/k2 | To change something, first you take it. And after that you bring it back.
 blind The controller | It has no log that you can use. What it does not tell you, you will see in the water.
 blind The mobile line | It is with the phone company, and does not go through your firewall. Ask for its records.
 first The safety of the process first. Go to manual if you are not sure of what you see.
-first Do not restart. Write down the mode, the errors and the address.
 first Ask for 30 days of records from the modem and the phone company.
 first Compare the program with the last approved copy, in all the controllers.
 first Take the controllers off the internet, and put a password on them.
@@ -202,6 +209,10 @@ v>r wave
 r>v cmd
 r+mask
 ~ A computer that is still being used, but whose security agent has nothing to say.
+tricks From a job offer to the kernel | Three steps, and each one uses something that you trust.
+trick file | A good program with a bad companion | When a program starts, it looks for its libraries, first in its own folder. They send the real viewer, with its signature, and beside it a libmupdf.dll that they have made. The viewer loads it without asking. For Windows, the one that is running is the good viewer. | libmupdf.dll in a folder of downloads.
+trick kern | Two at the same time | The Windows network driver frees a piece of memory while another part is still using it. If you hit that instant, you put your own thing there. It is called a race. With it, a normal program becomes SYSTEM. It was fixed in August. | A process of the user that suddenly is SYSTEM.
+trick eye | They cut the wires of the alarm | Security agents do not see everything by themselves: Windows tells them, "a program has started, a file has been opened". From the kernel, they delete those notices one by one. The agent is still running, and thinks that nothing happens. | An agent that goes silent on a computer that is turned on.
 signal imp | A PDF viewer loads its library from the user's folder | Loaded libraries | sigma/img_pdf, kql/pdf | It is the best moment: it happens before the lights are turned off.
 signal cmd | The Windows installer runs as SYSTEM, and nobody is installing | Processes | sigma/proc_system, kql/system | They hide inside msiexec. Look at who started it.
 signal cloud | A strange program talks to OneDrive, or to a published domain | Network connections by process | kql/lazarus, sigma/net | The good address does not help you. The process does.
@@ -210,7 +221,6 @@ blind The offer | It arrives by LinkedIn or by a search on the internet, on her 
 first Install the August fix everywhere. It was already being used.
 first Look for the library next to viewers, outside their normal folder.
 first Look for agents that have gone silent on computers that are still working.
-first Isolate the computer from the network, and look at it from outside: memory, disk and traffic.
 first Reinstall it. A driver of this type is not cleaned.
 never Accept an "all correct" from a computer that was silent for a while.
 never Settle for closing processes. What matters is underneath.
@@ -256,17 +266,19 @@ s>w ask
 w+alarm
 n 1 day, at most, until the first attacks
 ~ A user name made of quotation marks. And the administration service starting a shell.
+tricks When cleaning makes it dirty | The program had a function to protect itself from quotation marks. That was the door.
+trick cmd | Why quotation marks matter | To check your password, the appliance builds an order for the system with your name between quotes. If your name has a quote, you close the text early, and what follows is an order. That is why there is a function that cleans them. | A user name made only of quotes.
+trick mem | It forgets to write the end | The function makes room for the clean text, but with only quotes it does not mark where it finishes. The program goes on reading what was in the memory before. It is like a note that is not finished: you go on reading the page below. | A sign-in request that is much longer than normal.
+trick doc | They have written the page below | The same request carries other fields, repeated many times, with the order that they want. The server keeps them although it does not know them. So the memory is full of that order, and it is what the function finds. | Fields such as g0, g1, g2 with the same text.
 signal link | A user name of four quotation marks | Web log or proxy | kql/accessv2, suricata/kemp | It is the exact footprint. Look for it since the end of June.
 signal cmd | The administration service starts a shell | Processes on the appliance | sigma/proc_loadmaster, kql/loadmaster_access | It should never do it. If the appliance lets you see it, there are no false alarms.
 signal call | The appliance starts a conversation with the outside | Firewall | kql/loadmaster_appliance, sigma/net_loadmaster | Its job is to receive. It is your best signal, because you see it from outside.
-signal file | It leaves files in temporary folders | Files on the appliance | sigma/file_loadmaster | They use them to take out the answer, because the page only says that it has failed.
 blind The answer | For whoever looks at the web log, it is one more failed sign-in.
 blind What passed through it | It saw the visits without encryption. You cannot know what they read.
 first List your appliances, and which ones had their administration in sight since June.
 first Close it to everybody except your administrators.
 first Look for the four quotation marks in the logs.
 first If there is any doubt, rebuild the appliance from a clean image.
-first After that, change certificates and passwords.
 never Change the certificates before you rebuild. They would take the new ones.
 never Try to clean it. Install it again.
 
@@ -312,17 +324,19 @@ i>b ask
 b>h data
 b+alarm
 ~ One session that lives in three cities. And nobody who travels so much.
+tricks An invisible guest | Most thieves make noise in the first hour. These waited.
+trick web | Six jumps with good names | The link in the email goes to Google. Google sends you to another Google page, then to Amazon, and at the end to the trap. The filter checks the first address, and that one is good. Each jump lends its reputation to the next. | A visit to Google Ads just before a domain that is a few days old.
+trick clock | A session that is watered | A session token expires. But before that it can be changed for a new one, without the password. A program does it every eight hours with all the stolen accounts. While somebody waters it, it does not die. | Sign-ins that nobody made by hand, every eight hours.
+trick eye | They ask the company itself | Microsoft Graph is how applications ask for data: who works here, in what department. With your session, they search for "payroll" and get the list of whom to read. It is a normal question, and it gives no warning. | A script that searches the directory for payroll and finance.
 signal cookie | One session passes through three or more networks | Entra sign-in log | kql/entra_session, sigma/entra_outlook | It is the best rule of the case, because they cannot avoid it without losing the session.
 signal mail | Somebody reads mail with a rare pair of applications | Mail audit log | sigma/m365, kql/m365 | It says that it is Outlook, but it asks through a door that Outlook does not use. It needs the detailed mail log.
 signal eye | A script asks who works in payroll | Log of the directory | kql/graph | People look for a colleague. Programs ask for the entire list.
-signal key | Failed sign-ins with error 90014 | Entra sign-in log | sigma/entra_office | It is the noise of the tool in the middle. Alone it means little, but it helps you to look back.
 blind The link | It starts in Google, so your filter trusts it. The bad page is six steps further on.
 blind The silence | They do not send anything or break anything. You can have them inside for a long time without a single complaint.
 first Confirm: one session in several networks, or the rare pair of applications.
 first Close all the sessions of that person.
 first Then change the password and the second factors.
 first Review the changes of bank account in payroll since the first day.
-first Look for the eight-hour pattern in all the accounts.
 never Close the case with the change of password. The session survives.
 never Warn by mail. They may be reading it.
 
@@ -368,9 +382,12 @@ q+lock
 ! !!!README_FIRST!!!.txt
 n 3 days to pay
 ~ An svchost.exe in Documents, and a tunnel that nobody has asked for. Both come hours before the encryption.
+tricks The tool that can do everything | They did not have to break into each computer. They only needed one place.
+trick key | A fix that was not complete | There was a flaw that let you in without a password. It was fixed, but not completely: there was another way to reach the same point. That happens often. When you see a second patch for the same thing in a few days, install it first. | New administrators in N-central since 1 August.
+trick ctl | It looks like your support | Through that program, technicians open a session on any computer. The attacker does the same, with the same tool and the same signature. The user thinks that the technician has come in, and the antivirus also. | Take Control sessions at hours when nobody was working.
+trick link | A tunnel from inside to outside | They leave cloudflared, a legitimate program from Cloudflare. It goes out to the internet by itself, and through that connection they come back in. No port has to be opened in the firewall. If you change the passwords and leave it, they are still inside. | cloudflared on a computer where nobody installed it.
 signal app | svchost.exe in the Documents folder | Processes | sigma/proc_svchost, kql/ncentral | It is the vendor's own clue, and it does not give false alarms.
 signal link | A Cloudflare tunnel starts | Processes | sigma/proc_cloudflared, kql/ncentral | Some teams use it. If yours does not, it is a very good signal.
-signal key | Network search, and then passwords from memory | Processes | kql/stormencryptor_recon | It is the time between coming in and encrypting. It is your margin.
 signal lock | The first .encrypted files, or the note | Files on disk | sigma/file_storm, kql/stormencryptor_recon | It is late for this computer, and in time for the others.
 blind The button | From the computer, their session looks the same as yours. You have to look at the log of N-central.
 blind Your supplier | If N-central belongs to another company, their flaw is your flaw. Ask them for the version today.
@@ -378,7 +395,6 @@ first Find out the version of N-central. If it is old, treat it as if they had c
 first Review the sessions and the new administrators since 1 August.
 first Look on the computers for the svchost and the tunnel.
 first Take off those two things first. Then change the passwords.
-first Isolate the affected computers.
 never Change the passwords while the tunnel is still open.
 never Restore from copies that the same program could reach.
 
@@ -421,15 +437,17 @@ w+off
 p>c wave
 e>m ask
 ~ A service called Cloud Sync with a file called svchost32. Windows does not have that program.
+tricks Whoever has the network decides | They did not attack her company, which was well protected. They waited for her in the hotel.
+trick wall | The network tells you where things are | When you connect, the wifi gives you the server that translates names into addresses. If it lies, you type a good address and arrive at another place. HTTPS notices it. But the welcome page of a hotel is exactly the moment when you accept anything. | A computer that uses a name server that is not yours or the usual one.
+trick cmd | She types the order | The page says: to update, copy this and paste it here. What she pastes is an order that downloads the program. There is no file to analyse and no flaw. It is she who runs it, with her permissions. | PowerShell started by hand from the Run window, on a hotel network.
+trick ph | A real code for a strange device | Another page gives her a code and sends her to the real Microsoft to type it. That system exists for televisions, which have no keyboard. But the device that is waiting for that code is the spy's. | A sign-in by device code from somebody who never uses it.
 signal app | svchost32.exe, or an svchost in AppData | Processes and services | sigma/proc_cornflake, sigma/reg_cornflake, kql/cornflake | The 32 makes it sound official. That program does not exist.
 signal key | A sign-in with a code, from a strange place | Entra sign-in log | kql/device_code | If nobody in your company uses that form of signing in, turn it off, and this way disappears.
-signal eye | A browser opens with remote control | Processes | sigma/proc_chocoshell | They use it to ask the browser for its passwords, and it hands them over.
 signal wave | A visit to a domain that looks like Microsoft 365 | DNS and network | kql/captivecrunch, suricata/captivecrunch | It happens in the hotel, so you will only see it if the laptop sends you its data later.
 blind The network of the hotel | It is not yours. The attack happens before the VPN is connected.
 blind The code | The page was the real one, and she typed it. For Microsoft, it is a permission given.
 first Ask where she was and which wifi she used.
 first Look for svchost32 and its service.
-first Remove first everything that starts it, because it repairs itself.
 first Then close the sessions, and look at the codes and devices of her account.
 first Isolate the laptop, and change what was used on it.
 never Change the passwords before you clean. They are watching the session.
