@@ -14,8 +14,8 @@ let ShellChildren = dynamic(["cmd.exe", "more.com", "curl.exe", "schtasks.exe", 
 let FtpIco = DeviceProcessEvents
     | where Timestamp > ago(Lookback)
     | where FileName =~ "ftp.exe" or ProcessVersionInfoOriginalFileName =~ "ftp.exe"
-    | where ProcessCommandLine has ".ico"
-    | extend Pattern = "ftp.exe with .ico script argument";
+    | where ProcessCommandLine has ".ico" or (ProcessCommandLine contains "-s:" and InitiatingProcessFileName =~ "explorer.exe")
+    | extend Pattern = "ftp.exe with .ico script argument, or with any script from a double click";
 let FtpChild = DeviceProcessEvents
     | where Timestamp > ago(Lookback)
     | where InitiatingProcessFileName =~ "ftp.exe" and FileName in~ (ShellChildren)

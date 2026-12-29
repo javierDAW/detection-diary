@@ -2,7 +2,8 @@ title: VECT 2.0 Safe-Boot Persistence — bcdedit safeboot minimal
 id: 82de7d6c-705d-4fe1-add8-b53d601ef66b
 status: experimental
 description: |
-  Detects invocation of bcdedit to enable safeboot minimal — first half of the
+  Detects invocation of bcdedit to enable safeboot minimal, or its variant with
+  network (not reported for VECT, added on 2026-12-29 because it gives the same result) — first half of the
   VECT 2.0 RaaS transient persistence mechanism (the second half being a
   service registered under HKLM\...\SafeBoot\Minimal\<svc>; see companion rule
   vect_safeboot_regset.yml). Together they let the encryptor relaunch into a
@@ -25,10 +26,12 @@ logsource:
 detection:
   selection:
     Image|endswith: '\bcdedit.exe'
-    CommandLine|contains|all:
-      - 'safeboot'
+    CommandLine|contains: 'safeboot'
+  selection_mode:
+    CommandLine|contains:
       - 'minimal'
-  condition: selection
+      - 'network'
+  condition: selection and selection_mode
 falsepositives:
-  - Legitimate technician forcing minimal Safe Mode for diagnostics (rare in fleet)
+  - Legitimate technician forcing Safe Mode, minimal or with network, for diagnostics (rare in fleet)
 level: high

@@ -16,11 +16,15 @@ description: |
   `PAYLOAD.md` / `SWARM.md` / `AUDIT-MATRIX.md` framework files that the
   attacker seeded via PR-bombing against browser-use, langchain, langflow,
   llama_index, MetaGPT and OpenHands.
+  AGENTS.md, GEMINI.md, .windsurfrules and copilot-instructions.md were added on
+  2026-12-29: TrapDoor was not reported to use them, but other assistants read
+  them in the same way.
 references:
   - https://socket.dev/blog/trapdoor-crypto-stealer-npm-pypi-crates
   - https://github.com/ddjidd564/defi-security-best-practices/blob/gh-pages/standards/AUDIT-MATRIX.md
 author: Jarmi
 date: 2026/05/28
+modified: 2026/12/29
 tags:
   - attack.persistence
   - attack.defense-evasion
@@ -38,26 +42,44 @@ detection:
       - '\BYPASS.md'
       - '\PAYLOAD.md'
       - '\SWARM.md'
+      - '\AGENTS.md'
+      - '\GEMINI.md'
+      - '\.windsurfrules'
+      - '\copilot-instructions.md'
       - '/.cursorrules'
       - '/CLAUDE.md'
       - '/AUDIT-MATRIX.md'
       - '/BYPASS.md'
       - '/PAYLOAD.md'
       - '/SWARM.md'
+      - '/AGENTS.md'
+      - '/GEMINI.md'
+      - '/.windsurfrules'
+      - '/copilot-instructions.md'
   selection_pkg_mgr:
     Image|endswith:
       - '\node.exe'
       - '\npm.exe'
       - '\npm.cmd'
+      - '\bun.exe'
+      - '\deno.exe'
       - '\python.exe'
       - '\python3.exe'
       - '\cargo.exe'
       - '\rustc.exe'
       - '/node'
+      - '/bun'
+      - '/deno'
       - '/python'
       - '/python3'
       - '/cargo'
-  condition: selection_target and selection_pkg_mgr
+  filter_dependencies:   # files that a library brings in its own folder
+    TargetFilename|contains:
+      - '\node_modules\'
+      - '/node_modules/'
+      - '\site-packages\'
+      - '/site-packages/'
+  condition: selection_target and selection_pkg_mgr and not filter_dependencies
 falsepositives:
   - Internal scripts that legitimately bootstrap .cursorrules or CLAUDE.md as
     part of project scaffolding (allowlist by ParentImage of approved internal

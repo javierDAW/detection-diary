@@ -10,6 +10,6 @@ DeviceImageLoadEvents
 | where Timestamp > ago(14d)
 | where InitiatingProcessFileName =~ "consent.exe"
 | where FileName =~ "msimg32.dll"
-| where FolderPath !has @"\Windows\System32\" and FolderPath !has @"\Windows\SysWOW64\" and FolderPath !has @"\WinSxS\"
+| where FolderPath !startswith @"C:\Windows\System32\" and FolderPath !startswith @"C:\Windows\SysWOW64\" and FolderPath !startswith @"C:\Windows\WinSxS\"
 | project Timestamp, DeviceName, InitiatingProcessFolderPath, FolderPath, SHA256, InitiatingProcessCommandLine
 | order by Timestamp desc

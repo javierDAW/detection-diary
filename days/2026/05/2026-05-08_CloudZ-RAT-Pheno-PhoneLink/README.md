@@ -148,7 +148,7 @@ Operational reverser pointers:
 
 ### Telemetry that matters
 
-- **Sysmon EID 11** (`file_event`) for any non-YourPhone process opening `Microsoft.YourPhone_8wekyb3d8bbwe\LocalState\PhoneExperiences*.db`.
+- **Security EID 4663** for any non-YourPhone process reading `Microsoft.YourPhone_8wekyb3d8bbwe\LocalState\PhoneExperiences*.db`. It needs Audit File System and a SACL on that folder. Sysmon EID 11 and `DeviceFileEvents` record files that are created or changed, not reads (corrected on 2026-12-29).
 - **Sysmon EID 1** (`process_creation`) for `schtasks /create` with a `/TR` argument pointing into `%APPDATA%`; for fake-update binaries running out of `%APPDATA%` or `%TEMP%`.
 - **Sysmon EID 3** (`network_connection`) for outbound to `*.hellohiall.workers.dev`, to `185.196.10.136`, and for `pastebin.com/raw/*` HTTP GETs from a non-developer host.
 - **`Microsoft-Windows-DotNETRuntime` ETW** (`MethodLoadVerbose`, `MethodILToNativeMap`) for runtime IL emit telemetry where you have the EDR coverage to capture it.
@@ -158,9 +158,9 @@ Operational reverser pointers:
 
 | Engine | File | Logic |
 |---|---|---|
-| Sigma | [`sigma/cloudz_phone_link_db_access.yml`](./sigma/cloudz_phone_link_db_access.yml) | Non-YourPhone process reads `PhoneExperiences-*.db` |
+| Sigma | [`sigma/cloudz_phone_link_db_access.yml`](./sigma/cloudz_phone_link_db_access.yml) | Non-YourPhone process reads `PhoneExperiences-*.db` (Security 4663, needs auditing on the folder) |
 | Sigma | [`sigma/cloudz_dropper_schtasks_appdata.yml`](./sigma/cloudz_dropper_schtasks_appdata.yml) | AppData parent → `schtasks /create` chain |
-| KQL (Defender XDR) | [`kql/cloudz_phone_db_to_workers_correlation.kql`](./kql/cloudz_phone_db_to_workers_correlation.kql) | Phone Link DB read joined with `*.hellohiall.workers.dev` or `185.196.10.136` egress within 30 min same host |
+| KQL (Defender XDR) | [`kql/cloudz_phone_db_to_workers_correlation.kql`](./kql/cloudz_phone_db_to_workers_correlation.kql) | Phone Link DB copied or changed (not only read) joined with `*.hellohiall.workers.dev` or `185.196.10.136` egress within 30 min same host |
 | KQL | [`kql/cloudz_pastebin_handle_hellohiall.kql`](./kql/cloudz_pastebin_handle_hellohiall.kql) | Pastebin raw fetch + Workers egress same host within a short window |
 | YARA | [`yara/cloudz_pheno_heuristic.yar`](./yara/cloudz_pheno_heuristic.yar) | PE + ConfuserEx + Phone Link package strings + Workers FQDN + IL emit primitives + SQLite client |
 | Suricata | [`suricata/cloudz_workers_pastebin.rules`](./suricata/cloudz_workers_pastebin.rules) | sids — TLS SNI / DNS / HTTP host `*.hellohiall.workers.dev` + IP egress `185.196.10.136` + Pastebin raw paths |

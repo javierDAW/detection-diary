@@ -1,3 +1,19 @@
+## 2026.12.29 — Fixes — Ten Sigma rules tested against a small change in the attack
+
+### Fixed
+- `2026-05-08` CloudZ: the Phone Link rule used file creation events (Sysmon EID 11), which do not record reads, so it could not see what it described. It now uses Security 4663 and says which auditing it needs. The KQL query states the same limit. README corrected.
+- `2026-05-01` VECT and `2026-05-19` Embargo: `bcdedit` with `safeboot network` is seen as well as `minimal`.
+- `2026-07-03` BumbleBee: the exception for System32 now starts at `C:\`, so a copied folder with the same name is not trusted (Sigma and KQL).
+- `2026-10-15` AhsayCBS: `.jspx` and `.war` as well as `.jsp` (Sigma and KQL).
+- `2026-05-28` TrapDoor: more files that AI assistants read, Bun and Deno, and an exception for the folders of libraries (Sigma and KQL).
+- `2026-07-11` AIS: the jump goes from 5 km to 1 km. A slow drift is documented as a blind spot.
+- `2026-11-09` BITTER: ftp.exe reading any script after a double click, not only `.ico` (Sigma and KQL).
+- `2026-12-01` Rhysida affiliate: recursive deletion of a backup folder, not only of `.vbk`, `.vib` and `.vbm` files.
+- `2026-12-12` TURNTAG: engineering software is trusted by its folder and its name, not only by its name (Sigma and KQL).
+- `2026-10-01` NetScaler: no change in the logic. The blind spot (small answers) is documented.
+
+The Sigma changes were converted with pySigma and run on made-up events. None of them has been run on real data, and the KQL changes have not been run.
+
 ## 2026.12.29 — Day 189 — Orlando Health names ARTEX: a hospital group on paper for a week
 
 ### Added

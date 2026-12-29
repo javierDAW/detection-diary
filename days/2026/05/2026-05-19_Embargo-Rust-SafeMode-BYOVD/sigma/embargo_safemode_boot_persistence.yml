@@ -5,7 +5,7 @@ description: |
   Detects three discriminating process-creation events used by the Embargo
   MDeployer DLL variant to reboot the host into Safe Mode with Network and to
   register the persistence service irnagentd that re-executes the loader after
-  the Safe Mode reboot: bcdedit setting safeboot Minimal, sc.exe creating the
+  the Safe Mode reboot: bcdedit setting safeboot Minimal (or Network), sc.exe creating the
   irnagentd service, and reg.exe writing the Safeboot Network subkey for
   irnagentd. Any one of these by itself is rare in legitimate Windows operation
   and the combination is a strong Embargo indicator. T1562.009 Safe Mode Boot
@@ -16,6 +16,7 @@ references:
   - https://attack.mitre.org/techniques/T1562/009/
 author: Jarmi
 date: 2026/05/19
+modified: 2026/12/29
 tags:
   - attack.defense-evasion
   - attack.persistence
@@ -28,9 +29,11 @@ logsource:
 detection:
   bcdedit_safeboot:
     Image|endswith: '\bcdedit.exe'
-    CommandLine|contains|all:
-      - 'safeboot'
-      - 'Minimal'
+    CommandLine|contains: 'safeboot'
+  bcdedit_mode:
+    CommandLine|contains:
+      - 'minimal'
+      - 'network'
   sc_create_irnagentd:
     Image|endswith: '\sc.exe'
     CommandLine|contains|all:
@@ -46,7 +49,7 @@ detection:
     CommandLine|contains|all:
       - 'delete'
       - 'Safeboot\Network\WinDefend'
-  condition: bcdedit_safeboot or sc_create_irnagentd or reg_safeboot_network_irnagentd or reg_delete_safeboot_windefend
+  condition: (bcdedit_safeboot and bcdedit_mode) or sc_create_irnagentd or reg_safeboot_network_irnagentd or reg_delete_safeboot_windefend
 falsepositives:
   - Legitimate troubleshooting sessions where an administrator manually enables Safe Mode boot via bcdedit (rare; should always be in a documented maintenance window).
   - Custom recovery scripts that disable Windows Defender persistence in Safe Mode (rare; high-trust environments only).

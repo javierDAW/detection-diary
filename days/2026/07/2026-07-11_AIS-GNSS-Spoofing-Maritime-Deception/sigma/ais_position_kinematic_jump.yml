@@ -14,12 +14,17 @@ description: |
   coordinates, seconds field > 59) are excluded upstream. Correlate clustered PSEs
   from multiple MMSIs to a common source area in a SIEM to reach a final potential
   spoofing event (FPSE) and reduce single-vessel false positives.
+  The published threshold for the jump is 5 km. This rule uses 1 km since
+  2026-12-29, because a false position moved 4 or 5 km each minute goes at more
+  than 120 knots and stayed under it. A slow drift at the speed of a ship is still
+  invisible here: compare the position with radar or another source.
 references:
   - https://arxiv.org/abs/2602.16257
   - https://safety4sea.com/ifc-ais-deception-drives-surge-in-maritime-cyber-security-incidents/
   - https://attack.mitre.org/techniques/T0856/
 author: Jarmi
 date: 2026/07/11
+modified: 2026/12/29
 tags:
   - attack.impact
   - attack.t0856
@@ -34,7 +39,7 @@ detection:
       - 2
       - 3
   selection_jump:
-    JumpDistanceM|gt: 5000
+    JumpDistanceM|gt: 1000
   selection_speed:
     ImpliedSpeedKn|gt: 120
   condition: selection_msg and selection_jump and selection_speed

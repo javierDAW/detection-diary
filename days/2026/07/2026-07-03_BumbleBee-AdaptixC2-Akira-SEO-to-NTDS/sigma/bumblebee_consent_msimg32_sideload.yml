@@ -9,6 +9,7 @@ description: >
   loader, independent of the DLL hash.
 author: Jarmi
 date: 2026/07/03
+modified: 2026/12/29
 references:
   - https://thedfirreport.com/2026/06/29/from-bing-search-to-ransomware-bumblebee-and-adaptixc2-deliver-akira-3/
 tags:
@@ -22,12 +23,13 @@ detection:
     Image|endswith: '\consent.exe'
     ImageLoaded|endswith: '\msimg32.dll'
   filter_system:
-    ImageLoaded|contains:
-      - '\Windows\System32\'
-      - '\Windows\SysWOW64\'
-      - '\WinSxS\'
+    ImageLoaded|startswith:   # from the root: a copied folder called Windows\System32 is not Windows
+      - 'C:\Windows\System32\'
+      - 'C:\Windows\SysWOW64\'
+      - 'C:\Windows\WinSxS\'
   condition: selection and not filter_system
 falsepositives:
   - Rare third-party software that ships its own msimg32.dll next to a copied consent.exe. Baseline legitimate application directories.
+  - Computers where Windows is not on drive C. Change the filter there.
 
 level: high

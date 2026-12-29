@@ -13,9 +13,11 @@ DeviceFileEvents
 | where Timestamp > ago(14d)
 | where ActionType in ("FileCreated", "FileModified")
 | where FileName in~ (".cursorrules", "CLAUDE.md", "AUDIT-MATRIX.md",
-                       "BYPASS.md", "PAYLOAD.md", "SWARM.md")
+                       "BYPASS.md", "PAYLOAD.md", "SWARM.md",
+                       "AGENTS.md", "GEMINI.md", ".windsurfrules", "copilot-instructions.md")
+| where FolderPath !has "node_modules" and FolderPath !has "site-packages"   // files that a library brings
 | extend InitLower = tolower(InitiatingProcessFileName)
-| where InitLower in~ ("node.exe", "node", "npm.exe", "npm.cmd",
+| where InitLower in~ ("node.exe", "node", "npm.exe", "npm.cmd", "bun.exe", "bun", "deno.exe", "deno",
                         "python.exe", "python3.exe", "pythonw.exe", "python", "python3",
                         "cargo.exe", "cargo", "rustc.exe", "rustc",
                         "bash.exe", "bash", "sh", "powershell.exe", "pwsh.exe")
