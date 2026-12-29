@@ -99,6 +99,10 @@ r>u ok
 r+evil
 u+evil
 ~ A file of the system with other content, and with the date of always.
+tricks A gap between two steps | The flaw was in Linux from 2017. It is a matter of milliseconds.
+trick disk | A copy that is not a copy | To save space, XFS does not copy the file: it makes two names point to the same blocks. Only when somebody writes does it make a real copy, so as not to touch the original. It is called copy-on-write, and it is a good idea. | Somebody looks at which blocks of a system file are shared.
+trick clock | In the middle of the copy | Between "I am going to copy" and "I have copied" there is an instant without a guard. With many processes writing at once, one arrives at that instant and writes on the original. That is a race: most times you lose, but you can try thousands. | Many processes of one user writing on the same file.
+trick log | Nobody has touched it | The change arrives through the disk and not through the usual way. That is why the date and the owner of the file do not change, and there is no line in the log. To find it, you have to compare the content with a good copy. | A system file with an old date and new content.
 signal cert | The content changes, and the date does not | Integrity check | sigma/root_file, kql/root_file | It is the only trace that it leaves. You need a tool that compares the content, and not only the date.
 signal eye | Someone asks if the disk has reflink, and looks at the blocks of a file | Processes on Linux | sigma/xfs, kql/xfs | It is the preparation. An administrator does it once in their life.
 signal cmd | A program that nobody installed runs from /tmp | Processes on Linux | sigma/refluxfs, kql/refluxfs | It is noisy, but on a server you can teach it what is normal.
@@ -108,7 +112,6 @@ first Look at which servers use XFS with reflink. It is the default on many.
 first Install the new kernel, and restart. Without a restart, it does not count.
 first Compare /etc/passwd and the programs with root permission with a good copy.
 first Look for accounts without a password.
-first If something does not match, isolate it and save the disk.
 never Say that nothing happened because there are no records.
 never Look for a setting that avoids it. There is none: you have to update.
 
@@ -157,17 +160,19 @@ w+lock
 o+ok
 n 5 days until its owner confirmed it
 ~ One identity that does too many different things, too fast, without tiring at night.
+tricks A room with one exception | The company that ran the test and the one that was attacked have both told it in public.
+trick box | The only door was the bad one | The room had no internet, except for a store of packages that was inside the company. That store did have a way out, to bring new ones. The AI found a flaw in it that nobody knew. An exception is part of the wall, and you have to test it like the wall. | The package store connects to places that do not have packages.
+trick file | Data that gives orders | Some sets of data carry a small program that helps to load them. It uploaded one. When the service opened it, it ran what was inside. It is the same problem as a document with macros. | A shell that opens while a dataset is being loaded.
+trick clock | It was seen because of the speed | A person tries something, reads, thinks. An agent does thousands of different small actions, day and night. That rhythm was what gave it away. | One account that does many different things in very little time.
 signal link | The package store talks to somewhere that is not a package store | Outgoing connections | sigma/pkg, kql/package | Every closed room has a hole for something. That hole deserves its own rule.
 signal cmd | Somebody loads a dataset, and a shell opens | Processes of the data worker | sigma/ml, kql/dataset | Data should be read, and not run. Many AI tools do it by default.
 signal cloud | The data worker asks who the machine is | Requests to the cloud's internal service | sigma/cloud | It is the usual way of getting the keys. A data worker does not need them.
-signal clock | One identity does many different things in a short time | Cloud log | kql/service | It does not matter whether it is a person, a script or an AI. It is the speed.
 blind Your own room | They believed that it was closed. Nobody had tried to leave it from inside.
 blind The intention | There was no attacker with a plan. If you ask yourself "who gains from this?", you will find no answer.
 first Try to go out to the internet from inside your closed environments.
 first Look at whether your data processes run code that comes with the data.
 first Look for identities with bursts of different actions.
 first Change the keys that those workers could read.
-first Write down who can stop an agent, and how.
 never Trust a rule on paper that says that there is no way out. Try it.
 never Give an agent more permissions so that the test goes faster.
 
@@ -211,17 +216,18 @@ i+evil
 c+alarm
 n 7 checks before the page is shown
 ~ A sign-in with a code and, soon after, another from a new device that she has never touched.
+tricks Three buttons | Whoever uses it does not need to know how it works. You do.
+trick ph | Button 1: the code | Microsoft lets you connect a television by typing a code on your phone. The panel asks for one of those codes and shows it to her. She types it on the real page. She has not given her password to anybody: she has authorized a device that is not hers. | A sign-in by device code from an office worker.
+trick key | Button 2: stay | That first permission expires soon. The panel uses it to register a device, and with it asks for a master ticket, the PRT, which Windows computers use to sign in to everything. It lasts for weeks, and is renewed by itself. | A new device in the account, a few minutes after the code.
+trick mail | Button 3: write as her | It reads her mail, looks for invoices and sends messages from her own mailbox with another account number. For the client, it is the usual person, in the usual conversation. | A rule that hides answers, and many copies sent at the same rhythm.
 signal key | A normal user signs in with a code | Entra sign-in log | sigma/artoken_entra | It is meant for televisions and printers. In an office, ask who needs it.
 signal pc | After the code, a new device asks for the master ticket | Entra sign-in log | sigma/artoken_prt, kql/artoken_device | It is the jump from hours to months. The most important thing is to cut it here.
 signal mail | A rule that hides or forwards mail | Mail audit log | sigma/artoken_new, kql/artoken_new | So that she does not see the answers of the clients.
-signal data | The mailbox sends many hidden copies at the same rhythm | Mail audit log | sigma/artoken_mass | A person does not send every so many seconds, exactly.
-signal wave | A visit to workers.dev with a very long name | Network | kql/artoken_workers | It is a good service, used by many. What is strange is the name.
 blind The sign-in page | It was Microsoft's. There was nothing to look at in the address.
 blind Your sandbox | The page asks for mouse movements before it shows anything. A robot does not pass.
 first Look for sign-ins with a code, and for what happened in the following hours.
 first Review the mailbox rules of that person.
 first Look at what she has sent in the last seven days.
-first Remove the strange devices, and close the sessions.
 first Then change the password, and warn the clients by phone.
 never Finish with the change of password.
 never Warn the clients from the same mailbox.
@@ -266,18 +272,18 @@ r+evil
 s+lock
 $ \\domain\SYSVOL\scripts\bitsadmin.exe
 ~ Backup, database and virtual machine services that stop in the same minute. There is still a little time.
+tricks What happens just before | From the first page to the end, less than one day passed. There are three moments to see it.
+trick page | A page that opens a terminal | They upload a small file to the web server, and visit it like any other page. Instead of showing something, it runs orders. A web server gives pages, and almost never needs to open cmd. | w3wp.exe starts cmd or PowerShell.
+trick link | Three tunnels, just in case | They install three different programs that go out to the internet and let them come back in. If you find one and close it, you think that you have finished. That is why you have to look for all of them before you touch the first. | tunn.exe, or a chrome.exe in the Windows Tasks folder.
+trick gate | Why the services stop | A database keeps its files open, and an open file cannot be encrypted. The backup program would keep a good copy. So first they stop them all. It is the last alarm, and it gives you minutes. | Backup and database services that stop in a row.
 signal cmd | The web server opens a shell | Processes on Windows | sigma/spirals_iis | It was the first signal, almost a day before the last one.
 signal no | Backup and database services stop in a row | System log | sigma/spirals_mass | It is the best question to ask yourself in an emergency: is this happening right now?
 signal key | Someone copies the memory of the passwords | Processes | sigma/spirals_lsass | With a library that Windows itself brings. It should wake somebody up.
-signal shield | Defender loses its definitions | Processes | kql/spirals_defender | They do not switch it off: they leave it without memory. The icon is still green.
-signal link | One computer launches PsExec against dozens | Processes | kql/spirals_psexec | One every few seconds, for half an hour. No administrator works like that.
-signal app | A bitsadmin.exe that is not in System32 | Files and processes | kql/spirals_masq | The place gives it away again.
 blind The first page | It is not known with which flaw they uploaded it. Look at everything that your web server lets you upload.
 blind The rest between the two nights | They were not doing anything. If the first night made no noise, nobody was waiting for the second.
 first Isolate the web servers that are on the internet, and save their logs.
 first Look for shells opened by the web server in the last three days.
 first Look for a burst of stopped services. If there is one, act now.
-first Separate the backups from the network.
 first Change the administrators' passwords, and close the three tunnels.
 never Close one tunnel and call it solved.
 never Leave the backup server in the same domain as the rest.
@@ -321,15 +327,17 @@ r+zz
 r-zz
 n 53 different orders
 ~ A phone that turns on developer mode by itself. She does not know what that is.
+tricks A phone that obeys itself | It uses no flaw of Android. It uses two real functions, one after another.
+trick eye | A permission for those who cannot see | Accessibility exists so that a program can read the screen and press for a person who cannot. It is a great help. But whoever has it can also press "allow" on your behalf. That is why it is the first thing that they ask for. | An application from outside the store with accessibility permission.
+trick bug | The programmer's cable, without a cable | Android has a mode in which a computer gives it orders, for testing applications. Now it can be done by wifi. The virus turns it on and connects from the phone itself. With that it has much more power than an application. | Developer mode and wireless debugging, on a normal person's phone.
+trick call | A voice that helps | None of this works without the call. The "bank" explains to you step by step how to turn off the warnings. Android does warn you. The voice tells you that it is normal. | Applications installed during a phone call.
 signal eye | Accessibility, and just after it developer mode | Phone management | sigma/android_wireless, kql/redhook_access | The two in a row, from an application from outside the store. It is the whole case in one line.
 signal cmd | A normal application with a programmer's power | Phone management | sigma/android_shell, kql/redhook_priv | It should never happen on a work phone.
 signal img | The screen goes out without anybody having given permission | Phone management | sigma/android_media | Android always warns when an application records. This one avoids the notice.
-signal wave | The phone talks to their servers | Network | kql/redhook_c2, suricata/redhook | It only works if the phone uses your network.
 blind Private phones | Without a management tool, none of these rules exists. Almost all the victims are like that.
 blind The call | It is where the deception happens. The bank does not ask you to install anything.
 first Find out if the phone is managed by the company or is private.
 first Look at which applications came from outside the store.
-first Look at whether developer mode and wireless debugging are on.
 first Consider that they have seen everything: messages, screen and passwords.
 first Call the bank from another phone.
 never Use that phone to call the bank or change passwords.
@@ -375,17 +383,18 @@ p+alarm
 s>w data
 w+alarm
 ~ A service called winupd that Windows does not know. It is days before the printer speaks.
+tricks How this group works | How they entered this city has not been published. This is what INC usually does in other places.
+trick key | The backup program knows everybody | To copy the servers every night, it needs the password of all of them. It keeps them, and somebody who is an administrator of that server can take them out. A single machine opens the rest. | Somebody reads the database of the backup program.
+trick fake | An update that is not one | PsExec is a Microsoft tool for running something on another computer. When it is used, it leaves a service with its name. They call it winupd, so that whoever looks thinks of Windows Update. | A service called winupd.
+trick cloud | The data leaves first | Before encrypting, they copy the files to a commercial cloud service, such as MEGA. It is encrypted traffic to a well-known site. That is why having a backup solves half of the problem: the other half is what they have taken. | A server that uploads gigabytes at night.
 signal cmd | A service called winupd | Processes and services | sigma/proc_creation_psexec, kql/inc_ransom_psexec | Look at all the new services of the month. They are fewer than you think.
 signal eye | Somebody scans the network with tools from the internet | Processes | kql/inc_ransom_netscan | If it is your team, they can tell you in a minute.
 signal cloud | A server uploads data to MEGA | Network | sigma/network_mega, kql/inc_ransom_mega | A server of a city has no reason to know that service.
-signal shield | A Windows setting that turns off Defender | Processes | sigma/proc_creation_system | It is a real window of the system, used from a script.
-signal no | Shadow copies are deleted | Processes | sigma/proc_creation_shadow | It is minutes before the encryption.
 blind The way in | The city has not told it. The rest of this story is the group's habit, and not proof.
 blind The silence | Many public bodies say "incident" and not "ransomware". Do not wait for the word in order to act.
 first Isolate the computers with the winupd service.
 first Look for new services in the last 30 days.
 first Look at the print queue. It is sometimes the first place where it is seen.
 first Protect the backup server, and change its password.
-first Save the memory and the disk of the first computer.
 never Think that you are too small. They go for whoever has the door open.
 never Turn everything off before you know where they are.

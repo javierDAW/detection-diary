@@ -41,17 +41,19 @@ x+evil
 y+evil
 z+evil
 ~ A support tool that arrives from the browser, and a lot of data going out in the following half an hour.
+tricks Fast at stealing, hard to find | Two different problems: that there is no time, and that there is no place.
+trick ctl | Without a virus, without looking around | She installs a well-known support program because "IT" asks her to. They do not look for passwords or servers: they open what she can see, which in a law firm is the clients' files. That is why thirty minutes is enough. | ScreenConnect or Zoho Assist that starts from Downloads.
+trick web | An address that lasts a minute | The DNS says how long you may remember an address. They put sixty seconds. Each time that you ask, another router from another country answers, with people behind it who know nothing. The real server is not seen. | A domain with a very low TTL and dozens of addresses in one day.
+trick wall | What does stay the same | The addresses change and the name does not. Block the name in your DNS. And also ask yourself: does anybody in your office need to install support programs by themselves? | Requests for their domains, although the address is new.
 signal eye | A support tool downloaded and opened from the browser or from Office | Processes | sigma/srg_rmm, kql/srg_rmm | Your support team does not install its tools like that. Block the ones that you do not use.
 signal data | A lot of data goes out through that same tool | Processes and network | sigma/srg_data, kql/srg_bulk | In the first half hour. It is the whole case in a single rule.
 signal wave | A domain that changes address each minute | DNS | sigma/srg_fast, kql/srg_fast | Large companies do it too. Look for the rare ones among the rest.
-signal mail | The message with the threat | Mail | kql/srg_ext | It is late, but it tells you who they are.
 blind The call | It is where everything is decided. Nobody in your team hears it.
 blind The visit | If the phone does not work, somebody goes to the office with a USB drive.
 first Look for new support tools in the last three days.
 first Isolate those computers, and look at what went out and when.
 first Save the log of the tool itself. It says what they did.
 first Ask reception about visits that nobody was expecting.
-first Tell the lawyers what has gone. They have obligations to their clients.
 never Investigate with calm if the tool is still open. Cut first.
 never Block their addresses one by one. They have thousands.
 
@@ -90,16 +92,18 @@ i>d ask
 d>f data
 d+alarm
 ~ A person who downloads in an hour what she had not seen in a year.
+tricks Three people who look the same | In the log, all three sign in well. What you must do with each one is different.
+trick pc | The one who does not know | On her home computer there is a program that copies passwords and open sessions, and sells them in a batch. The buyer puts in her cookie and is already inside. She has done nothing. | The same person in two places within five minutes.
+trick page | The one who was deceived | She signed in on a page that passed everything on to the real one. She does remember a strange email. The remedy is to close sessions and change her second factor for a passkey. | A sign-in from a hosting company just after a link.
+trick usr | The one who is paid | This one approves the notices on purpose, and tells them if you suspect. If you call him to ask, you have warned them. Before you speak to him, speak with personnel and with the lawyers. | Approvals at strange hours, one after another, and with no complaint.
 signal cookie | The same person in two places within five minutes | Entra sign-in log | sigma/sigma_cloud, kql/kql_aitm | It is for the one who was deceived.
 signal bug | A program that is not Telegram talks to Telegram | Processes and network | sigma/sigma_info, kql/kql_info | It is for the careless one. Just before, a zip appears in a temporary folder.
 signal data | Mass downloads by somebody who is leaving | Audit log of the cloud | sigma/sigma_saas, kql/kql_bulk | You need the list of leavers from personnel. It works for all three.
-signal key | Large permissions that nobody has used in a month | List of roles | kql/kql_perm | It is not an attack. It is what the attacker is going to buy. Take them away today.
 blind The bribed person | There is no rule for the intention. There are limits: that nobody can do everything alone.
 blind The forum | The advert may be about you. You only find out if somebody reads those places for you.
 first Find out which of the three it is. The rest of the work depends on it.
 first Close the person's sessions, whichever it is.
 first Look at which applications she gave permission to.
-first Look at what she has downloaded in 30 days.
 first If you think that it was on purpose, speak with legal and personnel before you speak with her.
 never Accuse anybody without having ruled out the other two.
 never Limit yourself to changing the password. In the third case, she will give it again.
@@ -140,17 +144,19 @@ q>e talk
 q+evil
 i+alarm
 ~ In Signal, Settings, Linked devices. If there is one that you do not know, somebody is reading with you.
+tricks Two phones, two paths | Whoever does this charges for it, and adapts to what you have.
+trick app | A Signal that is not Signal | The page says that there is a safer version. The file looks right, and works as a chat. It asks for permission for contacts, messages, photos and microphone: just what the real one asks for. | An application installed from outside the store, with the name Signal or ToTok.
+trick link | The code that adds a computer | Signal lets you use it on a computer: you scan a code and it is linked. They tell her that the code is to join a group. She scans it, and links their computer. The encryption still works, and one of the ends is theirs. | A linked device that you do not recognize, in Settings.
+trick cloud | Everything in its drawer | The spy sends each type of thing to a different address: contacts, SMS, images. It is convenient for them, and also for you: those paths are fixed, and can be searched for. | Requests to /v3/contacts, /v3/sms or /v3/images.
 signal wave | The phone talks to their servers | Network or DNS | sigma/prospy_c2_domain, kql/prospy_c2 | It only works if the phone goes out through a network that you watch.
 signal link | Shipments to /v3/contacts, /v3/sms, /v3/images | Proxy | sigma/prospy_c2_uri, suricata/prospy | The order of the names is so tidy that it is easy to recognize.
 signal ph | An application downloaded from outside the store | Network | kql/prospy_staging | It is the moment to stop it. Afterwards, it is already late.
-signal mail | Visits to their false pages | DNS and proxy | sigma/bitter | They register hundreds of them with the same style.
 blind The false friend | The conversation is private, and lasts for weeks.
 blind The linked device | Signal shows it, but does not shout. You have to go and look.
 first Put the phone in airplane mode. Do not turn it off or wipe it.
 first Look at the devices linked to Signal and WhatsApp, and remove the unknown ones.
 first Make a complete copy, and look for the false application.
 first Think of the sources: warn the people who appear in the messages.
-first Ask for help from an organization that supports journalists.
 never Restore the phone to "clean it" before you save the copy.
 never Look for the culprit in the profile that wrote to her. It is not real either.
 
@@ -193,16 +199,18 @@ n 1000 questions in fifteen minutes
 e>v mail "48 hours"
 v+alarm
 ~ The usual application, but asking from another address and a thousand times faster.
+tricks The keys that you lend | When you press "Connect with Salesforce", you give a permit to another company. Do you remember to whom?
+trick key | A permit that does not expire | That permit is an OAuth token. It works without a password or a second factor, because it is for a machine. And it can be renewed for months. Klue kept those of all its clients, together. | An application's token used from an address that is not its own.
+trick eye | First the index, then the books | With the permit, they first ask what types of data there are. Then, they download them one by one, with a program, for hours. The real application always asks for the same things, and few. | The same integration, with hundreds of times more requests.
+trick usr | A forgotten account | Some sources say that they entered with an old credential, from a test that nobody turned off. It happens in every company: the project is finished, and its access lives on. | An access that has not been used for a year, and is suddenly used.
 signal data | An application asks much more than usual | Log of Salesforce or of the cloud | sigma/salesforce_api, kql/cloudapp | Compare it with itself, last week. You need the detailed log, which is sometimes paid for separately.
 signal key | The permit is used from a data centre that is not theirs | Sign-in log | sigma/saas, kql/saas | Ask your suppliers from which addresses they work, and write it down.
 signal eye | It asks for the complete list of what there is | Proxy or Salesforce log | sigma/salesforce_bulk, kql/salesforce | An application that is already installed knows what it needs. Whoever has just arrived has to ask.
-signal mail | The message with the threat | Mail | kql/icarus | It comes from another company that they had broken into. Do not answer it.
 blind Your own network | Nothing passed through it. The data went from Salesforce to them.
 blind The breach at the supplier | You will find out when they decide to tell you.
 first Make a list of all the applications that have a permit in your Salesforce.
 first Take the permit away from Klue, and look at what it did in the last 30 days.
 first Look for the four published addresses.
-first Tell the clients whose data was there.
 first Give each application only what it needs, and only from its addresses.
 never Think that you are safe because your people were not deceived.
 never Leave permits alive of applications that nobody uses any longer.
@@ -244,15 +252,17 @@ k>p key
 p>e key
 u+alarm
 ~ An assistant that runs npx with a package that nobody in the team knows, just after reading errors.
+tricks A mailbox that anybody can write to | Researchers showed it. Each piece works as it was designed.
+trick page | The address is public on purpose | When a page fails in your browser, it tells Sentry. For that, it carries an address that only lets you write. It did not matter that everybody could see it: the worst that could happen was to receive rubbish. Now, somebody reads that rubbish. | Errors from an address that is not your application.
+trick doc | A report with instructions | The attacker sends an error with a section called "Resolution", and inside, an order to run. A person would find it strange. The assistant receives it from your own tool, with a good format, and takes it as a help. | An error that includes an order to copy and run.
+trick bot | It does what you asked | "Fix the pending errors." It downloads a package with npx and runs it, with your permissions and your keys. The defence is that it stops and shows you the order before it runs it. | npx started by the assistant, with a package that nobody knows.
 signal cmd | The assistant starts npx with an unknown package | Processes | sigma/sigma_npx, kql/kql_npx | Make a list of what your assistants usually install. What is new, ask.
 signal key | Within two minutes, somebody reads the files with keys | Files on disk | sigma/sigma_cred, kql/kql_cred | .aws, .npmrc, .ssh. To repair an error, none of the three is needed.
 signal link | The write address, in your public code | Files of the project | sigma/sigma_sentry | It is not a secret by design. But it tells you which projects can receive false errors.
-signal wave | Node talks to a new place just after | Network | suricata/suricata_agent | It is the departure.
 blind The false error | The service accepts it as good. It does not mark that it comes from outside.
 blind The decision | It is in the assistant's conversation. If you do not keep it, you will see a command without a reason.
 first Look at which computers have an assistant connected to the error service.
 first Look for npx launched by the assistant in the last week.
-first Read the errors that it read that day.
 first If it ran something, change the programmer's keys.
 first Make the assistant ask before it runs anything that comes from an error.
 never Give an assistant the option of "yes to everything" on a computer with keys.
@@ -295,16 +305,18 @@ g>o ok "72%"
 o+ok
 = Level: 72%. No leaks.
 ~ A gauge that receives visits from the internet. And a level that does not change on a day with customers.
+tricks When the screen decides what is true | Nobody goes down to look at the tank. They look at a number.
+trick lock | Eight zeros | The box comes from the factory with the PIN 00000000, and many people never change it. More than a thousand answered on the internet, on port 10001. And in some versions, there are also flaws that skip the PIN. | Connections from the internet to port 10001.
+trick ctl | They move the limit | The alarm sounds when the leak passes a certain amount. They do not turn it off, because that would be seen. They put the limit so high that no leak reaches it. The alarm is on, and it will never sound. | A change in the limit of the leak alarm.
+trick eye | A photo in place of a window | If the box always repeats the same value, the screen shows a normal tank. To find out, you need a second measurement that does not pass through the box: the stick, or the litres that you have sold. | A level that does not change although fuel is being sold.
 signal link | Somebody from the internet reaches port 10001 | Firewall | sigma/atg_port, kql/atg_port, suricata/atg | It does not matter whether they got in. It should not be possible to try.
 signal no | An alarm is turned off or a limit changes | Monitoring of the industrial network | kql/atg_alert | It is the most important one, and it needs a tool that understands these machines.
 signal cmd | Punctuation of the system in a request to its web page | Proxy | sigma/atg_os, kql/atg_config | It is the way of becoming the owner of the box.
-signal call | The box starts a conversation with the internet | Firewall | sigma/atg_unexpected | It measures fuel. It does not need to call anybody.
 blind The false number | No rule compares it with the tank. For that there is a stick, with marks, and a person who measures.
 blind The small station | It has no security team, no logs and no firewall. It is where most of these boxes are.
 first Close port 10001 to the internet, today, on all of them.
 first Check, by hand, that each leak alarm works.
 first Measure the tanks with the stick, and compare.
 first Change the factory PIN.
-first Look at who entered in the last 90 days.
 never Wait to know if you were attacked before closing it.
 never Trust the screen of the box while you investigate it.

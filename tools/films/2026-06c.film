@@ -36,16 +36,18 @@ e>p cmd
 e+zz
 o+zz
 ~ A PHP file in the images folder. An image does not end in .php.
+tricks Three small oversights | Any one of the three, if it had been done well, would have stopped the attack.
+trick gate | The ticket was not a key | The page asked for a token. That token is to prove that you come from the site itself, and Joomla writes it on every page. It does not say who you are. The question "are you an administrator?" was missing. | A visitor without a session who calls profiles.import.
+trick file | A name with two endings | It should only accept .xml. The file is called something.xml.php. Nobody checked the last part, and for the server, .php means "run it". | A file that ends in .xml.php.
+trick box | A temporary folder in full view | It was saved in tmp while it was checked. But that folder could be opened from the browser, so the robot had time to ask for it. A temporary folder should never be visible. | A visit to a .php inside /tmp/, /images/ or /media/.
 signal link | A visitor imports settings into the editor | Web log | sigma/jce_profiles, kql/jce_import, suricata/jce | Before you had the fix, an answer of 200 to that request means that they got in.
 signal file | A .php in images, media or tmp | Files on the server | sigma/jce_php, kql/jce_php | There should be none. It works for any website, with or without Joomla.
 signal cmd | The web server opens a shell | Processes | kql/jce_web | It is the hidden page obeying.
-signal bug | The mark id=RCE in the address | Web log | sigma/jce_plugin | The author of the program left his own label on it. Take advantage of it.
 blind Shared hosting | If you do not have the web log, you are left with the files. Look at the dates.
 blind The database | They also leave a false profile there. If you only clean files, they can come back.
 first Look at the version of the editor. The good one is 2.9.99.6 or later.
 first Look for that request in the web log since 9 June.
 first Look for PHP files where there should only be images.
-first Look at the editor's profiles, and remove the one that you do not know.
 first Change the passwords of the site and of the database.
 never Update and leave the hidden page there.
 never Think that nobody will look for your small website. It was a robot.
@@ -94,17 +96,19 @@ i>m mail
 m+alarm
 n 80 domains for the same party
 ~ A support tool that arrives with the name of an invitation.
+tricks One link, two traps | The same page works for stealing a password or for taking over a computer.
+trick eye | A guard that works for the thief | "Check that you are human" exists to stop robots. The robots that check links are also robots. They stay at that door, and only see a normal check. You pass, and you see the trap. | A check for humans on a domain with words of a party.
+trick sms | It asks for the code when it needs it | First the password. Behind, somebody types it in the real mail, and the mail sends a code. Then the page asks you for the code. It is a conversation live, although it looks like a form. | The pages processmail.php and process.php.
+trick ctl | Or a support tool | If you choose the other way, a file is downloaded to "see the invitation". It is ScreenConnect or a similar one, with its signature. The antivirus lets it pass, because it is the same that technicians use. | A support tool that starts from Downloads.
 signal eye | A support tool starts from Downloads | Processes | sigma/rmm_screen, sigma/rmm_remote, kql/rmm | Your team installs it in another way. If you do not use it, block it for everybody.
 signal web | The pages of the kit: processmail.php, process.php | Proxy and network | kql/phishkit_uri, suricata/fake | They change domain, but they do not change the names of their files.
 signal mail | Invitations with links to pages ending in .de | Mail | kql/invitation | It is only of use for this campaign. Join it with how old the domain is.
-signal wave | A visit to one of the known domains | DNS | sigma/dns_fake, kql/phishkit_lure | It tells you whom to ask.
 blind The control for humans | Your analysis stops there, and says that the link is good.
 blind The friend | The sender is real and known. No rule for strangers sees it.
 first Find out who opened the link in the last month.
 first Separate them: who typed a password, and who opened a file.
 first For the first ones: close sessions, change the password and the second factor.
 first For the second ones: isolate the computer and remove the tool.
-first Look at whether her mailbox has sent invitations.
 never Change the password without closing the sessions.
 never Uninstall the tool and nothing more. Find out what was done with it.
 
@@ -150,17 +154,18 @@ l+evil
 n+lock
 n 30 days, more or less, before there was a fix
 ~ An employee who connects from a rented server, in a language that your clients no longer use.
+tricks Never ask the visitor how to check him | It was a courtesy between two old programs.
+trick talk | The old language was still on | The VPN speaks a modern protocol and another one, IKEv1, that is out of date. The clients no longer use it, and so nobody remembers it. But it was still listening, with code that nobody had looked at for years. | A connection with IKEv1 when all your clients use another.
+trick cert | He marks his own exam | At the beginning, both say what they know how to do. In one of those fields, a value told the gateway to skip the check of the signature. An invented certificate was enough, with the name of a real user. | The text VPNExtFeatures in the log of the gateway.
+trick clock | A month ahead | They had been using it since 7 May, and the fix arrived on 8 June. If you patch and do not look back, somebody who entered in May is still inside. | VPN sessions since 7 May from hosting companies.
 signal key | A user connects from a new address, or from a hosting company | VPN log | kql/checkpoint, kql/vpn | Compare each user with their last thirty days. It works for stolen passwords too.
 signal link | The mark of the trick in the old protocol | Network, before the gateway | suricata/checkpoint | It is a series of bytes that no normal client sends in this way.
 signal wave | Traffic with one of their nine servers | Firewall | sigma/qilin_actor, kql/qilin_actor | Look back until 7 May.
-signal no | Orders to delete copies | Processes | sigma/qilin_recovery, kql/qilin_recovery | It is the last warning of any ransomware.
-signal cmd | On Linux, a freshly downloaded program starts from /tmp | Processes | sigma/qilin_linux | They also encrypt Linux, and there we usually look less.
 blind The gateway's log | It says that the user came in correctly. For it, that is what happened.
 blind The month before | There was no fix or warning. If you were exposed, look back, do not only look forward.
 first Look at whether your VPN still accepts the old protocol, IKEv1.
 first Install the fix, or turn off that protocol.
 first Review the connections since 7 May.
-first For each strange session, find out where it went inside.
 first Protect the backups.
 never Think that you are not using the old protocol because your clients do not need it.
 never Update without looking at what happened in that month.
@@ -208,18 +213,19 @@ c>o cmd
 ! Cookie: zd_cs_pm=...
 n 5 months without being seen
 ~ OneDrive talking to a server that does not belong to Microsoft. It only has one house.
+tricks An update with a guest list | That is why it took months to be seen: whoever looked received the good one.
+trick pkg | Nobody checked the package | The program for the stock market downloaded its update without encryption, and ran it without looking at who had signed it. Whoever controls that server controls all the computers. A signature would have stopped it. | An update that is downloaded by http:// and starts another program.
+trick eye | First it asks who you are | The first piece only sends the name of the computer and little more. They read it and decide. If you do not interest them, nothing else arrives. If they had infected everybody, an antivirus would have seen it in days. | A setup.exe that calls home before it installs anything.
+trick cloud | Inside OneDrive | The spy gets into the memory of OneDrive, which is always running and always connected. The firewall sees OneDrive going out to the internet. What does not fit is where to. | OneDrive.exe that connects to addresses that are not Microsoft's.
 signal cloud | OneDrive talks to somebody who is not Microsoft | Network connections by process | sigma/spectralviper_injected | It is the best rule of the case, and it is good for anybody who hides inside another program.
 signal app | A sound program with very strange parameters | Processes | sigma/spectralviper_signed, kql/oceanlotus_sideload | The name changes with each victim. The parameters do not.
 signal imp | DtlCrashCatch.dll loaded from a user folder | Loaded libraries | sigma/spectralviper_loader, kql/oceanlotus_dll | The library and the program travel together.
-signal pkg | The stock market program updates, and starts something | Network and processes | kql/oceanlotus_fire | Look at your programs that update themselves without encryption. There are more than you think.
-signal wave | A visit to their servers | Network | kql/oceanlotus_spec, suricata/oceanlotus | The path of the page has several words that make no sense together.
 blind Everybody else | They received a good update. If you ask another user, they will tell you that everything is fine.
 blind The content | It goes encrypted inside a cookie. The shape can be seen, but not what it says.
 first Look for the signed program and its library in the same folder.
 first Copy the memory of OneDrive before you close it.
 first Look at who has the stock market program, and what it downloaded.
 first Look for their servers in the last few months of logs.
-first Look for programs of yours that update themselves without a signature.
 never Uninstall the stock market program and think that it is over.
 never Close OneDrive to see if it stops. You lose the proof.
 
@@ -268,17 +274,19 @@ b>c coin
 c>e coin
 n 36 million dollars in eight hours
 ~ A program that is not the wallet reading the wallet's files. On the laptop of somebody who signs.
+tricks A good idea, badly kept | The code had no flaw. The safe opened because the signatures were authentic.
+trick key | Three out of six, on one ring | A shared wallet asks for several signatures so that no one alone can take the money. But if one person keeps several keys on their computer, the rule still says "three" and in practice it is one. | Files with keys that are opened by a program that is not the wallet.
+trick talk | He joined a real conversation | The director was really talking with that exchange. The message continued the subject. When you are expecting a document, you do not look at the address. | A message from Bithumb that does not come from its domain.
+trick cert | Signed by a known company | The file carried the signature of Hancom, a Korean maker of office programs. It was stolen or false. The signature only says whose key it was, and not who was using it that day. | A program signed by Hancom in a company that does not use it.
 signal key | A program opens the files with the keys | Files on disk | sigma/wallet, kql/humanity_wallet | Only the wallet should do it. Watch it on the computers of those who sign.
 signal cert | A program signed by Hancom where nobody uses it | Processes and libraries | sigma/hancom, kql/humanity_hancom | It is a Korean office program. In Seoul it is normal, elsewhere it is not.
 signal eye | Remote control that starts after opening a message | Processes | sigma/remote, kql/humanity_rat | Those who sign should not have any remote control tool.
-signal mail | Messages that pretend to be Bithumb | Mail | kql/humanity_bithumb | Look for the ones that slip into conversations that already existed.
 blind The signatures | They were good. The blockchain has no "undo" button, nor asks whether you are sure.
 blind The rule of three out of six | On paper it was fulfilled. Nobody had asked where the six keys were.
 first Consider lost all the keys that have been on that laptop.
 first Move or freeze the money, with keys that were not there.
 first Isolate the laptop, but do not turn it off.
 first Write down who has each key, and on which device.
-first Ask the exchanges to stop what has left.
 never Keep two keys of the same safe in the same place.
 never Use the computer that you read mail with to sign.
 
@@ -321,16 +329,18 @@ b+x
 c+ok
 n 0 cards copied. It was borrowed for a few seconds
 ~ A payment with the card present, in a city where the card is not.
+tricks A very long cable | They do not copy the card. They make it longer.
+trick link | A bridge between two phones | When you pay, the card and the terminal hold a conversation of a second. The application reads the card and sends each phrase by internet to another phone, next to the cash machine. The answers come back the same way. For the machine, the card is there. | An application that reads cards and also imitates them.
+trick lock | A phone with no way out | Android has a mode for shops, in which the phone only shows one application. The virus uses it: there is no back button and no notices. You can only go on with the "update". | An application that takes up the whole screen and does not let you leave.
+trick key | It asks for the PIN at the right time | For large amounts, the machine asks for the PIN. The application asks you for it at that instant, with the colours of your bank. No bank asks for the PIN of the card on the phone to update it. | A request for the card's PIN outside a cash machine or a shop.
 signal ph | An application from outside the store that reads and imitates cards | Phone management | sigma/android_nfc, kql/devilnfc_nfc | Banks do not need to imitate a card with an application that comes from a link.
 signal lock | An application that does not let you leave, and asks for a PIN | Phone management | sigma/android_kiosk | Shops use that mode on their own tablets. Not on your phone.
 signal sms | It reads your messages as soon as it is installed | Phone management | sigma/android_sms | It is looking for the bank's codes.
-signal wave | The phone talks to their servers | Network | kql/devilnfc_c2, kql/nfcmulti, suricata/nfc | One of them uses port 1883, which belongs to household devices.
 blind The bank | It sees a good card, with a good PIN. It can only suspect the place and the time.
 blind Private phones | Without a management tool, nobody will see any of this.
 first Call the bank and block the card. That goes first.
 first Do not finish the "update". Turn on airplane mode.
 first Look at which applications came from outside the store.
-first Report the cash machine and the hour.
 first Change the bank password from another device.
 never Bring your card near to a phone because a message asks you to.
 never Throw the phone away without saving what it has. The bank will ask for proof.

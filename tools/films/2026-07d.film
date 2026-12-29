@@ -50,16 +50,18 @@ s>v no
 e>t img
 t>e coin
 ~ A file called client_id.txt on a computer of your company. The attacker may be a colleague.
+tricks An army with a scoreboard | It is an attack that does not enter anywhere. It only wants you not to be there.
+trick usr | They are people who want to | Whoever signs up receives a program and a number of his own. The program works by itself, and pays according to what each one contributes. As they are normal homes with normal connections, they look like visitors. | A program that signs in at /client/login and receives a list of targets.
+trick page | They ask for the most expensive page | The home page is ready to be served quickly. A search is not: the server has to work each time. And they add a random number at the end, so that no saved copy is useful. | One page that receives a wave, with an invented parameter that changes.
+trick clock | The list changes with the news | Each day the program asks for the new list. If a country announces help for Ukraine, its websites appear. That allows you to prepare: the attack usually has a date. | Your domain in the list, which some researchers publish.
 signal web | One page receives a wave of visits from many places | Web log | kql/ddosia_victim | Look at which page. They look for the expensive ones: searches and forms.
 signal link | A computer of yours talks to /client/login | Proxy and network | kql/ddosia_c2, suricata/ddosia | It is not encrypted, so it can be seen clearly.
 signal file | The volunteer's kit on a disk | Files and processes | sigma/ddosia_client_id, sigma/ddosia_client_pro, kql/ddosia_kit | Before you ask the network team, ask the owner of the computer.
-signal data | One computer talks to very many at the same time | Network connections | kql/ddosia_host | It is what participating looks like, seen from inside.
 blind The reason | No log can tell a volunteer from somebody whose computer was used. You have to talk.
 blind What happens meanwhile | With the website down, everybody looks there. Somebody should look at the rest.
 first Decide which of the two you are: the target, or the house of a volunteer.
 first If you are the target, find out which page it is and limit it.
 first Call your protection provider.
-first If it is a volunteer, save the program and the number before you close it.
 first Ask for the current addresses. Those of last month are no longer of use.
 never Think that it is an intrusion because the website is down.
 never Pay to make it stop. They do not want your money.
@@ -101,17 +103,19 @@ m+alarm
 c>m ask
 c+eye
 ~ A ship that covers fifty kilometres in one minute. The map draws it without complaining.
+tricks Two different lies | On the screen they look the same. One is told to the ship, and the other is told by the ship.
+trick call | Somebody shouts louder | A GPS satellite is 20,000 kilometres away, and its signal arrives very weak. From land, somebody transmits a false one, stronger. The receiver keeps the strongest. It works perfectly, with bad data. | Several ships that appear at the same point at once.
+trick fake | The ship says that it is another one | Each ship announces by radio its name, its number and its position. It is called AIS. Nobody signs it or checks it: it is as if each car wrote its own number plate with a marker. To avoid sanctions, some change it. | A number with zeros, or that belongs to a ship of another country.
+trick eye | Physics does not lie | A ship cannot travel 300 kilometres in ten minutes. If you compare two consecutive positions with the time that has passed, most lies fall. It is the simplest rule, and one of the best. | A speed that no ship can reach.
 signal ship | A ship jumps too far in too little time | Positions received by radio | sigma/ais_position, kql/ais_kinematic | It is a simple sum: distance between time. No cargo ship goes at a thousand knots.
 signal wave | Several ships fall on the same point | Positions received by radio | kql/ais_spoof | It is the proof that it is the signal, and not the ship.
 signal cert | A number of zeros, or a flag that does not match | Identity data of the ship | sigma/ais_placeholder, sigma/ais_static, kql/ais_identity | The first digits of the number say the country. Compare them with the flag.
-signal no | Your own receivers lose their fix at once | Logs of the receivers | kql/ais_gnss | If it happens to all of them in one area, do not change the antenna.
 blind A subtle lie | If they move the ship a little at a time, there is no jump. You need another source: radar or a satellite picture.
 blind The ship that goes quiet | Whoever turns off the radio does not appear in any rule. The gap is the only signal.
 first Decide which of the two it is: the signal of the area, or the identity of one ship.
 first Compare the position with the radar and with other sources.
 first On board, navigate by radar and by sight. Do not steer with a position that you do not believe.
 first Warn the area and the authorities.
-first Look at the history of the number of that ship.
 never Correct the position by hand in the system. You are deleting evidence.
 never Trust what another person says about themselves as if it were a measurement.
 
@@ -158,16 +162,18 @@ w>h doc
 h+evil
 h>c data
 ~ A program for looking at the disk that nobody opened, loading a Windows library from its own folder.
+tricks Never all together | The spy comes in pieces, and nobody ever sees the whole.
+trick file | A good program loads the wrong thing | WinDirStat is a free tool for seeing what takes up space. When it starts, it asks for uxtheme.dll, which is part of Windows. But first it looks in its own folder. They leave a false one there. The one that runs is a known program. | uxtheme.dll loaded from a folder that is not System32.
+trick box | Pieces that are forgotten | The base only knows how to ask for pieces. For each task it brings one, uses it in memory and lets it go. If you analyse the file that is on the disk, you see almost nothing. That is why you have to copy the memory before you close the process. | A long-lived WinDirStat with connections to the internet.
+trick doc | It prints what it steals | On some networks files cannot be sent out. One of its pieces sends the document to a printer that is on another network. Few companies watch what is printed. | Print jobs to a printer that is not yours.
 signal imp | uxtheme.dll loaded from outside System32 | Loaded libraries | sigma/cavern_uxtheme, kql/cavern_uxtheme | It is a library that lives in only one place. It works for many other groups.
 signal app | WinDirStat opens from a strange folder, or is started by support | Processes | sigma/cavern_windir, kql/cavern_windir | Nobody uses it at night, from a temporary folder.
 signal file | A page called cac.aspx on the web server | Files on the server | sigma/cavern_iis, kql/cavern_iis | It is their relay. It lets them come back in without the support company.
-signal wave | A visit to their domains | Network | kql/cavern_c2, suricata/cavern | One of them talks about hospitals. They sound harmless on purpose.
 blind The two companies behind | The first two acts happen in other people's networks. You only see an update.
 blind The complete spy | Each piece is unloaded after use. If you copy the memory at another time, one will be missing.
 first Look for WinDirStat next to a uxtheme.dll.
 first Copy the memory of the process before you close it.
 first Ask which update SysAid sent, and when.
-first Look for cac.aspx, and for shells opened by the web server.
 first Cut your suppliers' access until you know what happened.
 never Close the process to stop it. You lose the pieces.
 never Warn the supplier by the same channel that they use to enter.
@@ -207,9 +213,12 @@ a>e ok
 e+mask
 k+x
 ~ A sign-in request that is too short, and an answer that is too long.
+tricks A quotation mark that is missing | It is the same type of flaw that has already hit this product several times.
+trick mem | It does not know when to stop | The appliance reads a value that should go between quotes. Without quotes, the end is a sign like ">". If there is only a new line, it does not recognize it, and goes on. After your request, in memory, there are things from others. | Very small requests to /saml/login, with a new line in a strange place.
+trick cookie | It answers with what it should not know | What it has read goes into a cookie in the answer. The attacker decodes it and looks inside. He does it many times, and each time a different piece comes out, until a session appears. | An NSC_TASS cookie that is longer than normal.
+trick key | A session is worth more than a password | This appliance signs in for the rest of the services. A session of an administrator does not ask for a password or a second factor. The patch closes the hole, and does not cancel what has already been taken. | One session that changes country.
 signal data | Very small requests to the sign-in page | Web log in front of the appliance | sigma/netscaler_saml_login_under, sigma/netscaler_saml_idp | A real request takes up quite a lot. These hardly say anything.
 signal no | The appliance restarts after those requests | Log of the appliance | kql/netscaler_nsppe, sigma/netscaler_saml_login_crash, kql/netscaler_saml_login | Another version of the same mistake knocks it down. The fall is the noise of the test.
-signal cert | The log says that it did not understand the request well | Log of the appliance | kql/netscaler_saml_authn | It writes down the pieces that it has read, and they make no sense.
 signal cookie | A session appears in another country | Entra sign-in log | kql/saml_session | It is the second half, and the one that hurts. It is useful for any stolen session.
 blind What came out | The appliance does not write down what it sent in the answer. You do not know whose session they took.
 blind The time before | If you do not keep the log outside, the appliance deletes it on its own in a few days.
@@ -217,7 +226,6 @@ first Check whether your appliance does this job (SAML identity provider). If no
 first Look at the version, and update it.
 first Look in the logs for those requests and for restarts.
 first If there is any doubt, close all the sessions of everybody.
-first Look for sessions that have changed country.
 never Update and leave the old sessions open. The stolen ones are still good.
 never Look only at the failed sign-ins. This one is successful.
 
@@ -261,6 +269,10 @@ t>e sms
 e>t cmd "ask for the code"
 u>k sms "code"
 ~ A very new page that you reached without any message, because an assistant told you.
+tricks An invention that repeats itself | We already knew that models make mistakes. What is new is that somebody buys them.
+trick bot | It invents, but always the same | A model writes what is most likely. If it does not know the address, it builds one in the style of the brand. As the calculation is the same, the invention is also the same, and even different models agree. An attacker can ask first. | An assistant that recommends a domain that is not the brand's.
+trick web | A new house without a history | He registers that name for a few euros. The filters block what has already done harm, and this page has not done any yet. For the customer, it was recommended by the assistant, and she trusts that more than an advert. | A visit to a domain that is a few days old, without an email or a search before.
+trick coin | There is a person behind | When she types the card, it arrives at a Telegram chat. A person makes the payment at that moment, and if the bank asks for a code, the page asks her for it. | Pages such as panel_track.php or verify_api.php.
 signal ai | An assistant or a code agent visits a very new page | DNS and network | sigma/phantom_ai, kql/phantom_ai | You need a list of new domains to compare. It is the only one that sees the trick itself.
 signal web | Pages of the kit: panel_track.php, verify_api.php | Proxy | sigma/phantom_kit_uri, kql/phantom_kit_uri | The names repeat themselves from one false shop to another.
 signal file | The kit in a zip file, on your server | Files and processes | sigma/phantom_kit_art, kql/phantom_kit_hash, kql/phantom_kit_brand | This is for whoever hosts websites. You may have the false shop at home.
@@ -268,11 +280,9 @@ blind The invention | Nobody attacks the assistant. It makes a mistake, and some
 blind The reputation | A new page is neither good nor bad. Your filter does not know it, so it lets it pass.
 first Find out what the person typed: card, account, identity document or code.
 first Block the page. Nobody else will do it for you.
-first Cancel the card, and look for payments in progress.
 first Ask how they arrived. If it was an assistant, warn the others.
 first Look at which addresses the assistants invent for your brand, and buy the main ones.
 never Accept an address because an assistant says it with confidence.
-never Look for a guilty message in the mail. There was none.
 
 @ 2026-07-07 | Keys for sale
 e evil "Woodgnat" 1,1
@@ -316,16 +326,18 @@ r>e coin
 e>r key
 r+eye
 ~ A piece of the antivirus that runs from outside its folder, with a library beside it that it should not have.
+tricks A business with two shifts | The one who enters and the one who destroys are different people. Between them you have some time.
+trick cmd | You repair your own browser | A hacked blog shows an error and offers a solution: press Windows and R, paste and Enter. The order had been copied for you when you pressed the button. For Windows, it is you who has opened that program. | explorer.exe starts PowerShell or curl, and an installer arrives.
+trick file | A piece of the antivirus | MpExtMs is a real program of Microsoft Defender, with its signature. They take it to another folder and leave a library with a changed content beside it. The antivirus sees one of its own. | MpExtMs.exe outside the Defender folder.
+trick lock | A lock screen that is a drawing | It covers the screen with a picture that is the same as the lock screen. She types her password to come back, and the program keeps it. With it, the access that they sell is worth more. | A program that shows a full screen, without the computer having been locked.
 signal imp | MpExtMs loads its library from a strange folder | Loaded libraries | sigma/01, kql/mistic_side | The antivirus does not travel. If it is outside its house, somebody has brought it.
 signal cmd | The Run box downloads an installer | Processes | sigma/02, kql/clickfix | It works for dozens of groups that use this same deception.
 signal clock | AnyDesk or Splashtop at startup, but it is Python | Windows registry | sigma/03, kql/modelorat | The name is of one program and the path is of another. Read both.
-signal wave | A call to its servers | Network | kql/mistic_wood, suricata/kongtuke | They change soon, but they serve to look back.
 blind The sale | Between the first entry and the ransomware there can be days of silence. And whoever comes afterwards does not look like the first one.
 blind The false lock | For Windows it is just one more window. She does not suspect, because it happens every day.
 first Isolate the computer from the network, but do not close anything.
 first Copy the memory. It deletes itself.
 first Look at what was pasted in the Run box. Windows remembers it.
-first Look at the startup keys with names of support tools.
 first Change her password, and look for it in other computers.
 never Close it as "one more infected computer". It is the first chapter of a ransomware.
 never Wait to see if they come back. They will be others, and with a key.

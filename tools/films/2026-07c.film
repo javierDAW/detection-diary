@@ -42,17 +42,19 @@ s>f wave "location"
 p+zz
 f>e data
 ~ The same person, asked about from seven countries in three minutes. No customer has so many operators.
+tricks A network that trusts by habit | Operators talk to each other in a language from the seventies, from when they were few and all knew each other.
+trick call | The question is legal | To put through a call when you travel, your operator has to know which antenna you are near. That is why there is a message for asking. Whoever gets into that network, by renting the name of a small operator, can ask the same about you. | Questions about a customer from an operator that he is not visiting.
+trick fake | A letter with two return addresses | In the new system, Diameter, the message carries who sends it in more than one place. One said Thailand and the other China. Many networks only look at one. Comparing them is easy, and few do it. | The name of the sender and its network do not match.
+trick sms | A message that nobody sees | Some SMS are not for you but for your SIM card, and the screen does not show them. On some old cards, a small program obeys them without asking for a password. They ask for the position, and it answers by itself. | A binary SMS for the SIM that does not come from your operator.
 signal call | A soft question, and then the strong one | Signalling log of the operator | sigma/02, kql/02 | First they check that the number exists. Half an hour later, they ask for the location with the most powerful order.
 signal cert | The sender says one country and its network says another | Signalling log | sigma/01, kql/01 | It is easy to check, and many firewalls do not do it.
 signal sms | A message for the SIM card that is not from its operator | Signalling log | sigma/03, kql/03 | Only the operator itself should talk to its cards.
-signal key | After the alert, a strange sign-in of that person | Signalling and Entra | kql/04 | If you protect somebody important, put together the two worlds. Almost nobody does it.
 blind From the phone | There is no application that can see this. Not even she can, nor you, unless you are the operator.
 blind Who is paying | The report does not say who it is. It found the rented name, but not the client.
 first Look at the complete message and not at the summary of the alert.
 first Find out whether the number belongs to a person at risk. If so, warn her security team now.
 first Look at which company brought the question to your network.
 first Block senders whose name and network do not match.
-first Look back: the same names had been in use for years.
 never Treat it as spam. Somebody wanted to know where a person was.
 never Send bank codes by SMS to people with this risk.
 
@@ -98,16 +100,18 @@ a+x
 b+x
 c+x
 ~ Traffic to a hosting company whose business is not to answer complaints. One hit alone proves nothing.
+tricks What is this business selling? | A normal server costs little. What is paid for here is that nobody turns it off.
+trick srv | Not answering | When a server attacks, somebody writes to the company that rents it, and it is turned off. It is called an abuse report. This landlord did not deal with them. Everything else was like in any hosting company, with prices and support. | Traffic to addresses of the network AS206728.
+trick web | The page that moves by itself | A name on the internet points to an address. They changed it every few minutes, among many machines. You block one, and the name is already at another. It is called fast flux. | A domain that changes address again and again in a day.
+trick wall | Block the street, not the house | The addresses change, but they are all from the same landlord, who has his own range. If your company has no reason to go there, close the complete range. It is one of the few blocks that last. | Any connection to 45.141.85.0/24 or 91.220.163.0/24.
 signal link | A computer talks to that company's addresses | Firewall | sigma/network_connection_med, kql/medialand | They are two small ranges, and there is almost no good reason to go there.
 signal data | An encrypted passage goes out to those addresses | Proxy | sigma/network_connection_proxy, suricata/medialand | It is not a visit to a page. It is a road that somebody has opened.
 signal wave | A domain that changes address without stopping | DNS | kql/fastflux | It works for other landlords, and not only for this one. Leave out the large content networks.
-signal cmd | A tunnel tool, and then that traffic | Processes and network | sigma/process, kql/tunnel | The two pieces together are worth much more than each one alone.
 blind The next landlord | Closing one makes the clients move. The list of addresses gets old.
 blind Middlemen | Many clients rent through another company, with clean addresses.
 first Look for traffic to the two ranges in all the history that you have.
 first For each hit, find out which program and which person it was.
 first Look for a second proof before you accuse anybody.
-first If the traffic is repeated, isolate the computer, and leave it on.
 first Block the ranges. There is no need for them.
 never Condemn a computer because of a single connection.
 never Think that a good list of addresses replaces looking at behaviour.
@@ -152,16 +156,18 @@ r>n doc
 n>b lock
 b+x
 ~ A new .efi file on the start-up partition, written by a program that is not the system update.
+tricks An old key that still turns | It is a finding by researchers. The attacker needs to be an administrator already.
+trick cert | The signature does not expire | A shim is a tiny program, signed by Microsoft, so that Linux can start with Secure Boot. The signature says "I know this one". It does not say "it has no flaws". The ones from ten years ago still have a good signature. | A shim file on a computer that only has Windows.
+trick key | He brings his own | It does not matter if your computer is new. The attacker copies the old program from another place to the start-up partition and tells the computer to start from there. The guard looks at the signature, not at where it came from. | Somebody writes on the EFI partition.
+trick doc | The list of the banned | To stop them, there is a list inside the computer, the DBX, with the programs that must not start. It is updated from time to time, and by hand on many computers. If it is not up to date, the old one goes in. | A computer whose DBX is older than June 2026.
 signal file | Somebody writes on the start-up partition | Files on disk | sigma/02, kql/esp | Only updates do it, a few times a year. It is the best moment to see it.
 signal lock | A change in the settings that govern start-up | Windows registry | sigma/01, kql/sbat, kql/secureboot | If it was not an update, it was somebody.
 signal cmd | Somebody turns off the checks with an order | Processes | sigma/03, kql/boot | bcdedit and mokutil. Developers use them on test computers.
-signal cert | One of the eleven, on your disks | File scanner | yara/forgotten | It is the direct search. Do it on the start-up partition, which is usually left out.
 blind After the restart | The intruder is underneath. Your agent will say that everything is fine, and so will Secure Boot.
 blind The banned list | Few tools warn you that it is out of date. You have to ask computer by computer.
 first Check whether the June list is on all your computers.
 first Look at the start-up partition for files that you do not recognize.
 first If you suspect a computer, do not restart it.
-first Save the start-up settings and a copy of the disk, taken from outside.
 first Update the list, starting with a small group.
 never Believe the words "Secure Boot: on" as proof.
 never Update the list everywhere without a test. Some old discs will stop starting.
@@ -208,16 +214,18 @@ m>k ok
 s>e data
 n 72 hours to pay
 ~ A new passkey added from an address that is not hers, minutes after a strange sign-in.
+tricks Good advice, used badly | Passkeys are the safest way to sign in. That is just why they wanted one.
+trick call | The moment was perfect | Microsoft was showing notices to add a passkey. When somebody from "security" calls to help with that, it fits. The best lie is the one that arrives when you are expecting something similar. | A page with "passkey" in its name that is not Microsoft's.
+trick key | A key for his own pocket | A passkey is kept on the device of whoever creates it. While she types and approves, he is signing in as her. Then he adds a passkey, on his device. From there on he does not need anything of hers. | A new passkey, half an hour after a strange sign-in.
+trick lock | The new password is no use | Everybody's first answer is to change the password. But a passkey does not use it. The way in is still open until somebody deletes it from the list. | Sign-ins with a passkey after the password was changed.
 signal key | Strange sign-in and, in half an hour, a new passkey | Entra logs | kql/signin_then, sigma/01, kql/passkey | It is the rule of the case. If you call at that moment, you arrive in time.
 signal link | A sign-in from the companies that they use | Entra sign-in log | sigma/02, kql/signin_from | Two hosting companies. Your employees do not live there.
 signal wave | A visit to a page about passkeys that is not Microsoft's | Proxy and DNS | sigma/03, suricata/pink | It carries the name of your company in front. Look for it in new domains.
-signal data | Mass download of files | Cloud log | kql/post | It is already the last act.
 blind The call | It came by phone, with an excuse that Microsoft itself had prepared for them.
 blind The notice | The victim did receive a warning. But it said what she expected to read.
 first Look at who added the passkey, when, and from where.
 first Call the user on a number that you already know.
 first Remove the passkey and close the sessions. After that, the password.
-first Look at all the passkeys of the last 60 days.
 first Tell everybody that nobody from security will call to set it up.
 never Limit yourself to changing the password. They no longer use it.
 never Give up passkeys because of this. They are still the best thing that there is.
@@ -263,16 +271,18 @@ n>c no
 c+x
 ! DROP DATABASE ...
 ~ Python orders with explanatory comments, inside an AI application. And a task that calls outside every thirty minutes.
+tricks An attack that explains itself | Nobody was at the keyboard, and that is noticed in what it does well and in what it does badly.
+trick doc | Notes in the margin | A person who attacks writes short and fast. These orders had whole sentences: "now I look for the cloud keys because…". Language models work like that, by writing down their plan. For whoever investigates, it is a diary. | Python in base64 with long comments in natural language.
+trick gate | Old doors | It used nothing new: a flaw from 2025 that had not been fixed, and a file store with the password from the manual. An AI makes it cheap to try all of that on everybody. The defence is the same as always. | A sign-in to MinIO with the factory user.
+trick key | A key that nobody kept | It used a function of the database to encrypt, with a random password created at that moment. It did not write it down or send it. The note asks for money, but nobody can give the data back. | AES_ENCRYPT over a complete table, and then the table is deleted.
 signal cmd | The AI application starts Python with encoded text | Processes on Linux | sigma/langflow, kql/langflow | It uses Python all day, but not in this way. Base64 and exec together are the mark.
 signal clock | A task that calls outside every half hour | Processes and tasks | sigma/agentic, kql/agentic | The path says /beacon. It has not even bothered to hide it.
 signal key | Somebody enters with the factory password | Processes and logs | kql/minio | minioadmin. Look for it yourself today, before it does.
-signal lock | The database is used to encrypt, and then to delete tables | Processes and database log | sigma/mysql | It uses the functions of the database itself. No file changes its name.
 blind Inside the database | If you do not have its log turned on, you will see a connection and, later, an empty database.
 blind The key | It was never saved. There is nothing to negotiate, although the note says otherwise.
 first Separate the two machines of the story: where it entered, and what it destroyed.
 first Save tasks and processes from the first one.
 first Save the log of the database before you restore anything.
-first Change all the factory passwords.
 first Restore from a copy, because there is no other way.
 never Pay. There is no key.
 never Put an AI tool on the internet "only to try it".
@@ -317,16 +327,18 @@ r-evil
 r+ok
 n 99 is the port that gives it away
 ~ A router that starts an encrypted connection to port 99. Routers do not have conversations of their own.
+tricks A chain of old routers | They do not want your data. They want your address, which has a good reputation.
+trick clock | Old flaws, forgotten devices | The flaws that they use are from 2020 and 2023, and there has been a fix for years. But who updates a router? It is installed, it works, and nobody looks at it again until it breaks. | A router that downloads something from an address without a name.
+trick gate | A door that waits | Many viruses call home, and that call can be seen. This one calls nobody. It listens in silence until somebody knocks in a certain way. If you look at what goes out, you see nothing. | Encrypted traffic that comes in to port 99.
+trick web | From one to another | The spy enters the first router, jumps to the second, and arrives at the target from the last. The victim sees a small company in his own city. That is why it is also hard to say who it was. | Your router talks to other routers of the same brand.
 signal link | Encrypted traffic to port 99 | Firewall | sigma/longleash, kql/longleash | The certificate, moreover, says CN=exploit. They have not made an effort.
 signal cmd | A device downloads something from a bare address | Processes, or the firewall | sigma/dogleash_loader, kql/dogleash_loader | Ports 8088 and 2222. A router updates itself from its manufacturer.
 signal lock | A new hole in the router's own firewall | Processes on Linux | sigma/dogleash_ipt, kql/dogleash_ipt | It only shows if the device lets you see its commands.
-signal file | One of the published files | Files on disk | kql/uat7810 | Hashes get old, but on a router they can last for months.
 blind The router | It does not have an agent, it hardly keeps logs, and nobody looks at it. That is why it was chosen.
 blind The victim's view | Whoever receives the attack sees a normal office. They will accuse the wrong one.
 first Find out if the device is a router or a normal Linux. They are investigated in different ways.
 first Do not restart it. Isolate it from the switch that it is connected to.
 first Write down open ports, processes and firewall rules.
-first Look for traffic to port 99.
 first Replace it if it no longer receives updates.
 never Reset it to the factory settings before you save the evidence.
 never Block "nearby offices" thinking that they are the attackers.

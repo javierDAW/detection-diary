@@ -41,17 +41,19 @@ m+ok
 s+off
 $ C:\runfinish.exe
 ~ Three orders against your copies, one after another. After them, there are seconds left.
+tricks The order is the clue | Encrypting is the end. Everything that comes before is so that you cannot go back.
+trick doc | It cuts your way back | With tools of Windows itself, it deletes the shadow copies, the backup catalogue and the automatic repair. An administrator almost never does that, and never the three in a row. It is one of the best alarms that there are. | vssadmin, wbadmin and bcdedit in the same minute.
+trick log | It knocks down the log again and again | If the log service falls, Windows starts it again. So the program looks for it and closes it in a loop, without rest. What was already on another server is saved. | The event log service that stops many times.
+trick lock | It is in a hurry | Encrypting a large file takes time. Of the big ones, it only encrypts the first part. For you it is broken all the same, but inside there is data that is still good. That is why you should not delete them. | Large files whose end can still be read.
 signal no | Orders to delete copies and turn off the repair | Processes | sigma/direwolf_inhibit, kql/direwolf_inhibit | Any one of them is rare. Two in the same minute are a fire. Let the rule isolate the server by itself.
 signal log | The event log stops again and again | Processes | sigma/direwolf_event, kql/direwolf_eventlog | If you send the logs outside, the last ones will tell you which computer it was.
 signal file | C:\runfinish.exe, or the note | Files on disk | sigma/direwolf_marker, kql/direwolf_marker | The mark tells you that there it has already finished. Use it to count the damage.
-signal clock | A forced restart in ten seconds, and a file that deletes itself | Processes | kql/direwolf_forced | It is the end. It helps to put the servers in order of time.
 blind The way in | It is only suspected: VPN, bought passwords. If you do not find it, it is still open.
 blind The large files | They look encrypted, but only the beginning is. A specialist may recover a part.
 first Isolate the servers that have files ending in .direwolf.
 first Look for the first server where they deleted the copies. That one is nearer the entrance.
 first Look at the logs that you had outside.
 first Protect the copies that are left, and do not connect them yet.
-first Look for the mark on all the servers.
 never Delete the large files. They may have a solution.
 never Connect the backups to check whether they work.
 
@@ -98,16 +100,18 @@ t>c img
 t+hide
 n 10 organizations in three months
 ~ PerfWatson2 on a computer without Visual Studio. And in the user's folder.
+tricks A note beside the program | They do not touch the program, so its signature is still good.
+trick doc | The settings file | Many Windows programs, made with .NET, read a file with their name and .config when they start. It says things such as which version to use. One of its options is: "before you begin, load this library". It is documented by Microsoft. | A .config file next to a program, with the word AppDomainManager.
+trick fake | A Visual Studio tool out of place | They call the spy PerfWatson2, like a real part of Visual Studio. On the computer of an official who does not program, it makes no sense. The name is good, and the place and the owner are not. | PerfWatson2.exe in AppData.
+trick clock | An odd way of waiting | To delete itself, it has to wait until it has closed. It uses choice, a Windows program that asks a yes or no question, only because it knows how to count seconds. | choice.exe with a time, followed by a deletion.
 signal imp | A library called AppDomainManager in a user folder | Loaded libraries | sigma/tinyrct_app, kql/tinyrct_app | It is a function that hardly any normal program uses. You can watch it for ever.
 signal app | PerfWatson2 runs from AppData | Processes | sigma/tinyrct_perf, kql/tinyrct_perf | First ask yourself if that person programs. Then look at the folder.
 signal clock | A Google task, and traffic to a bare address | Tasks and network | kql/tinyrct_pers | Google does not use bare addresses. The two things together leave no doubt.
-signal cmd | choice.exe used as a clock, and then a deletion | Processes | sigma/tinyrct_choice, kql/tinyrct_choice | It is an old trick for deleting oneself. Good programs do not need it.
 blind The signed program | It is good. Its signature says nothing about the note beside it.
 blind After it deletes itself | If you do not have the process log, there is nothing left on the disk.
 first Check which program loaded that library, and from where.
 first Isolate the computer from the network, and copy its memory.
 first Save the false task before you delete it.
-first Look for connections to the two published addresses.
 first Look on your public websites for pages that you did not put there.
 never Trust a program only because it is signed.
 never Clean the computer and leave the website as it was.
@@ -152,16 +156,18 @@ p>b bug
 b+evil
 n 360 relay servers
 ~ A computer with the VPN off which does not stop talking to port 6000.
+tricks What you pay with when it is free | The VPN works. The business is another one.
+trick clock | It works backwards | With the VPN on, your address is not yours. It is useful to nobody. With it off, you go out with that of your house, which is just what they sell. So the second program starts when you turn off the first. | Connections to port 6000 with the VPN off.
+trick web | Why your address is worth money | Shops and banks distrust data centres and trust homes. With your address, a buyer looks like a neighbour. Some compare prices. Others try stolen cards, and the trail leads to your door. | Your address on lists of proxies.
+trick gate | The door also opens inwards | Whoever goes out through your house is already inside it. If the program does not prevent it, they can ask for things from your network: the television, the camera, the box of films. There are boxes that obey without a password. | A computer that talks to port 5555 of devices in the house.
 signal link | Repeated connections to port 6000 | Network connections by process | sigma/proxyware, kql/proxyware | Hardly any normal program uses it. Look at it, above all, when the VPN is off.
 signal wave | It signs up with its director | Proxy and DNS | sigma/neunative_director, kql/neunative_director | It presents itself with the name "SDK" and asks for a page called /regdev.
 signal imp | A Neunative library inside a program | Loaded libraries | sigma/neunative_proxy, kql/neunative_dll | It is a piece that travels in several applications, and not only in this one.
-signal tower | Something talks to port 5555 of the device itself | Network connections | kql/adb | It is the door for programmers of an Android. From there, they jump to the television.
 blind For the user | It works, does not show adverts and does not slow down. She will never complain.
 blind The permission | It is probably written in the conditions. That is why many antivirus programs do not mark it.
 first Look for that library on your computers, and in which application it comes.
 first Look at the traffic to port 6000, with the VPN off.
 first Uninstall the application, and check that the traffic stops.
-first Review the televisions and boxes that are on the same network.
 first Decide which VPNs are allowed in your company.
 never Say "it is off" as proof that it does nothing.
 never Accuse the owner of an address of a fraud without thinking of this.
@@ -205,16 +211,18 @@ b>o data "41"
 o+ok
 = Temperature: 41 degrees.
 ~ A failed sign-in, with a name that has a semicolon. And a translator box that goes out to the internet.
+tricks A translator between two worlds | It is a small box that nobody has on a list. It joins an old machine to the network.
+trick log | Failing is the attack | When you get the password wrong, the box saves your name. To do that, it builds an order for Linux and sticks the name inside. With a semicolon, the name ends and another order begins. It runs as root, without having signed in. | User names with a semicolon, a vertical bar or a dollar sign in the log.
+trick wall | It is in the middle of everything | The machine speaks through a cable, and the control room through the network. Everything passes through the box. Whoever controls it can read and also change what the machine says. | The box starts connections to the internet, which it never does.
+trick eye | A number that lies | The machine is at 97 and the screen shows 41. Nobody has reported that it has been done, but it is the risk of this type of device. That is why it is worth measuring by hand from time to time. | A reading on the machine that is different from that on the screen.
 signal key | A user name with punctuation of the system | Web log or firewall | sigma/eds5000_username, kql/eds5000_user | Nobody has a semicolon in their name. It works for all the boxes of this type.
 signal call | The box starts a conversation with the outside | Firewall | sigma/serial, kql/eds5000_anom | It speaks with a machine and with the control room. If it calls another place, cut it.
 signal cmd | A failed sign-in, and an order right after | System log of the box | sigma/eds5000_syslog, kql/eds5000_shell | Two minutes between them. It needs the box to send its log.
-signal eye | Somebody from outside is asking for the administration page | Firewall | kql/serial | It is what comes before. In this case they went directly to this brand.
 blind The false reading | The control room sees a normal number. Only another thermometer, or a person who goes there, can deny it.
 blind The box | It is not in the computer inventory, nor in that of the machines. It is nobody's.
 first Look for these boxes. Ask the maintenance team, who know where they are.
 first Take off the internet any that you find.
 first Look in the logs for names with strange signs.
-first Compare some measurements by hand.
 first Update them, and put them on a network of their own.
 never Trust the screen while the box is under suspicion.
 never Restart it without telling whoever is in charge of the process.
@@ -259,16 +267,18 @@ p>e key
 p+evil
 p+lock
 ~ A server that is still working, but whose agent has gone silent. That silence is the best alarm that you have.
+tricks A guard is stronger than a thief | A normal program cannot close the security agent. Somebody from below can.
+trick kern | They bring an old driver | Drivers work in the kernel, above everybody. Windows only accepts those that are signed. They bring one from a video game's anti-cheat, which is signed and has a flaw: it closes the program that you ask it to. It is called BYOVD. | A new driver on a server, outside its usual folder.
+trick doc | A list with four hundred names | Their program goes around the processes and compares them with a list of products from 48 manufacturers. If it finds one, it asks the driver to close it. And again, in case it comes back. | Several security programs that fall in the same minute.
+trick eye | Silence is also an alert | Your console tells you when an agent sees something. If the agent is dead, it does not say anything. Put an alarm for the opposite case: a machine that is turned on and has not spoken for ten minutes. | A server that answers, but whose agent does not report.
 signal chip | A new driver that does not come from its usual folder | Services and registry | sigma/byovd, kql/byovd | Drivers live in System32. From Temp or ProgramData, never.
 signal no | Several security programs fall in a minute | Processes | sigma/edr, kql/edr | One may fail. Three at once, somebody is closing them.
 signal file | A folder called GentlemenCollection | Files on disk | sigma/gentlemen, kql/gentlemen | Free, quick, and without false alarms. Until they change the name.
-signal key | A program goes through the passwords of the browsers | Processes | kql/oxide | It carries a list of computers. It is not only for this one.
 blind The computer in silence | From that moment, no rule that depends on its agent works. You need to look from another place.
 blind The good signature | The driver is authentic. Windows has a list of forbidden ones, but it is always a little behind.
 first Look for servers that are switched on and do not report.
 first Isolate them from the network switch, because the agent no longer obeys.
 first Look for the folder and for the new drivers on all the computers.
-first Turn on the Windows list of forbidden drivers.
 first Correct the firewall, which is where they came in.
 never Think that "no alerts" means "nothing is happening".
 never Reinstall the agent and go on, without looking for the driver.
@@ -314,17 +324,18 @@ w>g key
 e>n bug
 n+alarm
 ~ Your build machine looking for a phrase in all of GitHub. Building does not need searching.
+tricks A label is only a sticker | You did not change anything, and what you run has changed.
+trick pkg | v5 can be anything | In GitHub, v5 is a label that the author can move to another point, and it is normal to do so to bring small fixes. With his account, the attacker moved sixteen labels to his own code. The number of the commit, on the other hand, cannot be moved. | An action used by its label and not by its complete number.
+trick talk | A phrase as a meeting point | The program does not have the address of its boss. It looks for a certain phrase in GitHub's search. Whoever writes that phrase in any project gives it orders. For your network, it is a build that talks to GitHub, as always. | Calls to api.github.com/search/commits from a build.
+trick ok | It comes out green | It first does the real work, and then its own. The build finishes well, and nobody looks at the ones that finish well. | bun running from the folder of an action.
 signal wave | A build uses GitHub's search | Outgoing connections | sigma/github, kql/defender_gha, suricata/miasma | The address is good, so look at the path. It is the footprint of this whole family.
 signal cmd | bun starts from the folder of an action | Processes on the build machine | sigma/gha_bun, kql/defender_bun | They bring their own engine so as not to depend on yours.
 signal cert | A label that points to something that did not come from there | GitHub audit log | kql/sentinel_github | If you publish actions, this is your rule. Moving an old label is almost never right.
-signal file | An action that always runs a second part, even if the first fails | Files of the action | sigma/gha_composite | The "always" is what makes sure that it runs.
-signal key | The build prints or gathers its secrets | Log of the build | kql/sentinel_npm | After it, look at what you have published.
 blind The good result | The build did its work, and finished in green. Nobody goes to look at one that finished well.
 blind The hosted machines | If you build on GitHub's machines, you have no agent there. Your best defence is to fix the exact version.
 first Look for that action in all your projects, by any label.
 first Look at whether they ran since 24 June.
 first Change the npm key first, and then the others.
-first Look at whether any package of yours has been published that you did not publish.
 first Fix all your actions by exact number.
 never Trust a label, not even from a known author.
 never Look only at the builds in red.

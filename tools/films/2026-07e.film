@@ -37,16 +37,18 @@ m>e mail
 m+alarm
 = An application is reading mail. She authorized it.
 ~ A Chrome without a window and with remote control on. Nobody opens a browser in order not to see it.
+tricks If you cannot open the safe, ask the owner | Google sees her computer, her session and her click. Everything is right except the person.
+trick web | A browser without a window | Chrome can work without showing itself, and receive orders from another program. It serves for tests. They copy the folder of her browser, with the session open, and start one like that. It is she, for all the websites. | Chrome with --headless and --remote-debugging-port.
+trick ok | It presses "Allow" | They ask Google for permission so that an application can read the mail. The hidden browser goes to the page and presses the button. The name of the application is that of a known one, so it does not attract attention. | A new permission to read Gmail in the account.
+trick key | A permission that lives apart | That permission is not on the computer. With it they read the mail from their house. You can clean the computer and change the password, and it goes on. You have to remove it in the Google account. | Access to the mail from a place where she has never been.
 signal eye | A browser without a window and with remote control | Processes | sigma/umbrij_browser, kql/umbrij_headless | Programmers do it in their tests. On an accounts computer, it is the attack.
 signal clock | A task that says that it is Kaspersky's | Scheduled tasks | sigma/umbrij_masq, kql/umbrij_masq | If you do not have Kaspersky, it is over. If you do, look at what it launches.
 signal imp | A signed program loads a library from a preparation folder | Loaded libraries | sigma/umbrij_dll, kql/umbrij_dll | It is how they start without the antivirus complaining.
-signal cert | A new permission for an application to read Gmail | Google's audit log | kql/umbrij_gw | They use the number of a real Google tool. Ask who needed to migrate mail that day.
 blind The press of the button | For Google, she pressed it. Everything matches: computer, address and session.
 blind Reading from outside | Once the permission is given, it no longer passes through your network. You will only see it in Google's log.
 first Look at who opened that browser, and with which options.
 first Look for a copy of the browser's folder called BackupFiles.
 first Take away the permission of the application in Google. That is what cuts the reading.
-first Look at how much mail has been read, and since when.
 first Isolate the computer, and look for the false task.
 never Change only the password. The permission does not depend on it.
 never Suppose that she gave the permission. Ask her.
@@ -90,17 +92,19 @@ d+alarm
 h+alarm
 n 3 ports for all the hospitals in the world
 ~ An image receiver that writes a file which is not an image.
+tricks It believes what the image says | Nobody has reported an attack. The flaw is in a piece that is inside many products.
+trick img | The name comes from outside | Each image brings data: the patient, the date, a number. The program makes the name of the file with them. If the number contains "../../", which means "go up a folder", the file ends up where the sender wants. | A file that does not end in .dcm, or outside the image folder.
+trick gate | It does not ask who you are | The language of these machines, DICOM, normally has no password. If you can reach the server, you can send. It was designed for a closed network with four devices. | Images sent from outside the radiology department.
+trick box | Nobody knows that they have it | DCMTK is not a program that you buy. It is a piece that manufacturers put inside theirs. The hospital looks for DCMTK in its list and does not find it. You have to ask the manufacturers. | A receiving program that opens a shell.
 signal file | The receiver saves something that does not end in .dcm | Files on the image server | sigma/dcmtk_receiver_file, kql/dicom_receiver | It has only one job. Anything else that it writes is wrong.
 signal cmd | The receiver opens a shell | Processes | sigma/dcmtk_receiver_spawns, kql/dcmtk_receiver | It never needs to. It is the confirmation.
 signal link | Someone from outside the X-ray department sends images | Network | sigma/dicom, kql/dicom_inbound, suricata/dicom | The machines that send are few, and do not change place.
-signal no | The receiver falls again and again | System log | kql/dcmtk_process | It could be an old fault. Or somebody trying.
 blind Inside the products | This piece is inside many brands, and the box does not say so. You have to ask the manufacturer.
 blind The false image | To the server, it was a correct delivery. No log says that the name was strange.
 first Look at which servers receive images, and who can reach them.
 first Ask your manufacturers if they use DCMTK, and which version.
 first Look for files that are not images in the store and in the website.
 first Limit who can send, to the machines of the department.
-first Agree on any stop with the medical staff first.
 never Turn off the image server without warning. There may be somebody on the table.
 never Suppose that it is protected because it is "inside the hospital".
 
@@ -142,18 +146,19 @@ f>p cmd
 p+alarm
 n 1881 is the port where it answers
 ~ An address with /./ or /../ in the middle. No browser writes it like that.
+tricks Two that read in different ways | The guard and the panel read the same address, and each understands something else.
+trick page | The guard does not simplify | /api/users and /api/./users are the same place, because the dot means "this folder". The guard has the first one on its list, compares letter by letter, and does not recognize the second. The panel does simplify it, and serves it. | Addresses with /./ or /../ in the web log.
+trick key | The same secret for everybody | When you sign in, the panel gives you a signed pass. In old versions, if nobody changes it, the secret for signing is written in the code, which is public. Anybody can make himself an administrator's pass at home. | A session of an administrator without a sign-in before.
+trick plc | It is not just a screen | A panel like this starts pumps and opens valves. About 1,200 were reachable from the internet, many for water and solar energy. | A visit from the internet to port 1881.
 signal link | An address with dots in the middle | Web log or proxy | sigma/fuxa_dot, kql/fuxa_dot, suricata/fuxa | It works for hundreds of programs with the same mistake. Look for it also in its form %2e.
 signal eye | Somebody from outside the control room reads the list of users | Proxy | sigma/fuxa_priv | It is what comes before. A 200 is much worse than a hundred 401s.
 signal cmd | The panel opens a shell | Processes | sigma/fuxa_node, kql/fuxa_node | It is there to draw valves.
-signal wave | A visit from the internet to port 1881 | Firewall | kql/fuxa_inbound | It should not be possible. If you see one, close it before you go on reading.
-signal file | The panel writes programs in its data folder | Files on disk | kql/fuxa_app | It should only save drawings and settings.
 blind The change of a value | If somebody writes to the machine, no rule here says which value was correct.
 blind The home-made pass | It is signed with the good secret. In the log, it is the administrator.
 first Find your FUXA panels, and who can reach them.
 first Look in the web log for addresses with dots.
 first Look for shells opened by the panel.
 first Update it, and change the secret for the passes.
-first Compare the programming of the machines with a good copy.
 never Put a panel like this on the internet, not even with a password.
 never Test the flaw on a panel that governs something real.
 
@@ -207,15 +212,17 @@ r+evil
 d+lock
 n 44 hours from the search to the ransom
 ~ A piece of Windows called consent.exe that works from a temporary folder. There were forty hours left.
+tricks Whoever can do everything also downloads | They did not go after just any employee. They waited for an administrator.
+trick page | A search engine sells places | They made a page that was the same as the manufacturer's, and got it to appear first in Bing. An email makes you suspicious. A search does not, because it was you who went to look for it. | A download from a domain such as opmanager.pro.
+trick file | It installs what you asked for | The installer puts in the real program, and it works. It also leaves a copy of consent.exe, the Windows program that asks for permission, with a false msimg32.dll at its side. The signature of the one that runs is Microsoft's. | consent.exe in a folder that is not System32.
+trick key | Windows' own copy | The domain controller keeps the passwords in a file, NTDS.dit, that is always in use. To copy it, they use the backup tool that Windows brings. It is a legitimate order, and it takes all of them. | wbadmin asking for a copy of NTDS.dit.
 signal imp | consent.exe loads a library from a temporary folder | Loaded libraries | sigma/bumblebee, kql/bumblebee | It is the window that asks for permission. It lives in System32, and does not go out.
 signal app | An address book program that starts from a strange folder | Processes | sigma/adaptix, kql/adaptix | Its original name is WAB.EXE. They have changed the one on the outside.
 signal key | Copies of the domain's passwords or of Veeam | Processes | sigma/ntds, kql/ntds | It is a Windows tool, used on a day when there were no backups.
-signal no | The shadow copies are deleted with a script | Processes | kql/akira | It is the last signal. If you see it, pull the cable.
 blind The search | She did what we all do. The bad result was in first place, and it looked good.
 blind The five hours | The computer calls its server from time to time, with encryption. Without a list of domains, you do not see it.
 first Look for that false installer in the downloads of your administrators.
 first Isolate the computers that have consent.exe in the wrong place.
-first Look for new administrator accounts from the last few days.
 first If they reached the controller, all the passwords of the domain are lost.
 first Protect the backups before anything else.
 never Search for administration tools in a search engine. Keep the good addresses.
@@ -264,13 +271,16 @@ e>c key
 c+alarm
 n 0 attacks known. Somebody found it in time.
 ~ The notary asking for keys in a house that is not that of the witness.
+tricks A notary who can be led | Nobody has reported that it was used. It matters because very many programs are signed like this.
+trick key | Signing without keeping keys | Before, each project had its own key, and lost it. With Sigstore, you prove who you are with your GitHub or Google account, and receive a certificate that lasts minutes. The notary is Fulcio. All the trust is in how he checks you. | Certificates in the name of your project that you did not ask for.
+trick link | "It is not here, go over there" | To check, he visits the page of whoever vouches for you and reads its keys. A web page can answer "I have moved". He went, without looking at whether it was the same company, and noted down the keys from there. | A redirect to another domain while he reads openid-configuration.
+trick cert | He showed his badge to everybody | In each visit, he sent his own Kubernetes credential, also to strangers. That badge was not for them. Whoever received it could use it against the cluster. | Fulcio's service account, used from another address.
 signal link | The page of the witness sends you to another machine | Proxy and network | sigma/fulcio_oidc, kql/fulcio_disc, kql/fulcio_jwks | The two addresses should be of the same owner. If they are not, somebody is in the middle.
 signal cloud | The notary visits the cloud's internal address | Network | sigma/fulcio_pod, kql/fulcio_egress | 169.254.169.254. He has no reason to go there.
 signal key | The badge is used from another place | Kubernetes audit log | sigma/fulcio_service, kql/k8s | It was made for one building. Outside it, somebody has copied it.
 blind The certificate | It is authentic, signed by the good notary. Whoever checks it will say that it is correct, and will be right.
 blind If you use the public one | You do not have its logs. This case is above all for those who have a notary of their own.
 first Find out if you have your own Fulcio, and its version. Those before 1.8.6 are affected.
-first Look at which witnesses it accepts, above all if there are asterisks.
 first Look at which addresses it has visited.
 first Update it, and change its badge.
 first Review the certificates that it has issued, and compare them with what your projects published.
@@ -322,9 +332,12 @@ k+evil
 a+alarm
 n 6 false domains in three days
 ~ A correct sign-in to AWS from a network that you do not know. And a new key, minutes later.
+tricks Made for one single person | The email passed all the filters, and the second factor worked.
+trick eye | Without your name there is no page | At the end of the link there is a long code. It is her email address, encrypted. The page opens it, and if there is nothing or it is not on the list, it shows blank. A robot that tests the address without the end part says "clean". | A link with input_24= and a very long text.
+trick clock | Thirty seconds is a long time | She types the password, and a server tries it in the real AWS at that moment. It knows what second factor she has, and asks her for that one. The code is still good when it arrives. It does not matter that it changes every thirty seconds. | A sign-in to the console from a network where she never is.
+trick key | A copy of the key | A session ends. That is why the first thing that they usually do is to create a permanent access key, which does not ask for a code. If you only change the password, that key goes on opening. | CreateAccessKey a few minutes after a strange sign-in.
 signal key | A sign-in to the console from an unknown network | AWS audit log | kql/aws_consolelogin, sigma/aws_cloudtrail | Your administrators enter from few places. Write them down.
 signal cert | New keys, users or permissions right after | AWS audit log | kql/aws_post | It is what they do in order to stay. The two signals together are worth an emergency.
-signal mail | A message with the code input_24 in the link | Mail | kql/inbound | It is a mark of this kit. Look for it back in time.
 signal wave | A visit to one of the false domains | DNS and proxy | sigma/aws_console_aitm_dns, sigma/aws_console_aitm_kit, kql/endpoint | It tells you who opened it. It does not tell you if they typed anything.
 blind Your sandbox | It will say that the page is empty, and that there is no danger.
 blind The mail filter | The sender was a real service, with all its papers in order.
@@ -332,6 +345,5 @@ first Find out who visited the domains.
 first Look for their sign-ins to AWS in the following minutes.
 first Close their sessions, and change the password and the second factor.
 first Look at what they created: keys, users and permissions. Disable it.
-first Pass your administrators to passkeys. This trick does not work with them.
 never Close the case because the sandbox saw nothing.
 never Change the password and leave the new key alive.
