@@ -122,7 +122,9 @@ pre,code{font-variant-ligatures:none!important}.ld{font-size:20px;line-height:1.
 <style>footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--soft);font-size:16px}footer p{max-width:46em}footer p+p{margin-top:8px}</style>
 <footer><div class="in"><p>Detection Diary by Jarmi. Rules, hunting hypotheses and the full analysis of every case are in the <a href="https://github.com/javierDAW/detection-diary">GitHub repository</a>, under the MIT licence.</p><p>The diagrams are schematic. They place each step by its ATT&amp;CK technique and do not show the victim's real network. A rule counts as watching a step when both carry the same technique, which does not prove that it fires.</p></div></footer>
 
-<script src="film.js"></script>
+<script>window.DDV="5fd579965a";// a reader who comes back gets today's page, and not the copy that the browser kept
+fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async x=>{if(x.v===DDV||sessionStorage.getItem("dd-v")===x.v)return;sessionStorage.setItem("dd-v",x.v);await fetch(location.pathname,{cache:"reload"});location.reload()}).catch(()=>{})</script>
+<script src="film.js?v=5fd579965a"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`);
@@ -214,7 +216,7 @@ const use=(c,F,b,t,n,tq)=>`${F.tr?`<section class="sec dark"><div class="in"><h2
 const LG={sigma:'Sigma',kql:'KQL',yara:'YARA',suricata:'Suricata',hunts:'Hunt'};
 const RN=(c,f)=>{const r=c.rules.find(x=>x[2]===f),s=r?r[1]:f.split('/')[1];return s.length>74?s.slice(0,72).replace(/\s+\S*$/,'')+'\u2026':s};
 const wire=(c,F,b)=>{let R=null;$('case').querySelectorAll('.rl').forEach(d=>d.onclick=async e=>{const x=e.target.closest('button');if(!x)return;const box=$('cd'+x.dataset.g),open=x.getAttribute('aria-expanded')==='true';d.querySelectorAll('button').forEach(y=>y.setAttribute('aria-expanded','false'));if(open){box.hidden=true;return}
- x.setAttribute('aria-expanded','true');box.hidden=false;box.innerHTML='<pre>Loading</pre>';try{R=R||await(await fetch('rules/'+c.id+'.json')).json()}catch{}const f=x.dataset.f,txt=R&&R[f];
+ x.setAttribute('aria-expanded','true');box.hidden=false;box.innerHTML='<pre>Loading</pre>';try{R=R||await(await fetch('rules/'+c.id+'.json?v='+DDV)).json()}catch{}const f=x.dataset.f,txt=R&&R[f];
  box.innerHTML=`<pre tabindex="0"></pre><button class="cp">Copy</button><a href="${esc(b+f)}">Open on GitHub</a>`;box.firstChild.textContent=txt||'The rule did not load. Open it on GitHub.';box.querySelector('.cp').onclick=async v=>{try{await navigator.clipboard.writeText(txt);v.target.textContent='Copied'}catch{v.target.textContent='Select the text to copy it'}}})};
 const story=c=>{
  const i=A.indexOf(c),nx=A[(i+1)%A.length],b=GH+'blob/main/'+c.path+'/',t=GH+'tree/main/'+c.path+'/',el=$('case'),gap=c.stages.filter(s=>s[2].length&&!s[3].length).length;
@@ -244,8 +246,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.tm');if(b&&nt.c
 addEventListener('scroll',()=>$('tip').hidden=true,{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('tip').hidden=true});
 
-const films=fetch('films.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
-fetch('stories.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>{
+const films=fetch('films.json?v='+DDV).then(r=>r.ok?r.json():{}).catch(()=>({}));
+fetch('stories.json?v='+DDV).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>{
  FM=await films;
  A=d.cases;TECH=d.tech;TERM=d.terms;RX=new RegExp('\\b(?:'+Object.keys(TERM).sort((a,b)=>b.length-a.length).join('|')+')\\b(?![-\\w])','g');
  for(const c of A)c.q=[c.name,c.affects,c.learn,c.hook,c.title,c.actor,c.tldr,CAT[c.cat],...c.stages.flatMap(s=>[s[0],s[1],...s[2]])].join(' ').toLowerCase();

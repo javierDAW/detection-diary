@@ -18,7 +18,7 @@ Run after generate_site.py. Use --check to validate without writing.
 """
 
 from __future__ import annotations
-import collections, json, re, shutil, sys
+import collections, hashlib, json, re, shutil, sys
 import yaml
 from pathlib import Path
 
@@ -155,7 +155,11 @@ def main(argv) -> int:
         body = json.dumps({"cases": cases, "tech": gl["techniques"], "terms": gl["terms"]}, ensure_ascii=False,
                           separators=(",", ":")).replace('{"id"', '\n{"id"')
         (DOCS / "stories.json").write_text(body + "\n", encoding="utf-8")
-        shutil.copyfile(TEMPLATE, DOCS / "index.html")
+        page = TEMPLATE.read_text(encoding="utf-8")
+        parts = [page, body] + [(DOCS / f).read_text(encoding="utf-8") for f in ("films.json", "film.js") if (DOCS / f).is_file()]
+        version = hashlib.sha1("".join(parts).encode("utf-8")).hexdigest()[:10]
+        (DOCS / "index.html").write_text(page.replace("__V__", version), encoding="utf-8")
+        (DOCS / "version.json").write_text(json.dumps({"v": version}) + "\n", encoding="utf-8")
         print("  wrote docs/index.html, docs/stories.json")
     return 1 if bad else 0
 
