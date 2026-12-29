@@ -49,13 +49,7 @@ root.LAB={log,moves,event,me:N,
   {f:'sigma/02',n:'The names',cat:'process_creation',for:[O],d:'The names that this group gives to its files.'},
   {f:'sigma/03',n:'The addresses',cat:'dns_query',for:[N,O],d:'The domains that the reports published.'}],
  people:{[N]:'Nadia\u2019s computer',[O]:'Omar\u2019s computer',[F]:'The file server'},
- dare:{moves:['end','copy'],rule:0,answer:`selection:
-  OriginalFileName: 'ftp.exe'
-  CommandLine|contains: '-s:'
-filter_night_job:
-  CommandLine|contains: '\\Jobs\\'
-condition: selection and not filter_night_job
-`},
+ dare:{moves:['end','copy'],rule:0},
  from:'14:05',
  ask:[
   {id:'in',app:'mail',q:'Which message brought the attack?',how:'Open the messages. When you know which one it is, press the orange button.',b:'It is this message',ok:'Yes. It comes from outside, it is in a hurry, and it brings a zip.'},
@@ -90,7 +84,7 @@ condition: a
   OriginalFileName: 'ftp.exe'
 condition: a
 `},
-  {n:'Look for ftp reading a list of orders',d:'With any name, except the night job that we know.',good:'It rings for the attack, and it is quiet at night. You no longer look at the name, but at what it does. A copy can have another name, and Windows still knows the original one.',rule:null}]
+  {n:'Look for ftp reading a list of orders',d:'With any name, when somebody opens it with a double click.',good:'It rings for the attack, and it is quiet at night, because nobody opens the night job with a double click. You no longer look at the name, but at what it does. This is what our rule does since 29 December 2026.',rule:null}]
 };
 if(typeof module==='object')module.exports=root.LAB;
 })(typeof window==='object'?window:globalThis);

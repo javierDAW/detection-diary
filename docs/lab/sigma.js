@@ -1,5 +1,5 @@
 // A small Sigma engine: runs the "detection" part of a rule over a list of events. Needs js-yaml.
-// It knows: maps, lists of maps, keywords, contains, startswith, endswith, re, all, cased, wildcards, null,
+// It knows: maps, lists of maps, keywords, gt, gte, lt, lte, cidr (IPv4), contains, startswith, endswith, re, all, cased, wildcards, null,
 // and, or, not, brackets, "1 of x*", "all of them". Anything else is an error that the reader sees.
 (root=>{
  const Y=typeof require==='function'?require('./js-yaml.min.js'):root.jsyaml;
@@ -7,10 +7,12 @@
   let o='';for(let i=0;i<v.length;i++){const c=v[i],n=v[i+1];if(c==='\\'&&(n==='\\'||n==='*'||n==='?')){o+='\\'+n;i++}else if(c==='*')o+='[\\s\\S]*';else if(c==='?')o+='[\\s\\S]';else o+=c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
   if(mods.includes('contains'))o='[\\s\\S]*'+o+'[\\s\\S]*';if(mods.includes('startswith'))o+='[\\s\\S]*';if(mods.includes('endswith'))o='[\\s\\S]*'+o;
   return new RegExp('^'+o+'$',mods.includes('cased')?'':'i')};
- const KNOWN=['contains','startswith','endswith','re','all','cased','i'];
+ const NUM={gt:(a,b)=>a>b,gte:(a,b)=>a>=b,lt:(a,b)=>a<b,lte:(a,b)=>a<=b},ip=s=>String(s).split('.').reduce((a,x)=>a*256+ +x,0);
+ const cidr=v=>{const[n,b]=v.split('/'),k=2**(32-b);return x=>Math.floor(ip(x)/k)===Math.floor(ip(n)/k)};
+ const KNOWN=['gt','gte','lt','lte','cidr','contains','startswith','endswith','re','all','cased','i'];
  const field=(k,v)=>{const[f,...m]=k.split('|'),bad=m.find(x=>!KNOWN.includes(x));if(bad)throw Error(`This page does not know the modifier "${bad}".`);
   if(!f)throw Error('A field has no name.');
-  const l=(Array.isArray(v)?v:[v]).map(x=>{if(x===null)return e=>e[f]==null||e[f]==='';if(typeof x==='object')throw Error(`The value of ${f} is not a text or a list of texts.`);const r=m.includes('re')?new RegExp(String(x),m.includes('i')?'i':''):rx(String(x),m);return e=>e[f]!=null&&r.test(String(e[f]))});
+  const l=(Array.isArray(v)?v:[v]).map(x=>{const nu=m.find(k=>NUM[k]);if(nu)return e=>e[f]!=null&&NUM[nu](+e[f],+x);if(m.includes('cidr')){const t=cidr(String(x));return e=>e[f]!=null&&/^[\d.]+$/.test(e[f])&&t(e[f])}if(x===null)return e=>e[f]==null||e[f]==='';if(typeof x==='object')throw Error(`The value of ${f} is not a text or a list of texts.`);const r=m.includes('re')?new RegExp(String(x),m.includes('i')?'i':''):rx(String(x),m);return e=>e[f]!=null&&r.test(String(e[f]))});
   return m.includes('all')?e=>l.every(t=>t(e)):e=>l.some(t=>t(e))};
  const sel=s=>{if(s===null||s===undefined)throw Error('A selection is empty.');
   if(Array.isArray(s)){const l=s.map(x=>x&&typeof x==='object'?sel(x):(r=>e=>Object.values(e).some(v=>r.test(String(v))))(rx(String(x),['contains'])));return e=>l.some(t=>t(e))}

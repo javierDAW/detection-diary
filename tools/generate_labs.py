@@ -44,6 +44,8 @@ def main() -> int:
                 return 1
             rel = hit[0].relative_to(ROOT).as_posix()
             rules.append({"text": detection(hit[0].read_text(encoding="utf-8")), "url": f"{REPO}/blob/main/{rel}"})
+        # the first rule as it was before the lab found its hole
+        rules[0]["was"] = (SRC / f"{cid}.before.yml").read_text(encoding="utf-8")
         page = (SRC / f"{cid}.html").read_text(encoding="utf-8")
         for a, b in (("{{FONTS}}", FONTS), ("{{WALL}}", WALL), ("{{RULES}}", json.dumps(rules).replace("</", "<\\/")), ("{{ID}}", cid),
                      ("{{GIT}}", f"{REPO}/blob/main/{folder.relative_to(ROOT).as_posix()}/README.md")):

@@ -1,0 +1,17 @@
+// The challenge at the end of some games: change the attack until the alarm is quiet. It runs the real rule.
+// A case calls dodgeCase({f, h, p, go, say, cards or slide, base, won, now, still}); window.DODGE has the two rules
+(()=>{
+const css=`.dg{background:var(--panel);border-radius:14px;padding:26px 28px 28px;margin:0 0 48px}.dg h2{font-size:clamp(34px,4.6vw,52px)!important;margin-bottom:10px!important}.dg p{max-width:44em}.dg>.go{margin-top:18px}
+.dg .al{margin:14px 0 18px}.dg .gr{display:grid;gap:14px}@media(min-width:820px){.dg .gr{grid-template-columns:1fr 1fr}}.dg ul{display:grid;gap:10px;align-content:start}.dg li button{width:100%;text-align:left;border:2px solid var(--line);background:none;border-radius:10px;padding:13px 18px;line-height:1.35;transition:background .15s,border-color .15s}.dg li button:hover{border-color:var(--hot)}.dg li button[aria-pressed=true]{background:var(--deep);border-color:var(--ink)}.dg li b{display:block;font-size:19px}
+.dg .bl{border-radius:12px;padding:20px 24px;color:var(--onhot);display:flex;flex-direction:column;justify-content:center;gap:8px;line-height:1.45;min-height:180px}.dg .bl b{font:900 clamp(32px,4vw,50px)/1 var(--big)}.dg .bl code{font:14px/1.5 var(--mono);overflow-wrap:anywhere}.dg .r1{background:var(--hot)}.dg .q1{background:var(--teal)}.dg .w0{background:var(--deep);color:var(--ink)}
+.dg .en{margin-top:16px;animation:up .4s both}.dg .en p+p{margin-top:10px}.dg input[type=range]{width:100%;accent-color:var(--hot);height:44px}.dg output{display:block;font-weight:700;font-size:19px}`;
+let C;window.dodgeCase=c=>C=c;
+window.dodge=el=>{if(!el||!C||!window.DODGE)return;const st=document.createElement('style');st.textContent=css;document.head.append(st);
+ const run=(t,e)=>Sigma.run(t,'x',[{cat:'x',d:e}]).length>0,url=(window.CASE.repo||'')+'/blob/main/'+window.CASE.path+'/'+DODGE.f;
+ el.innerHTML=`<div class="dg"><h2>${C.h}</h2><p>${C.p}</p><button class="go">Try to get past the alarm</button></div>`;const d=el.firstChild;
+ d.querySelector('.go').onclick=()=>{d.querySelector('.go').remove();d.insertAdjacentHTML('beforeend',`<p class="al"><b>The alarm rings if</b> ${C.say}</p><div class="gr"><div>${C.slide?`<output></output><input type="range" min="0" max="${C.slide.length-1}" value="0" aria-label="${C.h}"><p class="tx"></p>`:`<ul>${C.cards.map((c,i)=>`<li><button data-i="${i}" aria-pressed="false"><b>${c.n}</b>${c.d}</button></li>`).join('')}</ul>`}</div><div class="bl w0" role="status"><b>${C.slide?'':'Choose one'}</b></div></div><div class="en" hidden></div>`);
+  const show=c=>{const e={...C.base,...c.e},a=run(DODGE.was,e),b=run(DODGE.now,e),B=d.querySelector('.bl'),E=d.querySelector('.en');B.className='bl '+(a?'r1':'q1');B.innerHTML=`<b>${a?'The alarm rings':'Silence'}</b><span>${a?c.no||'They have seen you. Try another way.':'Nobody has noticed. You are through.'}</span>${c.c?`<code>${c.c}</code>`:''}`;
+   E.hidden=a;if(!a)E.innerHTML=`<p>${c.won||C.won}</p><p>${b?C.now:c.still||C.still} <a href="${url}">See the rule</a></p>`};
+  if(C.slide){const r=d.querySelector('input'),f=()=>{const s=C.slide[r.value];d.querySelector('output').textContent=s.n;d.querySelector('.tx').textContent=s.d;show(s)};r.oninput=f;f()}
+  else d.querySelector('ul').onclick=x=>{const b=x.target.closest('button');if(!b)return;d.querySelectorAll('li button').forEach(y=>y.setAttribute('aria-pressed',y===b));show(C.cards[b.dataset.i])}}};
+})();

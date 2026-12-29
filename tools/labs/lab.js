@@ -40,10 +40,10 @@ const hit=(rule,mv,sw)=>{let l=L.log;for(const m of L.moves)if(mv.has(m.id))l=m.
 const mine=new Set,trk=L.moves.filter(m=>m.id!=='name');let past=false;
 $('plain').textContent=L.plain;
 $('mine').innerHTML=trk.map(m=>`<label><input type="checkbox" value="${m.id}"><span>${m.n}<small>${m.d}</small></span></label>`).join('');
-const bell=()=>{const r=hit(RULES[0].text,mine).a;$('bell').className=r.length?'rings':'quiet';$('bell').innerHTML=r.length?`<b>The alarm rings</b><span>${mine.size?'They still see you. ':''}It saw this: <code>${esc(line(r[0].src)[0])}</code></span>`:'<b>Silence. You are in</b><span>Nobody has noticed. This is a real hole in our rule, and we found it while making this page.</span>';if(!r.length&&!past){past=true;$('fix').hidden=false}};
+const bell=()=>{const r=hit(RULES[0].was,mine).a;$('bell').className=r.length?'rings':'quiet';$('bell').innerHTML=r.length?`<b>The alarm rings</b><span>${mine.size?'They still see you. ':''}It saw this: <code>${esc(line(r[0].src)[0])}</code></span>`:'<b>Silence. You are in</b><span>Nobody has noticed. This was a real hole in our rule. We found it while making this page.</span>';if(!r.length&&!past){past=true;$('fix').hidden=false}};
 $('mine').onchange=e=>{e.target.checked?mine.add(e.target.value):mine.delete(e.target.value);bell()};bell();
 $('opts').innerHTML=L.fix.map((f,i)=>`<li><button data-i="${i}" aria-expanded="false"><b>${f.n}</b>${f.d}</button><p hidden></p></li>`).join('');
-$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=L.fix[b.dataset.i],both=new Set(L.dare.moves),rule=f.rule||L.dare.answer,r=hit(rule,both),n=f.next?hit(rule,both,f.next):r,fine=r.a.length&&n.a.length&&!r.f.length,p=b.nextElementSibling;
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=L.fix[b.dataset.i],both=new Set(L.dare.moves),rule=f.rule||RULES[0].text,r=hit(rule,both),n=f.next?hit(rule,both,f.next):r,fine=r.a.length&&n.a.length&&!r.f.length,p=b.nextElementSibling;
  b.setAttribute('aria-expanded','true');p.hidden=false;p.className=fine?'ok':'';p.textContent=fine?f.good:f.bad||'It does not ring.'};
 // ---- the rule bench
 let cur=0,on=new Set,txt=[],base=RULES.map(r=>r.text.replace(/\s+$/,'')+'\n');txt=[...base];let won=false;
@@ -64,7 +64,7 @@ let tm;$('ed').oninput=()=>{txt[cur]=$('ed').value;clearTimeout(tm);tm=setTimeou
 $('ed').onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey&&e.target.value.slice(0,e.target.selectionStart).split('\n').pop().trim()===''){e.preventDefault();e.target.setRangeText('  ',e.target.selectionStart,e.target.selectionEnd,'end');e.target.dispatchEvent(new Event('input'))}};
 $('same').onclick=()=>{txt[cur]=base[cur];load()};
 const go=()=>$('mv').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
-$('dare').onclick=()=>{cur=L.dare.rule;on=new Set(L.dare.moves);txt[cur]=base[cur];load();go()};
-$('ans').onclick=()=>{cur=L.dare.rule;on=new Set(L.dare.moves);txt[cur]=L.dare.answer;load();go()};
+$('dare').onclick=()=>{cur=L.dare.rule;on=new Set(L.dare.moves);txt[cur]=RULES[0].was;load();go()};
+$('ans').onclick=()=>{cur=L.dare.rule;on=new Set(L.dare.moves);txt[cur]=base[cur];load();go()};
 load();
 })();
