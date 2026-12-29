@@ -1,0 +1,14 @@
+selection_ftp_img:
+  - Image|endswith: '\ftp.exe'
+  - OriginalFileName: 'ftp.exe'
+selection_ico_arg:
+  CommandLine|contains: '.ico'
+selection_child:
+  ParentImage|endswith: '\ftp.exe'
+  Image|endswith:
+    - '\cmd.exe'
+    - '\more.com'
+    - '\curl.exe'
+    - '\schtasks.exe'
+    - '\powershell.exe'
+condition: (selection_ftp_img and selection_ico_arg) or selection_child

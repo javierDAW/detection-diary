@@ -1,0 +1,18 @@
+selection:
+  Initiated: 'true'
+  DestinationPort:
+    - 44818
+    - 2222
+filter_engineering_software:
+  Image|endswith:
+    - '\RSLinx.exe'
+    - '\RSLinxNG.exe'
+    - '\LogixDesigner.exe'
+    - '\RSLogix5000.exe'
+    - '\FactoryTalk Linx\RSLinxNG.exe'
+    - '\DisplayClient.exe'
+    - '\Rockwell.FTLinx.ControllerService.exe'
+filter_engineering_hosts:
+  SourceIp|cidr:
+    - '192.0.2.0/24'   # placeholder: replace with the engineering workstation and HMI range
+condition: selection and not filter_engineering_software and not filter_engineering_hosts

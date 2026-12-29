@@ -1,0 +1,10 @@
+selection_msg:
+  MsgType:
+    - 1
+    - 2
+    - 3
+selection_jump:
+  JumpDistanceM|gt: 5000
+selection_speed:
+  ImpliedSpeedKn|gt: 120
+condition: selection_msg and selection_jump and selection_speed

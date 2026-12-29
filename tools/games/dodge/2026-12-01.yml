@@ -1,0 +1,25 @@
+selection_shell:
+  - Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\cmd.exe'
+  - OriginalFileName:
+      - 'PowerShell.EXE'
+      - 'pwsh.dll'
+      - 'Cmd.Exe'
+selection_delete:
+  CommandLine|contains:
+    - 'Remove-Item'
+    - ' rm '
+    - ' ri '
+    - ' del '
+    - ' erase '
+    - '.Delete()'
+    - '[IO.File]::Delete'
+    - '[System.IO.File]::Delete'
+selection_veeam:
+  CommandLine|contains:
+    - '.vbk'
+    - '.vib'
+    - '.vbm'
+condition: all of selection_*
