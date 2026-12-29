@@ -137,17 +137,23 @@ def browser(cid, docs, out):
     base = f"http://127.0.0.1:{srv.server_port}/"
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for w in (1280, 390):
+        for w, h in ((1913, 1340), (1440, 760), (1100, 560), (390, 780)):  # a computer at 80, 100 and 130 % of zoom, and a phone
             for name in ["case"] + (["game"] if (docs / "play" / f"{cid}.html").is_file() else []):
-                g = b.new_page(viewport={"width": w, "height": 800})
+                g = b.new_page(viewport={"width": w, "height": h})
                 g.on("pageerror", lambda e, n=name: bad.append(f"{n} at {w}: {str(e)[:140]}"))
                 g.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
                 try:
                     if name == "case":
                         g.goto(base + "#" + cid)
-                        g.wait_for_selector("#fm svg", timeout=20000); g.wait_for_selector(".sg", timeout=20000)
+                        g.wait_for_selector("#fm svg", timeout=20000); g.wait_for_selector(".sg", timeout=20000); g.wait_for_timeout(500)
+                        tall = g.evaluate("document.querySelector('#fm').getBoundingClientRect().height")
+                        if tall > h - 40: bad.append(f"case at {w}: the animation is {tall:.0f} high and the window {h}, so it cannot be seen at once")
                     else:
                         g.add_init_script(SPY); g.goto(base + f"play/{cid}.html"); g.wait_for_timeout(400)
+                        if g.evaluate("""()=>{const h=document.querySelector('#cover h1'),v=document.querySelector('#cover>svg');if(!h||!v)return false;
+                          const r=document.createRange();r.selectNodeContents(h);const a=r.getBoundingClientRect(),b=v.getBoundingClientRect();
+                          return innerWidth>860&&(a.right>b.left+1||b.bottom>innerHeight)&&!!document.querySelector('.lk')}"""):
+                            bad.append(f"game at {w}: the title is on top of the drawing, or the cover does not fit in the window")
                         g.screenshot(path=str(out / f"{cid}_cover_{w}.png"))
                         play(g)
                         g.evaluate("document.querySelectorAll('nav').forEach(e=>e.style.position='static')")

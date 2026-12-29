@@ -102,7 +102,7 @@ python3 tools/generate_games.py          # needs node for the covers
 python3 tools/check_web.py <date>        # must end with: WEB GATE OK
 ```
 
-If Playwright is available, look at it too. It opens the case, and plays the game if there is one, on a computer and on a phone, and it saves pictures:
+If Playwright is available, look at it too. It opens the case, and plays the game if there is one, at four sizes of window (a computer at three levels of zoom, and a phone), and it saves pictures. The whole animation has to fit in the window at each of them:
 
 ```bash
 python3 tools/check_web.py <date> --browser [--docs path/to/a/copy/of/docs] [--out folder]
