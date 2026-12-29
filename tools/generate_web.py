@@ -138,7 +138,7 @@ def main(argv) -> int:
         cases.append({
             "affects": lines.get(cid, ("", ""))[0], "learn": lines.get(cid, ("", ""))[1],
             "id": cid, "title": title, "name": h.get("name", head), "hook": h.get("hook", rest[:1].upper() + rest[1:]),
-            "tldr": plain(re.sub(r"\s+", " ", section(text, "TL;DR"))), "play": game.is_file() or gjs.is_file(), **played(gjs, game), "actor": (fm.get("clusters") or [""])[0], "cat": cat,
+            "tldr": plain(re.sub(r"\s+", " ", section(text, "TL;DR"))), "play": game.is_file() or gjs.is_file(), "lab": (ROOT / "tools" / "labs" / f"{cid}.js").is_file(), **played(gjs, game), "actor": (fm.get("clusters") or [""])[0], "cat": cat,
             "path": folder.relative_to(ROOT).as_posix(), "stages": rows,
             "rules": [[e, t, f.relative_to(folder).as_posix()] for e, t, f, _ in rs],
             "yara": len(list(folder.glob("yara/*.yar"))), "suricata": len(list(folder.glob("suricata/*.rules"))),
