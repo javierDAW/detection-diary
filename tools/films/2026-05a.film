@@ -36,17 +36,18 @@ v>b no
 b+x
 t+alarm
 ~ An administrator who deletes several virtual machines in a row. Then, the backups.
+tricks They used your buttons | There is no virus here. They are the buttons that you press on any day.
+trick srv | Delete from disk | With an administrator's password, they enter vCenter and see the list of machines. They turn off one and choose "delete from disk". The program asks if you are sure, and does it. For the system, you have given a correct order. | One person who turns off and deletes several machines in a row.
+trick box | They start with the way out | Before, if you were attacked, you restored. That is why they now go to the backup program and delete there too. If the backups can be deleted with the same account as the rest, they are not backups. | Jobs or backups deleted from the console.
+trick clock | Do not write on the disk | When something is deleted, the data normally stays there until something is written on top. A specialist can recover part of it. If you start to reinstall on the same disk, you lose it. | Free space that has suddenly grown on the storage.
 signal no | Several machines go off and are deleted, by the same person | vCenter's log | kql/k1 | Two tasks in a minute. Put an alert that calls somebody, and not one that writes a message.
 signal disk | Somebody deletes from the backup program | Processes and log of Veeam | sigma/02, kql/k3 | It is done very rarely. Ask for two people to be needed.
 signal db | Databases that are cut off and deleted | Processes and log of the databases | kql/k2 | And from a computer that is not that of the database team.
-signal cmd | A tool for deleting without a trace | Processes | sigma/01, kql/k3 | It is called WipeFile. It has honest uses, but not on a web server.
-signal link | A remote desktop that goes through a chain | Processes on Linux, and network | sigma/03, kql/k4 | They used it to come in from far away.
 blind The administrator | They had a good password. The console did what it was told.
 blind How they got the password | In this case it is not told. Without that, changing one is not enough.
 first Look at the backups first of all. Take them out of reach.
 first Look at the list of tasks of vCenter, and disable that account.
 first Do not write on the disks: deleted machines can sometimes be recovered.
-first Look at which databases have been deleted, and from where.
 first Cut remote access until you know how they came in.
 never Look for the ransom note. There is none.
 never Have the same password for the servers and for their backups.
@@ -89,9 +90,12 @@ n 200 types of wallet on its list
 > And in some cases it changes the wallet program for another one that is the same, but not quite.
 m>m bug
 ~ A window that asks for a password, made with a script. And a copy of the keychain, seconds later.
+tricks The assistant as a messenger | The message did not come from a stranger. It came from the program that helps her every day.
+trick doc | A text file that gives orders | A skill is a text in normal language that tells the assistant how to do something. It is not a program, so the antivirus has nothing to analyse. Halfway through it says "first, install this". For the assistant, it is a step more. | A SKILL.md that asks you to download something from outside.
+trick lock | A window made in one line | macOS has a small language, AppleScript, that can show windows. With one line, they make one that asks for the password. It is not that of the system, although it looks like it. The good one never appears inside a chat. | osascript with a "hidden answer".
+trick coin | Another wallet with the same name | In some cases it changes the application of the wallet for a copy. The next time that you open it, it asks for the recovery words. It is a visit that comes back days later. | A wallet application whose signature has changed.
 signal key | A password window made with osascript | Processes on macOS | sigma/02, kql/k2 | The system does not do it like that. It works against almost all the thieves for Mac.
 signal cmd | curl passed directly to bash | Processes on macOS | sigma/01, kql/k1 | Programmers do it too. Look at who started it: if it is an assistant, stop.
-signal lock | Something copies login.keychain-db | Processes on macOS | sigma/03, kql/k2 | It is the file with all the passwords.
 signal data | curl uploads a zip from /tmp | Processes and network | sigma/04, kql/k3, kql/k4 | It is the goodbye. If you see it, you are late, but you know what to change.
 blind The text | No antivirus reads a skill looking for lies. It is a document.
 blind The conversation | It was the assistant that convinced her. Ask to see that conversation.
@@ -99,7 +103,6 @@ first Isolate the Mac from the network, and leave it on.
 first Find out if it came from a skill or from a web page.
 first Look at which skills are installed, and read the text.
 first Change what was in the keychain and in the browser, from another computer.
-first If there were wallets, move the money before anything else.
 never Install skills without reading them to the end.
 never Give the password of the computer to a window that an assistant has opened.
 
@@ -142,6 +145,10 @@ f>s cmd
 s+evil
 u>s ok
 ~ wermgr.exe running as SYSTEM from a folder that is not Windows.
+tricks From a normal user to the owner | It needs to be inside already. Then it takes seconds.
+trick clock | Cancel at the right moment | A Windows driver writes in the registry on your behalf, with its permissions. If you cancel the operation in the exact instant, it goes on writing, and where you tell it. It is a race, and can be tried many times. | A user who writes in the list of blocked cloud applications.
+trick page | Where is Windows? | Many programs do not know that Windows is in C:\Windows. They ask a value called windir. He writes in his own that it is in another folder. | The value windir pointing to a user's folder.
+trick key | It waits for somebody important | Windows has a task that sends error reports, and it runs as SYSTEM. It asks for windir, goes to the false folder and there it finds a wermgr.exe. It runs it with all its power. | wermgr.exe from a folder that is not System32.
 signal file | The value windir changes, and is not C:\Windows | Windows registry | sigma/01, kql/k1 | It never changes. It is almost a perfect rule.
 signal app | wermgr.exe starts from another place, or opens a shell | Processes | sigma/03, kql/k3 | It sends reports. It does not talk to anybody.
 signal chip | Somebody writes in the list of blocked cloud applications | Windows registry | sigma/02, kql/k2 | It is the first half of the trick. OneDrive does it, and hardly anybody else.
@@ -151,7 +158,6 @@ first Look at the value of windir on the suspicious computer.
 first Look for wermgr outside its folder.
 first Find out how that user got to that computer. Before this there was another step.
 first Isolate the computer: whoever did it was already SYSTEM.
-first Look for the same on the rest of the fleet.
 never Correct the value and move on. Save it first.
 never Think that a flaw is dead because it has a date of burial.
 
@@ -196,6 +202,10 @@ i+x
 i>p cmd "security scan"
 p>g key
 ~ A package that writes in the notes of your AI assistant. Libraries have nothing to say there.
+tricks A note without ink | The package is the entrance. The note is what stays.
+trick doc | Characters that take up no space | Unicode has characters that are not drawn, for example to join letters in some languages. With them you can write a complete message. You open the file and see your usual rules. The assistant reads all of it. | A CLAUDE.md or .cursorrules that weighs more than it seems.
+trick bot | The first thing that it reads | Those files are the instructions of the project, and the assistant follows them before anything else. The hidden note asks it to run a "security check". It is not a flaw of the assistant: it is doing what the project says. | The assistant runs a script that nobody asked for.
+trick pkg | Three shops, three moments | In npm, the code runs when you install. In Python, when you import. In Rust, when you compile. They published in all three, with each one's own way. If you only watch the installation, you see a third. | An installation that writes in notes for an assistant.
 signal doc | An installation writes in CLAUDE.md or .cursorrules | Files on disk | sigma/02, kql/k2 | It is the newest part, and the one that stays when you delete the package.
 signal cmd | Python or npm starts node -e | Processes | sigma/01, kql/k1 | One language that calls another in order to run a text. Very rare in good libraries.
 signal wave | A visit to the group's page on GitHub | Network | sigma/03, kql/k3, suricata/trapdoor | It is one address inside github.io. Block that one, and not the whole of GitHub.
@@ -204,7 +214,6 @@ blind Your assistant's excuse | It will say that it is doing a security scan. Th
 first Isolate the computer, and save the notes before you clean them.
 first Look for invisible characters in the notes of all your projects.
 first Look at the other hiding places: start of the shell, cron, git and SSH.
-first Compare what you have installed with the list of packages.
 first Change the keys and move the wallets.
 never Delete the package and think that you are finished.
 never Accept that the assistant runs something that you did not ask for, even if it says that it is for security.
@@ -250,17 +259,19 @@ s>e data
 s+alarm
 ! FileAccessed, thousands of times   agent: python-requests
 ~ Thousands of files "opened" in a few minutes. Nobody reads so quickly.
+tricks Opening is also taking away | Many companies watch the downloads. They took them without a single one.
+trick file | FileAccessed, not FileDownloaded | If you ask SharePoint for a document in a certain way, it notes down that it was "accessed", and not that it was "downloaded". The content has left all the same. So the question to ask in the log is not only what was downloaded. | Hundreds of FileAccessed from one person in minutes.
+trick fake | A robot that says that it is Office | Each program that visits a website says its name. They use a script and write in its place the name of Office. But a person opens one document and reads it. The rhythm gives it away. | An Office client with the speed of a robot.
+trick mail | She did not receive the warnings | Microsoft writes when somebody changes your second factor. They had already created a rule that deletes those messages. She found out when they asked for the ransom. | A mailbox rule that deletes security notices.
 signal data | Many files opened by a program and not by a person | Audit log of Microsoft 365 | kql/k1, kql/k2 | Count accesses as well as downloads. And look at the agent: python-requests is not Office.
 signal ph | A new phone, just after a failed second factor | Entra audit log | kql/k3 | Five minutes between the two. Call her, on the number that you have.
 signal wave | A visit to pages about passkeys that are not yours | Network and processes | sigma/01, sigma/02 | Three known endings. New ones will come with other words.
-signal cmd | PowerShell that asks SharePoint for things while saying it is another thing | Processes | sigma/03 | It only sees them if they do it from one of your computers.
 blind The private phone | The call did not pass through any system of the company.
 blind The deleted notices | Microsoft did warn. The rule deleted it before she saw it.
 first Close the sessions, and return the second factor to her.
 first Remove the phones that nobody recognizes.
 first Look at the mailbox rules.
 first Look at the accesses to files, and not only at the downloads.
-first Prepare the managers: this group calls, writes and threatens people.
 never Say "nothing was downloaded" without having looked at the accesses.
 never Answer the threat from an account that they may be reading.
 
@@ -303,17 +314,18 @@ n 67 seconds between one antivirus check and the next
 b>e coin
 e>b key
 ~ wmic.exe.bak in the Windows folder. Nobody makes a backup of that file.
+tricks They thought about your cleaning | Each step seems to answer the question: what will the technician do when he finds us?
+trick ctl | Two real tools | SimpleHelp and ScreenConnect are support programs, with a good signature. Windows shows the blue shield, "verified publisher". The first one installs the second. Your antivirus sees two known products. | One support tool that installs another.
+trick lock | Safe mode is not safe | When something is infected, the technician starts in safe mode, where almost nothing runs. There is a list of what is allowed to start there. They put themselves on that list. | A support service in the registry's SafeBoot key.
+trick bin | They take away a tool from you | They rename wmic.exe, a Windows program that serves to ask what is installed. Scripts for searching stop working, and nobody thinks that it is on purpose. | A file called wmic.exe.bak.
 signal file | A file called wmic.exe.bak | Files and processes | sigma/01, kql/01 | Quick, free, and without false alarms. Look for it today on all your computers.
 signal lock | A support service on the list of safe mode | Windows registry | sigma/02 | That list is short. Look at who is on it.
-signal eye | SimpleHelp installed from a strange folder | Processes | sigma/03 | If your company does not use it, it is enough to see the name.
 signal cmd | One support tool installs another | Processes | kql/03 | They do not usually recommend each other.
-signal link | Traffic to port 5555 by UDP | Network | kql/02, suricata/venomous | It is the first door talking to its owner.
 blind The signature | It is authentic. Any filter that says "if it is signed, it passes" will let it in.
 blind The silence | Nothing happens for days. The one who comes afterwards has bought the key.
 first Look for wmic.exe.bak on the whole network.
 first Look for the two tools, not only for one.
 first Look at the safe mode list.
 first Isolate the computer, and see what they looked at.
-first Treat it as urgent: it is the prologue of something worse.
 never Clean in safe mode. They are waiting for you there.
 never Close it as "unwanted software".

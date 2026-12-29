@@ -40,16 +40,18 @@ k>s key
 k+x
 = The assistant started a shell.
 ~ The process of an AI agent that opens a shell. Looking for hotels does not need it.
+tricks When a text turns into code | Researchers found it, and it is corrected. The mistake is an old one, in a new place.
+trick cmd | Building a line with your words | To search for "Paris", the program writes a small function with that word inside and runs it with eval. If your word carries a quote, you close the text, and what follows is already code. It is the same as SQL injection. | Conversations with strange quotes and pieces of code.
+trick lock | A list of forbidden words | They had blocked open, eval and import. But in Python, everything is related: from an empty pair of brackets you can go up to its class, and from there down to any other. No forbidden word is written. | Texts with __class__ or __subclasses__.
+trick doc | It does not have to be written by you | The assistant also reads documents. If one says "search for this", with the trick inside, it does it. The visitor who asks the question may be innocent. | The assistant's process starts a shell after reading a file.
 signal cmd | The process of the agent opens a shell or recognition tools | Processes | sigma/sk_agent_host, kql/sk_host_spawns | It is the best rule of the case, and it works for any agent made in Python or .NET.
 signal file | The agent writes in the startup folder | Files on disk | sigma/sk_agent_writes, kql/sk_host_writes | It is the other flaw: a function that the model should not be able to use.
 signal doc | Texts with __class__ or __subclasses__ in the conversations | Log of the agent | sigma/sk_prompt, kql/sk_filter | Nobody looks for a hotel like that. You need to keep the conversations.
-signal wave | The same text, travelling through the network | Network | suricata/sk | It only sees it if the traffic is not encrypted.
 blind The departure | What it takes out goes by the same road as its normal work.
 blind The document | It can be in your own store, waiting for somebody to ask about that subject.
 first Look for agents made with Semantic Kernel, and their version.
 first Look for shells opened by those processes.
 first Copy the memory of the process before you restart it.
-first Clean the store of documents: what is poisoned will go off again.
 first Reduce the permissions of the agent to what it needs.
 never Forbid words as the only defence.
 never Run anything that a model has written without a closed box around it.
@@ -94,18 +96,19 @@ h>s no
 s+x
 p+evil
 ~ msimg32.dll loaded from a folder that is not that of Windows. After that, the agent begins to say less.
+tricks Blinding the guard before closing him | If you kill the agent, the console notices. If you leave it blind, no.
+trick file | The false twin | Foxit asks for msimg32.dll, that Windows has. But it looks first in its own folder, and there is another one with the same name. This one passes on the normal requests to the good one, so the reader works. | msimg32.dll loaded from a user folder.
+trick clock | It begins at the end | Many tools look at a library when it is loaded. This one does nothing then. It changes the function for closing the program, and when Foxit ends, it starts. | FoxitPDFReader that goes on working after it has closed.
+trick eye | They cancel the subscription | The agent asks the kernel: "tell me each time that a program starts". From a driver with a flaw, they delete that request. The agent goes on, green, and receives no news. | An agent that is active and suddenly reports much less.
 signal imp | msimg32.dll from outside the system folder | Loaded libraries | sigma/msimg32, kql/qilin_msimg32 | It is the first step, and the last one that your agent sees well.
 signal chip | The drivers rwdrv.sys, hlpdrv.sys or ThrottleStop.sys | Drivers loaded | sigma/qilin_byovd | The third has honest users, on the computers of people who play. Not on your servers.
-signal cmd | A new service of the driver type with those names | Processes and registry | sigma/qilin_driver | Block it with the Windows list of forbidden drivers.
 signal no | A driver is loaded, and then that computer tells you much less | Number of events per computer | kql/qilin_driver_load | It is the rule that you were missing: it looks for silence, and not for noise.
-signal app | Foxit running from a strange folder | Processes | kql/qilin_foxit | And on a server, where nobody reads PDFs.
 blind The four stages | They happen in the memory, one inside the other. No rule here follows them.
 blind After the driver | The agent is on and gives a green light. It has gone blind.
 first Isolate without turning off. The list of what they close is in the memory.
 first Copy the memory.
 first Find the exact hour at which the agent began to say less.
 first From that hour on, look for what they did in other logs.
-first Look for the two drivers on all the servers.
 never Trust the green light of an agent if there is a strange driver.
 never Reinstall the agent on top. Reinstall the machine.
 
@@ -147,16 +150,17 @@ a+x
 o+eye
 n 2 continents, with the same method
 ~ A folder called Microsoft inside another called Microsoft. And a Maps task that nobody needs.
+tricks Hidden among normal things | They were in a ministry. They looked for places that nobody opens.
+trick clock | A task among the Maps | Windows brings tens of scheduled tasks, in folders by subject. One is Maps. They put theirs there, with a serious name. Have you ever looked at that folder? | A new task inside \Microsoft\Windows\Maps.
+trick talk | Orders in a gamer's profile | A program reads a page of a video games site. In a user's profile there is a text that means nothing to you and that it knows how to read: there is the address of its server. | A government server that visits a games website.
+trick key | The bridge to the cloud | Many companies join their internal directory with Microsoft's with a program that needs a great deal of permission. It keeps its password on that server. They took it out from there. | Somebody reads the data of the synchronization server.
 signal clock | Tasks in the Maps folder, or with their names | Scheduled tasks | sigma/uat8302_recon | On a server, nobody uses Maps. Look at what they start.
 signal imp | mspdb60.dll or wininet.dll from outside the system | Loaded libraries | sigma/uat8302_side, kql/uat8302_dll | The names change from one group to another. The idea of looking at the folder does not.
 signal cloud | A strange program talks to Microsoft Graph | Network connections by process | kql/uat8302_netdraft | OneDrive has its own program. If it is another, ask.
-signal wave | It looks at GitHub or at a games website, and connects somewhere new | Network | kql/uat8302_dead | Five minutes between the two. The page gave it the address.
-signal key | Tools that take a photo of the whole directory | Processes | sigma/uat8302_oss | They are free, and they are on GitHub. Your own team uses them too: agree on when.
 blind The name | Do not lose days discussing who it was. Look at what they did.
 blind The first door | It has not been told. Think of the machines that face the internet.
 first Isolate the computer, without turning it off.
 first Look at the tasks in the Maps folder of all the servers.
-first Look at the double Microsoft folder.
 first Change the account that joins your directory with the cloud.
 first Look for the same trio on the rest of the computers.
 never Close the case because "that tool belongs to a group that does not attack us".
@@ -204,17 +208,19 @@ d>b data
 d+x
 w+ok
 ~ A computer in the office that tries passwords on the page of the plant. From there, nobody should even be able to see it.
+tricks What did the AI add? | One person used Claude and GPT, and told them that it was an authorized test. The report shows how much each one helped.
+trick bot | Speed | Claude wrote the tools and corrected them with each result: 17,000 lines in 49 modules. What a person does in weeks, in days. It invented nothing new. The attacks were the same as always. | Python that talks to dozens of internal machines in minutes.
+trick eye | It noticed what he did not | The operator looked for data. In the list of machines there was one that joined the office with the plant, and the model pointed it out without being asked. Before, you were protected by the fact that few people know what a SCADA is. | Attempts to reach a machine of the plant from the office.
+trick lock | And yet, it did not open | It tried many passwords, twice, against a page with a single one. It failed. The water was never touched. A good password, and a plant that is separated, still work. | Many failed sign-ins to a page of the plant.
 signal key | Many sign-in attempts to a page of the plant, from the office | Network | sigma/internal, suricata/internal | It was the step that failed. If your networks are separated, it cannot even begin.
 signal data | Python talks to dozens of internal machines in five minutes | Processes and network | sigma/python, kql/python | A person does not go so fast. Except for your scanning tools: make a list of them.
 signal ai | A server that talks to an AI service without a reason | Network | kql/llm | Some will do it because of their work. The others need an explanation.
-signal file | Attack programs with an "AI style" | File scanner | yara/llm | It is a clue, and a weak one. Good programs are also written like this today.
 blind The conversation | It took place on the attacker's computer. It is known because it was found later.
 blind If it was a person or a machine | For your network, an attempt is an attempt. You do not need to know in order to stop it.
 first Isolate without turning off. The program may be only in the memory.
 first Do not touch the machines of the plant: only listen.
 first Check that from the office you cannot reach the plant.
 first Change the password of that page, and give each person their own.
-first Look at which data left, and warn those affected.
 never Trust that nobody will recognize your industrial system.
 never Reuse passwords between different organizations. Here they jumped from one to another.
 
@@ -261,15 +267,17 @@ k>a sms
 a>b sms
 = A transfer, from her usual phone.
 ~ A shop application with permission to read the screen and the messages. Shops do not need it.
+tricks A screen can be read without looking | The bank did its work well. The way in was the help for blind people.
+trick eye | The help that reads the screen | Android can tell an application what buttons and texts there are, so that it can read them to a person who cannot see. The bank forbids pictures, and not this, because then blind people could not use it. The virus rebuilds the screen with that list. | An application from outside the store with accessibility.
+trick usr | It is done from your own phone | It does not steal the password to use it far away. It presses the buttons on your phone, with your connection. For the bank, it is you, in your usual place. | Bank movements while nobody was touching the phone.
+trick sms | It is also the messages application | It asks to be the one that receives the SMS. The code arrives, it reads it and hides it. You do not see that anything has arrived. | The default messages application changes.
 signal eye | An application from outside the store has accessibility permission | Phone management | sigma/albiriox_acc, kql/albiriox_side | It is the key to everything else. On a work phone, block it.
 signal sms | The messages application changes | Phone management | sigma/albiriox_def | Hardly anybody changes it. If it is a shop, there is no doubt.
 signal ph | An application reads notices and messages at the same time | Phone management | kql/albiriox_notif | With the two together, it sees all your codes.
-signal wave | Traffic without encryption that repeats itself, from the phones' network | Network | suricata/albiriox | It is the heartbeat. It only works on your wifi.
 blind The bank | It sees her phone, her connection and her application. Everything is right.
 blind The black screen | The bank was protected against pictures. This is not a picture.
 first Call the bank first, from another phone.
 first Close the person's work sessions.
-first Do not reset the phone yet. Save what there is.
 first Look at which applications have accessibility.
 first Put it in airplane mode so that it stops receiving orders.
 never Give accessibility permission to an application that is not for that.

@@ -43,17 +43,18 @@ l-hide
 e>l cmd
 n 54321 is the knock
 ~ A packet with the number 54321 in its window. And a file called /etc/ld.so.preload that did not exist yesterday.
+tricks Do not ask the machine | When the system itself lies, you have to look from outside.
+trick kern | Small programs in the kernel | Linux lets you put small programs into its kernel, to measure or to filter the network. It is called eBPF, and serious companies use it. LinkPro puts one there. When you ask for the list of files, it removes its own before you see them. | A program that you do not know that loads something in the kernel.
+trick call | A secret knock | It has no open port that can be seen. It waits for a packet with the number 54321 in a field that nobody looks at, the window size. When it arrives, it opens the way for that address for an hour. For the rest, there is nothing. | A first packet with a window of 54321.
+trick key | The badges of the neighbours | In Kubernetes, each application has a badge inside its container, in a file. From a container with too much permission, they read those of the others. One of them opened the machine below. | A container that reads the credentials of others.
 signal wave | A first packet with a window of 54321 | Network | suricata/linkpro | It is seen from outside the machine, so the kernel cannot hide it.
 signal lock | /etc/ld.so.preload appears or changes | Files on Linux | sigma/linux_ldso, kql/linkpro_ldpreload | It is their plan B. On a healthy server that file does not usually exist.
 signal kern | A program that is not on the list loads something into the kernel | Audit of Linux | sigma/linux_ebpf, kql/linkpro_ebpf | Your network and security tools do it too. There are four or five: write them down.
-signal key | A container reads the badges of others | Processes in the containers | sigma/linux_container, kql/linkpro_eks | It is the step from one container to the whole cluster.
-signal link | Traffic to their servers, or to port 29872 | Network | kql/linkpro_c2 | It is the tunnel that they used before LinkPro.
 blind The machine itself | ps, ls and ss say what the kernel wants. Do not use them to decide.
 blind The knock | It leaves no line in any log of the server. Only in the network.
 first Do not restart. Everything important is in the memory.
 first Copy the memory of the suspicious machine.
 first Look at the port list from another machine, and compare.
-first Look for that container image in all your clusters.
 first Change all the badges and keys that were in those containers.
 never Ask the machine if it is clean and believe it.
 never Leave a Jenkins on the internet.
@@ -92,17 +93,19 @@ u>c key
 c+evil
 k+x
 ~ A person with permission only to look who asks for many comparisons, one after another.
+tricks Looking was not harmless | It is an oversight in one place out of dozens. One is enough.
+trick img | A mask that is put on each page | The secrets are complete in the cluster. Argo CD covers them just before it shows them, on each page separately. If one page is forgotten, the text comes out clear. It would be safer not to bring them at all. | A normal account that asks for ServerSideDiff.
+trick talk | The rehearsal | To compare, Argo CD asks the cluster: "if I applied this, how would it be?" The cluster answers with the complete object, with the real passwords, because it trusts Argo CD. And Argo CD passes it on as it is. | Many dry-run requests about Secrets in a short time.
+trick usr | Everybody could look | By default, any user who signs in has permission to see the applications. An intern, a build account. It was thought that looking did not break anything, and nobody reviewed that list. | Read-only accounts that suddenly work a lot.
 signal eye | A normal user asks for comparisons | Argo CD's log | sigma/argocd_serverside, kql/argocd_serverside | Few people use them. Look at who, and how many times.
 signal bank | Many rehearsals about secrets, in several places | Kubernetes audit log | sigma/k8s, kql/k8s | One is a deployment. Dozens in a minute are a collection.
 signal cert | Applications with the option that opens the hole | Kubernetes audit log | sigma/argocd_application, kql/argocd_include | It is called IncludeMutationWebhook. It is the list of where you are exposed.
-signal key | Requests to another page with keys of repositories | Argo CD's log | kql/argocd_repo | It is an earlier flaw of the same family. Look at both.
 blind The permission | It was correct. The system did what it was asked by somebody who could ask.
 blind The use of the key | It is used directly against the cluster, without passing through Argo CD.
 first Look at your version. From 3.2.0 to 3.3.8 it is affected.
 first Look at which applications have that option.
 first Look at who has asked for comparisons, and of what.
 first Update, and change the secrets that could be seen.
-first Reduce who can look, starting with those who only had it "just in case".
 never Give everybody permission to look because "they cannot break anything".
 never Think that the secrets are safe because on the screen you see asterisks.
 
@@ -144,16 +147,18 @@ i>e mail
 i+evil
 n 90 days
 ~ In the sign-in log, a method called deviceCode. Look at how many people in your company need it.
+tricks The advice "look at the address" does not work here | Everything that she could check was right.
+trick ph | A system for televisions | Devices without a keyboard show a code, and you type it on your phone. Microsoft gives access to the device that asked for the code. It does not know who has it in his hands. Here it was asked for by the criminal's panel. | A sign-in with the deviceCode method.
+trick clock | Every three seconds | The panel goes on asking: "yet?" The code lasts only some minutes, so the page creates it when she opens it, and not before. At the moment when she accepts, the panel takes the permission. | The code is typed in one network, and the permission is used in another.
+trick key | Ninety days | They do not get her password, but a permission that renews itself. Changing the password is not enough. First remove the permissions, and then the rest. And if nobody in your company needs that method, turn it off. | Mass reading of mail after that sign-in.
 signal key | A sign-in with the deviceCode method | Entra sign-in log | sigma/kali365_entra, kql/kali365_device_code_signin | In most offices, the correct number is zero. Then every line is an alert.
 signal link | The code in one network, and the permission used in another | Entra sign-in log | kql/kali365_device_code_then, sigma/kali365_device | It is the proof that the one who signed in is not the one who uses it.
 signal mail | After that sign-in, rules or mass reading of mail | Mail audit log | kql/kali365_graph | It tells you what they came for.
-signal wave | A computer visits the servers of the kit | Network | sigma/kali365_c2, kql/kali365_c2 | It tells you who saw the page, even if they did not type the code.
 blind The address | We taught people to look at the address. Here it was the good one.
 blind The three seconds | The questions of the panel are between them and Microsoft. You never see them.
 first Take away the permissions of that person. It is the first thing, before the password.
 first Then change the password and the second factors.
 first Look at from where the permission was used.
-first Look for the same code page in other people's mail.
 first Block this method for everybody who does not need it.
 never Begin with the password and stop there.
 never Tell your people that "if the page is Microsoft's, it is safe".
@@ -198,16 +203,18 @@ h+lock
 f+lock
 $ /etc/motd  ->  "Your files..."
 ~ Virtual machines that go off one by one, without anybody having asked. On a server that nobody was watching.
+tricks First, take away the way back | The encryption is ready from the first minute. If they wait, it is for this.
+trick srv | Turning off to be able to encrypt | A machine that is on has its disk in use, and nobody else can write to it. From the server below, they ask for the list and turn them off with VMware's own tool. Then the disks are normal files. | esxcli that turns off many machines, one after another.
+trick doc | Eleven orders | On Windows, it deletes the shadow copies, stops the services of databases and mail, and empties the logs. They are orders that Windows brings, and separately they are normal. Together, in a minute, no. | Several orders against copies and repair in the same minute.
+trick page | The note is where you look | It changes the administration page of the server. The next morning, the administrator opens his browser to see what is happening, and finds the ransom note. | The ESXi welcome page or index.html, changed.
 signal no | The virtual machines are turned off one after another, by command | ESXi's log | sigma/03, kql/k4 | You need the server to send its log outside. It costs ten minutes to set up.
 signal cmd | Several orders in a row against copies and repair | Processes on Windows | sigma/01, kql/k1 | Each one alone is maintenance. Three together, isolate the computer.
 signal shield | Backup, database and mail services stop | Processes on Windows | sigma/02, kql/k2 | They need the files to be free.
-signal pc | On Hyper-V, the machines go off by force | Processes on Windows | kql/k3 | It is the same idea, with Microsoft's tools.
 blind The lower floor | There is no antivirus there. If it does not send its logs, you will find out when the machines go off.
 blind How they came in | In the published case, what is told is the end. You need your own logs for the beginning.
 first Cut the administration access to the virtual machine server.
 first Look at which backups are left, and do not connect them.
 first Isolate the Windows servers.
-first Save the state of the server before you restart it.
 first Look for the second program: if you find one, there is another.
 never Restore on a server that you have not checked.
 never Have the backups inside the same system that they protect.
@@ -251,16 +258,18 @@ $ page.aspx   modified: 2019-04-11
 w>w bug
 w+evil
 ~ The web server asking the DNS for a very long name, made of numbers and letters from a to f.
+tricks Three pages, and each one is unique | Looking for the same file on other servers does not work: there is no other the same.
+trick talk | It calls home by the DNS | When somebody opens the page, it asks for the address of a very long name. That name contains, encoded, where it is installed. The DNS server that receives the question is theirs. No connection to a strange website is seen. | The web server asks for very long names.
+trick key | Each one with its own lock | The page only obeys orders signed with a key that is created for that installation. That is why each file is different, and the fingerprint does not serve. And another criminal who finds it cannot use it. | A new .aspx or .ashx in the uploads folder.
+trick clock | It changes its date | It looks at the date of the files beside it and copies it. If you sort the folder by date, looking for what is new, it does not appear. But Windows keeps a second date inside the disk, that is harder to change. | A file whose two dates do not match.
 signal wave | The web server asks for very long names | DNS by process | sigma/02, kql/k2 | It is how the page calls home. A website hardly asks the DNS for anything.
 signal cmd | The web server opens a shell | Processes | sigma/01, kql/k1 | It works with this one and with all of them.
 signal file | New pages in the uploads folder | Files on the server | sigma/03, kql/k3 | Images are uploaded there, and not programs. Do not trust the date.
-signal imp | A strange library inside the web process | Loaded libraries | kql/k4 | It is the part that is not on the disk as a file.
 blind The hash | Each page is made once, with its own key. The one from another company will not serve you.
 blind The date | They change it. Look at the one kept by the file system journal, which is harder to change.
 first Do not visit the page. Work with files and logs.
 first Isolate the server from the network. Closing the process is not enough, because it starts again.
 first Look at the DNS questions of that server, and at what the web process opened.
-first Look for new pages in all the folders, and in the temporary one of ASP.NET.
 first Look back 75 days, or more.
 never Open the address "to see what it is".
 never Leave an old server on the internet because it still works.
@@ -306,16 +315,18 @@ o>a bug
 a+evil
 n 0 warnings on the screen
 ~ A computer that says "Secure Boot: on" and has never received the 2023 key. That sentence no longer means what you think.
+tricks An alarm that stops being updated | Nothing breaks on that day. That is the problem.
+trick doc | Two lists before Windows | Secure Boot has one list of who can start and another one of who cannot. The second one grows each time that a dangerous old program is found. To write on either of them, a signature is needed, and it expires on 24 June 2026. | Computers that do not have the KEK key from 2023.
+trick clock | The list stays as it was | If your computer does not have the new key, it goes on starting. But the list does not accept anything more. The next dangerous program that is found will be able to start on yours for ever. | A DBX list that does not grow after June.
+trick bin | The attacker brings the old one | With administrator permission, he copies an old, signed and faulty program to the start-up partition. On the updated computer, it is on the list. On the other, it starts before Windows and before the antivirus. | Somebody writes on the EFI partition.
 signal cert | Computers without the 2023 key | Inventory of the fleet | kql/k4 | It is the one that matters, and it is not an attack. It is homework, with a date.
 signal file | Somebody writes a start-up program | Files on the start-up partition | sigma/02, kql/k2 | Only updates should do it.
 signal cmd | Somebody opens the start-up partition or changes its rules | Processes | sigma/03, kql/k3 | bcdedit, mountvol. Little used, and almost always by technicians.
-signal lock | The Secure Boot settings change | Windows registry | sigma/01, kql/k1 | Outside an update, ask who it was.
 blind The word "on" | It says that the guard is there. It does not say whether his list is from this year.
 blind Once inside | The program starts before your agent. It will no longer see anything.
 first Ask each computer which keys it has. Do not trust the summary.
 first Make a list of those that are missing the 2023 one.
 first Update the firmware first on the ones that need it.
 first Do it in small groups, and keep the disk encryption keys at hand.
-first Set aside the computers that can no longer be updated.
 never Leave it for later because everything is still working.
 never Do it on all the computers on the same day.

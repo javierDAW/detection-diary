@@ -41,6 +41,10 @@ o+eye
 o>p bug "Cobalt Strike"
 n 10 minutes between two reports
 ~ An Edge update that is started by wscript. Edge does not use wscript for anything.
+tricks Almost nothing on the disk | The message came from a real government mailbox, and that is why nobody doubted.
+trick eye | It depends on where you are | The server looks at the country of whoever asks. From outside Ukraine, it gives a harmless document. An analyst in another country opens it and says that there is no problem. Test links from where the victim is. | A link that gives different files to different countries.
+trick file | A certificate that ends in .js | Inside the zip there is a file of JavaScript. In a web page, that code is locked in. If you open it with a double click, Windows runs it with your permissions. Windows normally hides the ending, and she only sees the name. | wscript.exe with a .js from a zip.
+trick key | It lives in the registry | It keeps the second part, encrypted, in the Windows registry, among thousands of settings. There is no file to look at. Each day, a task with the name of Edge reads it and runs it. | An Edge task that starts wscript and not Edge.
 signal clock | An Edge task or startup key that does not point to Edge | Registry and tasks | sigma/uac0057_edge, sigma/uac0057_sched, kql/uac0057_run | Edge updates itself from its own folder. Any other path is false.
 signal cmd | wscript opens a .js that came out of a zip | Processes | sigma/uac0057_wscript, kql/uac0057_wscript | Make .js files open with Notepad. It costs nothing, and breaks the whole chain.
 signal wave | Traffic to .icu every ten minutes | DNS and network | kql/uac0057_icu, suricata/uac0057 | The exact rhythm gives it away more than the domain.
@@ -49,7 +53,6 @@ blind Your laboratory | If it is not in Ukraine, it will receive a harmless docu
 first Find everybody who received the message, and warn the owner of the mailbox.
 first Look for false Edge tasks and startup keys.
 first Save the piece of the registry before you delete it.
-first Isolate the computers that talk to .icu pages.
 first Look for Cobalt Strike: if somebody decided to go on, there will be more.
 never Accept a link as good because it gave you a harmless document.
 never Clean only the files. The spy was not in any.
@@ -92,16 +95,18 @@ y+eye
 y>w ask
 w>y data
 ~ A correct sign-in, from two years ago, from one of those addresses. Then it said nothing. Now it does.
+tricks What you can do with this | It is the police's success. But the addresses serve you to look at your own past.
+trick web | One door for many gangs | At least 25 ransomware groups went out to the internet through the same 33 servers. If one address appears in your logs, you do not know which gang it was. You know that somebody paid not to be recognized. | A sign-in to your VPN from one of the published addresses.
+trick clock | An address has a date | An address that was theirs in 2024 can be today a normal shop's. The FBI publishes two lists: the current ones and those from before. If you mix them, you will accuse somebody innocent. | A match in the dates in which the address was theirs.
+trick doc | How far back can you see? | This is the real exam. They have been working since 2014. If you keep the logs for thirty days, you can only answer about the last month. | The oldest day of your sign-in log.
 signal key | A sign-in to your company from one of those addresses | VPN and Entra logs | sigma/firstvpn_corp, kql/firstvpn_signin | It is a job for one afternoon. Look as far back as your logs go.
 signal clock | Many failures and, afterwards, a success | Sign-in log | sigma/firstvpn_brute, kql/firstvpn_failed | It separates those who tried from those who got in.
 signal pc | A computer of yours uses that service | DNS and network | sigma/firstvpn_outbound, kql/firstvpn_corp | It may be a hidden attacker, or an employee. Find out which before you speak.
-signal file | Its settings on a disk | File scanner | yara/firstvpn | It is for the computer that you already suspect.
 blind What you no longer have | If you keep logs for three months, two years ago does not exist.
 blind The next one | There are other services like this. The list of this one gets old from today.
 first Load the published addresses, with their dates.
 first Look for them in all the sign-ins that you have kept.
 first For each success, talk to the person and look at what was done that day.
-first Close their sessions and change the password.
 first Decide for how long you want to keep the logs.
 never Block those addresses and stop there. What matters is what they have already done.
 never Accuse an employee because of one address. Ask first.
@@ -148,17 +153,19 @@ n>s bug
 s>n no
 s+ok
 ~ A VPN sign-in with the long name, without a code. If everybody has a second factor, that line should not exist.
+tricks Green does not mean closed | They had installed the patch. They were still vulnerable.
+trick doc | A patch with homework | The new version was not enough on this model. The settings of the directory also had to be rebuilt by hand. No inventory program checks that: it only looks at the version number. | A Gen6 with the good version and the old configuration.
+trick usr | Two names for one person | You can sign in with ana or with ana@company.com. They are the same person. But the appliance applied the second factor to one and not to the other. The attacker only had to use the one that nobody uses. | A sign-in with the long name and without a second factor.
+trick clock | Thirteen attempts | They try passwords with a program, and the appliance does not stop them. In one case, thirteen attempts were enough. You do not need a difficult attack when the password is easy. | Sessions with sess="CLI", several in a second.
 signal key | A sign-in with the long name, and no code | VPN log | sigma/sonicwall_sslvpn_upn, kql/sonicwall_mfa | It is the flaw, seen from the log. Look back to the beginning of the year.
 signal data | A burst of sessions of type CLI from one address | VPN log | sigma/sonicwall_sslvpn_cli, kql/sonicwall_cli | People do not use that type. It is a program trying.
 signal link | From the VPN to a server by remote desktop, in half an hour | Network connections | sigma/post_vpn, kql/vpn_to | With a local administrator's account. Nobody works like that from home.
-signal chip | One of the drivers used to turn off agents | File scanner | yara/SonicWall | It is what they brought to go on.
 blind Your list of fixes | It says that it is done. For flaws with steps by hand, somebody has to check them and sign.
 blind The correct sign-in | Good user and good password. What is missing is what tells the story: the code.
 first Cut all the sessions of the VPN. Changing the password does not close them.
 first Do the six steps, or replace the machine. That model no longer receives support.
 first Look for sign-ins without a code since February.
 first Change the passwords of those people, and that of the local administrator.
-first Make each server have a different one.
 never Believe the green colour without having read the note to the end.
 never Repeat the same administrator's password on all the machines.
 
@@ -205,17 +212,19 @@ k+hide
 k>s link
 n 9 weeks at one company, without being seen
 ~ A kworker that talks to the internet. The threads of the kernel do not have conversations.
+tricks A disguise for each system | A telephone company has offices with Windows and machinery with Linux. They prepared something for both.
+trick fake | The false kworker | In Linux, kworker is the name of the kernel's own workers. There are always many, and nobody looks at them. But the real ones have no file on the disk and never go out to the internet. This one does both things. | A kworker with a file, or with a network connection.
+trick file | A copy of Windows in the wrong place | They copy fltMC.exe, a tool from Windows, to the temporary folder, and put a false FLTLIB.dll next to it. The program looks for its library first in its own folder. The one that runs has Microsoft's signature. | fltMC.exe that starts from the TEMP folder.
+trick doc | A text on Pastebin | To know what to hide, it reads a public page of texts. The operator changes the text, and all the infected machines change their behaviour. For the network, it is a visit to a page that programmers use. | A server that visits Pastebin without a person.
 signal app | fltMC.exe runs from outside System32 | Processes | sigma/jfmbackdoor_fltmc, kql/jfmbackdoor | It is an administration tool. It does not go for walks to Temp.
 signal cmd | A hidden PowerShell downloads those four files | Processes | sigma/jfmbackdoor_artifact | The names are always the same.
 signal bug | A kworker that uses the network or reads Pastebin | Processes and network on Linux | sigma/showboat, kql/showboat | Good for any impostor with that name.
-signal wave | Traffic to their false phone companies | Network | kql/red_lamassu, suricata/red_lamassu | Eight domains. Look back two years, if you can.
 blind What lives in the memory | On Windows, the spy is never a complete file.
 blind The machines without a way out | If somebody uses your server as a bridge, they only see a neighbour.
 first On Windows, isolate without turning off. It is in the memory.
 first On Linux, copy the memory before touching the disk.
 first Look for the four files in the temporary folders.
 first Look at all the kworkers, and at who their father is.
-first Block their domains, and look back.
 never Look only at Windows because it is where the alert was.
 never Rule out a process because it has a name of the system.
 
@@ -262,18 +271,19 @@ h>s data
 h+alarm
 n 3800 internal projects
 ~ Python reading the memory of the process that runs your build. No test needs that.
+tricks Everything that updates by itself | The three traps have something in common: nobody had to press anything.
+trick clock | Eleven minutes | Extensions of the editor update by themselves, as soon as there is a new version. In eleven minutes the community saw it and removed it. By then, it was already on thousands of computers that nobody had touched. If you wait a day to update, you avoid almost all of these cases. | An extension that updates, and then the editor talks to a new address.
+trick pkg | All the labels at once | They moved the labels of two GitHub actions to another content. Whoever asked for version 1 or version 3 received the same. The name and the number were the usual ones. | Many labels that change in a few seconds.
+trick mem | The asterisks are only on the screen | GitHub covers the secrets with asterisks in the log. But the program that uses them needs them in clear text, and keeps them in its memory. They read them from there. | A process that opens the memory of Runner.Worker.
 signal cmd | A program reads the memory of the build process | Processes on the build machine | sigma/actions | The path is /proc, a number, mem. It is the same trick for a year now, and it still works.
 signal app | An addon of the editor updates, and then the editor talks to a new place | Files and network | kql/teampcp_vscode | Half an hour between the two. Few companies look at the addons.
 signal pkg | A bad library installs, and a .pyz file starts from /tmp | Processes | sigma/teampcp_rope, kql/teampcp_dura | The two things in five minutes.
-signal file | The mark .sys-update-check in a hidden folder | Files on disk | sigma/teampcp_infection | They leave it so as not to infect twice. It tells you where they have been.
-signal wave | Traffic to their three servers | DNS and network | kql/teampcp_t, suricata/teampcp | One of them is called almost like GitHub.
 blind The hidden secrets | The three asterisks on the screen of the build protect from those who look, and not from those who are inside.
 blind The addon | It has the same permissions as the editor. That is, yours.
 first Look for the two actions, the library and the addon in the whole company.
 first Consider any machine that used them compromised.
 first Look for the mark and the .pyz files.
 first Isolate, and then change the keys.
-first Fix the actions by exact number, and turn off the updates of addons on delicate computers.
 never Change the keys on a machine that is still infected.
 never Say "it was only eleven minutes".
 
@@ -325,17 +335,18 @@ w+ok
 a>m cmd
 m+evil
 ~ A password recovery, all the second factors deleted, and a new one. In five minutes.
+tricks From a call to the whole cloud | Without a virus. All of it with buttons that Microsoft offers.
+trick call | The call completes the trick | Recovering the password needs your approval on the phone. They press the button, the notice reaches you, and at that same moment they call. You are helping somebody from IT. The three things fit too well. | A password recovery, and then all the second factors change.
+trick key | One key gives you another | In Azure, a permission over an application lets you download its settings. In them there are passwords for a database, and in another there is a key to a vault. No step is a flaw. Each one is one permission too many. | One person who asks for many secrets in a short time.
+trick wall | They open, take out and close | To copy a database, they add their address to the firewall. When they finish, they remove it. If you look at the firewall today, everything is right. It can only be seen in the history. | A firewall rule that is created and deleted within minutes.
 signal ph | Recovery, deletion of the second factors, and a new one | Entra audit log | kql/storm2949_sspr, sigma/storm2949_auth | The three steps together. If you see it, act before you ask.
 signal cloud | One person asks for publishing profiles, secrets and storage keys | Azure activity log | kql/storm2949_arm | In half an hour. No normal job uses all three.
 signal data | Mass download of files and, right after, Azure | Cloud logs | kql/storm2949_onedrive | The jump from the office to the infrastructure.
-signal cmd | The Azure agent of a server opens PowerShell to ask for a pass | Processes on the server | sigma/storm2949_run | The order came from above, and not from anybody signed in.
-signal shield | The same agent turns off Defender | Processes on the server | sigma/storm2949_defender | It has permission to do it. That is the problem.
 blind The firewall rule | If you look at the settings, they are the same as yesterday. You have to look at the history.
 blind The call | She pressed "yes" on her own phone. For the system, there is no doubt.
 first Look at who has recovered the password and changed second factors in the last three days.
 first Close those sessions, and return the account to its owner in person.
 first Look at everything that they did in Azure, including what they undid.
-first Change all the secrets of the vaults that they could open.
 first Take password recovery away from those who have power.
 never Look at how things are now. Look at how they have been.
 never Give managers permissions that they do not use.

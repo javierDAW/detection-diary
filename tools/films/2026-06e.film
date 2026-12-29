@@ -40,15 +40,17 @@ e>d data
 d+off
 n 0 cars charging until the technician comes
 ~ A message with a field a hundred times longer than normal. The size already tells you.
+tricks A conversation that anybody can enter | Researchers showed it. There is no report of an attack with this flaw.
+trick talk | They speak without encryption | The charger and its central office talk in a language called OCPP. Many do it in clear text. Whoever is on that network can read it, change it or put himself in the middle. | OCPP traffic by ws:// and not by wss://.
+trick mem | A name that does not fit | The message carries a name, and the charger copies it into a space of a fixed size without measuring it. If it is longer, it writes over what is beside it, and the program breaks. It may even let orders be run, but that has not been shown. | A messageId that is much longer than normal.
+trick usr | "I am charger 27" | On several platforms, the central office does not ask for a password. It is enough to say a number. Somebody can pretend to be many chargers, and lie about what they have delivered. | One address that says that it is several chargers.
 signal data | A message with a field that is too long | Log of the central office, or network | kql/k3, suricata/ocpp | A normal name fits in twenty letters. Measure yours, and put the limit a little above.
 signal link | Chargers that talk without encryption | Network connections | sigma/01, kql/k1 | It is not an attack. It is the list of where it could happen.
 signal key | One address says that it is many chargers | Firewall or proxy | kql/k2, sigma/02 | Each charger has one number. Whoever uses thirty is pretending.
-signal cmd | The program of the central office opens a shell | Processes | sigma/03, kql/k4 | This is the serious one: from there all of them are governed.
 blind The charger | It has no agent, and when it hangs it cannot tell why. You need the network or a technician.
 blind Breakdown or attack | A charger that does not answer is something that happens every day. Three in a row in the same way, not.
 first Look at whether your chargers talk without encryption.
 first Look at whether the central office asks for a password.
-first Compare the hour of each fall with the messages of that moment.
 first Update the affected models.
 first Put the chargers on a network of their own.
 never Restart them one after another without saving the messages.
@@ -93,15 +95,17 @@ e>f key
 f+evil
 e+mask
 ~ The Netlogon service falls and comes back on a domain controller. It is something that almost never happens.
+tricks The machine that says who is who | If it falls, there is no other one to ask.
+trick mem | More letters than space | The Netlogon service keeps the message in a space of a fixed size. Next to it there is a note that says where to continue afterwards. If the message is too long, it writes over the note. And the note now leads to where the attacker wants. | lsass falls, or Netlogon restarts, on a controller.
+trick gate | Before it asks who you are | Other computers have to be able to talk to it to sign in, so it listens to everybody. The flaw is in the part that reads the message, before the password. That is why no account is needed. | A computer that never talks to the controller by RPC does so now.
+trick key | It asks for all of them | With that permission, he can ask for a copy of all the passwords, as if he were another controller. One of them, that of the krbtgt account, serves to make passes for anybody. So cleaning one machine is not enough. | A replication request from a machine that is not a controller.
 signal no | The Netlogon service falls on a controller | System log, events 7031 and 7034 | sigma/02, kql/k3 | It is the noise of the failed attempts. On a controller, find out the reason for each one.
 signal key | Somebody who is not a controller asks for the passwords | Event 4662 | sigma/03, kql/k2 | It is the next step, and the most reliable. You are already late, but you know.
 signal cmd | A process of the core opens a shell on the controller | Processes | sigma/01, kql/k1 | lsass does not talk to anybody. If it opens a shell, it is not lsass who wants it.
-signal link | A computer that never does talks to the controller by the internal ports | Network connections | kql/k4 | It has false alarms, but it is useful to know who can knock.
 blind The message | It is a single one, and it is like the others from outside. No rule here looks inside.
 blind A good attack at the first attempt | The service does not fall, so there is no noise.
 first Check that all the controllers have the May fix. All of them.
 first Limit who can talk to them.
-first Look at the falls of Netlogon since 12 May.
 first Look for who has asked for a copy of the passwords.
 first If one has fallen, treat the whole domain as lost.
 never Update some controllers and leave others. The one that is left is enough.
@@ -140,17 +144,19 @@ w>s file
 s+evil
 n 150000 websites with the same plugin
 ~ You receive no reset message, but your password has changed.
+tricks One question too many | The form asked for something that it should have known already.
+trick mail | Where shall I send it? | A website that does it well only asks who you are, and sends the link to the address that it has saved. This plugin accepted another one in the same form. It seems a detail. It is the whole lock. | A password reset request that carries an email address.
+trick eye | The name is not a secret | The user's name is missing. WordPress shows it: in the addresses of the authors, in a public list, and even in the error message. Nobody considers it a flaw. | Visits to /?author=1 or to /wp-json/wp/v2/users.
+trick usr | A second administrator, just in case | They enter through the normal door, with a normal password. The log shows a correct sign-in. Then they create another administrator, so that they do not lose access when you change yours. | A new administrator that nobody has asked for.
 signal link | A password reset that carries an address inside | Web log | sigma/kirki, suricata/kirki | The good form does not need to receive it. It is the attack itself.
 signal eye | Somebody asks for the list of users | Web log | sigma/wordpress | It comes just before. You can close that page without anybody missing it.
 signal file | A .php in the uploads folder | Files on the server | sigma/wp_web, kql/wp_php | There should only be images and documents there.
-signal cmd | The web server opens a shell or downloads code | Processes and network | kql/wp_webservice, kql/wp_host | It is the use of the hidden page.
 blind The mail | It went to another person. You did not receive anything, so you did not suspect anything.
 blind The sign-in | Correct user, correct password. In the log it is the owner.
 first Look at the version of the plugin. The good one is 6.0.7 or later.
 first If you cannot update it now, disable it.
 first Look at the list of administrators, and at the last changes of password and mail.
 first Close all the sessions, and change the passwords.
-first Look for PHP files among the images.
 never Change your password and leave the second administrator there.
 never Update and stop looking. The flaw was public for days before many heard of it.
 
@@ -192,6 +198,10 @@ v+x
 > If an analyst clicks, she ends up on a normal page.
 g+eye
 ~ A link that ends in .ip6.arpa. No real website lives there, not one.
+tricks A page inside the pipes | It is one of the few cases with a perfect rule: nobody visits ip6.arpa with a browser.
+trick doc | The directory that goes backwards | The normal DNS goes from the name to the address. There is another one that goes from the address to the name, and it lives under ip6.arpa. Mail servers use it to check things. There should be no websites there, but nothing prevents it technically. | A visit from a browser to something that ends in .ip6.arpa.
+trick coin | It is free, and has a good reputation | A company gives away blocks of IPv6 addresses, and with them comes their piece of that directory. The operator puts a page there. The filters have no opinion of that ending, or they have it as trusted. | A DNS question of type A about ip6.arpa.
+trick eye | It decides who you are | The first click arrives at a system that shares out visitors: country, type of device, whether you are a robot. The victim sees the prize. The analyst sees a normal page. | The same link takes different people to different places.
 signal wave | A question about ip6.arpa with letters in front | DNS | sigma/s1, kql/k2, suricata/ip6 | The normal ones only have numbers and letters from a to f, separated by dots. A word in front gives it away.
 signal link | Somebody visits a page in ip6.arpa | Proxy and network | sigma/s2, sigma/s3, kql/k1 | It is one of the few rules that you can turn into a block today, without asking.
 signal mail | A message with a link to ip6.arpa | Mail | kql/k3 | And the clicks. It tells you who saw it.
@@ -201,7 +211,6 @@ first Block visits to .ip6.arpa in the proxy.
 first Look in the mail for messages with that ending.
 first Look at who clicked, and whether they typed the password.
 first For those people: close sessions and change the password.
-first Look at your forgotten subdomains. This group also uses those.
 never Think that a strange address is an error of the message.
 never Add an entire ending to the list of trusted ones because "it is part of the system".
 
@@ -244,16 +253,18 @@ b+x
 p>t doc
 t+alarm
 ~ One single program that writes on hundreds of files in a minute, without changing their name.
+tricks It does not change the label | Most ransomware puts its name on each file. This one does not.
+trick file | The name is only a name | It writes over the content and leaves the name. Your alarm looks for ".locked" or ".encrypted" and does not find it. What does change is the beginning of the file: a photo always begins with the same bytes, and now it does not. | Many files changed by one process, with the same names.
+trick clock | The first alarm is a person | Somebody calls to say that a photo is damaged. It looks like a small thing, and it waits until tomorrow. If two people say the same on one day, do not wait. | Several complaints about files that do not open.
+trick doc | First, the way back | Before that, it has deleted the shadow copies, with the order that they all use. That is the moment when it can still be stopped. | vssadmin or wmic deleting the shadow copies.
 signal data | One process modifies many files in a row | Files on disk | kql/k4 | It does not look at the name. It works with this one and with those that do not exist yet.
 signal no | Orders to delete the shadow copies | Processes | sigma/01, kql/k1 | It comes before the encryption. If it isolates the computer by itself, you save the rest.
 signal file | The note !!!README!!!DO_NOT_DELETE.txt | Files on disk | sigma/02, kql/k2 | Look for it to know how far it went. There is no other mark.
-signal eye | Somebody asks in a row about USB drives and shared folders | Processes | sigma/03, kql/k3 | It is counting where it can go.
 blind Your list of endings | It is of no use here. If your alarm is only that, today you have none.
 blind The user's question | "This photo does not open" is reported as a breakdown. Teach the support team to ask how many.
 first Isolate the computer from the network and from the USB drives.
 first Do not restart it.
 first Look for the note on all the computers, and not for an ending.
-first Look at which files were changed in those minutes.
 first Look for a copy from before that hour.
 never Overwrite the damaged files with others. You lose the only copy.
 never Decide that it is not ransomware because the names are the same.
@@ -298,16 +309,18 @@ p>p ok
 c+evil
 n 3 minutes, at most, until it comes back
 ~ conhost.exe with the word --headless, opening PowerShell. It means: a console that nobody should see.
+tricks He goes on, although you close it | On the laptop there was no strange program in sight.
+trick cmd | A window that is not seen | It runs in PowerShell, which Windows already brings, inside a console without a window. For the user there is nothing on the screen, and for the list of programs, only PowerShell. | conhost with the option headless, which starts PowerShell.
+trick clock | Every three minutes | A scheduled task checks whether it is alive. If you close it, it returns before you have finished your coffee. That is why the order is: first the task, and then the program. | A task that repeats every one to three minutes.
+trick talk | The address is on a noticeboard | The program does not know where its boss is. It reads a public Telegram channel, where the address is written. If you block it, they write another one. All the infected computers read it by themselves. | A program that visits t.me without there being a person.
 signal cmd | A console without a window that opens PowerShell | Processes | sigma/01, kql/k1 | It is the best rule of the case. Few programs do it, and you can note them down.
 signal clock | A task that repeats every one to three minutes | Scheduled tasks | sigma/02, kql/k2 | It is the watchman. If you kill the spy and not the task, it comes back.
 signal file | The files that they leave | Files on disk | sigma/03, kql/k3 | One could be a coincidence. Two on the same computer, no.
-signal wave | A visit to their servers, or to a browser that does not exist | Network | kql/k4, suricata/greyvibe | They present themselves as a program for Razer keyboards.
 blind The conversation | It happens on a private phone, and he will not tell anybody.
 blind The phone | None of these rules sees it. And it was the one that said where he was.
 first Talk to him without judging him. You need him to tell you everything.
 first Think of the physical risk first: they knew where he was.
 first Take the phone away from him and from the others. Do not wipe it.
 first On the laptop, look for the task and for the hidden console.
-first Look for the same on the computers where he has used his USB drives.
 never Laugh. The next one will keep quiet.
 never Close the program before you delete the task.
