@@ -85,7 +85,7 @@ header nav a.cur{box-shadow:inset 0 -3px var(--teal)}header nav #ng.cur{box-shad
 #more{border-radius:8px;border:1px solid var(--ink);background:none;padding:0 22px;height:48px;font-weight:700;margin-top:20px}
 </style>
 </main>
-<main id="games" hidden><section class="sec"><div class="in"><h1 class="vw">Weekly games</h1><p class="lede" id="done"></p><div class="wall" id="wallall"></div></div></section></main>
+<main id="games" hidden><section class="sec"><div class="in"><h1 class="vw">Weekly games</h1><p class="lede" id="done"></p><div id="spec"></div><div class="wall" id="wallall"></div></div></section></main>
 <main id="attacks" hidden>
 <section class="sec" id="cases"><div class="in"><h1 class="vw" id="allh">Daily attacks</h1><p class="lede" id="cnt"></p><div class="find"><input id="q" type="search" placeholder="Actor, technique, product or CVE" aria-label="Search the attacks"><select id="cat" aria-label="Topic"></select></div>
 <div id="list"></div><p id="none" hidden>No attack matches. Try another word or choose all topics.</p><button id="more">Show more</button></div></section>
@@ -122,9 +122,9 @@ pre,code{font-variant-ligatures:none!important}.ld{font-size:20px;line-height:1.
 <style>footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--soft);font-size:16px}footer p{max-width:46em}footer p+p{margin-top:8px}</style>
 <footer><div class="in"><p>Detection Diary by Jarmi. Rules, hunting hypotheses and the full analysis of every case are in the <a href="https://github.com/javierDAW/detection-diary">GitHub repository</a>, under the MIT licence.</p><p>The diagrams are schematic. They place each step by its ATT&amp;CK technique and do not show the victim's real network. A rule counts as watching a step when both carry the same technique, which does not prove that it fires.</p></div></footer>
 
-<script>window.DDV="77add6f4b7";// a reader who comes back gets today's page, and not the copy that the browser kept
+<script>window.DDV="5cc2851d3f";// a reader who comes back gets today's page, and not the copy that the browser kept
 fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async x=>{if(x.v===DDV||sessionStorage.getItem("dd-v")===x.v)return;sessionStorage.setItem("dd-v",x.v);await fetch(location.pathname,{cache:"reload"});location.reload()}).catch(()=>{})</script>
-<script src="film.js?v=77add6f4b7"></script>
+<script src="film.js?v=5cc2851d3f"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`);
@@ -223,7 +223,7 @@ const story=c=>{
  const n=[['sigma','Sigma rules',c.rules.filter(r=>r[0]==='Sigma').length],['kql','KQL queries',c.rules.filter(r=>r[0]==='KQL').length],['yara','YARA files',c.yara],['suricata','Suricata files',c.suricata],['hunts','Hunts',c.hunts]].filter(x=>x[2]);
  const tq=(x,k,l)=>{const g=TECH[x.slice(0,5)],one=l.findIndex(y=>y.slice(0,5)===x.slice(0,5))===k,u='https://attack.mitre.org/techniques/'+x.replace('.','/')+'/';return `<li><a href="${u}">${x}</a>${g?` ${esc(g[0])}${one?`<span class="ln">${esc(g[1])}</span>`:''}`:''}</li>`};
  const F=FM[c.id];
- el.innerHTML=`<section class="hd"><div class="in"><small><b class="kd">Daily attack</b> ${day(c.id)}${c.cat==='other'?'':', '+CAT[c.cat]}</small><h1>${esc(c.name)}</h1><p class="dek">${md(c.hook)}</p>${c.affects?`<p class="ln"><b>Affects:</b> ${esc(c.affects)}</p>`:''}${c.play?`<p style="margin-top:22px"><a class="go" href="play/${c.id}.html">Play it as a game</a></p>`:''}${c.lab?`<p style="margin-top:22px"><a class="go" href="lab/${c.id}.html">Investigate the computer</a></p>`:''}</div></section>${FM[c.id]?'<section class="sec" id="film"><div class="in filmin"><div id="fm"></div></div></section>':''}
+ el.innerHTML=`<section class="hd"><div class="in"><small><b class="kd">Daily attack</b> ${day(c.id)}${c.cat==='other'?'':', '+CAT[c.cat]}</small><h1>${esc(c.name)}</h1><p class="dek">${md(c.hook)}</p>${c.affects?`<p class="ln"><b>Affects:</b> ${esc(c.affects)}</p>`:''}${c.play?`<p style="margin-top:22px"><a class="go" href="play/${c.id}.html">Play it as a game</a></p>`:''}${c.lab?`<p style="margin-top:22px"><a class="go" href="lab/${c.id}.html">${esc(c.lab.b)}</a></p>`:''}</div></section>${FM[c.id]?'<section class="sec" id="film"><div class="in filmin"><div id="fm"></div></div></section>':''}
  ${F&&F.sig?use(c,F,b,t,n,tq):` <section class="sec"><div class="in brief"><p class="t">${md(c.tldr)}</p><dl><div><dt>Actor</dt><dd>${esc(c.actor)}</dd></div><div><dt>Steps</dt><dd>${c.stages.length}</dd></div><div><dt>Steps without a rule</dt><dd>${gap}</dd></div><div><dt>Rules and queries</dt><dd>${c.rules.length+c.yara+c.suricata}</dd></div></dl></div></section>
  <section id="tale"><div class="in"><div id="pane" class="map"><div id="draw"></div><p class="cap ln" id="cap"></p><div class="strip" id="stp"></div><div id="art"></div></div><div>${c.stages.map((s,j)=>`<article class="st" data-j="${j}"><div><h2>${esc(s[0])}</h2><p>${md(s[1])}</p>${s[2].length?`<ul class="tq">${s[2].map(tq).join('')}</ul>`:''}${s[3].length?`<details><summary>${s[3].length} ${s[3].length>1?'rules watch':'rule watches'} this step</summary><ul>${s[3].map(r=>`<li><a href="${esc(b+c.rules[r][2])}">${esc(c.rules[r][1])}</a> (${c.rules[r][0]})</li>`).join('')}</ul></details>`:s[2].length?'<p class="gap">No Sigma or KQL rule is tagged for this step.</p>':''}</div></article>`).join('')}</div></div></section>
  <section class="sec less"><div class="in"><h2 class="big">What to take away</h2><ol>${c.lessons.map(l=>`<li>${md(l)}</li>`).join('')}</ol></div></section>
@@ -264,7 +264,7 @@ fetch('stories.json?v='+DDV).then(r=>{if(!r.ok)throw 0;return r.json()}).then(as
  $('week').innerHTML=wk.map(line).join('');$('cnt').textContent=`${A.length} real attacks since April. Search them, or start with the last one.`;
  const card=c=>{const x=st(c);return`<a href="play/${c.id}.html"><i><img src="play/covers/${c.id}.svg" alt="" loading="lazy" width="600" height="600">${x?`<b>${x}</b>`:''}</i><h3>${ti(c)}</h3><small>${day(c.id)}</small></a>`};
  if(p0){$('feat').href=`play/${p0.id}.html`;$('feat').innerHTML=`<span class="tg"><b>Every week</b> Play, 5 minutes</span><i><img src="play/covers/${p0.id}.svg" alt=""></i><div><small>${ago(p0)<7?"This week's game":'Latest game'}, ${wd(p0)}</small><h2>${ti(p0)}</h2><p>${md(p0.dek||p0.hook,false)}</p><span class="go">Play the game</span></div>`;
-  $('wall').innerHTML=PL.slice(1,9).map(card).join('');$('wallall').innerHTML=PL.map(card).join('');const k=PL.filter(c=>st(c)==='Played').length;
+  const LB=A.filter(c=>c.lab);if(LB.length)$('spec').innerHTML=`<h2 class="big" style="margin-top:34px">Special games</h2><p class="lede">Each one has a place of its own. You are the investigator, the attacker or the guard.</p><div class="wall" style="margin-bottom:56px">${LB.map(c=>`<a href="lab/${c.id}.html"><i><img src="lab/covers/${c.id}.svg" alt="" width="600" height="600"></i><h3>${c.lab.t}</h3><small>${esc(c.lab.b)}</small></a>`).join('')}</div><h2 class="big">One each week</h2>`;$('wall').innerHTML=PL.slice(1,9).map(card).join('');$('wallall').innerHTML=PL.map(card).join('');const k=PL.filter(c=>st(c)==='Played').length;
   $('done').textContent=`${PL.length} real attacks that you can play, a new one each week. `+(k?`You have finished ${k}.`:'Your progress is kept in this browser.')}else $('plays').hidden=$('feat').hidden=true;
  cover();list();route();addEventListener('hashchange',route);
  $('q').oninput=$('cat').onchange=()=>{show=15;list()};$('more').onclick=()=>{show+=30;list()};

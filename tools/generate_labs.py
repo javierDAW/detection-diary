@@ -31,8 +31,9 @@ def main() -> int:
     films = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(films)
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in ("lab.js", "lab.css", "sigma.js", "js-yaml.min.js"):
+    for f in ("lab.js", "lab.css", "sigma.js", "guard.js", "js-yaml.min.js"):
         shutil.copyfile(SRC / f, OUT / f)
+    shutil.copytree(SRC / "covers", OUT / "covers", dirs_exist_ok=True)
     for src in sorted(SRC.glob("20*.js")):
         cid, text = src.stem, src.read_text(encoding="utf-8")
         folder = films.case_folder(cid)
@@ -51,7 +52,7 @@ def main() -> int:
                      ("{{GIT}}", f"{REPO}/blob/main/{folder.relative_to(ROOT).as_posix()}/README.md")):
             page = page.replace(a, b)
         # a new version of a file has a new address, so that no browser shows the old one
-        page = re.sub(r'(href|src)="((?:lab|sigma|20[\d-]+)\.(?:css|js))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha1((SRC / m[2]).read_bytes()).hexdigest()[:8]}"', page)
+        page = re.sub(r'(href|src)="((?:lab|sigma|guard|20[\d-]+)\.(?:css|js))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha1((SRC / m[2]).read_bytes()).hexdigest()[:8]}"', page)
         (OUT / f"{cid}.html").write_text(page, encoding="utf-8")
         shutil.copyfile(src, OUT / src.name)
         print(f"Lab {cid}: {len(rules)} rules.")

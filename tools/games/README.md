@@ -59,9 +59,8 @@ Each case has a file in `looks/<date>.js` that calls `look('<date>',{...})`:
 
 The generator checks that each rule and each step of the film exists. It does not check whether the story is true.
 
-## The challenge at the end (only some games)
+## Special games
 
-`dodge/<date>.js` calls `dodgeCase({...})`: the reader changes the attack until the alarm is quiet. `dodge/<date>.yml` is the detection
-block of the rule as it was before its hole was corrected; the rule of today is read from the case. Both run in the page with
-`tools/labs/sigma.js`, so no result is written by hand. Use it only when the rule has a real hole and the lesson is new. It is not for
-the daily case. `tools/labs/` has the computer to investigate (at most one each month) and is built with `tools/generate_labs.py`.
+`tools/labs/` has the games with a place of their own: a computer to investigate, a bay, a vault. Each one is `<date>.html` and `<date>.js`,
+with a cover in `covers/`, and it is built with `tools/generate_labs.py`. The rules of the case run in the page with `sigma.js`;
+`<date>.before.yml` is a rule as it was before its hole was corrected. At most one each month. The daily case never needs one.

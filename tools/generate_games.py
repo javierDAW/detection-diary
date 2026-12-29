@@ -49,26 +49,13 @@ def main(argv: list[str]) -> int:
         case = {"id": cid, "repo": REPO, "path": folder.relative_to(ROOT).as_posix(), "files": files, "rule": rule, "rf": hit[0] if hit else "", "src": sources.get(cid), "before": before}
         before = [cid, title]
         look = f'<script src="looks.js"></script><script src="glyphs/{cid}.js"></script><script src="looks/{cid}.js"></script>' if (SRC / "looks" / f"{cid}.js").is_file() else ""
-        # the challenge at the end of some games: the rule as it was in the game, and the rule of today
-        dodge = ""
-        if (SRC / "dodge" / f"{cid}.js").is_file():
-            spec2 = importlib.util.spec_from_file_location("gl", ROOT / "tools" / "generate_labs.py")
-            labs = importlib.util.module_from_spec(spec2)
-            spec2.loader.exec_module(labs)
-            dj = (SRC / "dodge" / f"{cid}.js").read_text(encoding="utf-8")
-            now = [f for f in files if f.startswith(re.search(r"\bf:'(sigma/[^']+)'", dj)[1])]
-            if len(now) != 1:
-                errors.append(f"{cid}: the rule of the challenge matches {len(now)} files")
-                continue
-            pair = {"was": (SRC / "dodge" / f"{cid}.yml").read_text(encoding="utf-8"), "now": labs.detection((folder / now[0]).read_text(encoding="utf-8")), "f": now[0]}
-            dodge = f"<script>window.DODGE={json.dumps(pair, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script><script src=\"../lab/js-yaml.min.js\"></script><script src=\"../lab/sigma.js\"></script><script src=\"dodge.js\"></script><script>{dj}</script>"
         blob = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         pages.append((cid, f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A playable case of the Detection Diary: look at the evidence, decide, and see what the attacker was doing.">
 <link rel="stylesheet" href="{FONTS}"><link rel="stylesheet" href="engine.css"></head><body>
 <script>window.CASE={blob(case)};window.FILM={blob(data[cid])}</script>
-<script src="art.js"></script>{look}{dodge}<script src="../film.js"></script><script src="engine.js"></script>
+<script src="art.js"></script>{look}<script src="../film.js"></script><script src="engine.js"></script>
 <script>
 {text.replace('</script', '<\\/script')}
 </script></body></html>
@@ -82,9 +69,9 @@ def main(argv: list[str]) -> int:
         OUT.mkdir(parents=True, exist_ok=True)
         for cid, html in pages:
             # a new version of a file has a new address, so that no browser shows the old one
-            html = re.sub(r'(href|src)="((?:engine|dodge)\.(?:css|js))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha1((SRC / m[2]).read_bytes()).hexdigest()[:8]}"', html)
+            html = re.sub(r'(href|src)="((?:engine)\.(?:css|js))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha1((SRC / m[2]).read_bytes()).hexdigest()[:8]}"', html)
             (OUT / f"{cid}.html").write_text(html, encoding="utf-8")
-        for f in ("engine.js", "engine.css", "art.js", "looks.js", "dodge.js"):
+        for f in ("engine.js", "engine.css", "art.js", "looks.js"):
             shutil.copyfile(SRC / f, OUT / f)
         shutil.copytree(SRC / "looks", OUT / "looks", dirs_exist_ok=True)
         if shutil.which("node"):

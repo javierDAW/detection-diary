@@ -32,6 +32,15 @@ TECH = re.compile(r"(?<!AML\.)\bT[01]\d{3}(?:\.\d{3})?\b")
 SECTION = re.compile(r"^##+ [^\n]*kill.?chain[^\n]*\n(.*?)(?=\n## |\Z)", re.S | re.M | re.I)
 
 
+def lab(cid: str):
+    """The special game of a case, if it has one: its title, the text of its button and one line about it."""
+    f = ROOT / "tools" / "labs" / f"{cid}.html"
+    if not f.is_file():
+        return None
+    t = f.read_text(encoding="utf-8")
+    return {"t": re.search(r"<title>(.*?)</title>", t)[1], "b": re.search(r'name="button" content="(.*?)"', t)[1], "d": re.search(r'name="description" content="(.*?)"', t)[1]}
+
+
 def played(js: Path, page: Path) -> dict:
     """Title and first line of a game, for its card on the home page."""
     if not js.is_file():
@@ -138,7 +147,7 @@ def main(argv) -> int:
         cases.append({
             "affects": lines.get(cid, ("", ""))[0], "learn": lines.get(cid, ("", ""))[1],
             "id": cid, "title": title, "name": h.get("name", head), "hook": h.get("hook", rest[:1].upper() + rest[1:]),
-            "tldr": plain(re.sub(r"\s+", " ", section(text, "TL;DR"))), "play": game.is_file() or gjs.is_file(), "lab": (ROOT / "tools" / "labs" / f"{cid}.js").is_file(), **played(gjs, game), "actor": (fm.get("clusters") or [""])[0], "cat": cat,
+            "tldr": plain(re.sub(r"\s+", " ", section(text, "TL;DR"))), "play": game.is_file() or gjs.is_file(), "lab": lab(cid), **played(gjs, game), "actor": (fm.get("clusters") or [""])[0], "cat": cat,
             "path": folder.relative_to(ROOT).as_posix(), "stages": rows,
             "rules": [[e, t, f.relative_to(folder).as_posix()] for e, t, f, _ in rs],
             "yara": len(list(folder.glob("yara/*.yar"))), "suricata": len(list(folder.glob("suricata/*.rules"))),

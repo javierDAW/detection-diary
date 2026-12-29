@@ -1,0 +1,8 @@
+// The person who watches. guard(el,look).set('sleep'|'calm'|'doubt'|'alarm','what she says'), .eyes(-1..1,-1..1)
+window.guard=(el,o={})=>{const h=o.hair||'#4a2a1c',s=o.skin||'#d99a7a',t=o.top||'#2f6f73';
+ el.classList.add('gd');el.innerHTML=`<svg viewBox="0 0 220 180" aria-hidden="true"><circle class="lamp" cx="184" cy="38" r="17"/><path d="M168 58h32v9h-32z" fill="#0e0714"/><path class="ray" d="M150 38h-12M184 10V0M160 14l-8-8M208 14l8-8" stroke-width="5" stroke-linecap="round"/>
+<path d="M34 180q0-52 60-52t60 52z" fill="${t}"/><path d="M80 112h28v26q-14 12-28 0z" fill="${s}"/><path d="M50 74q-4-52 44-52t44 52v24q0 6-10 6H60q-10 0-10-6z" fill="${h}"/><path d="M60 72q0-34 34-34t34 34v14q0 32-34 32T60 86z" fill="${s}"/><path d="M58 66q8-24 40-22 26 2 32 22-22-4-32-12-12 12-40 12z" fill="${h}"/>
+<g class="op"><ellipse cx="80" cy="80" rx="8" ry="7" fill="#fff"/><ellipse cx="108" cy="80" rx="8" ry="7" fill="#fff"/><g class="pu"><circle cx="80" cy="80" r="4" fill="#170d1f"/><circle cx="108" cy="80" r="4" fill="#170d1f"/></g></g><path class="cl" d="M72 82q8 6 16 0M100 82q8 6 16 0" fill="none" stroke="#170d1f" stroke-width="3" stroke-linecap="round"/>
+<path class="br" d="M71 68h17M100 68h17" stroke="${h}" stroke-width="4" stroke-linecap="round"/><path class="mo" d="M86 102q8 5 16 0" fill="none" stroke="#170d1f" stroke-width="3" stroke-linecap="round"/><ellipse class="oh" cx="94" cy="104" rx="6" ry="8" fill="#170d1f"/><text class="zz" x="142" y="70">z</text><text class="zz z2" x="156" y="54">z</text></svg><p role="status"></p>`;
+ const p=el.querySelector('p'),pu=el.querySelector('.pu');let m;
+ return{set(k,x){if(k!==m){m=k;el.dataset.m=k}if(x!=null&&p.textContent!==x)p.textContent=x},eyes(x,y){pu.setAttribute('transform',`translate(${x*4} ${y*3})`)}}};
