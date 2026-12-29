@@ -8,7 +8,7 @@
 The rules are copied from the case, without changes. Usage: python3 tools/generate_labs.py
 """
 from __future__ import annotations
-import importlib.util, json, re, shutil, sys
+import hashlib, importlib.util, json, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,6 +48,8 @@ def main() -> int:
         for a, b in (("{{FONTS}}", FONTS), ("{{WALL}}", WALL), ("{{RULES}}", json.dumps(rules).replace("</", "<\\/")), ("{{ID}}", cid),
                      ("{{GIT}}", f"{REPO}/blob/main/{folder.relative_to(ROOT).as_posix()}/README.md")):
             page = page.replace(a, b)
+        # a new version of a file has a new address, so that no browser shows the old one
+        page = re.sub(r'(href|src)="((?:lab|sigma|20[\d-]+)\.(?:css|js))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha1((SRC / m[2]).read_bytes()).hexdigest()[:8]}"', page)
         (OUT / f"{cid}.html").write_text(page, encoding="utf-8")
         shutil.copyfile(src, OUT / src.name)
         print(f"Lab {cid}: {len(rules)} rules.")
