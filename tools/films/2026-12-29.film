@@ -87,21 +87,16 @@ $ 1. contained  2. confirmed clean
 $ 3. reload Epic  4. test in one hospital
 ! way in: still not disclosed
 ~ The name ARTEX is a clue about speed. What you can look for is one address with hundreds of errors, many tickets for one account, and a new key on an old application.
-signal log | A visitor that says it is ARTEX | Web server and proxy logs | sigma/01, kql/k1, suricata/artex | The names artex-recon, spa-api-recon and artex-auth-pentest were published. Few normal visitors use them, but a security test can, and the attacker can change them.
+tricks Three old tricks, chained by a machine | ARTEX does not invent attacks. It chains known ones without getting tired, and at some victims it reached privileged access in under three hours. These are three that the FBI has seen it use. Orlando Health has not said whether they were used there.
+trick id | A login that nobody signed | With SAML, your identity provider writes a note that says "this is Ana", and signs it. The application should check the signature. If it does not, anybody can write the note. The attacker needs no password, and nobody asks for the second factor. | A login in the application, with no login at the identity provider at that time.
+trick key | A ticket to crack at home | In a Windows domain, any user can ask for a ticket for any service. Part of it is encrypted with the password of the service account. The attacker takes it away and tries millions of passwords on his own computer, so no failed login appears. It is called Kerberoasting. | Event 4769: one account that asks for tickets of many services, with the old encryption 0x17.
+trick app | One more key for an app you trust | In Entra, an application can have its own keys, and it signs in without a person and without a second factor. The attacker adds a key to one that already has permissions. You change every password, and he still gets in. | "Add service principal credentials" in the Entra audit log, on an application that nobody was changing.
+signal log | A visitor that says it is ARTEX | Web server and proxy logs | sigma/01, kql/k1 | Look for artex-recon and spa-api-recon in the user agent. A security test can use them too, and the attacker can change them, so an empty search does not clear you.
 signal key | Many new accounts or keys at once | Entra audit and sign-in logs | kql/k3 | Five new users in one minute, or keys added to three applications in ten, looks like a machine at work. Staff onboarding looks the same, so ask who did it.
-signal wave | Contact with a published address | Network and DNS logs | sigma/02, sigma/03, kql/k1, suricata/artex | The FBI list has ARTEX servers and a shop that sells access to AI models. The addresses may belong to somebody else by now, so check them first.
-signal ai | A server that talks to an AI service | DNS and network on Windows | sigma/04, kql/k2 | Few servers have a reason to do it. The services are real and many tools use them, so expect false alarms and do not block them.
-signal file | A new page in a web application folder | Files on the web server | | The FBI lists web shells as one way in which these attackers stay. No rule of the case looks for new files, so compare the folder with a clean copy.
-blind The way in | Orlando Health has not said how the attackers entered. No rule can look for it, and none of these rules is made from its data.
-blind A new name | ARTEX can call itself anything. If the operator changes the user agent, the rules that look for the name see nothing.
-blind The days on paper | An outage is not a trace of an attacker. The rules cannot see it, and they do not see what was written on paper either.
-blind How the rules behave in real life | They come from public reports about other victims. They have not been run on real logs, and the limits in them are our guess.
+signal ai | A server that talks to an AI service | DNS and network on Windows | sigma/04, kql/k2 | ARTEX has to ask a model what to do next. If it runs inside your network, a server calls DeepSeek or Claude. Many good tools do it as well, so start with the servers that have no reason to.
+blind The way in | Orlando Health has not said how the attackers entered. No rule here is made from its data, and none has been run on real logs.
+blind The login that nobody signed | No rule of this case compares the logins of the application with those of the identity provider. You have to do it by hand.
 first Save the web, proxy, identity and EDR logs before you change anything.
-first Decide with the clinical lead which systems go offline, and write the decision down.
-first End the sessions of suspect accounts, and disable old service accounts and application keys.
-first List every application that can be reached from the internet, also the small ones and those of suppliers.
-first Search the last 30 days for the ARTEX names and the published addresses.
-first Plan with the response firm how to confirm that the systems are clean, before you restore anything.
-never Block only the published addresses and call it done. They are old, and they change.
-never Reconnect Epic or other suppliers before somebody has confirmed that the systems are clean.
-never Treat a claim on a leak site as proof of what was taken.
+first End the sessions of suspect accounts, and look for new keys on your applications.
+first Ask somebody from outside to confirm that the systems are clean before you restore them.
+never Change the passwords and call it done. A key on an application survives.

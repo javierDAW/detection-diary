@@ -70,6 +70,19 @@ The update of 2026-12-27 says its teams started reloading the hospital census in
 ### 7. What ARTEX is
 An open-source agentic penetration-testing framework published in July 2026; the developer withdrew the repository on 2026-10-08, but forks and a paid version exist. The FBI counted 1,600+ publicly reachable consoles in early November and says intrusions have reached privileged access in under three hours. It cites no CVEs: operators use known weaknesses such as unsigned SAML assertions, hardcoded passwords and unrotated keys. Unit 42 recorded the user agents `Mozilla/5.0 (artex-recon)`, `Mozilla/5.0 (spa-api-recon)`, `Mozilla/5.0 (spa-api-recon spider)` and `python-requests/2.34.2`, an ARTEX console briefly exposed on port 8787, and temporary mailboxes with an `artex<n>@` prefix.
 
+What the FBI FLASH describes at **other victims**, phase by phase. None of it is confirmed for Orlando Health. The traces marked with * are standard Windows or Entra telemetry added by the author, not text of the FLASH.
+
+| Phase | What it does | Trace |
+|---|---|---|
+| Recon | Web directory fuzzing (500+ requests), vulnerability scans, permission tests with Azure credentials (test blob writes and deletes, ARM dry runs) | Bursts of errors from one source; sub-second blob write and delete; ARM dry runs across resource types |
+| Initial access | Unsigned SAML assertions, SQL injection, SSRF, XXE, anonymous file upload, missing API authentication, admin passwords in JavaScript bundles, partner and vendor trust | Application login with no matching login at the identity provider*; sequential requests to login and search endpoints |
+| Persistence | JSP and PHP web shells (also through MySQL log poisoning), Kudu API abuse, new credentials on existing OAuth applications | New `.aspx`, `.jsp` or `.php` files; Entra "Add service principal credentials"* |
+| Privilege escalation | Kerberoasting, LAPS password reads, DCSync of the krbtgt key; more than 110,000 AD objects listed in one network | EID 4769 with encryption 0x17*; EID 4662 with replication rights from a host that is not a domain controller* |
+| Lateral movement | Pass-the-ticket, WinRM, Kerberos relay, SMB relay; a map of the hosts without CrowdStrike Falcon. Pass-the-hash was blocked by endpoint protection | EID 4624 type 3 from unusual hosts*; WinRM on ports 5985 and 5986* |
+| Collection and exit | Bulk mailbox, database and blob reads, 100 GB staging volumes, command output sent to rotating webhook.site endpoints, Tor, residential proxies, Chisel and SoftEther tunnels | DNS for `webhook.site` from servers*; one identity that reads a whole storage account |
+
+ARTEX is written in Go and has no model of its own: it calls external providers (Claude, GPT, DeepSeek, GLM, Grok, Kimi). Source: FBI FLASH-20261113-001.
+
 ### 8. What is not known
 How the attackers entered; whether any data was taken; who ran ARTEX; which Orlando Health systems were encrypted, if any. Do not fill these gaps with the lawsuits' Vortex claim, which is dated a month earlier and unverified.
 

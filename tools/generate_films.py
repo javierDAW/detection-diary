@@ -26,6 +26,11 @@ After the film, what the reader does with it (optional, all or none):
     first One thing to do, in order.
     never One mistake to avoid.
 
+And, between the film and the signals, how it really works (optional; with it the page is shorter and has no accordions):
+
+    tricks Headline | One or two sentences before them.
+    trick key | Headline | Why it works, in 60 words at most. | The trace that it leaves.
+
 The first field of a signal is an icon or a kind of actor. `@+ 2026-12-18` adds these lines to a film
 written in an earlier file. Rules are named by folder and the start
 of the file name; their text is copied to docs/rules/<case>.json.
@@ -82,6 +87,15 @@ def parse(path, kinds, icons, films, errors):
             film["s"].append(step)
         elif line.startswith("~ "):
             film["e"] = line[2:]
+        elif line.startswith("tricks "):
+            head, _, text = line[7:].partition("|")
+            film["th"] = [head.strip(), text.strip()]
+        elif line.startswith("trick "):
+            part = [x.strip() for x in line[6:].split("|")]
+            if len(part) != 4: bad("a trick needs four fields"); continue
+            if part[0] not in icons and part[0] not in kinds: bad(f"unknown icon {part[0]}")
+            if len(part[2].split()) > 60: bad(f"a trick has 60 words at most, and this one has {len(part[2].split())}")
+            film.setdefault("tr", []).append(part)
         elif line.startswith("signal "):
             part = [x.strip() for x in line[7:].split("|")]
             if len(part) != 5: bad("a signal needs five fields"); continue
@@ -156,6 +170,7 @@ def main(argv):
         if not f["e"]: errors.append(f"{key}: no ~ clue")
         if not any("q" in s for s in f["s"]): errors.append(f"{key}: no question")
         if "q" in f["s"][-1]: errors.append(f"{key}: question on the last step")
+        if bool(f.get("tr")) != bool(f.get("th")) or len(f.get("tr", [])) not in (0, 2, 3): errors.append(f"{key}: a line of tricks and 2 or 3 of trick go together")
         part = [k for k in ("sig", "bl", "do", "no") if f.get(k)]
         if part and len(part) < 4: errors.append(f"{key}: signal, blind, first and never go together")
         cells = [tuple(a[3:5]) for a in f["a"]] + [tuple(o[4:6]) for s in f["s"] for o in s["o"] if o[0] == "+"]

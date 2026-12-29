@@ -57,9 +57,13 @@ It has to be worth following. It tells **how the attack works**, step by step, a
 - At least one `blind` line, and it is honest: what no rule of the case can see.
 - 3 to 6 `first` lines, in the order in which you would do them, and at least one `never`.
 
-### 3b. The technical part (on trial)
+### 3b. How it really works (on trial)
 
-A case with `tools/deep/<date>.yml` gets a longer page: what is known, the timeline, how it works inside, false alarms, queries to copy, indicators and response. `2026-12-29.yml` is the first one, and it is a trial: do not write more of them until the author asks for it.
+The balance: the reader understands **why** the attack works, and does not get the whole file. A story without the mechanism looks like magic, and a list of everything is not read. Indicators, timelines, event tables and long queries stay on GitHub.
+
+`tricks` and `trick` lines in the film (format at the top of `generate_films.py`, model: `2026-12-29`) put 2 or 3 tricks between the animation and the signals. Each one explains one mechanism in 60 words at most, and says the trace that it leaves. With them, keep 3 signals, 2 blind lines, 3 or 4 first lines and 1 or 2 never lines: about five screens in total.
+
+It is a trial with one case. Do not add it to other cases until the author asks for it.
 
 ### 4. Words
 
