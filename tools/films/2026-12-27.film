@@ -51,18 +51,17 @@ h+eye
 k+eye
 = Fixed version confirmed. The key is still the old one.
 ~ A web server program that starts a shell, often with a pair of vbc.exe compiler processes near it.
+tricks One strange address, and the server obeys | Classic ASP.NET writes code and compiles it each time that it prepares a page. The attack slips its own line into that code.
+trick page | The address becomes code | To build a page, ASP.NET writes a small program and puts the path of the file in it. It cleaned the path badly, so a curly quote in the web address could close the text and start a new instruction. The server compiled it with the rest, as if it were its own. | vbc.exe, the compiler, started by w3wp.exe. Ordinary sites do it too, so look at what comes next.
+trick cmd | The web server starts typing | The code runs inside w3wp.exe, the process that serves the pages, with its permissions. No file has been uploaded. To give orders, it opens a command line and saves the answer in a temporary file, which it then reads through the web. | w3wp.exe opens cmd.exe, whoami or tasklist. A web server has very few reasons to do it.
+trick key | A key that outlives the update | ASP.NET signs its cookies and forms with a secret called the machine key. Whoever has it can write data that the server accepts as its own. The update closes the hole, and it does not change that key. | A findstr that looks for machineKey or connectionStrings in the web folders.
 signal cmd | The web server program starts a shell | Process creation on the web server | sigma/01, kql/k1 | Few websites need to run whoami or ipconfig. Some applications start a shell by design, so learn what is normal on yours.
 signal key | A search for machine keys | Process creation on the web server | sigma/02, kql/k1 | findstr looking for machineKey is what the attackers ran. An administrator who is changing the keys can do the same.
-signal file | Web shells and command results on disk | Web folders and C:\Windows\Temp | sigma/03 | The names to look for are _vti_ with six characters, and text files that begin with o_. Different attackers use different names.
 signal link | The request itself | IIS logs and network | kql/k2, suricata/nemesiis | A long path with a curly quote and pieces of code. A hit is an attempt and does not prove that the code ran.
-signal clock | Tasks that imitate the Edge updater | Process creation on the web server | sigma/04 | Some attackers use names like MicrosoftEdgeUpdateTask and four characters to come back. A task made without schtasks.exe is not seen.
 blind A key read from memory | PowerShell can read the keys from the running configuration and start no other program. No rule of the case sees it, so change the keys anyway.
 blind Requests that never reach the IIS log | Windows rejects many odd paths before IIS sees them. They are only in the HTTPERR log, and the log query does not read it. Search it by hand.
-first Compare the System.Web version of each server with the fixed versions. Limit access to the ones that are not fixed.
 first Search the IIS and HTTPERR logs from 8 December for the long path, and look for programs started by w3wp.exe.
 first Isolate the servers where code ran, and keep their memory and web folder.
 first Install the update and restart the server. Restarting only the site is not enough.
-first Remove web shells and tasks, or rebuild the server from a trusted image.
 first Change the machine keys, database passwords and cloud keys that the site could read.
 never Treat the update as the end of the response.
-never Use the status code to decide whether a server was broken into.

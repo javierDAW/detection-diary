@@ -57,19 +57,18 @@ d>w no "exact link"
 d>c no
 c+x
 ~ An archive called Information on the deceased, and soon after a PC that calls one rare name about every minute.
-signal mail | A link to the flood archive | Links in email | kql/k2 | The sender is real, so look at the link. This query looks for the name of the archive, also when the spaces are written as %20.
+tricks Why checking the sender was not enough | The usual advice is to look at who sends the message. Here the mailbox was real, and so was the website of the link. What was false came later, in the files.
+trick mail | A borrowed mailbox passes every test | Mail servers check that a message really comes from the domain that it names. They cannot know who was typing. A message from a government account that somebody has broken into is, for all those tests, a correct government message. | Nothing in the mail filter. The clue is the link: an archive on a site that has no relation with the sender.
+trick box | A box inside a box | The download was a TAR.GZ with a ZIP inside. Windows marks files that come from the internet, and asks before it opens them. Some programs do not copy that mark to the files that they extract, and a scanner that opens only the first box sees one more box. | One download, and then two extractions in a row on the same PC.
+trick mem | The tool never touches the disk | HEADACHE is only a messenger. It downloads the real tool, Sliver, wrapped so that it can run directly in memory. The antivirus that reads files has nothing to read. Sliver is free and public, so finding it does not tell you who is using it. | A connection to the same server about once a minute, on port 443.
 signal file | The archive is saved on a PC | Files on Windows | sigma/02, kql/k3 | It tells you who went further than reading the message. The name is easy to change, so finding nothing does not clear you.
 signal wave | A PC looks for the command server | DNS and network | sigma/01, kql/k1, suricata/stormbamboo | HEADACHE and Sliver use the same name. A hit is a reason to isolate the PC. Check the name again before you treat an old address as live.
-signal clock | One rare name, about once a minute | Proxy and firewall logs | | A person does not browse like that. No rule of the case measures the rhythm; the third hunt explains how to look for it.
 signal shield | A Defender program outside its folder | Processes on Windows | sigma/04, kql/k3 | This is from the July wave of the same group. The program is genuine, and it loads a false library that sits beside it.
 blind The real mailbox | The message comes from a real government account, and its address is not in the sources of this case. No rule can look for it by sender.
-blind The files inside the ZIP | Their names were not published in the sources we used, and we have no hashes. No rule names them.
 blind Inside the memory and the traffic | The rules see the name that Sliver calls. They do not see the program in memory, or the orders inside the connection.
 first Look in the mail for the link and the archive, and list who received it and who clicked.
-first Look for the command server in the DNS and proxy logs.
 first On each PC that appears, look for the archive and for what started from its folder.
 first Isolate the PCs with a confirmed contact, and save their memory before any restart.
 first Block the exact link and the command server.
-first Tell the real owner of the mailbox that it may be compromised.
 never Block the hacked Indian sites as a whole without checking. They are real sites that people use.
 never Trust a message only because it comes from a government address.

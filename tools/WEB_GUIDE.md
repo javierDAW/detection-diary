@@ -53,17 +53,25 @@ It has to be worth following. It tells **how the attack works**, step by step, a
 - Show evidence with `$`, `!` and `=`: what the defender would see at that moment.
 - One question in the middle, never on the last step. The wrong options are what a reasonable person would think. The reason after `||` teaches something.
 - `~` is the clue that gives the attack away.
-- 2 to 6 `signal` lines. Each one names what it looks like, where you see it, the rule that finds it and why. If no rule finds it, leave that field empty. Do not point to a rule that sees something else.
-- At least one `blind` line, and it is honest: what no rule of the case can see.
-- 3 to 6 `first` lines, in the order in which you would do them, and at least one `never`.
+- 3 `signal` lines, or 2. Each one names what it looks like, where you see it, the rule that finds it and why. If no rule finds it, leave that field empty. Do not point to a rule that sees something else.
+- 1 or 2 `blind` lines, and they are honest: what no rule of the case can see.
+- 3 or 4 `first` lines, in the order in which you would do them, and 1 or 2 `never`.
 
-### 3b. How it really works (on trial)
+### 3b. How it really works
 
-The balance: the reader understands **why** the attack works, and does not get the whole file. A story without the mechanism looks like magic, and a list of everything is not read. Indicators, timelines, event tables and long queries stay on GitHub.
+This is the heart of the page, between the animation and the signals. The balance: the reader understands **why** the attack works, and does not get the whole file. A story without the mechanism looks like magic, and a list of everything is not read.
 
-`tricks` and `trick` lines in the film (format at the top of `generate_films.py`, model: `2026-12-29`) put 2 or 3 tricks between the animation and the signals. Each one explains one mechanism in 60 words at most, and says the trace that it leaves. With them, keep 3 signals, 2 blind lines, 3 or 4 first lines and 1 or 2 never lines: about five screens in total.
+```
+tricks Why the second factor said yes | Nothing was broken here. Every system did what it was built to do.
+trick sms | A code works for whoever types it | (why it works, 60 words at most) | (the trace that it leaves)
+```
 
-It is a trial with one case. Do not add it to other cases until the author asks for it.
+- 3 tricks, or 2 if little has been published. Models: `2026-12-29` and `2026-11-25`.
+- Each one explains **one mechanism**: what the system expects, what the attacker does with it, and why nobody stops him. Name the technique if it has a name. Do not summarize the step again: the animation has already told it.
+- The trace is concrete: an event number, an operation, a file, a type of connection. If there is none, say so.
+- If something comes from another victim or another report, or it is general knowledge and not a fact of the case, the text says it.
+- Indicators, timelines, tables of events and long queries stay in the README on GitHub, and never on the page.
+- With the tricks, keep **3 signals, 2 blind lines, 3 or 4 first lines and 1 or 2 never lines**. The page is about 700 words.
 
 ### 4. Words
 

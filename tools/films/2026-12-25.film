@@ -64,20 +64,17 @@ a>o ask
 a>c no
 c+x
 ~ A download that starts from the Run box, and minutes later a program called vclreg.exe in the Themes folder.
+tricks Three reasons why nobody complained | A person pasted the command, the program had a real signature, and the thief never appeared as a file.
+trick cmd | The victim presses the button | The page shows a false check and asks the visitor to paste a text in the Run box. A browser cannot start a program on your PC, but you can. For Windows, it is an order of the user, and there is no download to warn about. | curl, bitsadmin or cmd started from the Run box. Windows also keeps the last ones in the RunMRU registry key.
+trick cert | A real signature on the wrong door | vclreg.exe is a genuine tool that loads the module it is given. The attacker changes its name, puts it beside his own module and asks it to load it. The signature says who made the tool. It says nothing about what the tool opens. | A signed program that runs from the Themes folder of a user.
+trick clock | The address changes with the calendar | The program works out the names of its servers from the date. The operator does the same sum and registers only the next one. If you block the name of today, in two days there is another. | Queries for names made of one or two words and four digits, on .com or .net, that nobody else in your network visits.
 signal cmd | A download that starts from the Run box | Process creation on Windows | sigma/01, kql/k2 | This is the first thing the attack does on the PC. A command can be written so that its text is hidden, so finding nothing does not clear you.
 signal app | vclreg.exe runs from the Themes folder | Process creation on Windows | sigma/02, kql/k2 | The signature is valid, so look at the folder and the name. Do not close the alert because the file is signed.
-signal file | The module or its start script is saved | Files on Windows | sigma/03, kql/k3 | The names are vclx370.dat, vclimg370.bpl and ThemeCache.cmd. On another PC, they can mean that the worm was used.
 signal key | A start entry called ThemeCache | Run key in the Windows registry | sigma/04, kql/k3 | It starts the backdoor again at sign-in. It is only the fallback method, so a PC without it can still be infected.
-signal wave | A PC looks for a published server name | DNS and network | sigma/05, kql/k1, suricata/suomirat | Three of the names now belong to researchers. A call to one of them does not reach the attacker, but the PC is probably infected.
-signal link | Rare names made of a word and four digits | DNS | kql/k3 | This is how you look for names that nobody has published yet. It is noisy: many harmless names look the same.
 blind The backdoor in memory | It is decrypted only there, and it can also run inside the Edge browser. A scan of the disk usually sees only the program that loads it.
 blind The names of tomorrow | New server names appear every two days. A list of known names is always late, and the search by shape is only a hint.
-blind The worm in action | It was not seen in use. The rules know the file names it would leave, but nobody has tested them against a real spread.
 first Search every PC for vclreg.exe in the Themes folder, vclx370 files and ThemeCache.
 first Search the DNS and proxy logs for the published names, and then for the shape of a word and four digits.
-first For each hit, find the website and the pasted command in the minutes before the first download.
-first Check the other PCs for files written to their Themes folder over the network.
 first Isolate the confirmed PCs and save their memory before any restart.
 first Rebuild each PC where the backdoor ran, and change the passwords and tokens that its user could reach.
 never Restart the PC before you save its memory.
-never Treat the six IP addresses inside the malware as its command servers. They are a list of things it watches for.

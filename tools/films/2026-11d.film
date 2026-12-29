@@ -42,16 +42,18 @@ a>m cmd
 m+evil
 n 5 minutes from GitHub to the safe
 ~ An application that signs in from an address where it does not live. Programs do not travel.
+tricks An employee that is a program | The stolen password did not belong to a person. That changes the rules.
+trick app | It has no phone | An application signs in to Azure with an identifier and a secret. As it is a program, nobody asks it for a second factor. The rules that you made for people do not see it either. Whoever has the secret is the application. | Sign-ins of a service principal from a new address. They are in another log, not in that of the users.
+trick repo | Deleting the file is not enough | Git keeps every version. If you upload a secret and delete it the next day, it is still in the history, and anybody can go back. Besides, robots copy the public changes in minutes. The only solution is to change the secret. | Errors 7000215 or 7000222: somebody tries an old or false secret.
+trick ai | It learns from the error | A script stops when a call fails. The agent reads the message, understands that it used a wrong version, corrects it and tries again in less than a minute and a half. That rhythm is neither of a person nor of a script. | A call that fails, and the same one, with one change, works seconds later.
 signal key | One address signs in as several applications | Entra sign-in log | kql/k1, sigma/01, sigma/03 | Each program has its own house. If three of them arrive from the same new address, somebody has their passwords. Remember that this log is separate from the one for people.
 signal data | A program asks for lists of keys | Azure activity log | kql/k2, sigma/02 | Operations that begin with "list" and give back passwords. Most of your applications never need them.
 signal clock | A call fails, and the same one works seconds later | Azure activity log | kql/k2 | A person takes longer, and a normal program repeats the same mistake. This one learns.
-signal bank | The safe is emptied, secret by secret | Key Vault log | kql/k3 | An application reads the two secrets that it needs. Reading them all is taking an inventory.
 blind The search in GitHub | It happens outside, and nobody warns you. Search for your own secrets before others do.
 blind The permits already given | They are valid until they expire, even if you change the password.
 first Look for the two published addresses in the sign-ins of applications, also in the failed ones.
 first Remove all the passwords and certificates of the affected application, also those that you did not add.
 first Review what it did in Azure, Key Vault, Storage and DevOps.
-first Change every secret in any safe that it could open.
 first Look for secrets in your public repositories, history included.
 never Delete the file from GitHub and call it solved. If it was public, it was read.
 never Rely on blocking two addresses.
@@ -96,9 +98,12 @@ x+evil
 v>x no
 x+x
 ~ AnyDesk on the list of safe mode. No legitimate installation of AnyDesk does that.
+tricks They prepared for your answer | The locker was stopped in time. What they had left before deserves a look.
+trick clock | The list of safe mode | In safe mode, Windows only starts what is written in a list of the registry. Your antivirus is usually not there. The attackers added AnyDesk. So you restart to clean, without protection, and they are already connected. | A new entry in SafeBoot\Network with the name of a remote control.
+trick drv | They cut the ears of the agent | Windows tells the security agent each time that a program starts. It is on a list of the kernel. With an old driver that has a flaw, the attackers erase it from that list. The agent is still running, and thinks that nothing happens. | havoc.sys, xhunter1.sys or another of the five drivers, on a server.
+trick fake | Names that you have already seen | The programs were called healthcontroller64.exe or svchelper.exe, and lived in folders of Chrome and VMware. You read the name, you recognize it, and you go on. What does not fit is the pair: that program does not belong to that folder. | An unsigned program in the folder of a known brand.
 signal lock | A remote control signs up for safe mode | Windows registry | sigma/01, kql/k1 | The key is SafeBoot, Network. Learn what is there on a normal computer: it is a short list.
 signal chip | One of five old drivers arrives on a server | Files on disk | sigma/03, kql/k2 | Microsoft publishes a list of dangerous drivers. Check that it is active, because it is not always.
-signal cmd | The database opens a shell | Processes on the SQL servers | kql/k3 | A database answers questions. New services and shells on that machine deserve a call.
 signal wave | A visit to the two command servers | DNS and network | suricata/lindnor, kql/k3 | One of them lives in Azure, so block the exact name and not the whole domain.
 blind How they entered | It is not known. Nor how they used the databases. If you find the back door, keep looking.
 blind The deaf agent | The console says that it is active. Look for agents that have been silent for hours, too.
@@ -106,7 +111,6 @@ first Look for the published files, starting with the SQL servers.
 first Check the safe mode list, and the accounts created in the last month.
 first Isolate the affected computers, and leave them on.
 first Check that the block on dangerous drivers is active.
-first Block the two command servers by their exact name.
 never Restart in safe mode to clean. That is where they are waiting for you.
 never Relax because nothing was encrypted. Someone was inside.
 
@@ -150,17 +154,19 @@ u>c wave
 u>c wave
 u>c wave
 ~ ftp.exe starting with an icon. An old program, and a kind of file that is not for it.
+tricks Old tools that nobody watches | There was no virus in the first steps. Windows already had everything.
+trick cmd | ftp can also give orders | The ftp program reads a list of instructions from a file. If a line begins with !, ftp passes the rest to Windows, to run it. It is a convenience from another time. The attackers write their list there, and the process that you see is Microsoft's. | ftp.exe that starts cmd.exe, curl or schtasks.
+trick img | The ending is only a name | The list is called icon.ico. For you and for many filters it is a picture. But ftp does not look at the ending: it opens it as text and reads the lines. The ending says what the author wants you to think. | An .ico file that contains words.
+trick box | A disk inside an email | Another of the traps was a virtual disk, a VHDX file. You open it with a double click, and a new drive appears. The mark "this came from the internet" does not always pass to the files inside, and without it Windows does not warn. | A new drive letter just after opening an attachment.
 signal cmd | ftp.exe opens an .ico file or starts other programs | Processes | sigma/01, kql/k1 | Ask yourself when somebody in your company last used it. If the answer is never, you can block it.
 signal clock | An update task that Microsoft did not create | Scheduled tasks | kql/k3 | Look at what it runs, and not at what it is called.
 signal pkg | An installer called Visa_Details or Imp_Details | Processes | sigma/02, kql/k1 | It is the other version of the trap. The names have worked for this group, so it repeats them.
-signal wave | A visit to one of the eight domains | DNS | sigma/03, kql/k2 | It is good for looking back ninety days. New campaigns will have others.
 blind The container | The virtual disk or the compressed file hides the content from many mail filters. No rule of the case looks inside.
 blind The small deleted files | They are created, sent and deleted. If you do not record file activity, they were never there.
 first Look for computers where ftp.exe, those installers or the spy have run.
 first Isolate them from the network, and leave them on.
 first Save the message with its attachment, and block the sender.
 first Write down processes and tasks before you clean.
-first Check the domains again, and then block them.
 never Judge a file by its icon or its last three letters.
 never Leave on every computer old tools that nobody uses.
 
@@ -209,16 +215,18 @@ c>x data
 > None of those three flaws was secret. All of them had a fix. The phone was missing the update.
 c+eye
 ~ A phone that talks to port 8881 after visiting a normal website. Browsers hardly ever use that port.
+tricks A trap that chooses | The websites were real. The poison came with a piece that others had made.
+trick page | You also load the others | A website asks for scripts of other companies: a visit counter, a chat, some adverts. They run with the same permission as its own. The attackers changed the file of the counter for some days, and all its customers served the trap without touching anything. | A known script that, that week, loads another one from a new domain.
+trick eye | First it asks, then it attacks | Before anything, the page checks hundreds of details: model, system, screen, language. With them it knows if you are an old phone or a laboratory. If you do not interest it, it answers with nothing. That is why "I visited it and it is clean" does not prove much. | A long series of questions from the browser and a very short answer.
+trick cookie | The session travels, the password stays | On the old iPhones it copied the cookies: the notes that say "this person has already signed in". They work on another device. Updating the phone closes the flaw, and does not cancel the notes that have already gone. | The same session, from a new device or country.
 signal wave | A phone talks to a strange port after a visit | Proxy and DNS | sigma/01, kql/k1 | It is the sign that the data has left. It only works if the phone goes out through your network.
 signal link | The visit counter, and seconds later another loader | Proxy | sigma/02, kql/k2 | The two addresses within two minutes, between 27 August and 3 September, are the exact footprint of the trap.
 signal web | Your own website receives questions about the device | Web log | sigma/03 | This one is for whoever has a website: maybe the trap was on yours.
-signal ph | There are phones with the old versions | Software inventory | kql/k3 | It is not an attack, but it is the list of those who could have fallen.
 blind The phone on its own network | On mobile data, you see nothing of all this. For many phones it is the usual case.
 blind The empty answer | If you visit the page to check it from your laptop, it will say that it is clean.
 first Look for the domains and port 8881 in the last 90 days.
 first For each hit, see the model and the version. Only the old ones could fall.
 first Take the access away from that phone, and close its sessions.
-first Check if your website loads that script, or any other that you do not control.
 first Demand an updated version to enter the company.
 never Say that a website is clean because you visited it and nothing happened.
 never Leave the updates of the phones to the good will of their owners.
@@ -260,6 +268,10 @@ f>h data
 h+ok
 n 3 cold stores affected
 ~ Two measurements of the same thing that do not agree. The one that nobody can change from a distance is right.
+tricks The quietest way of doing damage | To stop a machine is to ask for help. To move a limit is to make it be silent.
+trick clock | The alarm believes the number | An alarm is a comparison: if the temperature passes this, sound. The attackers did not touch the thermometer or the siren. They changed "this". The plasma warms up, and for the controller everything is in order. | A limit that nobody has asked to change, far from the usual one.
+trick eye | Two that do not know each other | The blood bank had its own monitoring, apart from the freezer's. The attacker changed one, and the other complained. If both had taken the data from the same controller, nobody would have noticed. | A difference between two measurements of the same thing.
+trick ctl | The supplier's door | These controllers are looked after from a distance, so many had a web page on the internet. It is not known how they got in. But the first question is always the same: who needs to reach this page, and from where? | A visit to the page of the controller that is not from the maintenance company.
 signal link | Someone who is not from maintenance reaches the controller | Firewall and network | sigma/02, kql/k2 | These machines receive few visits, and always from the same people. The list fits on a piece of paper.
 signal key | The supplier enters at an odd hour or from another country | Sign-in log | kql/k3, sigma/03 | Agree on a time for maintenance. Then everything outside it is a question.
 signal web | Strange requests to the web page of the controller | Web log | sigma/01, kql/k1 | These are the ones for a known brand of controllers. For the blood bank, nobody has confirmed the model.
@@ -269,7 +281,6 @@ first Go with a thermometer in your hand, and compare it with the screen.
 first Move what is most delicate if they do not agree.
 first Take the controllers off the internet without turning them off.
 first Export the limits, and compare them with the last good copy.
-first Save the logs, and warn the supplier and the authorities.
 never Rely only on the alarm of the machine that has been changed.
 never Turn off the controller. The cold also depends on it.
 
@@ -313,16 +324,18 @@ e>u cmd
 u>r ask
 r+alarm
 ~ "Accepted password" for an account that has no password. That line cannot exist.
+tricks Two meanings for the same sign | Each part of the system was right. They did not agree on what a star was.
+trick lock | The star that locks | Linux does not keep your password: it keeps the result of a calculation. When you enter, it repeats it and compares. If you want nobody to enter with a password, you write a star there, because the calculation never gives a star. | Accounts with only a * in /etc/shadow. It is normal in accounts with keys.
+trick no | The star that means error | The calculation of Alpine does not accept more than 256 characters. When it receives them, it returns an error, and it was written with a star. SSH did not ask if it was an error. It compared: star and star are equal. Come in. | "Accepted password" for an account that has no password.
+trick box | Only in some Linux | The big systems use another library, which does not do that. Alpine is small, and that is why it is in many containers and devices. You may have it without knowing it, inside an image that somebody else made. | Containers with their own sshd. Updating the machine does not update them.
 signal key | A password accepted for an account that has none | Sign-in log on Linux | sigma/01, kql/k1 | It is an impossible sentence, so it is almost perfect as a signal. You need to write down which of your accounts have no password.
 signal clock | Many failures and, suddenly, a success with a password | Sign-in log on Linux | kql/k3 | It also finds many other attacks, so it will be useful after this one is forgotten.
 signal crate | Containers with SSH inside | Processes | sigma/03, kql/k2 | They are often made with Alpine, and nobody counts them as servers.
-signal adm | The alpine account becomes root | Processes on Linux | sigma/02 | It is a guess about the next step, and not something that has been seen.
 blind The length of the password | The log says who tried and whether they got in. It does not say that the password had 257 letters.
 blind Small devices | Routers and boxes with a small Linux may have the same flaw, and they do not send their logs to anyone.
 first Find your Alpine systems and small devices that have SSH.
 first Turn off sign-in with a password where it is not needed.
 first Look for accepted passwords on accounts without a password.
 first Install the fix, and restart the service.
-first Check the version that is running, and not only the installed one.
 never Forget the containers. They have their own copy of the program.
 never Take a success as good because the password was "correct".

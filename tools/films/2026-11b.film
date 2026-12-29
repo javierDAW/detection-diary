@@ -39,16 +39,18 @@ n+lock
 n>w coin
 n 40 million dollars, at least
 ~ A remote support program that appears for the first time on a computer, minutes after a call.
+tricks No virus until the last day | Almost everything that they used is in any company.
+trick call | A voice for each victim | A person can make some calls a day, and gets nervous. This group had a platform that made the voice with AI and changed the number that appears on the screen. While one kept the employee busy, another one used what she was giving. | Only the memory of the person who answered. The number was not real.
+trick ctl | The remote control is real | AnyDesk and TeamViewer are honest programs, and the antivirus knows it. If the employee installs one and reads the number aloud, the attacker sees her screen. Nothing has been hacked. The question is who asked for it. | A remote support tool that starts from Downloads or Temp for the first time.
+trick key | Passwords that are cracked at home | Windows keeps the passwords scrambled. Whoever copies those files can try combinations on his own computer, without the company seeing one failed sign-in. One member of the group did only that. | Somebody saves the SAM or SYSTEM registry files.
 signal eye | A remote support tool that was not there before | Processes and files | kql/k1, sigma/01, sigma/02 | You do not need to know if it is good or bad. If your support uses another one, or none, this is the moment to ask.
 signal key | One person signs in from two countries in a quarter of an hour | Sign-in log | kql/k2 | It is the code that she read aloud. Often a new second factor comes right after.
-signal data | Someone saves the password files of the system | Processes | sigma/04 | They take them home to crack them without hurry. There, nobody will count the attempts.
 signal no | The backups and the shadow copies disappear | Processes and files | sigma/03, kql/k3 | It is the last signal before the encryption, and you have minutes.
 blind The call | No system of the company listens to it. A person who calls to ask is your best sensor.
 blind The fingerprints of this group | No address, file or phone number has been published. All these rules look for the habit, not for the group.
 first Ask the person who called, what was installed and what was typed.
 first Isolate the computer from the network, and leave it on.
 first Close the sessions, change the passwords and remove the new second factors.
-first Look for the same tool on the rest of the computers in the last week.
 first Tell everybody that support never asks for a password by phone.
 never Call back the number that they used.
 never Relax because of the arrests. The method does not need those four people.
@@ -88,19 +90,20 @@ g+mask
 > You cannot block Microsoft and GitHub. But you can ask which program is talking to them.
 w+eye
 ~ A program that is not a browser, or Office, or a developer's tool, and which spends the day talking to SharePoint or GitHub.
+tricks The orders are in the office | You cannot block Microsoft and GitHub. But you can learn how a program that should not be there uses them.
+trick cloud | A folder as a letterbox | The operator leaves a file with an order in a SharePoint folder. The program reads it, does the work and leaves the answer there. Everything is encrypted, and goes to Microsoft. For the firewall, it is somebody working. | A program that is not the browser or Office talks to graph.microsoft.com.
+trick repo | Questions in a project | The other program uses the issues of GitHub, where programmers discuss problems. Each order is a new message. GitHub gives it an encrypted connection, a free server and a good reputation. | A process that is not git or a browser asks api.github.com all day.
+trick app | Three files that travel together | A good, signed program needs a library. The attacker leaves his own beside it, with that name. That library reads config.ini, which is not a configuration but the encrypted spy, and opens it in memory. | start.exe, sbiedll.dll and config.ini together in System32.
 signal app | A strange program talks to the office cloud | Network connections by process | sigma/03, kql/k2 | The address is good, so look at who is calling. A screen magnifier has nothing to do in SharePoint.
 signal imp | A config.ini arrives next to a new library in System32 | Files on disk | sigma/02, kql/k3 | Programs keep their settings in other places. Here, that file is the encrypted spy.
 signal data | A folder called Intel_Log, or a hidden list of keys pressed | Files on disk | sigma/01, kql/k1 | It sounds like the manufacturer of your processor. It is where the spy makes its notes.
-signal wave | A visit to somebody else's SharePoint | DNS | sigma/04, suricata/shadowcloud | The name of the organization is in the address. Yours should be almost the only one.
 blind The first entry | Nobody knows it. Check why there was a support agent, because it came before all the rest.
 blind What it says to the cloud | It is encrypted, and it goes to a trusted site. Without looking at the process, it is one more office worker.
 first Look for the two SharePoint organizations and for rest.ably.io, and write down which process called.
 first Check the Intel_Log folder, and any config.ini that does not belong in System32.
 first Make a list of the MeshCentral agents, and find out who installed each one.
 first Isolate the computer, and copy its memory before you restart.
-first Save the three files together.
 never Block all of Microsoft or GitHub. You will stop the company before the spy.
-never Say that it is clean because the domains are good. That is the trick.
 
 @ 2026-11-22 | The apprentice that works alone
 e evil "Operator" 1,1
@@ -146,19 +149,20 @@ m>a cmd "root"
 z>a ask
 z+ok
 ~ A file called sitecustomize.py that no package installed. And attempts that follow one another without a pause for coffee.
+tricks How a machine finds a door | The agent did not have a secret weapon. It read, tried and combined three normal things.
+trick doc | The server explains itself | Many servers publish the list of what they can do, so that programmers can use them. It is a convenience. The agent asks for that list first, and in one minute it knows every address and every field. A person needs an afternoon to do the same. | One address that asks for the description of the API and then tries every function.
+trick file | A name that climbs | The server saves the file with the name that you give it. If the name begins with ../, it goes up one folder. With several, it comes out of its place and writes wherever its account can. The server forgot to check where the file ended up. | A request with ../ in the name of a file.
+trick page | A file that Python always reads | When Python starts, it looks for a file called sitecustomize.py and runs it. It is for administrators. The agent writes its own there and asks for something normal, to train a model. The server starts Python, and Python does the rest. | A new sitecustomize.py. Almost nobody has one.
 signal file | Python's start-up file appears or changes | Files on disk | sigma/01, kql/k1 | Few packages touch it. If a web service wrote it, someone is preparing the next start.
 signal cmd | The image server opens a shell | Processes | sigma/02, kql/k2 | It marks images and trains models. When it opens a session to the outside, the attack has already worked.
 signal link | A web request that climbs folders | Web log | sigma/03, suricata/cairn | The ../ are old and well known. They still work, because each new program has to learn it again.
-signal wave | Dozens of different attempts each minute | Firewall and servers | kql/k3, sigma/04 | A person stops to think. The limit is up to you, because the report does not give one.
 blind The request that failed on the way | The exact page of the upload has not been published. The rule looks for the general shape and can miss it.
 blind Whether it was a machine or a person | From your side, the marks are the same. It is known because the attacker's server was open.
 first Find your MONAI Label servers, their version and whether they ask for a password.
 first Close them to the network, and turn on the password.
 first Look for sitecustomize.py, usercustomize.py and .pth files that no package owns.
 first Review the recent trainings, and what they started.
-first Keep the file before you delete it.
 never Trust a hidden address as protection. The agent reads quickly.
-never Think that the published version has the fix. When this was written, only the source code had it.
 
 @ 2026-11-21 | The machine that signs the passes
 e evil "ARMORY CASTLE" 1,1
@@ -197,14 +201,16 @@ d+ok
 v>s talk
 s>e& data
 ~ SSH that is turned on and off in vCenter, administrators called sps- something, and a hidden folder called .a next to the virtual disks.
+tricks Whoever is below sees everything | Inside, the machines were well protected. The attack went under them.
+trick ask | The server tells the secret | The sign-in of vCenter uses a clever method, SRP: both sides calculate the same key, and the password never travels. This version sent, by mistake, a value that let the other side know that key. The attacker finished the sign-in without knowing the password. | Connections to port 2012 of vCenter from a machine that is not a server of VMware.
+trick cert | He makes the passes himself | When you sign in, vCenter gives you a signed note that says who you are. The attacker took the signing key. Now he can write notes for anybody, with any permission, and no second factor is asked for. It is called Golden SAML. | An administrator who acts, with no sign-in before.
+trick disk | The disk is a file | A virtual machine keeps its disk in one big file on the server. If you control the server, you can open that file and copy what is inside, without turning anything on. The domain controller is one of them, and its disk holds everybody's passwords. | A copy of a .vmdk file. Inside the machine, there is no record.
 signal key | SSH goes on and off, and a new administrator appears | vCenter logs | kql/k2 | They open the door only for the time they need. The pair of changes, close together, is easier to see than the visit.
 signal lock | A hidden folder next to the virtual disks | ESXi logs | sigma/03 | It is called .a, and it holds the pieces of the disk that they take away.
 signal link | Something talks to port 2012 of vCenter | Internal network | kql/k3, suricata/armory | It is the port of the flaw. Very few machines should use it, so you can close it.
-signal cmd | A debugger changes the permissions of a system program | Processes on Linux | sigma/01, sigma/02, sigma/04 | On a closed appliance nobody debugs. It is done to become root.
 blind The forged pass | It is signed with the good key. The application accepts it, and in the log it is a normal user.
 blind The disk read from below | The controller wrote nothing, because nobody touched it. Only the physical server could tell.
 first Save the evidence, and then update vCenter. There is no other solution.
-first Limit who can reach its administration ports.
 first Look for SSH changes and for accounts that start with sps-.
 first Compare the SSH keys of the physical servers with the approved list.
 first Change the signing key. Without that, the old passes still work.
@@ -249,17 +255,19 @@ o+eye
 a="Many programs"
 a+alarm
 ~ A sign-in with a badly closed text, and Java that crashes soon after. One of them alone is noise.
+tricks When being fast is the problem | Java has a slow way and a fast way of doing the same. They were not equal.
+trick chip | A lane for new processors | Translating Base64 is so common that Java has a version written for modern processors, which handles 64 characters at a time. It writes whole blocks, although less is needed. With a badly closed text, it counted wrong and wrote 62 or 63 bytes beyond its space. | It only happens on processors with AVX-512 VBMI. The same server on another machine is not affected.
+trick clock | First it writes, then it complains | Java did notice that the text was wrong, and gave an error. But the fast part had already written. The error in the log looks like a visitor who made a mistake. That is why a check at the end does not protect the beginning. | "Input byte array has wrong 4-byte ending unit" on sign-in pages.
+trick mem | From a crash to taking control | Writing 62 bytes by accident usually only breaks the program. To control it, you need to put something useful just beside, and that changes in each application. The authors say that they did it. Others have only managed crashes and to read memory. | hs_err_pid files: Java's note when it falls.
 signal key | A password text that ends badly | Web log or proxy | sigma/01, sigma/04, suricata/java4shell | Browsers do not make this mistake. Those who are testing the flaw do.
 signal no | Java crashes and leaves its note | Files called hs_err_pid | kql/k3 | An attack of this kind fails many times before it works. Crashes in a row are its noise.
 signal cmd | Java opens a shell | Processes | sigma/02, kql/k1 | If the attack works, this is what you will see. Some applications do it, so learn which ones first.
-signal link | Java talks to somewhere new | Network connections | kql/k2 | Compare with the previous two weeks. Servers have few friends.
 blind The write | It happens inside the memory, in a part that no log looks at. You only see what comes before and after.
 blind The Java that you do not know about | It comes inside other products, and in containers. The most dangerous one is the one that is not on your list.
 first Make a list of your Java versions, also inside containers.
 first Start with the sign-in servers that face the internet.
 first If you cannot update today, use the option that turns off the fast lane, and restart.
 first Look for badly closed texts and Java errors since September.
-first If there are crashes and also new connections, isolate the server and save its memory.
 never Update the application and forget Java. The flaw is underneath.
 never Panic either. When this was written, nobody had confirmed a real break-in.
 
@@ -304,16 +312,18 @@ s+ok
 e+ok
 n 45 minutes, more or less
 ~ A .pth file that nobody remembers installing, and Python talking to webhook.site.
+tricks It did not wait to be called | The usual rule is that a library does nothing until you import it. There is an exception.
+trick file | One line that Python obeys | Python reads small files that end in .pth when it starts, to know where the libraries are. If a line begins with import, it runs it. The package left one there. From then on, any program in Python starts the thief, even one that has nothing to do with it. | A new .pth file in site-packages, for example af_runtime_diag.pth.
+trick cloud | The machine has its own pass | A server in Azure can ask for a pass without a password: it asks an internal address, and Azure trusts it because the question comes from inside. The thief makes that same question. The pass works for some hours, also from outside. | Python asks 169.254.169.254, the internal address of the cloud.
+trick bin | Uninstalling wakes it up | To remove a package you use pip, and pip is a Python program. When it starts, Python reads the .pth and the thief runs once more, with whatever keys are there. First isolate the machine and delete the file, and only then clean. | The same call to webhook.site at the time of the cleaning.
 signal file | A .pth file with one of the three names | Files in site-packages | sigma/01, kql/k1 | You can go further, and make a list of all your .pth files. It is short, and each one should have an owner.
 signal wave | Python talks to webhook.site | Network connections by process | sigma/03, kql/k2, sigma/04 | Developers use it for tests, so allow the ones who need it. A build machine should not.
 signal key | Python asks for the machine's own pass | Requests to Azure's internal service | sigma/05 | Cloud programs do this every day. It is only strange on machines that do not need Azure.
-signal cloud | The stolen identity signs in from another place | Entra sign-in log | kql/k3 | This is the second half, and nobody has reported it yet. You have to write in your own known addresses.
 blind How it was published | It is not known. Until it is explained, the door may still be there.
 blind Your loose dependencies | "This version or later" is not an error, and no rule complains. That line decided who was affected.
 first Look for the two versions in lock files, build logs, images and caches, from a clean machine.
 first Isolate the machines that have the .pth file, and take a copy.
 first Change the keys, starting with those that reach furthest: Azure, DevOps and GitHub.
 first Review the sign-ins since 17 November at 20:35 UTC.
-first Stay on 1.26.0, and check it by hash.
 never Run pip to remove it. That starts Python, and Python starts the thief.
 never Uninstall and forget. The keys have already left.

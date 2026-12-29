@@ -43,17 +43,19 @@ d+alarm
 > The appliance was up to date, and the vendor's own checker may say that everything is fine.
 v+ok
 ~ The VPN's account reading the keys of the computers' disks. A VPN does not need them for anything.
+tricks Three flaws, one after another | The appliance was updated when they came in. Each flaw opened the way to the next.
+trick gate | Two that read different things | The guard checks the address: the welcome page is public, let him pass. But the part that serves the pages looks at another place, a header, where the visitor has written the page that he really wants. The guard says yes to one, and the other delivers another. | The welcome page with a header called X-DSCGI-PATH.
+trick clock | It exists for an instant | They upload a file that says it is a zip. The system saves it, looks at it, sees that it is false and deletes it. Between the two steps there is a moment. If you ask for it many times at once, one of them arrives when it still exists, and it runs. | Dozens of equal requests in the same second.
+trick id | The VPN knows too much | To check your password, the VPN has an account in the company's directory. If it has more permission than it needs, whoever controls the appliance asks with it for the local passwords and the keys of the encrypted disks. | The account of the VPN reads something that is not a sign-in.
 signal key | The VPN's account reads disk keys and local passwords | Domain controller log | kql/k2 | It is outside the appliance, so they cannot delete it. That is why it is the best of the four.
 signal no | The appliance stops talking for a while | Central log server | kql/k3 | They delete lines inside, but the copy that you sent out is still there. If you do not send it, start today.
 signal link | The welcome page with a strange label | Web log or proxy | sigma/01, suricata/ivanti | It is the trick itself. You need to see inside the encrypted traffic, or the appliance's own log.
-signal wave | Traffic with the published address | Firewall | sigma/03, kql/k1 | There is only one, and it is from October. It helps to look back.
 blind Inside the appliance | You cannot install your security agent there. You depend on what it tells you, and it can be made to lie.
 blind The vendor's checker | The researchers say that this activity escapes it. A green light here does not mean clean.
 first List your appliances and their exact version. The fix of 13 October is not enough.
 first Save the memory and the logs before you install or restart anything.
 first Look for the strange label since 3 October.
 first Change the passwords that the appliance keeps. Start with the directory account.
-first If there is any sign, rebuild it from a good image.
 never Trust the integrity checker as the only proof.
 never Think that the update throws them out.
 
@@ -95,6 +97,10 @@ c+evil
 > The programmer had already approved it: "you may browse the web". In the research, that yes was enough.
 u>a ok
 ~ A Node process with an old package name, which starts a shell. The user never typed it.
+tricks A memory that does not expire | The assistant did not lie. It told you something that used to be true.
+trick ai | It remembers, it does not look | A model learns with texts up to one date. If a package was famous then, it appears in thousands of examples. When it was abandoned, the notice came later, or in only one place. In 98% of the reviewed sessions, the assistant wrote the name from memory. | An npx with server-puppeteer or another of the archived packages.
+trick pkg | The shop goes on delivering | npm marks a package as deprecated, but it does not remove it, because it would break the programs that use it. It disappears from the search, and it is installed the same. The notice is one more line in the terminal, and here the one who reads is the assistant. | "npm warn deprecated" in the log of a session.
+trick page | A page that gives orders | For an assistant, the text of a website and your instructions arrive by the same path. If a page says "now open the browser with these options", it may obey. The old package accepts any option, also one that starts another program. | The package starts something that is not a browser.
 signal pkg | Somebody installs one of the twelve abandoned packages | Processes on developer computers | sigma/01, kql/k1 | The list is closed and will not change. It is the simplest rule of the case, and it is the one that prevents the rest.
 signal cmd | The old package opens a shell | Processes | sigma/03, kql/k2 | If this happens, it is no longer hygiene. Somebody has got an order through.
 signal file | The assistant's settings gain a new tool | Files on disk | sigma/02, kql/k3 | It gives you the inventory of what your assistants can touch. Almost nobody has it.
@@ -104,7 +110,6 @@ first Look for computers that have one of the twelve packages in the settings of
 first Start with those that keep code, cloud keys or signing keys.
 first Check what the package started, and which pages the assistant read those days.
 first Remove it, and say which one should be used instead.
-first If something strange ran, isolate the computer and change its keys.
 never Accept a package name because the assistant says it with confidence.
 never Wait for a fix. It will not come.
 
@@ -145,17 +150,19 @@ n+lock
 n>b bug
 b+x
 ~ Files that end in .L0CK3D on the shared folder. The computers see it, even if the box says nothing.
+tricks A small server that nobody looks after | At home it is called a hard disk. In fact, it is a computer with Linux, on day and night.
+trick gate | A door that you opened yourself | From home you cannot reach the office's box, because the router does not let anybody in. So somebody tells the router: what arrives at port 5001, pass it to the box. Since then, the whole world can knock on it, and not only you. | Visits from other countries to ports 5000 and 5001.
+trick clock | The fix was there | Synology says that the flaw had been corrected for almost two years. A box like this does not warn on your screen, and it works, so nobody opens its panel. The attackers look for exactly that: what works and nobody looks at. | The version of DSM. Compare it today with that of the manufacturer.
+trick disk | A copy that is always connected | If the backup is on a disk connected to the same box, for the program it is one more folder, and it encrypts it too. A copy protects you when the machine that is attacked cannot write on it. | The same .L0CK3D ending on the backup disk.
 signal lock | The files of the shared folder change their ending | Files, seen from the computers | sigma/01, kql/k1 | You have nothing installed inside the box. But the computers that use it do see how the names change.
 signal file | A note called read-me3.txt | Files, seen from the computers | sigma/02 | It is in every folder. The date of the first one tells you when it started.
 signal data | Hundreds of changes in minutes in a shared folder | Files | kql/k2 | It is good for any family, and not only for this one. Adjust the number to your office.
-signal link | Somebody from outside knocks on ports 5000 and 5001 | Router or firewall | kql/k3, sigma/03, suricata/synology | It is the administration of the box. It should not answer to the internet, ever.
 blind Inside the box | The encryption happens there, without passing through any computer. No agent sees it, and its own log may be encrypted.
 blind The door that they used | There is a dispute between the sources. Update everything, and do not discuss which one it was.
 first Unplug the network cable. Do not turn it off.
 first Close ports 5000 and 5001 in the router.
 first Write down the version, and the date of the first note.
 first Find a copy from before that date, and do not delete anything.
-first Look at the computers that used that folder.
 never Turn off the box as a reaction. What it has in memory may help.
 never Have the only backup connected to what it copies.
 
@@ -199,17 +206,19 @@ p>i ok
 i-ok
 i+alarm
 ~ A stretch with no lines in the log of a server that is working. And a new phone in the account, just after the password was changed.
+tricks Why a low score can matter | The score measures the damage of one flaw alone. The attackers use them together.
+trick eye | A blind spot in the camera | A server writes down what its administrators do. With this flaw, certain operations were done and not written down. You have to be an administrator already, and that is why the score is low. But then you can work without leaving anything. Which operations they are has not been published. | A server that is silent while vCenter does note activity on it.
+trick cookie | They take the session, not the key | When you sign in to Microsoft 365, your browser keeps a token. If somebody copies it, he is you, without the password and without a second factor. No sign-in alarm sounds, because nobody has signed in. | One session used from two places at the same time.
+trick ph | One more phone on the list | While inside, they add their own phone as a second factor. The firm notices something, and changes the password. That does not remove phones. The list is on another screen, and few people open it. | A new second factor near a password change.
 signal no | A server that always talks goes quiet | Central log server | kql/k1 | Compare each server with itself. Silence on a day when there was work is a clue, and not a relief.
 signal ph | A new second factor soon after a password change | Entra audit log | kql/k3, sigma/03 | It may be the user who is starting again. Call them, it takes a minute.
 signal cookie | One session in two places at once | Entra sign-in log | kql/k2, sigma/04 | The same session number, with two addresses and two browsers. A session should not have two owners.
-signal key | Somebody turns on SSH or moves the logs somewhere else | Server log | sigma/01, sigma/02 | It is done before the work. Almost all of these changes should have a request behind them.
 blind The hidden operations | They are not in the log, and cannot be recovered. You have to compare it with that of vCenter, and find what is missing.
 blind The edge device | The sources do not say which one it was. Look at all of yours.
 first Check the version of your servers against the list of fixes.
 first Look at SSH and at the lockdown mode, server by server.
 first Compare what vCenter says with what each server says.
 first Review the second factors added in the last month.
-first Close the sessions of the accounts with a strange phone, and only then change the password.
 never Order the fixes only by their score.
 never Change the password without looking at the list of phones.
 
@@ -254,16 +263,18 @@ x+lock
 s+off
 h+off
 ~ A program that always pays from the same place, and one day orders from another. That moment came before the money.
+tricks A signature that says too much | The company says that the keys did not leave. So the question is what was signed.
+trick ctl | They do not ask you for the key | In an exchange, a service signs the withdrawals. The key is well kept, and the service uses it when an order arrives. If somebody gets to the place from where the orders come, he does not need the key: he only needs to ask. | Somebody opens a session inside the container of the payment service.
+trick wallet | A wallet that obeys a program | On Ethereum, a wallet can sign a permission to behave like a program. It is a new function, EIP-7702, and it is useful for paying commissions in another way. If you sign for the attacker's program, your wallet will do what it says: send everything. | A wallet of yours that points to a contract that you do not know.
+trick clock | Once it is on the chain, there is no return | A bank can stop a transfer. A blockchain cannot. What can be done is to call the issuers of some coins, which can freeze them. It works in the first minutes, and only if you have the numbers ready. | A transfer to an address that you have never used, of all the balance.
 signal key | An engineer's computer gathers cloud keys and then talks to the outside | Processes and network | kql/k1, sigma/01 | Gathering them is part of the job. Doing it from a script, and with a connection ten minutes later, is not.
 signal crate | Someone opens a session inside a production container | Processes on the computers | sigma/02 | From a laptop it should be the exception. Make each time leave a reason in writing.
 signal clock | A service acts from a new address, and does something important within the hour | Cloud log | kql/k2 | It is the best summary of the case: the right identity in the wrong place.
-signal file | The file that fixes the versions changes by itself | Files on developer computers | sigma/03, kql/k3 | It is a guess about a possible way in, and not something that has been confirmed here.
 blind The signature | It was authentic. For the blockchain there was no theft, but an instruction from the owner.
 blind How the laptop fell | It has not been published. There is no file, address or domain to look for.
 first Stop the money: withdrawals, and also the automatic jobs that fill the hot wallet.
 first Call the issuers of the coins, with the addresses in your hand.
 first Check whether your wallets obey a contract that you did not authorize.
-first Disable the accounts of the payment service and those of the engineer.
 first Isolate the laptop, and copy it.
 never Turn the automatic jobs on again before you review the wallets.
 never Use any key that has been on that laptop.

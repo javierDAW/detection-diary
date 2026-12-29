@@ -1,20 +1,26 @@
 # What the reader does after each December film: signals, blind spots, first steps
 @+ 2026-12-01
+tricks A session that nobody opened | The way in deserves an explanation, because installing the fix was not enough.
+trick db | A question inside another question | Metabase draws charts from databases. A flaw let anybody add his own order to one that the program sends to its database. He did not read the password. He wrote a new line in the table of open sessions: "this one is an administrator". | A session in the table of Metabase with no sign-in before it.
+trick clock | The fix does not read the list | The update repairs the hole, and leaves the table as it was. The invented session is still valid until somebody deletes it or the service restarts. For Metabase it is one more administrator who has not closed the window. | Administrator queries after the update, from an unknown address.
+trick shield | One order for all the computers | In a Windows domain, a group policy tells every machine how to configure itself. It is the normal tool of the administrators. He made one that turns Defender off. It is not an attack on each computer: they obey. | A new policy that changes Defender. Few people should touch that.
 signal cert | A policy turns Defender off for everyone | Domain controller and policy changes | kql/k2 | One change in one place, and every computer obeys. Policies that touch the antivirus should be rare enough to check one by one.
 signal cmd | Something deletes the Veeam backup files | Process list on the backup server | sigma/01, kql/k3 | This was the order of the attack: first the backups, then the encryption. The deletion is the last warning you get.
-signal data | A server uploads files to a storage account that is not yours | Process list and outgoing traffic | sigma/04 | AzCopy is a real Microsoft tool, so nobody blocks it. Look at the destination, and at who has a reason to use it.
 signal bug | The analytics server opens a shell | Processes started by Metabase | kql/k1 | Metabase draws charts. When its process starts a command line or a tunnel, somebody else is typing.
 blind The theft of passwords | The dumps of accounts and domain secrets are in the story, but no rule of this case is written for them. If you find this group, assume that they have them.
 blind The notes of the AI assistant | OpenCode was working on the attacker's side. Your logs see the commands that it helped to write, not the assistant.
 first Find every Metabase that can be reached from the internet. Save its session table, and then restart it.
 first Check the backups: deleted files, job history and copies that cannot be changed.
 first Export the domain policies that touch Defender before you undo them.
-first Look for AzCopy and for uploads to storage that is not yours.
 first Demand a second factor on the VPN, and disable guest and default accounts.
 never Restart the domain controllers before you save the evidence.
 never Block the published addresses and call it done.
 
 @+ 2026-12-02
+tricks What did you say yes to? | The box was well closed. The problem was the note where your answer was written.
+trick box | The key is not in the box | An AI agent works in a closed virtual machine, and only sees a false key. When it calls the provider, a proxy outside changes the false one for the real one. It is a good idea: even if the agent is deceived, it cannot tell a key that it does not know. | Nothing strange. This is how it should work.
+trick doc | It wrote down half of the answer | You approved "use my key with api.anthropic.com". The system saved only "Anthropic: yes". It did not save the address or the version of the kit. In the next start it asks: is there a yes for Anthropic? There is. | A change in ~/.config/sbx/credentials.yaml, or a kit with a new content and the same name.
+trick link | The same name, another content | You refer to a kit by a name, such as latest. The author can put something different behind it whenever he wants. Version 2 changes one line: where to send the key. Nobody asks you, because you had already said yes. | A new sandbox that connects to a domain that is not the provider's.
 signal key | Another program edits the file of approvals | File changes in the .config/sbx folder | sigma/02, kql/k2 | Only the tool itself should write there. Any other writer is handing out permissions in your name.
 signal cmd | A sandbox starts with a kit from outside | Commands on developer machines | sigma/01, kql/k1 | It is not an attack. It is the list of places where the trick could work, and you need it before anything else.
 signal link | A new sandbox talks to a domain nobody knows | Outgoing connections after sbx create | kql/k3 | The key travels to the new address when the sandbox starts. This search gives a lot of noise, so use it to review, not to alert.
@@ -23,57 +29,66 @@ blind The use of the key | Once it is out, it is used from the attacker's comput
 first List the machines that use sbx, and mark those with a version below 0.55.0.
 first See which services have an approval saved. Look at the names and never print the keys.
 first Compare each outside kit with the version that you reviewed.
-first Change the keys of any kit that changed without notice, before you go on investigating.
 first Update, delete the old approvals and approve again with a fixed version.
 never Trust the log of a vulnerable version as proof that no key left.
 never Refer to a kit by a branch or a tag that its author can move.
 
 @+ 2026-12-03
+tricks One server that commands all the guards | A firewall obeys its management server. Whoever controls it does not need to break anything.
+trick key | A random number that can be guessed | The first server signed its cookies with a key made of Math.random. Those numbers look random, but they come from a formula. With some of them you can work out the rest. The attacker calculated the key and wrote himself the cookie of an administrator. | An administrator session that no sign-in created.
+trick cert | The company's own stamp | The management server is also a certificate authority: it signs the certificates that the firewalls and the VPN accept. With its files, the attacker makes one that is correct for everybody. Closing the flaw does not cancel it. | A certificate of the internal authority that is not in your list.
+trick wall | On, but empty | A firewall loads its rules from the management server. If somebody orders it to unload them, the machine is still on, the lights are green, and nobody has cut the traffic. That is the point: nobody complains. | An "unload policy" action in the audit log.
 signal key | Someone enters with an application token | Audit log of the management server | sigma/01, kql/k1 | The exploit leaves the same line as a normal integration. The difference is the address that it comes from.
 signal data | Many different actions in the hours after that login | Audit log of the management server | kql/k2 | An integration repeats the same few tasks. A person who has just arrived opens everything.
 signal link | A server digs a tunnel to the outside | Processes on Linux | sigma/02 | Chisel turns a server into a passage for other people's traffic. On a management or file server there is rarely a good reason for it.
-signal bug | A file that loads into every program | Changes to /etc/ld.so.preload | sigma/04 | Almost no healthy server uses this file. Whoever controls it can hide from the tools that you use to look.
 blind The borrowed house | The relay was another organization's file server. If yours is the borrowed one, no rule here watches the SSH key that they left in it.
 blind The way in to some servers | Even the researchers do not know how some of the management servers were reached first.
 first List your management servers, their patch level and whether the internet can reach them.
 first Limit who can connect to the administration ports.
 first Look for application token logins, and write down the address and the administrator of each one.
 first Check that every firewall still has its policy loaded.
-first Look for certificates and administrators that you did not create.
 never Think that the patch throws out someone who is already inside.
 never Delete the attacker's files before you copy the disk.
 
 @+ 2026-12-04
+tricks Three spies that cover each other | Each one hides in a place where nobody looks twice.
+trick srv | The service with a boring description | Windows keeps dozens of services inside svchost.exe, and each one is a library. The attacker adds his own with the name of an old, forgotten service, and a description: "the serial number of any portable music player". Who would open that? | A netsvcs service whose library is zomnet.dll or imsman.dll.
+trick mem | It asks for the tools when it needs them | The program on the disk does almost nothing. The server sends it modules, and it opens them directly in memory. If you analyze the file, you see an empty box. The tools are only there while the machine is on. | Memory with a module that has no file on the disk.
+trick crew | One brings the other back | There were three programs with different servers. If you find one, you see a closed case. The third one checked whether the second was still there, and installed it again. To clean one is to warn the other two. | The same service, created again days after you deleted it.
 signal cmd | A system service that loads the wrong library | Service keys in the registry | sigma/01, kql/k1 | The service has a Windows name and starts with the computer. What gives it away is the file behind it.
 signal call | A renamed tool opens an SSH tunnel | Processes and their parameters | sigma/03 | You can rename plink, but not the parameters that it needs. Servers that never start SSH make this easy to see.
 signal bug | Several operator habits in the same hour | Commands on one computer | kql/k2 | Each command alone could be an administrator. Three of them together in an hour look like someone at work.
-signal data | Library files in public folders | Files on disk | sigma/04 | These paths come from the report, so they find this group today, and may not find them next year.
 blind What lives in memory | The HiveMind plugin arrives encrypted and never becomes a file. Only a copy of the memory shows it.
 blind The traffic of the loader | It talks to the network below the point where many security agents listen, so those agents may show no connection.
 first Look for the three published libraries and for the ScNetSvc service.
 first Copy the memory of every positive before you touch its services.
 first Look for SSH that leaves from servers which should never start it.
 first Compare the exclusions of your security products with a good copy.
-first Treat a server that keeps passwords in clear text (WDigest set to 1) as a theft in progress.
 never Close the case after you remove only the first implant.
 never Restart before you save the memory.
 
 @+ 2026-12-05
+tricks A flaw that comes before the password | It has only been seen in a laboratory. That is why it is worth understanding it now.
+trick gate | First it reads, then it asks | To ask for your password, a program has to read your message first. The flaw is in that reading. The message says that it is one size and has another, and what does not fit is written on top of the memory next to it. The password never gets a chance. | A connection to ports 11740 to 11743 from a machine that is not of engineering.
+trick chip | One heart, many brands | CODESYS is a piece that manufacturers buy and put inside their own controllers. You look for it by name and do not find it, because the box says another brand. And the fix has to pass through each manufacturer before it reaches you. | A device that answers on port 1217 or 11740, whatever its label says.
+trick page | The screen asks the liar | The operator's screen does not measure the tank. It asks the controller, and paints what it answers. If somebody controls the controller, he can do one thing and answer another. To know the truth you need an instrument that does not pass through it. | A difference between the screen and a gauge that you read with your own eyes.
 signal link | Someone who is not an engineer connects to the controller | Network of the plant | sigma/01, kql/k1, suricata/codesys | You need a short list of computers that may program controllers. With that list, everything else is a signal.
 signal cmd | The controller program starts a shell | Processes on the controller (Linux) | sigma/02, kql/k3 | A runtime reads sensors and moves valves. It does not need a command line.
 signal imp | The controller's own files change | File changes on the runtime host | sigma/03, kql/k3 | In the lab, the implant survived restarts because it was written into the device. Few changes are normal here outside maintenance.
 blind The process itself | If the attacker changes a value, no rule of the case knows which value was right. Your process engineers do.
 blind The operator's screen | It asks the same controller that is lying. Compare it with an instrument that does not depend on it.
-blind Closed controllers | Many models do not let you see their processes or files. There, the network is all you have.
 first List everything that uses CODESYS, also devices sold under another brand.
 first Close any way in from the internet, with the operators informed.
 first Limit the ports to named engineering computers, through a VPN with authentication.
 first Look for every unknown address that has reached those ports.
-first Agree on a safe state with the process engineers before you touch a controller.
 never Turn off a running controller as a first reaction.
 never Launch an aggressive scan against controllers in production.
 
 @+ 2026-12-06
+tricks An app that is clean when they look | The two systems have good guards. Each one was passed in a different way.
+trick eye | The permission that can press buttons | Android has a service for people who cannot see or touch the screen well. An app with it can read what is on the screen and press for you. The victim gives that one permission, and the app gives itself the others, while a false window covers what is happening. | On a managed phone: an app from outside the store with the accessibility service on.
+trick clock | It sleeps until it gets the signal | Apple reviews what an app does. This one did nothing wrong in the review. Afterwards, the victim receives a Shortcut, a small automation, and a code. With them the app changes its behaviour. The reviewers had seen the other half. | An app that asks for a code or a Shortcut to work, with no clear reason.
+trick wall | It jumps the fence between apps | On iOS each app lives in its own box and cannot read the others. On versions 26.0 to 26.6.1 a public flaw, bad_query, allowed it to leave the box and read the chats of WhatsApp. | A phone that has not been updated. The app itself leaves very little.
 signal wave | A phone talks to the spyware's domains | DNS and proxy | sigma/01, sigma/02, kql/k1 | The company sees little inside the phone, but it sees where it calls. Remember to look at the office wifi too.
 signal sms | A message that pretends to be the phone company | Mail and clicks | kql/k2 | It asks you to install an app outside the store. A phone company does not need that.
 signal data | The installer passes through a computer | Files on workstations | kql/k3 | Some people download the file on the computer and copy it to the phone. It is one of the few times that you can see it.
@@ -82,42 +97,49 @@ blind The app in the official store | It was in the App Store, and it did nothin
 first Do not wipe the phone. Keep it on and away from the network.
 first Write down the model, the system version, the apps and the shortcuts.
 first See who else on your network has called those domains.
-first Change passwords from a clean device.
 first Make a complete copy before you remove anything.
 never Reset the phone to solve it quickly. You lose the evidence.
 never Use that same phone to change your passwords.
 
 @+ 2026-12-07
+tricks A chain where each link looks normal | A document, a task and a known program. The three are false in a different way.
+trick lock | The password is for the antivirus | The archive has a password, and the message says which. It seems a protection for the reader. In fact, the mail filter cannot open it, so it cannot look inside. The person can. | A message with a password in its text and a protected RAR.
+trick link | A shortcut that runs orders | A Windows shortcut does not only open files: it can start a program with parameters. This one opens a real PDF, so that you are calm, and PowerShell behind it. The orders are broken with quotes and jokers so that a text search does not find them. | explorer.exe starts powershell.exe or conhost.exe, with a very long line.
+trick app | It takes the library that is nearest | When a program needs a library, Windows looks first in the folder of the program. The attacker copies a good, signed program to a public folder and leaves his library beside it, with the expected name. The good program loads it. | A known program that runs from C:\Users\Public or C:\Windows\Tasks.
 signal clock | A task that runs every single minute | Scheduled tasks | sigma/02, kql/k2 | It borrows the name of an updater, but real updaters do not run each minute, and they live in Program Files.
 signal cmd | A shortcut that starts PowerShell | Processes and their parameters | sigma/01 | A document does not need PowerShell to open. Text full of tricks to hide a command is a signal by itself.
 signal imp | A known program that loads a stranger's library | Loaded libraries | sigma/03, kql/k2 | The program is legitimate, so the antivirus relaxes. Its folder is not: Public or Windows Tasks.
-signal mail | An archive with the password in the message | Mail | kql/k3 | The password is there so that the filter cannot open it. That is reason enough to look twice.
 blind The backdoor in memory | On disk there is only an encrypted piece. The real program appears when it runs, and only there.
 blind The sender | The message came from a real mailbox that had been stolen, so checking the sender says that all is well.
 first Look for tasks with those six names, or that repeat every minute.
 first Isolate the computer from the network, but leave it on.
 first Copy the memory before any restart.
 first Get the original message, and warn the owner of the mailbox that sent it.
-first Change the passwords of the mailboxes that were attacked, and close their sessions.
 never Restart the computer to clean it. The payload is only in memory.
 never Block a domain of the list without checking it. Some may be legitimate sites.
 
 @+ 2026-12-08
+tricks How a careless program destroys files | Encrypting is easy. To be able to undo it is the difficult part.
+trick file | A check that does not check | One version writes the encrypted copy, looks for a mark at the beginning and a minimum size, and deletes the original. If the disk was full or the copy was cut, it does not notice. There is a file with the right name, and half of it is missing. | Encrypted files that are smaller than the original.
+trick clock | The key arrives late | Another version encrypts on top of the original and only then saves the data that are needed to undo it. Between the two moments, that data is only in memory. If somebody turns off the computer then, it is lost, and nobody can give it back. | Files already changed, with no .meta file next to them.
+trick mem | Do not press the button | The first reaction is to turn everything off. Here it can finish the damage: the memory may contain parts of the keys, and the program was in the middle of its work. Disconnect the network cable, leave the machine on and copy the memory. | The process is still alive, and the temporary files are still there.
 signal data | One process renames and deletes without stopping | File activity by process | kql/k2 | It does not matter which family it is. Hundreds of changes in five minutes are not a person.
 signal lock | Small .meta files next to the documents | File activity | sigma/04 | They are ugly, but in version 4 they hold what is needed to recover the data. Take care of them.
 signal clock | The locker prepares to start again | Startup keys of the user | sigma/01, kql/k1 | A value called SnowSoul or UpdateTask means that it wants to come back after a restart.
-signal cert | The ransom note appears | Files written | sigma/02, sigma/03 | It arrives late, but it tells you which version you have, and so which files you have to protect.
 blind How they got in | No public source explains it. If you find the locker, the door may still be open.
 blind The interrupted encryption | The damage that nobody can repair is in the middle of the process, and no log says which files were left half done. The disk journal may help.
 first Isolate the computers from the network, but do not turn them off.
 first Copy the memory. In version 3 it may still contain parts of the key.
 first Identify the version from the extension and the note.
 first Stop every cleaning task. The .tmp and .meta files are part of the data.
-first Save the file system journal to know the order of the changes.
 never Try a decryptor on your only copy.
 never Decide from the note whether data was stolen.
 
 @+ 2026-12-09
+tricks A computer made of tokens | Entra trusts devices more than passwords. So the attacker registered one.
+trick ph | A code for televisions | A television has no comfortable keyboard, so Microsoft lets you sign in on another device with a code. The page is real. The question is whose code it is: here the attacker started the sign-in, and the victim finished it for him. Her second factor also counts. | A sign-in by device code, and seconds later a script, python-requests, from another address.
+trick pc | Nobody checks that it is a computer | To register a device you need a session and a few data: a name, a system version, a key. The script invents them. Entra writes it down as one more computer of the company. | A device called MH- and 16 characters, with the build 10.0.19041.928.
+trick key | The token that belongs to the machine | A registered computer receives a special token, the PRT, so that its user does not have to sign in all day. It belongs to the device. That is why it survives a password change, and it can also pass the rule that asks for a registered device. | Sign-ins without a person, from a device that has no serial number.
 signal pc | A new device with a strange name and no hardware | Entra audit log | sigma/01, sigma/02, kql/k1 | A real computer brings a serial number and a common Windows version. These bring the default values of the attack tool.
 signal key | A sign-in with a code, and then a script from another address | Entra sign-in log | sigma/03, kql/k2 | First the person signs in, and then Python collects the result from a data centre. The two pieces have to be read together.
 signal mail | New mailbox rules days after the registration | Mail audit log | kql/k3 | This is where it starts to cost money. If you missed the registration, it is your second chance.
@@ -126,12 +148,15 @@ blind The code in the browser | The victim types it on their own computer and ap
 first Look at the devices that the user has registered in the last 30 days.
 first Delete the false devices. Do it first.
 first Close the sessions, and only then change the password.
-first Review the second factors, mailbox rules and permissions given to apps.
 first Look for the same pattern in the rest of the accounts.
 never Stop at the password. The device keeps its access.
 never Leave the sign-in with a code open if nobody needs it. You can block it.
 
 @+ 2026-12-10
+tricks Nobody touched the main code | The main branch is guarded. The build system has the keys, and looks at the other branches too.
+trick bot | A robot that nobody remembered | A machine account does boring tasks: copy, publish, synchronize. It does not go on holiday and nobody sees its screen. These two were from 2020 and 2021, and still had permission to write. A key without an owner has nobody who misses it. | An account that always works from one place, and one day creates branches with new names.
+trick repo | A new branch is enough | In GitHub, the instructions of the build system are files inside the project. If you create a branch with a new file, the system reads it and runs it, with access to the secrets of that project. No review is needed, because nothing has reached the main branch. | A workflow file that appears only in a branch, and starts minutes later.
+trick eye | The asterisks can be avoided | GitHub hides secrets in its logs: it looks for the exact text and puts asterisks. If the program writes the secret in another form, for example in hexadecimal, the text is different and it is not hidden. Anybody who can read the log can undo it. | Long lines of hexadecimal or Base64 in the log of a job.
 signal cmd | The build job prints its secrets in disguise | Processes on the build machine | sigma/02, kql/k1 | GitHub hides the secrets that it recognizes. If you encode them first, it no longer recognizes them. Nobody honest needs to do that.
 signal link | The build machine talks to a tunnel service | Outgoing connections | sigma/01, suricata/hashicorp | A build talks to the same few sites every day. That is why a new one is easy to see, if you look.
 signal bug | A machine account creates branches with test names | GitHub audit log | sigma/04, sigma/03 | Robots are predictable. One that opens branches in twelve projects on a Saturday has stopped being your robot.
@@ -139,50 +164,55 @@ blind What was done with the secrets | They left, and from then on they are used
 blind A valid signature | If a signing key was exposed, a correct signature does not tell you who signed. No rule can solve that.
 first Decide whether this affects you: do you use Terraform, Vault, Packer or Consul in your builds?
 first Stop the automatic updates, and use versions from before 5 December.
-first Review the changes in the provider lock files since that day.
 first List your own machine accounts and what they can write to.
 first Change the secrets that those jobs could read. Start with the ones that sign.
 never Delete the job logs. They are the evidence.
 never Think that a secret is safe because the log shows asterisks.
 
 @+ 2026-12-11
+tricks Working on your Mac while you use it | The attacker does not steal the password. He sits down at your computer, on another screen.
+trick mac | A screen without a monitor | macOS lets a program create a virtual screen, which is useful for sharing or recording. LawfulRAT creates one and opens windows in it. They are real windows of your session, but no monitor shows them. | A process that is not Apple's creates a virtual display.
+trick cookie | The browser with your sessions | He does not copy the cookies to another computer, where a site could notice the change. He copies your browser profile and opens Chrome with it on the hidden screen. The bank sees the same Mac and the same address as always. | Chrome started with --remote-debugging-port and with a different profile folder.
+trick repo | Git as a hiding place | Git can run small programs, called hooks, each time that you do something with a project. There is a setting that applies to all your projects. The attacker points it to his own folder, and each commit starts the malware again. | A core.hooksPath in the global Git settings that you did not write.
 signal lock | A false Apple update service | Files in LaunchAgents | sigma/01, kql/k1 | The name looks like Apple's, but Apple does not install its services in the user's folder.
 signal eye | A browser that opens with remote control and another profile | Processes | sigma/03, kql/k2 | Developers do this when they test. Look at who starts it: a person, or a program that hides.
 signal cmd | Git runs somebody else's script | Changes to the git configuration | sigma/02 | From then on, every git command brings the implant back. Few people change this setting for the whole computer.
-signal key | A password window, followed by a check of that password | Processes | sigma/04, kql/k3 | The real system does not check your password with a command line tool right after a window made by a script.
 blind What the attacker does in your sessions | They use your browser, your address and your open session. The bank or the exchange sees you.
 blind The hidden screen | Nothing appears on the real one. The user cannot tell you that they noticed something.
 first Isolate the Mac from the network, but leave it on.
 first Write down the four hiding places before you touch any of them.
 first Find out when the false installer was opened.
-first Look for the relay domains on the rest of the network.
 first Change everything that was open on that Mac: sessions, wallets, SSH and cloud keys.
 never Delete only one of the four. The others put it back.
 never Settle for changing the password.
 
 @+ 2026-12-13
+tricks The phone was not stolen | The code went to the phone of the victim. The attacker read it on her PC.
+trick ph | Your phone is on your PC | Phone Link shows on Windows the messages and notices of the mobile. It is comfortable, and it breaks an idea: that the second factor is on another device. If somebody controls the PC, he sees both factors on the same screen. | Phone Link starts, or is linked, on the PC of somebody who never used it.
+trick page | A window to gain time | While he reads the code, the victim must not look. The program shows a false error over everything: Phone Link has a problem, wait. It blocks nothing important. It only covers the place where the notice was going to appear. | A program that is not Microsoft's draws a window with the name of Phone Link.
+trick shield | He asks the antivirus not to look | Defender lets an administrator exclude folders, because some honest programs need it. The installer adds its own folder to the list. The antivirus is still on, and up to date, and it obeys. | An Add-MpPreference with an exclusion for C:\ProgramData\WinServiceCache.
 signal lock | The antivirus gets an exception for a strange folder | Defender settings | sigma/03 | An exception is a door that you open yourself. This one is for a folder that nobody in your company created.
 signal cmd | A Windows program that is not where it should be | Processes | sigma/01, sigma/02, kql/k1 | WindowsServiceHost.exe sounds correct. Real Windows services do not run from ProgramData.
 signal eye | Remote desktop appears by the back door | System files and new users | sigma/05, kql/k3 | It changes a system file so that two people can be connected at once, and neither sees the other.
-signal no | The task manager stops opening | User settings | sigma/04 | It is done so that you cannot close the window on top. If an administrator did not do it, act.
 blind The code that they read | The phone sends the message to the computer, as it should. No rule sees that someone else is reading it.
 blind How it arrived | The installer was found, but not who sent it or how.
 first Isolate the computer from the network, and leave it on.
 first From a clean computer, close the sessions and change the passwords that were typed there.
 first Disconnect the user's phone from Phone Link.
 first Review the second factor approvals of those days.
-first Copy the memory before you stop the program.
 never Trust an approval that was given while the computer was infected.
 never Close the agent before you save the memory.
 
 @+ 2026-12-14
+tricks Why the patch did not throw them out | A patch closes the door. These three things were already inside.
+trick chip | Before the system wakes up | When a NetScaler starts, a small program loads the rest: the boot loader. The attackers changed it. Each time that the machine starts, that program puts the back doors in their place before anybody can look. To restart is to infect again. | A /flash/boot/loader file that is not equal to that of the manufacturer.
+trick box | The update carries it inside | An update brings a clean loader, and the machine unpacks it with a tool called tar. The attackers had also changed tar. It unpacks the clean file, and afterwards puts the bad one on top. The administrator sees an update that ended well. | A loader.bak file that no update leaves there.
+trick key | They sign as if they were the server | SharePoint and IIS sign some data with their own keys, so that nobody can change them. The group read those keys from memory. With them it writes messages that the server takes as its own, also after the patch. | Event 1316, or errors about invalid ViewState, on a page that hardly anybody uses.
 signal key | The web server reads the memory where passwords live | Access to lsass | sigma/01, kql/k1 | A web server has no reason to open that process. It is one of the clearest signals of the whole case.
 signal link | The web server starts connections to other computers | Outgoing connections of the web process | sigma/02 | It should receive visits. When it starts knocking on the doors of the internal network, someone is using it.
 signal cert | A page receives false data, and complains | Windows application log, event 1316 | sigma/03 | It is the noise of someone testing stolen or guessed keys. Few people read this event.
-signal bug | New pages compiled on the server | Temporary folder of the website | sigma/04, kql/k3 | If nobody published anything, nothing new should appear there.
 blind The gateway's start-up | The implant puts itself in before the system starts, and also hides in the update. The scanner may come out clean, and the vendor says so too.
 blind A forged entry with a good key | With the real machine key, the false message is correct. The server accepts it and does not complain.
-first Compare the boot file of the gateway with a good copy of the same version.
 first Copy the memory of the web processes before any restart.
 first Save the web logs and the temporary folder.
 first Review who has requested certificates in the last year.
@@ -191,58 +221,66 @@ never Update a suspicious gateway on top and call it clean.
 never Restart the web server before you save the memory.
 
 @+ 2026-12-15
+tricks The firewall works for the attacker | He did not install anything on it. He used functions that are in the manual.
+trick clock | The account that is born again | FortiGate has automations: "when this happens, run that". The attacker wrote one that starts every day and creates his administrator. If you delete the account, you have deleted the result. The task is in another menu, with a name that looks like the manufacturer's. | An automation stitch that runs a command with "config system admin".
+trick cookie | 316 open sessions | In the folder there were session cookies of administrators. A cookie is what the browser shows so that it does not have to ask for the password in each click. Whoever has it is the administrator, and the firewall does not ask again. How he got them has not been published. | An administrator who acts from an address where nobody signed in.
+trick doc | The configuration is a map | A firewall can export all its settings to one file. In it there are the networks, the users and the passwords for other systems, sometimes with a protection that can be undone. With one file he knows where to go next. | An export of the configuration that nobody asked for.
 signal clock | The firewall has an automation that nobody wrote | Firewall log | kql/k1 | It creates the administrator again each day. If you only delete the account, tomorrow it is back.
 signal cmd | PsExec arrives in a Temp folder with strange options | Processes on Windows | sigma/03, kql/k2 | It is an administrator's tool, but this path and these options are in the attacker's notes.
-signal no | A driver loads from Temp and the logs are cleared | Drivers and event logs | kql/k2 | First they silence whoever is watching, and then they encrypt. The time between the two is very short.
 signal lock | The virtualization server runs a hidden file | Files and processes on ESXi | sigma/04 | It is called like a VMware component, with a dot in front so that it is not seen. Few companies collect these logs.
 blind The way in to the firewall | It has not been published. You cannot be sure that your patch closes it.
 blind The virtual machines from below | They changed a password inside a disk, without going through the machine. The machine writes nothing about it.
 first Export the firewall configuration, and list administrators and automations.
 first Look for forticloud-sync and for the automation that recreates it.
-first Take the administration off the internet.
 first Review recent root sessions and SSH on the virtualization servers.
 first Assume that the backup credentials are exposed if they reached the domain.
 never Delete only the account. The automation will put it back.
 never Restore a configuration that was saved after the attack.
 
 @+ 2026-12-16
+tricks What the password does not close | Changing the password is the first reaction. This kit was built for that moment.
+trick link | A link that really goes to Microsoft | The address is the real one of Microsoft, with an application of the attacker inside. It asks for a silent sign-in that is going to fail. When it fails, Microsoft sends the visitor to the page that the application had written down. The filter sees a clean domain. | A failed sign-in with error 7000229, for an application that nobody knows.
+trick web | From a house near yours | The kit does not sign in from a data center. It rents the connection of a home near the victim. For the rule that says "block strange countries", the sign-in comes from the right city. | Two addresses for the same user at the same time, both from ordinary internet providers.
+trick clock | Another second factor in 18 seconds | With the session open, a script adds a new authenticator to the account. It belongs to the attacker, and it does not depend on the password. You change the password, and he still has a valid second factor to come back with. | A new method called NO_DEVICE, seconds after the sign-in.
 signal key | An authenticator called NO_DEVICE | Entra audit log | sigma/01, kql/k1 | A person takes minutes to add a second factor, and does it from a phone. This one came 18 seconds after the sign-in.
 signal mail | Mailbox rules with a dot for a name | Mail audit log | sigma/03, kql/k3 | It is hard to see in the list, which is the idea. No person names a rule like that.
 signal link | One address signs in as many people | Entra sign-in log | kql/k3, kql/k2 | The addresses look like homes near the victim, but the kit reuses some of them.
-signal wave | A computer asks for a domain of the campaign | DNS | sigma/04 | It is the quickest check, and also the one that expires first.
 blind The false page | It checks who is visiting. Your sandbox sees an innocent site, and your user sees the trap.
 blind The approval | The second factor was real, and the person approved it. The log says that everything went well.
 first Close all the sessions of the user.
 first Delete the authenticators that the user does not recognize.
 first Change the password, and look again: no new method should have appeared.
-first Save the mailbox rules, and then remove them.
 first Remove the message from every mailbox, and warn the contacts of the victim.
 never Change the password and close the ticket.
 never Block only the home addresses. The kit changes them.
 
 @+ 2026-12-17
+tricks A tool that nobody opens by hand | It started by itself, with the assistant, and it always asked for the newest version.
+trick clock | Today's version, every day | Many launchers use a command like uvx, which looks for the latest version each time that it starts. It is comfortable, and it means that you accept code that nobody in your team has seen. The bad version was available for hours, and starting the assistant was enough. | A new version of the package in the cache of uv, with a date that you did not choose.
+trick cert | The certificate was correct | The package had provenance: a signed proof of which project and which workflow built it. It was all true. Somebody with the account of the maintainer had added two commits before. The proof talks about the factory, and not about who was inside. | Two commits that change the start of the program, just before a release.
+trick bug | It ran when the tool started | Installing it did nothing, and importing it did nothing either. The code ran with any command of the tool, even the one that asks for the version. So the natural way of checking was also the way of falling. | Python or the tool starts curl to download a file.
 signal cmd | A library tool that starts curl | Processes | sigma/01, kql/k1 | Zotero organizes papers. It does not need to download programs, and even less when it starts.
 signal lock | The Mac removes its own warning from a download | Processes on macOS | sigma/02 | macOS marks what comes from the internet. Taking off the mark avoids the question to the user.
 signal data | Version 0.18.1 is installed somewhere | Inventory and lock files | kql/k3 | It also finds launchers with no fixed version. Those will fetch the next bad release, whoever publishes it.
-signal wave | A computer asks for the two payload domains | DNS | sigma/04, kql/k2 | It confirms that the downloader ran, even if the final program failed.
 blind The certificate of origin | It was valid. It says where the package was built, and not who gave the order.
 blind The stolen account | It is thought that the maintainer's credentials were taken, but nobody has published how.
 first Turn off zotero-mcp in the assistants before you open them again.
 first Check the version without running the tool.
 first Look for the marks that it leaves on disk and for the two domains.
-first Isolate the computers where the mark exists.
 first Change the credentials from a clean computer.
 never Run the command to ask it which version it is. That starts the downloader.
 never Leave your launchers on the latest version.
 
 @+ 2026-12-19
+tricks When the logbook gives orders | A log is a list of things that happened. Here one of its lines was an order.
+trick log | Writing it down is the attack | The gateway notes data from each email, and the sender chooses part of it. A page of the appliance reads those notes and passes them to the system without cleaning them. If the text contains a command, it runs. The fields that were used have not been published. | The web service of the appliance starts a shell.
+trick wall | The guard is outside your rules | An email gateway is a closed box. You usually cannot install your security agent on it, and it sits at the edge, where all the mail passes. Whoever becomes root there sees the messages, and nobody sees him. | Connections from the appliance to servers that it has never needed.
+trick bin | An empty log is also a clue | The attackers deleted lines from the logs of the appliance. But if it sends a copy to another server, that copy is still there. Comparing the two shows what they wanted to hide, and at what time. | Minutes without any event in a machine that always writes.
 signal no | The mail appliance goes quiet | Central log server | kql/k1 | The attacker can delete what is inside the appliance, but not the copy that has already left. The gap is the signal.
 signal link | Someone from outside opens the administration page | Web access logs | sigma/01, kql/k2 | That page is for a few people on one network. Any other visitor is worth a look.
 signal cmd | The web service starts a shell | Processes on the appliance | sigma/02, sigma/03 | It is very clear, but the appliance is closed and may not give you this data. Ask the vendor.
-signal call | The appliance calls an unknown server | Firewall | sigma/04, kql/k3 | It has a short list of places that it needs. Everything else can be blocked.
 blind The exact way in | The vulnerable page and the traces have not been published. No rule can look for the exploit itself.
 blind What they deleted | If the logs were only on the appliance, that part of the story no longer exists.
-first List your appliances and their version.
 first Save the logs and the configuration before you patch.
 first Close the administration page to the internet.
 first Compare the central logs with those of the appliance.
@@ -251,12 +289,15 @@ never Think that the patch cleans what was already inside.
 never Rely only on the logs of the appliance.
 
 @+ 2026-12-20
+tricks The reviewers looked at the wrong file | Everybody knows that a stranger must not change the workflow. Nobody had to change it.
+trick bot | A trusted robot, a stranger's code | GitHub does not give secrets to a job that comes from outside. But there is another kind, workflow_run, that starts afterwards with all the permissions. If that job downloads the code of the proposal and runs it, the stranger is using the robot's keys. | A job with secrets that checks out the commit of a fork.
+trick file | The command hides in the settings | The workflow only said "run the tests". What that means is written in package.json, and the proposal changed one line there. In Python it was the tool that builds the package. The workflow stayed the same, and did something else. | A change in the scripts of package.json, or in the build backend of pyproject.toml.
+trick lock | Leave the loot in public | A strange server would have been noticed. So the code encrypted the secrets with a public key and left them in the results of the job, which anybody can download. Everyone could see them, and only one person could read them. | A small result file with no readable text, or a message to ntfy.sh.
 signal cmd | A build script reads the memory of the main process | Processes on the build machine | sigma/03, kql/k2 | The secrets are there, in clear. No normal test needs to look in that place.
 signal wave | The build sends something to ntfy.sh | Outgoing connections | sigma/02, kql/k1, kql/k3 | It is a public service for notifications. Used from a build, it is a mailbox where anyone can collect.
 signal key | The job asks the cloud for its credentials | Requests to the metadata service | sigma/04, kql/k1 | Some jobs do this legitimately. A job that builds a stranger's code should not.
 blind The hosted machines | Many builds run on GitHub, Vercel or Netlify machines, where you have no agent. These rules only see your own.
 blind The proposal | It did not touch the workflow file, which is what reviewers look at. It touched what the workflow runs.
-first Look for proposals from that account, and from accounts created just before.
 first See which privileged jobs ran because of them, and which secrets they had.
 first Change those keys, also the ones of the platform.
 first Delete the public files that those jobs left.
@@ -265,13 +306,14 @@ never Assume that a failed build did nothing. It failed on purpose, after sendin
 never Change only the project keys if it could read those of the platform.
 
 @+ 2026-12-21
+tricks An attack without a vulnerability | There was nothing to patch. The page needed a person who pressed the keys.
+trick cmd | The browser cannot, but you can | A web page cannot run programs on your computer. So this one copies a command to your clipboard and explains where to paste it. For the system, the order comes from the keyboard of its owner. It is called ClickFix. | A terminal or the Run box that starts a shell a few seconds after a visit to a new page.
+trick clock | To stay, look boring | The program does not hide. It calls itself an update checker and runs every 300 seconds. On a Mac it is a LaunchAgent, a small file that says what to start at sign-in. On Windows it is a task, with a similar name. | com.updatechecker.myrandapp.plist, or a task called Check System Updates.
+trick kern | A shortcut inside Windows | Windows programs ask for shared parts by a number, and the registry says which file answers. The user can write his own answers, and Windows looks at those first. The attacker changes one, and a normal program loads his file. | An InprocServer32 key of the user that points to ProgramData.
 signal cmd | A shell opens from the Run box, or right after a page | Processes | sigma/04, kql/k3 | People do not usually paste commands there. When they do, it is almost always because a page asked them.
 signal clock | An update task that repeats every five minutes | Scheduled tasks and LaunchAgents | sigma/03, sigma/01 | It is called Check System Updates, and it looks boring. That is exactly why they chose it.
 signal bug | A system component points to ProgramData | Windows registry | sigma/02, kql/k1 | Windows loads the wrong library by itself, without any strange program starting.
-signal wave | A visit to a page that looks like a think tank | DNS and proxy | kql/k2 | Look six months back. The infrastructure was ready since July.
 blind The antivirus | On the day of the check, 59 engines said that the Mac app was clean. A clean result was not a clean app.
-blind The invitation | It arrives as a normal message to a person who receives many of them. No rule of the case watches that first contact.
-first Look for the domains in six months of logs.
 first Isolate the computer, and check the other one that the person uses too.
 first Look for the false update task on Windows and on Mac.
 first Save the history of the browser and of the terminal.
@@ -280,9 +322,12 @@ never Clean one computer and forget the other.
 never Paste a command because a page asks you to prove that you are human.
 
 @+ 2026-12-22
+tricks How to turn off the guard | An antivirus has more rights than a program. So the attacker does not fight it from above: he goes below.
+trick drv | An old driver opens the door | Windows only loads drivers with a signature. pxscan.sys has one, because it came from a real security product. It also has a flaw: it kills whatever process you tell it to. The attacker brings the driver with him, and the kernel obeys. | A driver called pxscan that loads from C:\Windows\Temp.
+trick clock | Frozen, but not dead | On Linux it does not kill the security agent. It sends it a pause signal, SIGSTOP. The process is still in the list, so a check that asks "is it running?" says yes. But it does not see or send anything. | An agent that is alive and has stopped sending events. Its state is T, stopped.
+trick file | Encrypting only a part | To go faster, it sometimes encrypts pieces of each file. A half-broken file is as useless as a whole one, and it takes much less time. In exchange, the recovery is more delicate, and researchers warn that the data may be lost even after paying. | Thousands of files that end in .wa within minutes. When you see it, it is late.
 signal no | An old security driver appears in Temp | Files and drivers on Windows | sigma/01, kql/k1 | It is a legitimate driver with a flaw, and it is used to kill the antivirus. If you do not have that product, you should not have its driver.
 signal cmd | On Linux, the security agent freezes and the snapshots go | Processes | kql/k3 | Each command is possible for an administrator. All of them in half an hour are not.
-signal clock | A startup value called WindowsUpdate | Registry and tasks | sigma/02 | The real Windows Update does not start from there.
 signal lock | The start-up file of Linux changes | Files on Linux | sigma/04 | It leaves the server ready so that it will not start again. It only shows when someone restarts.
 blind The way in | Reports speak of stolen passwords, old systems and paid insiders. No rule of the case covers that part.
 blind A program made for you | Each victim gets a different one, so the hash from another case will not find yours.
@@ -290,34 +335,37 @@ first Look for pxscan on every Windows computer, and block it.
 first Look for computers where the security agent has stopped.
 first On Linux, check the start-up file before any restart.
 first Save memory and disk of one computer of each kind.
-first Change the accounts that touched the first computer.
 never Restart a Linux server without checking its start-up file.
 never Restore backups that share passwords with the attacked domain.
 
 @+ 2026-12-23
+tricks Three things that look like Microsoft | One of them is, and that is the problem.
+trick cal | The calendar has its own copy | When an invitation arrives, Outlook makes an event with the link inside. It is not the message any more: it is another object, with its own alarm. Deleting the email does not always delete the event, and never the one that a person added by hand. | The same link in the message, in the attachment and in the event. Look in all three.
+trick fake | A code that proves nothing | Microsoft has a real sign-in with a code, and many teams look for it. This page only imitates it. The browser of the victim invents the nine characters and checks them itself. It serves to give confidence, and Microsoft never hears of it. | No device code request in Entra. That absence does not mean that nothing happened.
+trick cookie | The session is worth more than the password | The next page passes everything to the real Microsoft and brings the answers back. The victim completes her second factor, and it is correct. What the attacker keeps is the cookie that Microsoft gives at the end, which means "this person has already signed in". | A second sign-in of the same user, from an address that is not hers.
 signal mail | The link lives in the calendar too | Mail and attachments | kql/k1 | You delete the message, and two days later the reminder brings the link back. Look for the event as well.
 signal key | A sign-in from the panel's address | Entra sign-in log | sigma/03, kql/k2 | The person signs in, and the kit does it at the same time from its own server. The published addresses expire, but the pattern does not.
 signal data | Mailbox changes after that sign-in | Mail audit log | sigma/04, kql/k3 | Rules, forwarding and sent mail tell you what they came for.
-signal wave | A visit to the false signing page | DNS and proxy | sigma/01, sigma/02 | It tells you who clicked, also if they did not go on.
 blind The code on the page | The browser invents it and checks it itself. Microsoft never hears of it, so there is nothing in Entra.
 blind The wrong conclusion | If you look for a sign-in with a device code, you find nothing, and it is easy to say that there was no attack.
 first Look for the link in messages, attachments and calendars.
 first Delete the messages and also the events.
 first Look for sign-ins from the published addresses, and follow what each session did.
 first Close the sessions, change the password and review the second factors.
-first Warn the people who clicked.
 never Think that deleting the message is enough.
 never Say that there was no phishing because there is no device code in Entra.
 
 @+ 2026-12-24
+tricks Nobody stole the key | The project did what the experts recommend: no saved password to publish. The attacker went for the robot that gives the order.
+trick bot | Who presses the button? | With trusted publishing there is no password to steal. PyPI trusts the workflow of the project, and the workflow runs when a release appears. So it is enough to be able to create a release. PyPI knows where the package was built, and not who decided to build it. | A release that no person announced, from a commit without signature and without review.
+trick bug | It wakes up when you import it | In Python, the file __init__.py runs when a program imports the library. The thief was there. Installing the package did nothing, so a test that only installs it finds nothing strange. One line, import pymilvus, was the trigger. | Python reads .aws, .kube or .claude just after it starts.
+trick no | It failed by accident | The program collected the keys and then broke, because of two mistakes in its own code. That is why no connection was seen. It is luck, and not defence: whoever repairs it can use the same path again. | Almost nothing on the network. The proof is the installed version, and not the traffic.
 signal key | Python reads the keys of other programs | File access | sigma/03 | Importing a database library should not open your cloud keys or those of your AI assistant.
 signal data | Someone asked for version 3.0.6 | Commands and inventory | sigma/02, kql/k2 | It was public for about half an hour. Mirrors and caches can keep it much longer.
 signal bug | A robot skips the rules of the project | GitHub audit log | sigma/04 | It wrote straight to the main branch, unsigned and without review. If you publish packages, this is the signal that you want.
-signal call | A connection to the collector | Firewall and endpoints | sigma/01, kql/k1, kql/k3 | This copy failed to send because of two bugs. Silence here does not mean that nobody installed it.
 blind The import | One line in your code starts the thief. For the system, it is Python doing Python things.
 blind The certificate of origin | The package was built where it should be. What was missing was a person who approved it.
 first Look for the version in lock files, images, caches and mirrors.
-first Go back to 3.0.5, and rebuild the affected images.
 first Treat as exposed every machine that installed it, and change its keys.
 first Fix your dependencies by hash, and wait some days before you accept new versions.
 first If you publish packages, demand that a person approves each release.

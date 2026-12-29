@@ -62,19 +62,17 @@ u-alarm
 a>s ok "update"
 s-evil
 ~ A new .htaccess file in the upload folder, and a deleted PHP file that returns.
+tricks Why deleting the shell did not work | A web shell is only a page. The interesting part is what let it in, and what brings it back.
+trick page | A form that accepts anything | An upload plugin has a public address that receives files, because visitors are not registered. If it does not check well what arrives, somebody can send a PHP page instead of a photo. When that page is opened, the server runs it. | A PHP file in the uploads folder, where there should be only images and documents.
+trick doc | A small file gives permission again | Many sites forbid PHP in the uploads folder, so a page saved there does nothing. On Apache, a file called .htaccess changes the rules of its own folder. The attacker uploads one that allows PHP again. | A new .htaccess below wp-content.
+trick clock | Cleaning is not closing | A task deleted the shell every hour, and the operator uploaded it again through the same hole. There were also copies outside the folder of the plugin, where the cleaning did not look. To delete the page is to delete the result, and not the cause. | The same PHP file, created again and again a short time after it was deleted.
 signal file | A new .htaccess file under wp-content | Files on the Linux web server | sigma/01, kql/k2 | It can let the upload folder run code. Security plugins also write this file to protect a folder, so read it before you decide.
 signal doc | A PHP file in uploads or at the top of wp-content | Files on the Linux web server | sigma/02, kql/k2 | The web server itself wrote it, in a place where the shells were left. Some plugins do this too.
 signal clock | A PHP file that is written again and again | Files on the Linux web server | kql/k2 | One write can be normal. Writes in three or more different hours look like something that comes back after cleaning.
-signal wave | Contact with the two firewall addresses | Web, firewall and network logs | sigma/04, kql/k1, suricata/wp_operator | The tools and the listeners were there from 22 December. A server of yours that calls them is the stronger lead. Check them again before a lasting block.
-signal link | Requests to the upload plugins | Web server logs | sigma/03, kql/k1 | This is a weak clue, because normal visitors use these plugins. Look for one client that tries many sites.
 blind The exact attack request | The addresses inside the plugins that were attacked are not published. The rules know the plugin folders, not the attack.
-blind The name of the shell | No file names or hashes of the shells were published. A shell with a normal name, such as index.php, is missed by the file rule.
 blind The scans | We do not know which addresses scanned the sites. No contact with the firewall does not mean that nobody tried.
-first List the plugins and versions of every WordPress site you run, and compare them with the list in the case.
 first Search the web logs since 22 December for the two addresses and for requests to those plugins.
 first Search wp-content for .htaccess files, and for PHP files in uploads or at the top level.
 first Save the disk and the logs before you clean anything.
-first Update or remove the plugins, and remove every copy of the shell.
 first Change the WordPress salts, the administrator passwords and the database password.
 never Delete only the web shell. Find out first how it comes back.
-never Say that the university attacked you, or that the scans came from its firewall. It hosted the tools, and that is all we know.

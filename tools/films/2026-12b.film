@@ -251,17 +251,19 @@ u+evil
 m-evil
 m+off
 ~ Do not look at the file. Look for an unprivileged process that becomes root, and for the tls module where nobody needs it.
+tricks Two copies of the same program | To understand it, you need to know how Linux reads files.
+trick mem | Everybody runs the copy | Reading the disk is slow, so Linux keeps in memory the files that it uses. It is called the page cache. When you run su, you do not run the one on the disk: you run that copy. If somebody changes the copy, su is different for all. | Nothing on the disk. A root shell with no sign-in record is the clue.
+trick lock | Reading was enough | The kernel can send a file through an encrypted connection without copying it: it uses directly the page in memory. A mistake in the count made it write the next message on top of that page. The user could only read the file, and ended up writing to it. | The tls module loads on a server that has never used it.
+trick box | A container shares the kernel | A container looks like another machine, but it uses the kernel of the host. The author says that he became root on the host from an ordinary Docker container, when the module was already loaded. The wall was made of the thing that broke. | A process of a container that ends up running as root outside it.
 signal key | A root shell that nobody signed in for | Process list and authentication log | kql/k2, sigma/02 | When su works normally, it leaves a line in the authentication log. The altered copy does not run that part, so you get a root shell and no line. This is deduced from how the exploit works, because nobody has published a trace of it.
 signal lock | The tls module wakes up where nobody needs it | Module loads on Linux | sigma/01, kql/k1 | The bug only works with kernel encryption switched on, and few programs use it. On a server that does not need it, seeing it load is a reason to look. It proves exposure, not an attack.
 signal cmd | A program in /tmp asks for kernel encryption | auditd | sigma/03 | A web server may do this. A program in a temporary folder should not. You need an audit rule that is not active by default, and the Sigma rule tells you which one.
-signal no | Somebody empties the memory cache | Process list | sigma/04 | It deletes the only altered copy, and so the only evidence. Administrators also do it, so it only matters next to another signal.
 blind The moment of the write | No log records that the copy in memory changed. The kernel did it, and it does not know that it did anything wrong.
 blind The integrity check | It keeps saying that everything is fine, and it is telling the truth. It looks at the disk.
 first Capture the memory of the machine before anything else. The altered copy lives only there.
 first List the servers with an unpatched kernel and the tls module loaded. Start with those that run containers.
 first Block the module where nobody uses it, or install the fix and restart.
 first Look for root shells without a matching sign-in.
-first Change the secrets of every machine where someone may have become root.
 never Trust the hash of the file. It checks the disk.
 never Restart or clear the cache before saving the memory.
 

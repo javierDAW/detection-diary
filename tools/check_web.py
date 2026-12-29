@@ -44,7 +44,7 @@ def texts(cid, docs):
             bad.append("learn: it goes after 'You will learn', so it begins with why, how, what... and has no full stop")
     if not f:
         return bad + ["films: no animation for this case"], cases, films
-    for key, name, low, high in (("s", "steps", 5, 7), ("a", "actors at the start", 4, 10), ("sig", "signals", 2, 6), ("bl", "blind lines", 1, 9), ("do", "first lines", 3, 7), ("no", "never lines", 1, 9)):
+    for key, name, low, high in (("s", "steps", 5, 7), ("a", "actors at the start", 4, 10), ("tr", "tricks explained", 2, 3), ("sig", "signals", 2, 3), ("bl", "blind lines", 1, 2), ("do", "first lines", 3, 4), ("no", "never lines", 1, 2)):
         n = len(f.get(key) or [])
         if not low <= n <= high:
             bad.append(f"animation: {n} {name}, it should have {low} to {high}")

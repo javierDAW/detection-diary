@@ -41,16 +41,18 @@ a>c ask "who am I?"
 c+alarm
 n 11 addresses published by Amazon
 ~ The meter of your AI provider going up at night, from an address that is not your server's.
+tricks A robbery that pays for itself | Attacking with AI costs money. These operators found somebody else to pay.
+trick key | The gateway keeps the good key | A gateway lets a whole team use one AI account. To do that, it keeps the provider's key inside. If it is on the internet with the password of the manual, anybody can ask it for its settings, and the key is one more line. | Questions about settings and keys from an address outside your company.
+trick coin | They give marks to the keys | A program tries each key with a small question. If it answers, it notes how much can be spent and which models it reaches. The good ones go to a pool, and the agents take the next one when the first runs out. | Small, isolated uses of your key, and hours later a great deal of them.
+trick cloud | From the bill to the cloud | In the same server there are usually keys of the cloud. The method is the same: ask "who am I?", and then ask for a list of everything. A person does not do it so fast or in that order. | GetCallerIdentity, followed by dozens of List and Describe in one minute.
 signal link | Someone asks your gateway for its insides | Web log or proxy | sigma/01, suricata/artex | These are requests that a user never makes. You need the proxy to record the headers, and many do not by default.
 signal cmd | The AI application opens a shell and reads its variables | Processes on the server | sigma/02 | The keys are usually kept there. The application already knows them, so it does not need to ask.
 signal cloud | One cloud identity asks who it is, and then lists everything | AWS audit log | kql/k2 | It is what you do when you find a key in the street: first see whose it is, and then what it opens.
-signal wave | A connection with the published addresses | Firewall | sigma/03, kql/k1 | They last a short time. Use them to look back, not to sleep well.
 blind The spending | No rule of the case sees the use of the key, because it happens between the thief and your provider. Turn on the provider's spending alert today.
 blind The gateway that somebody set up to try | If it is not in your inventory, it has no logs, no owner and no fixes.
 first Find all your AI applications on the internet, and put them behind a sign-in.
 first Change every provider key that they held.
 first Look at the usage of the last 60 days: addresses, models and peaks.
-first Update Langflow and RAGFlow, and change the default keys.
 first Set a spending limit for each key.
 never Change the key and leave the application open. They will come back for the new one.
 
@@ -93,6 +95,10 @@ t+alarm
 t>q ask
 q>t no
 ~ Two ScreenConnect clients on the same computer. Nobody needs two.
+tricks The tool of support, against support | An IT provider looks after many companies from one panel. That is its strength and its weak point.
+trick ctl | One order for everybody | The panel has a button to run a command on many computers. It arrives as SYSTEM, the account with the most power, and nobody is asked. An administrator uses it to update. Whoever gets to the panel has the same button. | The same order on hundreds of computers in minutes.
+trick fake | Two equal programs | ScreenConnect is an honest program and the antivirus knows it. The attacker installs another copy, which connects to his own server. In the list of programs you see the name that you expected, twice. The difference is an identifier and an address. | Two ScreenConnect services, with different identifiers and servers.
+trick cookie | The trap is for the technician | When a technician connects to help, his computer and the client's talk through a small server. The kit tries to put itself there and copy the cookie of his session. With it, he would be the technician in the panel. It has not been seen to work. | A folder and a task called RelayTrap.
 signal tower | A second remote control of the same brand | Services and installed programs | kql/k1, sigma/01 | You will not see it if you only look for unknown programs. Look at which server each one talks to.
 signal cmd | One order to hundreds of computers in a few minutes | Panel log and processes | kql/k3 | Compare it with your maintenance calendar. If it is not there, stop everything.
 signal clock | A folder called RelayTrap, and its task | Files, tasks and registry | sigma/02, sigma/03, kql/k2 | It is the trap for the technician. It also adds antivirus exclusions, and makes the good client stop starting by itself.
@@ -102,7 +108,6 @@ first Do not connect through the panel. Use another way.
 first From a clean computer, close the sessions of the panel and change its passwords.
 first Export the history of orders, and mark the ones that nobody sent.
 first List the remote controls of each computer, and the server that they obey.
-first Isolate the affected computers until they are clean.
 never Uninstall the good client by mistake. The false one has the same name.
 never Think that isolating is cleaning. The trap stays there.
 
@@ -147,16 +152,18 @@ t+evil
 t>c& data
 = DNS questions, many of them.
 ~ An account called admin$, and system programs that load their libraries from strange folders. That does not change with the crew.
+tricks Small tricks from the same workshop | The groups change. These habits do not.
+trick page | A false error with a solution | You visit a known website, which has been broken into. A warning from Chrome appears: the certificate is wrong, install this one. But a browser never asks you to install anything to solve that. The page has drawn the warning. | A download called CertFixer.msi from a site that you visit every day.
+trick usr | The account that is not listed | In Windows, a name that ends in a dollar sign is kept for computers. If you create a person with that ending, some lists do not show it. It is an administrator like any other, and the administrators do not see it. | Event 4720 with a name that ends in $, such as admin$.
+trick img | Passwords with the name of a photo | Windows keeps the passwords of whoever has signed in, in the memory of a process called LSASS. The attacker copies that memory to a file and calls it 1.png. For whoever looks at the folder, it is an image. | A big .png file that no program can open as an image.
 signal key | A new administrator that ends in a dollar sign | Accounts and firewall rules | sigma/02, kql/k3 | Windows hides these names in some lists, because it uses them for computers. An account for a person should not have one.
 signal imp | A known program loads its library from another folder | Loaded libraries | sigma/03_, sigma/03b | The pairs are published, and they are the same for several groups. That is why they last longer than a hash.
 signal cmd | Somebody copies the memory of passwords and calls it 1.png | Processes | sigma/04, kql/k3 | It uses a library that Windows brings. The file says that it is a picture, and it weighs too much.
-signal file | A shortcut that uses ftp.exe | Processes | sigma/01, kql/k1 | Almost nobody has used that program for years, and it can run orders from a file.
 blind The website where it starts | It belongs to somebody else and has a good reputation. Your filter lets it pass.
 blind The Linux server | The rules of this case look at Windows. The server where the second crew begins is only covered by the traces for a file scanner.
 first Isolate the computers with the admin$ account or the strange firewall rules, without turning them off.
 first On Linux, save what is in memory before you restart.
 first Review remote desktop sessions and new accounts of the last 90 days.
-first Look for the domains, but treat a hit as a clue.
 first Change the passwords of whoever used those computers.
 never Decide who attacked you from the tool alone.
 never Install a certificate because a page asks you to. Browsers do not work like that.
@@ -203,17 +210,19 @@ i>q ask
 i+ok
 = A change, and then the failures. No unexplained access.
 ~ A change, and within the hour a restart on the same machine. And if it happens in many places at once, look at the change calendar before the door.
+tricks An attack or a failure? | On the first day they look the same. Three questions separate them.
+trick clock | What changed just before? | Most of the big failures come after a change: a patch, a new machine, a rule. According to the authorities, here there were new patches and equipment on an old network. If all fails minutes after a change, start there. | The record of changes, next to the hour of the first failure.
+trick srv | What do the fallen machines share? | An attacker falls on what is valuable, or on what he can reach. A failure falls on what is equal: the same model, the same version. Press sources speak of one series of routers made between 2001 and 2006. | A list of the machines that failed, by model, version and place.
+trick usr | Who was inside? | In an attack, there is a person: a sign-in, an order, a connection from an odd place. In a failure, the machines complain about memory and processor, and nobody has written anything. Careful: somebody with a good password looks like an administrator. | Sign-ins and orders on the machines, in the hour before.
 signal cert | A change of configuration, followed by a restart | Router logs | kql/k2, sigma/02 | Sixty minutes between them, on the same machine. It is the first thing to look for, whether it was an accident or not.
 signal no | Many machines restart at the same time | Router logs | kql/k1, sigma/01 | One is a breakdown. Many, and of the same model, are a common cause.
 signal wave | Machines that used to speak and have gone silent | Central log server | kql/k3 | The worst failure does not send a message. You see it because something is missing.
-signal chip | They complain about memory and processor before they fall | Router logs | sigma/03 | They warn some time before. Almost nobody reads these messages.
 blind The cause | It is not confirmed, and the sources contradict one another. This case teaches how to ask, not how to accuse.
 blind An attacker with a good password | A malicious change and a mistake leave the same line. The difference is in who made it and why.
 first Treat it as an incident, and stop all other changes.
 first Ask for the changes of the last 72 hours, also those of the contractors.
 first List the machines that fell, by place, model and version.
 first Check who had entered and what they wrote.
-first Save the logs and the memory of a failed machine before you restart it.
 never Restart everything at once. You will be left without evidence.
 never Say in public that it was an attack, or that it was not, before you have the logs.
 
@@ -257,6 +266,10 @@ a+alarm
 > The curious part is that the fix uses the old updater to arrive. The day you repair it is the day of most risk.
 n 9 minutes until the first attempt on a new alert
 ~ Requests to a folder called upgrade. No visitor should ever go in there.
+tricks A race of a few seconds | The code was correct, and it was in the wrong place for a moment.
+trick box | The workshop is on the street | To update, WordPress unpacks the new version in a folder of the website itself. Everything in that folder can be visited from the internet. For some seconds, there is a complete WordPress there, without configuring. | Visits to PHP files inside wp-content/upgrade.
+trick key | A name that everybody knows | In old versions the folder had a random name, and nobody could guess it. Since 5.9.0 it was the name of the package, for example wordpress-7.0.3. The attacker does not need to see your website: he knows where it will be, and only has to insist. | Many requests per second to the same address, which does not exist yet.
+trick db | The installer asks the first one | A new WordPress asks where its database is. The attacker answers: in my house. The updater copies that settings file over yours. Now your website reads the attacker's users, and he is the administrator. | A wp-config.php that has changed during an update.
 signal link | Somebody asks for pages inside the upgrade folder | Web log | sigma/01, kql/k1, suricata/wordpress | It is a workshop, not a shop window. You can block it completely and nothing will break.
 signal file | The settings file changes, or appears in the workshop | Files on the server | sigma/02, kql/k2 | wp-config.php hardly ever changes. Keep a copy and compare them.
 signal cmd | The web server opens a shell | Processes | sigma/03 | It is the end of almost all stories with a website. If you only have one rule, make it this one.
@@ -266,7 +279,6 @@ first Block access to the upgrade folder, and check that it answers 403.
 first Look for requests to it since 28 October.
 first Compare your wp-config.php with a good copy.
 first Review administrators and plugins.
-first Make a copy of the server, and then clean.
 never Update without closing the folder first.
 never Put the block inside the upgrade folder itself. The updater deletes it.
 
@@ -313,17 +325,19 @@ f>x data
 f+alarm
 $ SearchApp.exe  (it is rclone)
 ~ A certificate requested by one person in the name of another. The machine writes it down each time, and almost nobody reads it.
+tricks A machine that prints identities | The company had its own certificate office, and nobody had looked at its forms in years.
+trick cert | You write the name | Windows can give certificates to sign in without a password. Each type has a form. In one of them there was a box where the applicant wrote the name. If anybody can use it, anybody can ask for a certificate in the name of the administrator. It is called ESC1. | Event 4887: the person who asks and the name of the certificate are different.
+trick key | It survives the password | A certificate is valid for months or years. It does not depend on the password, so changing it does not stop anything. You have to revoke the certificate, and for that you have to know that it exists. | A sign-in with a certificate, from a person who always uses a password.
+trick srv | "I am another domain controller" | Domain controllers copy the passwords from one another, so that all have the same. With enough permission, the attacker asks for that copy as if he were one of them. It takes seconds, and no file is touched. It is called DCSync. | Event 4662 with replication rights, from an ordinary account.
 signal cert | Somebody asks for a pass in another person's name | Log of the certificate server | kql/k3 | Event 4887 says who asked and for whom. If the two names are different, you have to know why.
 signal call | A chat from outside, and then Quick Assist | Teams and processes | kql/k1, sigma/01 | Less than an hour between them. If your support does not use Quick Assist, you can remove it from the computers.
 signal key | A person's account asks for a copy of the domain | Domain controller log | sigma/05, sigma/04 | Only the controllers do this among themselves. There is hardly any false alarm.
-signal data | A renamed program copies a whole folder to the outside | Processes and firewall | sigma/03, suricata/helpdesk | It says that it is the Windows search. Its original name is still inside the file.
 blind The conversation | Your rules see the chat and the tool, but not what was said. The employee knows it.
 blind The certificate that already exists | It is still valid after you change the password. You have to look for it and revoke it, and even so the open tickets last a while.
 first Isolate the computer where Quick Assist was opened, and leave it on.
 first Make a list of everybody who received a certificate in those hours. Treat them all as compromised.
 first Contain those accounts, also the excluded ones.
 first Look for copies of the domain, and for files that left by SFTP.
-first Correct the form, so that nobody can choose the name.
 never Think that changing the password is enough. The certificate does not use it.
 never Leave accounts out of the automatic defence without writing down why.
 
@@ -368,14 +382,16 @@ d>h ask
 h>d cmd
 n 75 minutes on npm
 ~ An installation that talks to the internet with somebody who is not npm. And a new folder called .solidity in your home.
+tricks A correct stamp on a bad package | Everybody checked the stamp. It answers a different question.
+trick cert | The stamp says where, not who | The provenance of npm proves that this package was built from this project, with this workflow. It is true. But the project already had the bad change, and the robot's account had asked for the version. Nobody forged anything. | A version published without a review, from a commit without a signature.
+trick pkg | A script when you install | npm lets a package run a small script after installing it, for example to compile a part. Here, one that used to run only for the authors was moved to that moment. It downloads code and runs it, on your machine, before you use the library. | npm starts node, and node connects to a domain that is not npm's.
+trick coin | The new address, on a public board | The back door reads on Ethereum which server it must obey. If you close the server, the attacker writes another address there. Nobody can delete what is written on that chain, and visiting it looks like ordinary traffic. | A service in a .solidity folder that asks an Ethereum node.
 signal cmd | Installing a library downloads something else | Network connections and DNS | sigma/01, sigma/04, kql/k1 | The domain is published, and it is the quick check. The idea that lasts: an installation script should not talk to strangers.
 signal lock | A .solidity folder, and a service that starts by itself | Files on Linux and Mac | sigma/02, kql/k2 | It sounds like a tool for programming contracts, and the victims program contracts. That is why nobody finds it strange.
 signal tower | A ScreenConnect that nobody asked for | Installed programs on Windows | sigma/03, kql/k2 | On Windows they do not bring a back door of their own. They install a support program.
-signal data | Version 13.3.0 in your lock files | Inventory | kql/k3 | It may come inside another library. Look for it also as a dependency of a dependency.
 blind The clean log | The script hides its errors, so the installation log says that all went well even if the thief ran.
 blind The order to publish | It happened in somebody else's house. You only see a correct package.
 first Look for version 13.3.0 in lock files, caches and internal copies.
-first Check if installation scripts were allowed on that machine.
 first Look for the folder, the service and ScreenConnect.
 first Isolate the machine, and save memory and disk before you clean.
 first Move the funds to new keys, and leave the old ones.
