@@ -1,0 +1,62 @@
+{
+  "name": "2026-12-30 — 2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4",
+  "versions": {
+    "attack": "19",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "AWS CloudWatch DKIM replay: a genuinely signed alert that carries a PayPal callback number — clusters: Unattributed",
+  "sorting": 3,
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#2a4a6a",
+  "selectTechniquesAcrossTactics": true,
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1583.001",
+      "score": 1,
+      "enabled": true,
+      "color": "#5a7da6",
+      "comment": "AWS CloudWatch DKIM replay: a genuinely signed alert that carries a PayPal callb"
+    },
+    {
+      "techniqueID": "T1583",
+      "score": 1,
+      "enabled": true,
+      "color": "#5a7da6",
+      "comment": "AWS CloudWatch DKIM replay: a genuinely signed alert that carries a PayPal callb"
+    },
+    {
+      "techniqueID": "T1672",
+      "score": 1,
+      "enabled": true,
+      "color": "#5a7da6",
+      "comment": "AWS CloudWatch DKIM replay: a genuinely signed alert that carries a PayPal callb"
+    },
+    {
+      "techniqueID": "T1566.004",
+      "score": 1,
+      "enabled": true,
+      "color": "#5a7da6",
+      "comment": "AWS CloudWatch DKIM replay: a genuinely signed alert that carries a PayPal callb"
+    },
+    {
+      "techniqueID": "T1219",
+      "score": 1,
+      "enabled": true,
+      "color": "#5a7da6",
+      "comment": "AWS CloudWatch DKIM replay: a genuinely signed alert that carries a PayPal callb"
+    }
+  ],
+  "legendItems": [],
+  "metadata": [],
+  "gradient": {
+    "colors": [
+      "#5a7da6",
+      "#5a7da6"
+    ],
+    "minValue": 0,
+    "maxValue": 1
+  }
+}

@@ -1,5 +1,46 @@
 [
  {
+  "date": "2026-12-30",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4",
+  "title": "AWS CloudWatch DKIM replay: a genuinely signed alert that carries a PayPal callback number",
+  "clusters": [
+   "Unattributed"
+  ],
+  "country": "Unknown",
+  "platforms": [
+   "cloud-multi"
+  ],
+  "sectors": [
+   "education",
+   "manufacturing",
+   "construction",
+   "finance",
+   "healthcare",
+   "technology"
+  ],
+  "techniques": [
+   "T1583.001",
+   "T1583",
+   "T1672",
+   "T1566.004",
+   "T1219"
+  ],
+  "tech_count": 5,
+  "tldr": "KnowBe4 Threat Lab (2026-12-16) describes a campaign that ran from 2026-10-05 to 2026-11-20 against more than 200 organizations, mostly in education, manufacturing and construction. The operators wrote the lure into the free-text name of their own AWS CloudWatch alarm, subscribed mailboxes in their own Microsoft 365 tenants, let AWS sign the alert, and forwarded the unchanged message to victims. B",
+  "thumb": "thumbs/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4.svg",
+  "case_rel": "../days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/",
+  "category": "identity-cloud",
+  "cat_label": "Identity / Cloud / SaaS",
+  "cat_color": "#6a4ca6",
+  "actor": "Unattributed",
+  "cve_count": 0,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "aws cloudwatch dkim replay: a genuinely signed alert that carries a paypal callback number unattributed unknown cloud-multi education manufacturing construction finance healthcare technology t1583.001 t1583 t1672 t1566.004 t1219 identity / cloud / saas "
+ },
+ {
   "date": "2026-12-29",
   "year": "2026",
   "month": "2026-12",

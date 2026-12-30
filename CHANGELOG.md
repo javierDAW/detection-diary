@@ -1,3 +1,21 @@
+## 2026.12.30 — Day 190 — AWS CloudWatch DKIM replay: a genuinely signed alert that carries a PayPal callback number
+
+### Added
+- `days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/` — KnowBe4 Threat Lab (2026-12-16): callback phishing against 200+ organizations (2026-10-05 to 2026-11-20) in which the lure sits in a CloudWatch alarm name, AWS signs the alert and the operators forward it unchanged, so SPF, DKIM, DMARC and ARC all pass. Cluster unattributed.
+- Sigma (4): `01`-`04`; published relay domains in DNS; domains or the callback number in mail; aws.com From with a foreign envelope domain; AWS sender with payment text.
+- KQL (3): published domains and number; payload-free AWS-sender mail scored; remote access tool start after such mail (placeholder list).
+- YARA (1 file, 3 rules): saved messages with number plus PayPal, AWS DKIM plus relay domain, and a broad hunt.
+- Suricata (1 file, 4 sids 9180000001-9180000004): DNS for the 25 domains; plaintext SMTP for the number.
+- PEAK hunts (3): recipient and envelope mismatch; rotating callback numbers; account and remote tool changes after a call.
+- `iocs.csv` (32 entries) — 25 historical relay domains, the callback number and context. No CVE, so no `kev.md`.
+- `kill_chain.svg` — template A, canonical palette, victim authentication lane and operator lane.
+- Website: animation `tools/films/2026-12-30.film`, hook, line and glossary terms.
+
+### Pedagogy
+- A passing DKIM, DMARC or ARC result proves who signed the content, not that the message was meant for you.
+- A payload-free mail gives scanners nothing; the control moves to the phone and the help desk.
+- Throwaway indicators (72% of numbers lasted one or two days): hunt the pattern, not only the value.
+
 ## 2026.12.29 — Fixes — Ten Sigma rules tested against a small change in the attack
 
 ### Fixed

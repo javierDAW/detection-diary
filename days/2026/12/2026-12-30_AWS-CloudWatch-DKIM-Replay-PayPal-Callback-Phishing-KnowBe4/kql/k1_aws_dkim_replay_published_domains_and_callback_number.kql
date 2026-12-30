@@ -1,0 +1,56 @@
+// Title: AWS CloudWatch DKIM replay - mail with a published relay domain or callback number
+// Id: 712f352e-fd5b-485a-9996-22caf5b7fea6
+// MITRE: T1566.004, T1672, T1583.001
+// Reference: https://blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign
+// Author: Jarmi
+// Date: 2026-12-30
+// Tested on: not executed (Microsoft Defender XDR advanced hunting schema)
+// Verified (KnowBe4): the 25 domains, the number 1-810-627-8360, and SPF passing for the attacker's SRS envelope domain
+// Generic logic: searching the subject for the number. The exact subject format is not published
+// Confidence: medium. The Signal column says which indicator matched
+// FP notes: security warnings that quote the number; a later owner of an expired domain. The domains are historical (registered June-July 2026).
+//           EmailEvents does not store the body, so a number that is only in the body is missed: use the YARA file on exported messages.
+//           Advanced hunting keeps 30 days: on 2026-12-30 the campaign window (2026-10-05 to 2026-11-20) has aged out. Use Sentinel or a
+//           mail archive with longer retention and raise the lookback there.
+let lookback = 30d;
+let relayDomains = dynamic([
+    "fashionablestylish.website",
+    "comprehensiveglobal.shop",
+    "practicaluseful.site",
+    "sophisticatedurbane.website",
+    "literateeducated.site",
+    "scholarlyacademic.site",
+    "educativepractical.shop",
+    "refinedevoloved.site",
+    "definitiveaccurate.store",
+    "brainyintelligent.space",
+    "glowingluminous.online",
+    "perspicaciouswise.site",
+    "scholarlyliterate.website",
+    "elegantgraceful.store",
+    "perceptiveacute.site",
+    "scholarlyliterate.store",
+    "modernnew.space",
+    "rationalintelligent.site",
+    "sophisticatedsmart.website",
+    "logicalvalid.site",
+    "instructiveinfo.site",
+    "resourcefullskilled.space",
+    "curriculareducational.site",
+    "convincingsound.space",
+    "contemplativewise.site"
+    ]);
+EmailEvents
+| where Timestamp > ago(lookback)
+| extend RecipientDomain = tolower(tostring(split(RecipientEmailAddress, "@")[1]))
+| extend EnvelopeHit = SenderMailFromDomain has_any (relayDomains)
+| extend OtherAddressHit = SenderFromDomain in~ (relayDomains) or RecipientDomain in~ (relayDomains)
+| extend NumberHit = Subject contains "810-627-8360"
+| where EnvelopeHit or OtherAddressHit or NumberHit
+| extend Signal = case(
+    EnvelopeHit, "1-published-domain-in-envelope-sender",
+    OtherAddressHit, "2-published-domain-in-from-or-recipient",
+    "3-published-callback-number-in-subject")
+| project Timestamp, Signal, EmailDirection, SenderFromAddress, SenderMailFromAddress, RecipientEmailAddress, Subject,
+          UrlCount, AttachmentCount, AuthenticationDetails, DeliveryAction, DeliveryLocation, LatestDeliveryLocation, NetworkMessageId
+| order by Timestamp desc

@@ -1,0 +1,39 @@
+// Title: Remote access tool started within 2 hours after an AWS-style callback mail
+// Id: 15e3f719-81d2-4e83-8dc5-faca392cc1a3
+// MITRE: T1566.004, T1219
+// Reference: https://blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign
+// Author: Jarmi
+// Date: 2026-12-30
+// Tested on: not executed (Microsoft Defender XDR advanced hunting schema)
+// Verified (KnowBe4): after the call the victim may be asked to install remote access tools. The source names no tool and no host artifact
+// Generic logic: the 2 hour window, the join and the tool list. Fill the placeholder with your own list before you run the query
+// Confidence: low. A match in time is a question for the user, not proof of compromise
+// FP notes: normal help desk sessions and software deployment. Remove your approved tool only if you can check its session logs another way.
+//           Tools that run as SYSTEM have no user name and are missed. A user can call hours later, or from a private device.
+//           The join expects the mailbox address to equal the sign-in name (UPN).
+let lookback = 30d;
+let window = 2h;
+let rmmNames = dynamic(["<add_known_rmm_process_names>"]);
+let phonePattern = @"(?:^|[^\d])(?:\+?1[\s.\-]?)?\(?[2-9]\d{2}\)?[\s.\-]\d{3}[\s.\-]\d{4}(?:[^\d]|$)";
+let awsPattern = @"(?i)(^|\.)(aws\.com|amazonses\.com|amazonaws\.com|amazon\.com)$";
+let awsSenderPattern = @"(?i)(^|\.)(aws\.com|amazonses\.com|amazonaws\.com)$";
+let lureMail = EmailEvents
+    | where Timestamp > ago(lookback)
+    | where EmailDirection == "Inbound" and DeliveryAction == "Delivered" and AttachmentCount == 0
+    | where SenderFromDomain matches regex awsSenderPattern
+    | where Subject matches regex phonePattern or Subject has "PayPal" or Subject has "charge"
+        or (isnotempty(SenderMailFromDomain) and not(SenderMailFromDomain matches regex awsPattern))
+    | project MailTime = Timestamp, Upn = tolower(RecipientEmailAddress), Subject, SenderMailFromAddress, NetworkMessageId;
+let toolStarts = DeviceProcessEvents
+    | where Timestamp > ago(lookback)
+    | where FileName in~ (rmmNames)
+    | extend Upn = tolower(iff(isnotempty(AccountUpn), AccountUpn, InitiatingProcessAccountUpn))
+    | where isnotempty(Upn)
+    | project ToolTime = Timestamp, Upn, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, SHA256;
+lureMail
+| join kind=inner toolStarts on Upn
+| where ToolTime between (MailTime .. (MailTime + window))
+| extend MinutesAfterMail = datetime_diff("minute", ToolTime, MailTime)
+| project MailTime, ToolTime, MinutesAfterMail, Upn, DeviceName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName,
+          SHA256, Subject, SenderMailFromAddress, NetworkMessageId
+| order by MailTime desc, MinutesAfterMail asc

@@ -1,0 +1,15 @@
+# Title: AWS CloudWatch DKIM replay callback phishing - published relay mailbox domains and callback number
+# Author: Jarmi
+# Date: 2026-12-30
+# Reference: https://blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign (KnowBe4 Threat Lab, 2026-12-16)
+# Variables: $HOME_NET and $EXTERNAL_NET (standard suricata.yaml address groups). No custom variables are required.
+# Verified (KnowBe4): the 25 domains and the number. Generic logic: where they would show up in network traffic.
+# Limits: the domains are mail domains, not web servers, and they are historical (registered 2026-06-03 to 2026-07-01).
+#         Expect hits mainly from mail servers that look up SPF or MX records. That shows delivery, not a phone call.
+#         If your mail is hosted in the cloud, these lookups never cross your network. Encrypted DNS hides them too.
+#         Rule 9180000004 needs plaintext SMTP. Most mail uses TLS and bodies may be encoded, so it rarely fires (low confidence).
+#         KnowBe4 published no IP addresses, so there is no IP rule. Not tested in a Suricata engine and not run on real traffic.
+alert dns $HOME_NET any -> any any (msg:"JARMI AWS DKIM replay callback phishing - DNS query for published relay domain (.site)"; dns.query; pcre:"/(^|\.)(practicaluseful|literateeducated|scholarlyacademic|refinedevoloved|perspicaciouswise|perceptiveacute|rationalintelligent|logicalvalid|instructiveinfo|curriculareducational|contemplativewise)\.site$/i"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign; classtype:bad-unknown; sid:9180000001; rev:1; metadata:created_at 2026_12_30, confidence medium;)
+alert dns $HOME_NET any -> any any (msg:"JARMI AWS DKIM replay callback phishing - DNS query for published relay domain (.website, .shop, .store)"; dns.query; pcre:"/(^|\.)((fashionablestylish|sophisticatedurbane|scholarlyliterate|sophisticatedsmart)\.website|(comprehensiveglobal|educativepractical)\.shop|(definitiveaccurate|elegantgraceful|scholarlyliterate)\.store)$/i"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign; classtype:bad-unknown; sid:9180000002; rev:1; metadata:created_at 2026_12_30, confidence medium;)
+alert dns $HOME_NET any -> any any (msg:"JARMI AWS DKIM replay callback phishing - DNS query for published relay domain (.space, .online)"; dns.query; pcre:"/(^|\.)((brainyintelligent|modernnew|resourcefullskilled|convincingsound)\.space|(glowingluminous)\.online)$/i"; threshold:type limit, track by_src, count 1, seconds 3600; reference:url,blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign; classtype:bad-unknown; sid:9180000003; rev:1; metadata:created_at 2026_12_30, confidence medium;)
+alert smtp $EXTERNAL_NET any -> $HOME_NET any (msg:"JARMI AWS DKIM replay callback phishing - published callback number in plaintext SMTP"; flow:established,to_server; content:"1-810-627-8360"; reference:url,blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign; classtype:misc-activity; sid:9180000004; rev:1; metadata:created_at 2026_12_30, confidence low;)

@@ -4,9 +4,10 @@
 
 # Actors: Unattributed
 
-1 day(s) covering this actor.
+2 day(s) covering this actor.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2026-12-30 | AWS CloudWatch DKIM replay: a genuinely signed alert that carries a PayPal callback number | Unattributed | [`2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/`](../../days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/) |
 | 2026-11-07 | French blood bank cold storage hit through refrigeration controllers: EFS plasma freezer thresholds raised in a Europe-wide refrigeration attack wave | Unattributed | [`2026-11-07_EFS-French-Blood-Bank-Cold-Storage-Refrigeration-Controllers-Danfoss-Copeland-Hacktivist-Wave/`](../../days/2026/11/2026-11-07_EFS-French-Blood-Bank-Cold-Storage-Refrigeration-Controllers-Danfoss-Copeland-Hacktivist-Wave/) |

@@ -1,0 +1,54 @@
+title: AWS From Address With Non-AWS Envelope Domain and DMARC Pass
+id: ad8fa0a6-b10d-487f-96ff-16fda9bfaf2f
+status: experimental
+description: |
+  Hunts for mail that shows an aws.com From address and passes DMARC, while the envelope sender belongs to a domain outside AWS.
+  Verified (KnowBe4): in the replayed mail SPF passes for the attacker's SRS envelope domain, and DMARC passes only because the
+  original DKIM signature with d=aws.com aligns with the From. That leaves this mismatch visible even when every check says pass.
+  Generic logic: the rule does not use any published indicator, so it can also find other relay domains. Every honest forwarder that
+  rewrites the envelope looks the same, so low confidence: baseline your own forwarders first.
+  Log source: product m365 with Defender XDR EmailEvents column names; the service name is local to this rule. AuthenticationDetails
+  is a JSON string, so check its exact spacing in your tenant. Not run on real data.
+references:
+  - https://blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign
+  - https://aws.amazon.com/blogs/security/beyond-dkim-key-rotation-understanding-email-replay-attacks/
+author: Jarmi
+date: 2026/12/30
+tags:
+  - attack.initial-access
+  - attack.t1566.004
+  - attack.t1672
+logsource:
+  product: m365
+  service: emailevents
+detection:
+  selection_from_exact:
+    SenderFromDomain: 'aws.com'
+  selection_from_subdomain:
+    SenderFromDomain|endswith: '.aws.com'
+  selection_dmarc:
+    AuthenticationDetails|contains:
+      - '"DMARC":"pass"'
+      - '"DMARC": "pass"'
+  filter_aws_envelope_exact:
+    SenderMailFromDomain:
+      - 'aws.com'
+      - 'amazonses.com'
+      - 'amazonaws.com'
+      - 'amazon.com'
+  filter_aws_envelope_subdomain:
+    SenderMailFromDomain|endswith:
+      - '.aws.com'
+      - '.amazonses.com'
+      - '.amazonaws.com'
+      - '.amazon.com'
+  filter_empty_envelope:
+    SenderMailFromDomain: ''
+  filter_null_envelope:
+    SenderMailFromDomain: null
+  condition: (selection_from_exact or selection_from_subdomain) and selection_dmarc and not 1 of filter_*
+falsepositives:
+  - Staff or partners who forward real AWS alerts from another mailbox, shared mailbox or ticket system
+  - Mailing lists and mail relays that rewrite the envelope sender
+
+level: low

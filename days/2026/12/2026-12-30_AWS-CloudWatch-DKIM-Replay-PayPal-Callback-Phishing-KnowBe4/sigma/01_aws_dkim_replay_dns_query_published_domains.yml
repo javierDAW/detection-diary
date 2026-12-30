@@ -1,0 +1,82 @@
+title: AWS CloudWatch DKIM Replay - DNS Query for Published Relay Mailbox Domains
+id: af154d86-dd46-4db6-b884-396eec44a763
+status: experimental
+description: |
+  Detects DNS queries for the 25 throwaway domains KnowBe4 published for the AWS CloudWatch DKIM replay callback phishing campaign.
+  Verified (KnowBe4): the domains were registered 2026-06-03 to 2026-07-01, each tied to its own Microsoft 365 tenant, and hosted the
+  mailboxes that received the signed AWS alert and forwarded it. They are mail domains, not web servers.
+  Generic logic: the most likely source of a hit is a mail server or mail filter that looks up SPF or MX records for the envelope domain.
+  A hit there means a message arrived, not that a user called the number. A hit from a workstation is unusual and worth a closer look.
+  Indicators are historical and can be re-registered: check the date of the query. Not run on real data.
+references:
+  - https://blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign
+author: Jarmi
+date: 2026/12/30
+tags:
+  - attack.initial-access
+  - attack.resource-development
+  - attack.t1566.004
+  - attack.t1583.001
+logsource:
+  category: dns
+detection:
+  selection_exact:
+    query:
+      - 'fashionablestylish.website'
+      - 'comprehensiveglobal.shop'
+      - 'practicaluseful.site'
+      - 'sophisticatedurbane.website'
+      - 'literateeducated.site'
+      - 'scholarlyacademic.site'
+      - 'educativepractical.shop'
+      - 'refinedevoloved.site'
+      - 'definitiveaccurate.store'
+      - 'brainyintelligent.space'
+      - 'glowingluminous.online'
+      - 'perspicaciouswise.site'
+      - 'scholarlyliterate.website'
+      - 'elegantgraceful.store'
+      - 'perceptiveacute.site'
+      - 'scholarlyliterate.store'
+      - 'modernnew.space'
+      - 'rationalintelligent.site'
+      - 'sophisticatedsmart.website'
+      - 'logicalvalid.site'
+      - 'instructiveinfo.site'
+      - 'resourcefullskilled.space'
+      - 'curriculareducational.site'
+      - 'convincingsound.space'
+      - 'contemplativewise.site'
+  selection_subdomain:
+    query|endswith:
+      - '.fashionablestylish.website'
+      - '.comprehensiveglobal.shop'
+      - '.practicaluseful.site'
+      - '.sophisticatedurbane.website'
+      - '.literateeducated.site'
+      - '.scholarlyacademic.site'
+      - '.educativepractical.shop'
+      - '.refinedevoloved.site'
+      - '.definitiveaccurate.store'
+      - '.brainyintelligent.space'
+      - '.glowingluminous.online'
+      - '.perspicaciouswise.site'
+      - '.scholarlyliterate.website'
+      - '.elegantgraceful.store'
+      - '.perceptiveacute.site'
+      - '.scholarlyliterate.store'
+      - '.modernnew.space'
+      - '.rationalintelligent.site'
+      - '.sophisticatedsmart.website'
+      - '.logicalvalid.site'
+      - '.instructiveinfo.site'
+      - '.resourcefullskilled.space'
+      - '.curriculareducational.site'
+      - '.convincingsound.space'
+      - '.contemplativewise.site'
+  condition: selection_exact or selection_subdomain
+falsepositives:
+  - Threat intelligence staff, scanners or enrichment tools checking the published indicators
+  - A later, unrelated owner of an expired domain
+
+level: medium

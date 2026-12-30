@@ -114,6 +114,7 @@ techniques:
   T0846: [Remote system discovery, "The attacker looks for controllers on the network."]
   T0826: [Loss of availability, "The industrial process or its service stops."]
   T1586: [Compromise accounts, "The attacker takes over somebody else's real account and uses it for the attack."]
+  T1672: [Email spoofing, "A message is made to look as if it comes from a sender that the reader trusts."]
 terms:
   AiTM: "Adversary-in-the-middle: a page that relays your sign-in to the real service and keeps the session."
   MFA: "Multi-factor authentication: a second proof besides the password."
@@ -185,3 +186,15 @@ terms:
   indicator of compromise: "A trace that an attack leaves, such as an address, a file or a name. It can be old or shared with others."
   leak site: "A page where a gang names its victims and threatens to publish their data."
   extortion: "Asking for money with a threat, such as publishing stolen data."
+  DKIM: "A signature that a mail server adds to a message. It shows which domain signed it and that the signed content has not changed."
+  DKIM replay: "Forwarding a message that a trusted company really signed, without changing it, so that the signature still passes."
+  SPF: "A public list of the servers that may send mail for a domain. It checks the envelope sender, not the name that the reader sees."
+  DMARC: "A check that the domain the reader sees matches the one that passed SPF or DKIM."
+  ARC: "A chain of seals that mail servers add when a message is forwarded, to record what the earlier checks said."
+  SRS: "A way of forwarding mail that rewrites the envelope sender, so that SPF does not fail."
+  SCL: "Spam confidence level: the score that Microsoft gives a message. A low number means that it does not look like spam."
+  envelope sender: "The technical return address of an email. Servers use it, and the reader normally does not see it."
+  callback phishing: "A message that asks you to call a number, so that the deception happens on the phone."
+  vishing: "Phishing by voice: somebody calls, or gets you to call, to obtain passwords, codes or money."
+  CloudWatch: "The AWS service that watches systems and sends an alert when something passes a limit."
+  tenant: "The separate space that one customer has inside a cloud service, such as Microsoft 365."

@@ -1,0 +1,44 @@
+title: AWS Sender With PayPal or Payment Charge Text in Subject
+id: b8ad8253-9d48-407b-b255-7c2a20e91c6c
+status: experimental
+description: |
+  Hunts for mail from an AWS sender domain whose subject talks about PayPal or a charge.
+  Verified (KnowBe4): the alarm name is free text that CloudWatch copies word for word into its message. The attackers used it for a fake
+  PayPal charge with a number to call; the example text has "PayPal charge of $637.52" and the amount changes per target.
+  General AWS behaviour, not from the KnowBe4 post: alarm mail often has the alarm name in a subject that starts with ALARM:, and
+  often comes from amazonaws.com senders. The exact subject format of this campaign is not published, so a miss proves nothing.
+  Low confidence. Log source: product m365 with Defender XDR EmailEvents column names; the service name is local to this rule.
+  Not run on real data.
+references:
+  - https://blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign
+author: Jarmi
+date: 2026/12/30
+tags:
+  - attack.initial-access
+  - attack.t1566.004
+  - attack.t1672
+logsource:
+  product: m365
+  service: emailevents
+detection:
+  selection_from_exact:
+    SenderFromDomain:
+      - 'aws.com'
+      - 'amazonses.com'
+      - 'amazonaws.com'
+  selection_from_subdomain:
+    SenderFromDomain|endswith:
+      - '.aws.com'
+      - '.amazonses.com'
+      - '.amazonaws.com'
+  selection_text:
+    Subject|contains:
+      - 'PayPal'
+      - 'charge of $'
+      - 'recognize this purchase'
+  condition: (selection_from_exact or selection_from_subdomain) and selection_text
+falsepositives:
+  - Real alarms of teams that run payment systems on AWS and use PayPal in the alarm name
+  - AWS service or billing notices that mention a charge
+
+level: low

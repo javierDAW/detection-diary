@@ -1,0 +1,77 @@
+# Script for 30 December 2026
+
+@ 2026-12-30 | A real alert with a false message
+e evil "Attackers" 1,1
+r web "25 throwaway domains" 1,2
+b mail "Their mailboxes" 2,2
+c cloud "AWS CloudWatch" 2,1
+g shield "Mail checks" 3,1
+v vic "Employee" 4,1
+> The preparation begins in June. The attackers register throwaway domains, connect each one to its own Microsoft 365, and fill them with numbered mailboxes.
+e>r cmd "register"
+r>b mail "20 to 45 each"
+b+evil
+$ 25 domains, 3 June to 1 July 2026
+$ mailboxes: [word][number]@[new domain]
+> Then they create an alarm in AWS CloudWatch, a service that sends alerts. An alarm has a name, and the name is free text. They write a story about PayPal in it.
+e>c cmd "alarm name"
+c+alarm
+$$
+! PayPal charge of $637.52
+$ if you do not recognize this purchase, contact PayPal at a number
+= Nothing in your systems yet. The alarm is theirs.
+> They set off the alarm. AWS puts the name into its own alert, signs the message and sends it to the mailboxes that subscribed. Those belong to the attackers too.
+c>b mail "signed alert"
+$$
+$ DKIM signature: d=aws.com
+$ DKIM signature: d=amazonses.com
+> Now they forward that alert to their list of victims, without changing one letter. More than 200 organizations are targeted.
+b>g mail "unchanged"
+g+ok
+$$
+$ SPF pass   DKIM pass
+$ DMARC pass   ARC pass
+= A message from AWS with every check in green.
+? Every check says pass. What has been proved? | That PayPal charged somebody | *That AWS signed this content | That AWS sent it to this employee || The signature proves who signed the content, and that nobody has changed it since. It does not prove that the message was meant for you, or that its text is true.
+> The alert reaches the inbox. It has no link and no attachment. At the bottom, one line names the mailbox that subscribed, and it is not the employee's.
+g>v mail "PayPal charge"
+v+alarm
+$$
+$ link used as bait: none   attachment: none
+! footer: a mailbox at onmicrosoft.com
+= An alert whose subscriber is somebody else.
+> If the employee calls the number, the attack leaves the mail system. From here on, only the phone knows.
++p ph "Phone" 4,2
+v>p call "the number"
+p>e call
+p+evil
+$$
+$ 25 numbers in the campaign
+! 72% of them: used for one or two days
+= The mail gateway sees nothing.
+> What was said on the calls has not been published. The researchers say that the voice may ask for passwords, codes, money or a remote access tool. So the help desk has to ask.
++d adm "Help desk" 5,2
+d>v ask "did you call?"
+v>d talk "yes, today"
+d>v key "new password"
+v-alarm
+v+ok
+$$
+$ who called, when, and what was said
+$ new password, sessions closed
+~ An AWS alert that talks about a PayPal charge, gives a phone number, and names at the bottom a mailbox that is not yours.
+tricks Why every check said pass | Nobody forged a signature, and no software flaw was used. How the checks and the filters work is general knowledge. The rest comes from the report on this campaign.
+trick cert | The seal does not say who it is for | DKIM is a seal on the content of a message. It proves who signed it and that nobody changed it. It does not limit who can receive it. The attackers get one alert sealed by AWS and forward it untouched, so the seal still fits. SPF passes because it looks at their own domain. This is DKIM replay. | The visible sender is aws.com, but the envelope sender, the technical return address, belongs to another domain.
+trick cloud | The lure is the name of an alarm | Whoever creates an alarm chooses its name, and CloudWatch copies it word for word into the alert. It expects something like "disk almost full". The attackers write a false charge and a phone number. AWS then signs its own message with their text inside. | Words about a payment in an alert that should talk about servers. The exact subject has not been published.
+trick call | Nothing to open, so nothing to scan | Many filters open the links and the attachments to see what they do. Here there is no bait of that kind, only a number to call. The dangerous part happens later, by voice, where no mail filter is listening. This is callback phishing. | In the mail, only the number. After that, the phone records and what the employee tells you.
+signal mail | An AWS message that came through another domain | Mail logs | sigma/03, kql/k2 | The visible sender is aws.com and the envelope sender is not from Amazon. Honest forwarding looks the same, so make a list of your own forwarders first.
+signal cloud | An AWS alert that talks about PayPal | Subject in the mail logs | sigma/04, kql/k2 | A server alarm has little reason to mention a charge. The rules read only the subject, and the real one is not published, so finding nothing does not clear you.
+signal web | One of the 25 published domains | DNS and mail logs | sigma/01, sigma/02, kql/k1, suricata/aws | A hit suggests that a message arrived, not that somebody called. These domains are from the summer and can change owner, so look at the date.
+blind The phone call | No mail rule can hear it. One query looks for remote access tools started soon after the mail, but no tool has been named, so you must fill in the list.
+blind The original message | Its exact subject and its full headers have not been published. The rules were written without seeing one, and none has been run on real data.
+first Save the message with all its headers before anybody deletes it.
+first Ask everyone who received it whether they called, and what they said, paid or installed.
+first For each person who called, change the password, close the sessions, and check for new second factors and remote access tools. If money moved, call the bank at once.
+first Remove the other copies, and warn the help desk.
+never Call the number in the message to check it. Use the contact on the company's official page.
+never Block aws.com and call it solved. The real alerts come from there too.

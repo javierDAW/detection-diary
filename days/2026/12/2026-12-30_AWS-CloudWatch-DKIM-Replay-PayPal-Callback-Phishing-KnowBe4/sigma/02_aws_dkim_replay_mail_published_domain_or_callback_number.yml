@@ -1,0 +1,116 @@
+title: AWS CloudWatch DKIM Replay - Mail With Published Relay Domain or Callback Number
+id: f9208d27-625d-467d-9111-6188170e2285
+status: experimental
+description: |
+  Detects mail whose envelope sender or recipient is in one of the 25 published relay domains, or whose subject has the published
+  callback number.
+  Verified (KnowBe4): the replayed mail passes SPF through the attacker's SRS envelope domain, and both observed tenants pushed the
+  number 1-810-627-8360. The visible From stays an AWS address, so searching only the From domain finds nothing.
+  Assumption: the exact subject format is not published. The number may be present only in the body, which this log does not hold.
+  Use yara/aws_cloudwatch_dkim_replay_callback_phishing_2026.yar on exported messages for body text.
+  Medium confidence for the number: 72 percent of the campaign numbers were used for only 1 to 2 days, and only this one is known here.
+  Log source: the repository has no generic email category, so this rule uses product m365 with Defender XDR EmailEvents column names.
+  The service name is local to this rule. Map the fields to your mail gateway before use. Not run on real data.
+references:
+  - https://blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign
+author: Jarmi
+date: 2026/12/30
+tags:
+  - attack.initial-access
+  - attack.resource-development
+  - attack.t1566.004
+  - attack.t1672
+  - attack.t1583.001
+logsource:
+  product: m365
+  service: emailevents
+detection:
+  selection_envelope_exact:
+    SenderMailFromDomain:
+      - 'fashionablestylish.website'
+      - 'comprehensiveglobal.shop'
+      - 'practicaluseful.site'
+      - 'sophisticatedurbane.website'
+      - 'literateeducated.site'
+      - 'scholarlyacademic.site'
+      - 'educativepractical.shop'
+      - 'refinedevoloved.site'
+      - 'definitiveaccurate.store'
+      - 'brainyintelligent.space'
+      - 'glowingluminous.online'
+      - 'perspicaciouswise.site'
+      - 'scholarlyliterate.website'
+      - 'elegantgraceful.store'
+      - 'perceptiveacute.site'
+      - 'scholarlyliterate.store'
+      - 'modernnew.space'
+      - 'rationalintelligent.site'
+      - 'sophisticatedsmart.website'
+      - 'logicalvalid.site'
+      - 'instructiveinfo.site'
+      - 'resourcefullskilled.space'
+      - 'curriculareducational.site'
+      - 'convincingsound.space'
+      - 'contemplativewise.site'
+  selection_envelope_subdomain:
+    SenderMailFromDomain|endswith:
+      - '.fashionablestylish.website'
+      - '.comprehensiveglobal.shop'
+      - '.practicaluseful.site'
+      - '.sophisticatedurbane.website'
+      - '.literateeducated.site'
+      - '.scholarlyacademic.site'
+      - '.educativepractical.shop'
+      - '.refinedevoloved.site'
+      - '.definitiveaccurate.store'
+      - '.brainyintelligent.space'
+      - '.glowingluminous.online'
+      - '.perspicaciouswise.site'
+      - '.scholarlyliterate.website'
+      - '.elegantgraceful.store'
+      - '.perceptiveacute.site'
+      - '.scholarlyliterate.store'
+      - '.modernnew.space'
+      - '.rationalintelligent.site'
+      - '.sophisticatedsmart.website'
+      - '.logicalvalid.site'
+      - '.instructiveinfo.site'
+      - '.resourcefullskilled.space'
+      - '.curriculareducational.site'
+      - '.convincingsound.space'
+      - '.contemplativewise.site'
+  selection_recipient:
+    RecipientEmailAddress|endswith:
+      - '@fashionablestylish.website'
+      - '@comprehensiveglobal.shop'
+      - '@practicaluseful.site'
+      - '@sophisticatedurbane.website'
+      - '@literateeducated.site'
+      - '@scholarlyacademic.site'
+      - '@educativepractical.shop'
+      - '@refinedevoloved.site'
+      - '@definitiveaccurate.store'
+      - '@brainyintelligent.space'
+      - '@glowingluminous.online'
+      - '@perspicaciouswise.site'
+      - '@scholarlyliterate.website'
+      - '@elegantgraceful.store'
+      - '@perceptiveacute.site'
+      - '@scholarlyliterate.store'
+      - '@modernnew.space'
+      - '@rationalintelligent.site'
+      - '@sophisticatedsmart.website'
+      - '@logicalvalid.site'
+      - '@instructiveinfo.site'
+      - '@resourcefullskilled.space'
+      - '@curriculareducational.site'
+      - '@convincingsound.space'
+      - '@contemplativewise.site'
+  selection_number:
+    Subject|contains: '810-627-8360'
+  condition: 1 of selection_*
+falsepositives:
+  - Internal security warnings or reports that quote the number in the subject
+  - A later, unrelated owner of an expired domain
+
+level: medium

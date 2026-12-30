@@ -1,0 +1,42 @@
+// Title: AWS sender - payload-free mail with a phone number, payment text or foreign envelope domain
+// Id: bf37999a-b4cb-42a6-9230-204d477bc59d
+// MITRE: T1566.004, T1672
+// Reference: https://blog.knowbe4.com/aws-dkim-replay-callback-phishing-campaign
+// Author: Jarmi
+// Date: 2026-12-30
+// Tested on: not executed (Microsoft Defender XDR advanced hunting schema)
+// Verified (KnowBe4): no lure link and no attachment; PayPal charge text with a number to call; From aligned with d=aws.com; envelope
+//                     sender in an attacker domain, so SPF, DKIM and DMARC all pass
+// Generic logic: the other AWS sender domains, the phone pattern and the scoring are general AWS behaviour or hunting ideas
+// Confidence: low for one signal, medium for a foreign envelope domain together with a phone number or payment text
+// FP notes: colleagues and ticket systems that forward real alarms; payment teams that use PayPal in alarm names.
+//           A normal AWS alert can hold links to AWS itself, so this query ignores AWS links instead of demanding UrlCount == 0.
+//           The subject can be cut short or leave out the lure, and the body is not stored: read the message before you decide.
+let lookback = 30d;
+let phonePattern = @"(?:^|[^\d])(?:\+?1[\s.\-]?)?\(?[2-9]\d{2}\)?[\s.\-]\d{3}[\s.\-]\d{4}(?:[^\d]|$)";
+let awsPattern = @"(?i)(^|\.)(aws\.com|amazonses\.com|amazonaws\.com|amazon\.com)$";
+let awsSenderPattern = @"(?i)(^|\.)(aws\.com|amazonses\.com|amazonaws\.com)$";
+let knownForwarders = dynamic(["<add_known_forwarding_domains>"]);
+let awsMail = materialize(
+    EmailEvents
+    | where Timestamp > ago(lookback)
+    | where EmailDirection == "Inbound" and AttachmentCount == 0
+    | where SenderFromDomain matches regex awsSenderPattern);
+let foreignLinks = EmailUrlInfo
+    | where Timestamp > ago(lookback)
+    | where NetworkMessageId in ((awsMail | project NetworkMessageId))
+    | where not(UrlDomain matches regex awsPattern)
+    | distinct NetworkMessageId;
+awsMail
+| join kind=leftanti foreignLinks on NetworkMessageId
+| extend PhoneInSubject = Subject matches regex phonePattern
+| extend PaymentText = Subject has "PayPal" or Subject has "charge" or Subject has "purchase"
+| extend ForeignEnvelope = isnotempty(SenderMailFromDomain) and not(SenderMailFromDomain matches regex awsPattern)
+                           and SenderMailFromDomain !in~ (knownForwarders)
+| extend Score = toint(PhoneInSubject) + toint(PaymentText) + toint(ForeignEnvelope)
+| where Score > 0
+| extend Auth = todynamic(AuthenticationDetails)
+| project Timestamp, Score, PhoneInSubject, PaymentText, ForeignEnvelope, SenderFromAddress, SenderMailFromAddress,
+          RecipientEmailAddress, Subject, UrlCount, SPF = tostring(Auth.SPF), DKIM = tostring(Auth.DKIM), DMARC = tostring(Auth.DMARC),
+          DeliveryAction, LatestDeliveryLocation, NetworkMessageId
+| order by Score desc, Timestamp desc
