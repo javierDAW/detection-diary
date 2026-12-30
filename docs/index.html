@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Detection Diary</title>
-<meta name="description" content="Investigate real cyberattacks from the evidence, step by step. Playable cases and 184 reconstructed attacks with Sigma, KQL, YARA and Suricata rules.">
+<meta name="description" content="Investigate real cyberattacks from the evidence, step by step. Playable cases and daily reconstructed attacks with Sigma, KQL, YARA and Suricata rules.">
 <meta property="og:title" content="Detection Diary">
 <meta property="og:description" content="Real attacks, investigated from the evidence.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -120,11 +120,11 @@ pre,code{font-variant-ligatures:none!important}.ld{font-size:20px;line-height:1.
 <div id="tip" role="status" hidden></div>
 
 <style>footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--soft);font-size:16px}footer p{max-width:46em}footer p+p{margin-top:8px}</style>
-<footer><div class="in"><p>Detection Diary by Jarmi. Rules, hunting hypotheses and the full analysis of every case are in the <a href="https://github.com/javierDAW/detection-diary">GitHub repository</a>, under the MIT licence.</p><p>The diagrams are schematic. They place each step by its ATT&amp;CK technique and do not show the victim's real network. A rule counts as watching a step when both carry the same technique, which does not prove that it fires.</p></div></footer>
+<footer><div class="in"><p>Detection Diary by Javier Armiñana. Rules, hunting hypotheses and the full analysis of every case are in the <a href="https://github.com/javierDAW/detection-diary">GitHub repository</a>, under the MIT licence.</p><p>The diagrams are schematic. They place each step by its ATT&amp;CK technique and do not show the victim's real network. A rule counts as watching a step when both carry the same technique, which does not prove that it fires.</p></div></footer>
 
-<script>window.DDV="1e051f71c7";// a reader who comes back gets today's page, and not the copy that the browser kept
+<script>window.DDV="65d6ff2fb4";// a reader who comes back gets today's page, and not the copy that the browser kept
 fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async x=>{if(x.v===DDV||sessionStorage.getItem("dd-v")===x.v)return;sessionStorage.setItem("dd-v",x.v);await fetch(location.pathname,{cache:"reload"});location.reload()}).catch(()=>{})</script>
-<script src="film.js?v=1e051f71c7"></script>
+<script src="film.js?v=65d6ff2fb4"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`);
