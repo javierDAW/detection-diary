@@ -59,13 +59,20 @@ def main() -> int:
     # the complete computers: pc/os.js is the system and pc/<date>.js is the case
     (OUT / "pc").mkdir(exist_ok=True)
     for f in sorted((SRC / "pc").glob("*.*")):
-        if f.suffix != ".html":
-            shutil.copyfile(f, OUT / "pc" / f.name)
+        if f.name == "page.html":
             continue
-        page = f.read_text(encoding="utf-8").replace("{{FONTS}}", FONTS)
+        shutil.copyfile(f, OUT / "pc" / f.name)
+        if not re.match(r"20[\d-]+\.js", f.name):
+            continue
+        cid = f.stem
+        title, _, dek = f.read_text(encoding="utf-8").split("\n")[0][3:].split("|")
+        own = (SRC / f"{cid}.js").is_file()
+        page = (SRC / "pc" / "page.html").read_text(encoding="utf-8")
+        for a, b in (("{{FONTS}}", FONTS), ("{{TITLE}}", title), ("{{DEK}}", dek), ("{{ID}}", cid), ("{{BASE}}", f"../{cid}.js" if own else "base.js")):
+            page = page.replace(a, b)
         page = re.sub(r'(href|src)="([^":]+\.(?:css|js))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha1((SRC / "pc" / m[2]).resolve().read_bytes()).hexdigest()[:8]}"', page)
-        (OUT / "pc" / f.name).write_text(page, encoding="utf-8")
-        print(f"Computer {f.stem}.")
+        (OUT / "pc" / f"{cid}.html").write_text(page, encoding="utf-8")
+        print(f"Computer {cid}.")
     return 0
 
 

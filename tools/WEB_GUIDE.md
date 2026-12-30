@@ -139,3 +139,14 @@ git push origin main:web
 ```
 
 Never force either of them. If the second one is rejected, `web` has changes that `main` does not have: bring them with `git fetch origin && git merge origin/web`, build again and push.
+
+## The complete computers (special games)
+
+A few cases have a computer that the reader can investigate: `tools/labs/pc/<date>.js`. **Do not make one in the daily task.** At most one each month, and only when the owner asks for it.
+
+- `os.js` is the system, `os.css` its look and `base.js` what every office computer has. A new case only writes its own file: copy the most similar one. The first line is `// title|text of the button|one sentence`.
+- Choose a case that somebody can solve on one Windows computer. Each computer needs a question that no other one has: a second folder with a space, a font that is not a font, a service with one wrong letter.
+- Four or five questions, and then stop it. Each question has three steps (`how`), a sentence for people without the arrow (`free`), and an `arrow` that always shows the next click. The arrow never says which line of a list is the good one.
+- Every normal thing that a reader can choose by mistake explains why it is normal (`no`).
+- Everything that is a fact comes from the README of the case. The end says what is real and what is invented.
+- The case also needs a cover in `tools/labs/covers/<date>.svg`. Then run `python3 tools/generate_labs.py` and `python3 tools/generate_web.py`, and play it to the end following only the arrow.

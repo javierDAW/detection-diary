@@ -34,11 +34,15 @@ SECTION = re.compile(r"^##+ [^\n]*kill.?chain[^\n]*\n(.*?)(?=\n## |\Z)", re.S | 
 
 def lab(cid: str):
     """The special game of a case, if it has one: its title, the text of its button and one line about it."""
+    pc = ROOT / "tools" / "labs" / "pc" / f"{cid}.js"
+    if pc.is_file():
+        t, b, d = pc.read_text(encoding="utf-8").split("\n")[0][3:].split("|")
+        return {"t": t, "b": b, "d": d, "u": f"pc/{cid}"}
     f = ROOT / "tools" / "labs" / f"{cid}.html"
     if not f.is_file():
         return None
     t = f.read_text(encoding="utf-8")
-    return {"t": re.search(r"<title>(.*?)</title>", t)[1], "b": re.search(r'name="button" content="(.*?)"', t)[1], "d": re.search(r'name="description" content="(.*?)"', t)[1]}
+    return {"t": re.search(r"<title>(.*?)</title>", t)[1], "b": re.search(r'name="button" content="(.*?)"', t)[1], "d": re.search(r'name="description" content="(.*?)"', t)[1], "u": cid}
 
 
 def played(js: Path, page: Path) -> dict:
