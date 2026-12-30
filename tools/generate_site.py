@@ -410,7 +410,7 @@ def main():
     if not cases:
         print("no cases found"); return 1
     (DOCS / "data.json").write_text(json.dumps(cases, ensure_ascii=False, indent=1), encoding="utf-8")
-    (DOCS / "gallery.html").write_text(INDEX_HTML, encoding="utf-8")
+    (DOCS / "gallery.html").write_text(INDEX_HTML.replace("<title>", re.search(r'<link rel="icon"[^\n]*?svg%3E">', (ROOT / "tools" / "web_template.html").read_text(encoding="utf-8"))[0] + "<title>", 1), encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     kev_cases = sum(1 for c in cases if c["kev_count"] > 0)
     print(f"Built docs/ site: {len(cases)} case(s), {len(list(THUMBS.glob('*.svg')))} thumbnail(s).")

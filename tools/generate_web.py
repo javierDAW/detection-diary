@@ -143,7 +143,8 @@ def main(argv) -> int:
         game, gjs = folder / "investigate.html", ROOT / "tools" / "games" / f"{cid}.js"
         if game.is_file() and not check:
             (DOCS / "play").mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(game, DOCS / "play" / f"{cid}.html")
+            icon = re.search(r'<link rel="icon"[^\n]*?svg%3E">', (ROOT / "tools" / "web_template.html").read_text(encoding="utf-8"))[0]
+            (DOCS / "play" / f"{cid}.html").write_text(game.read_text(encoding="utf-8").replace("<title>", icon + "<title>", 1), encoding="utf-8")
         head, _, rest = title.partition(": ")
         if not rest or len(head) > 48:
             head, rest = title, ""
