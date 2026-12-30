@@ -6,6 +6,13 @@
 <meta name="description" content="Investigate real cyberattacks from the evidence, step by step. Playable cases and daily reconstructed attacks with Sigma, KQL, YARA and Suricata rules.">
 <meta property="og:title" content="Detection Diary">
 <meta property="og:description" content="Real attacks, investigated from the evidence.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://javierdaw.github.io/detection-diary/">
+<meta property="og:image" content="https://javierdaw.github.io/detection-diary/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="An office block at night with one lit window where someone with horns is working. Take the night shift.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@900&family=JetBrains+Mono&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-110 -215 220 220'%3E%3Cpath fill='%23ff5b36' d='M0 0c-66 0-86-50-81-106-20-20-33-59-19-101 8 34 27 52 49 59 15-12 33-18 51-18s36 6 51 18c22-7 41-25 49-59 14 42 1 81-19 101 5 56-15 106-81 106z'/%3E%3C/svg%3E">
@@ -122,9 +129,9 @@ pre,code{font-variant-ligatures:none!important}.ld{font-size:20px;line-height:1.
 <style>footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--soft);font-size:16px}footer p{max-width:46em}footer p+p{margin-top:8px}</style>
 <footer><div class="in"><p>Detection Diary by <a href="https://www.linkedin.com/in/javierarminana-sec/">Javier Armiñana</a>. Rules, hunting hypotheses and the full analysis of every case are in the <a href="https://github.com/javierDAW/detection-diary">GitHub repository</a>, under the MIT licence.</p><p>The diagrams are schematic. They place each step by its ATT&amp;CK technique and do not show the victim's real network. A rule counts as watching a step when both carry the same technique, which does not prove that it fires.</p></div></footer>
 
-<script>window.DDV="d19a02d0f9";// a reader who comes back gets today's page, and not the copy that the browser kept
+<script>window.DDV="d97ba654ec";// a reader who comes back gets today's page, and not the copy that the browser kept
 fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async x=>{if(x.v===DDV||sessionStorage.getItem("dd-v")===x.v)return;sessionStorage.setItem("dd-v",x.v);await fetch(location.pathname,{cache:"reload"});location.reload()}).catch(()=>{})</script>
-<script src="film.js?v=d19a02d0f9"></script>
+<script src="film.js?v=d97ba654ec"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`);
