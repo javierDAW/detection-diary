@@ -56,6 +56,16 @@ def main() -> int:
         (OUT / f"{cid}.html").write_text(page, encoding="utf-8")
         shutil.copyfile(src, OUT / src.name)
         print(f"Lab {cid}: {len(rules)} rules.")
+    # the complete computers: pc/os.js is the system and pc/<date>.js is the case
+    (OUT / "pc").mkdir(exist_ok=True)
+    for f in sorted((SRC / "pc").glob("*.*")):
+        if f.suffix != ".html":
+            shutil.copyfile(f, OUT / "pc" / f.name)
+            continue
+        page = f.read_text(encoding="utf-8").replace("{{FONTS}}", FONTS)
+        page = re.sub(r'(href|src)="([^":]+\.(?:css|js))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha1((SRC / "pc" / m[2]).resolve().read_bytes()).hexdigest()[:8]}"', page)
+        (OUT / "pc" / f.name).write_text(page, encoding="utf-8")
+        print(f"Computer {f.stem}.")
     return 0
 
 

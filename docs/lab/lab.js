@@ -34,6 +34,7 @@ $('win1').onclick=e=>{const b=e.target.closest('button');if(!b)return;const Q=L.
  else{pick=msg=null;if(++step<L.ask.length)show();else{$('pc').hidden=$('skip').hidden=true;$('sum').hidden=$('two').hidden=false;$('sum').innerHTML=`<h2>You have solved it</h2><ol>${L.ask.map(q=>`<li><b>${q.q}</b>${q.ok.replace(/^Yes\. /,'')}</li>`).join('')}</ol><button class="go" id="toal">Would the alarm have rung?</button>`;$('toal').onclick=()=>top($('alarm'));top($('sum'));return}top($('ask'))}
  const v=$('win1').querySelector('.pv'),s=v.querySelector('.go');if(msg)v.scrollTop=9999;if((d.i||msg)&&s&&innerWidth<=760)s.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'})};
 $('skip').onclick=()=>{$('skip').hidden=true;$('two').hidden=false;top($('alarm'))};
+if(location.hash==='#alarm')setTimeout(()=>$('skip').querySelector('button').click(),50);
 show();
 // ---- you are the attacker, and then the defender. Everything here runs the real rule
 const hit=(rule,mv,sw)=>{let l=L.log;for(const m of L.moves)if(mv.has(m.id))l=m.f(l);if(sw)l=l.map(e=>e.a&&e.c?{...e,c:e.c.split(sw[0]).join(sw[1])}:e);const h=Sigma.run(rule,'process_creation',l.map(L.event));return{a:h.filter(e=>e.src.a&&e.src.h===L.me),f:h.filter(e=>!e.src.a)}};
