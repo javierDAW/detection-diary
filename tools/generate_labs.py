@@ -18,6 +18,10 @@ FONTS = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400
 WALL = '<svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1000" height="640" fill="#1d3a40"/><circle cx="760" cy="150" r="74" fill="#ffd9a8"/><path d="M0 430l170-130 120 90 190-190 180 170 130-90 210 170v200H0z" fill="#2f6f73"/><path d="M0 520l220-110 210 90 230-130 340 160v120H0z" fill="#173036"/></svg>'
 
 
+# the icon of the browser tab, the same one as on the rest of the website
+ICON = re.search(r'<link rel="icon"[^\n]*?svg%3E">', (ROOT / "tools" / "web_template.html").read_text(encoding="utf-8"))[0]
+
+
 def detection(text: str) -> str:
     """The detection block of a Sigma rule, as it is written, without its first indent."""
     m = re.search(r"(?m)^detection:\n((?:[ \t]+.*\n|\s*\n)+)", text + "\n")
@@ -53,7 +57,7 @@ def main() -> int:
             page = page.replace(a, b)
         # a new version of a file has a new address, so that no browser shows the old one
         page = re.sub(r'(href|src)="((?:lab|sigma|guard|20[\d-]+)\.(?:css|js))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha1((SRC / m[2]).read_bytes()).hexdigest()[:8]}"', page)
-        (OUT / f"{cid}.html").write_text(page, encoding="utf-8")
+        (OUT / f"{cid}.html").write_text(page.replace("<title>", ICON + "<title>", 1), encoding="utf-8")
         shutil.copyfile(src, OUT / src.name)
         print(f"Lab {cid}: {len(rules)} rules.")
     # the complete computers: pc/os.js is the system and pc/<date>.js is the case
@@ -71,7 +75,7 @@ def main() -> int:
         for a, b in (("{{FONTS}}", FONTS), ("{{TITLE}}", title), ("{{DEK}}", dek), ("{{ID}}", cid), ("{{BASE}}", f"../{cid}.js" if own else "base.js")):
             page = page.replace(a, b)
         page = re.sub(r'(href|src)="([^":]+\.(?:css|js))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha1((SRC / "pc" / m[2]).resolve().read_bytes()).hexdigest()[:8]}"', page)
-        (OUT / "pc" / f"{cid}.html").write_text(page, encoding="utf-8")
+        (OUT / "pc" / f"{cid}.html").write_text(page.replace("<title>", ICON + "<title>", 1), encoding="utf-8")
         print(f"Computer {cid}.")
     return 0
 

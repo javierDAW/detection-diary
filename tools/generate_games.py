@@ -14,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "tools" / "games", ROOT / "docs" / "play"
+# the icon of the browser tab, the same one as on the rest of the website
+ICON = re.search(r'<link rel="icon"[^\n]*?svg%3E">', (ROOT / "tools" / "web_template.html").read_text(encoding="utf-8"))[0]
 REPO = "https://github.com/javierDAW/detection-diary"
 FONTS = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono&display=swap"
 
@@ -70,7 +72,7 @@ def main(argv: list[str]) -> int:
         for cid, html in pages:
             # a new version of a file has a new address, so that no browser shows the old one
             html = re.sub(r'(href|src)="((?:engine)\.(?:css|js))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha1((SRC / m[2]).read_bytes()).hexdigest()[:8]}"', html)
-            (OUT / f"{cid}.html").write_text(html, encoding="utf-8")
+            (OUT / f"{cid}.html").write_text(html.replace("<title>", ICON + "<title>", 1), encoding="utf-8")
         for f in ("engine.js", "engine.css", "art.js", "looks.js"):
             shutil.copyfile(SRC / f, OUT / f)
         shutil.copytree(SRC / "looks", OUT / "looks", dirs_exist_ok=True)
