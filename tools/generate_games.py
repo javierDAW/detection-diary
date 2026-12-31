@@ -52,6 +52,7 @@ def main(argv: list[str]) -> int:
         before = [cid, title]
         look = f'<script src="looks.js"></script><script src="glyphs/{cid}.js"></script><script src="looks/{cid}.js"></script>' if (SRC / "looks" / f"{cid}.js").is_file() else ""
         blob = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        script_text = text.replace('</script', '<\\/script')
         pages.append((cid, f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A playable case of the Detection Diary: look at the evidence, decide, and see what the attacker was doing.">
@@ -59,7 +60,7 @@ def main(argv: list[str]) -> int:
 <script>window.CASE={blob(case)};window.FILM={blob(data[cid])}</script>
 <script src="art.js"></script>{look}<script src="../film.js"></script><script src="engine.js"></script>
 <script>
-{text.replace('</script', '<\\/script')}
+{script_text}
 </script></body></html>
 """))
     for e in errors:

@@ -4,7 +4,7 @@
 
 # INDEX
 
-**190 cases** · **253 actors/clusters** · **448 ATT&CK techniques** · **17 platforms** · **118 sectors** · 2026-04-28 -> 2026-12-30
+**191 cases** · **253 actors/clusters** · **448 ATT&CK techniques** · **17 platforms** · **118 sectors** · 2026-04-28 -> 2026-12-31
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)**. Browse facets: [by actor](byActor/) · [by technique](byTechnique/) · [by platform](byPlatform/).
 
@@ -17,24 +17,24 @@
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/"><img src="days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/kill_chain.svg" alt="2026-12-31 kill chain" width="240"></a><br><sub><b>2026-12-31</b><br>Unattributed</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/"><img src="days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/kill_chain.svg" alt="2026-12-30 kill chain" width="240"></a><br><sub><b>2026-12-30</b><br>Unattributed</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/"><img src="days/2026/12/2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/kill_chain.svg" alt="2026-12-29 kill chain" width="240"></a><br><sub><b>2026-12-29</b><br>Unattributed (ARTEX operators)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/"><img src="days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/kill_chain.svg" alt="2026-12-28 kill chain" width="240"></a><br><sub><b>2026-12-28</b><br>StormBamboo</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/"><img src="days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/kill_chain.svg" alt="2026-12-28 kill chain" width="240"></a><br><sub><b>2026-12-28</b><br>StormBamboo</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/"><img src="days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/kill_chain.svg" alt="2026-12-27 kill chain" width="240"></a><br><sub><b>2026-12-27</b><br>Multiple unattributed operators</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-26_Censys-WordPress-Plugin-Exploit-Operator-University-OPNsense-Firewall-AlfaTeam-Webshell/"><img src="days/2026/12/2026-12-26_Censys-WordPress-Plugin-Exploit-Operator-University-OPNsense-Firewall-AlfaTeam-Webshell/kill_chain.svg" alt="2026-12-26 kill chain" width="240"></a><br><sub><b>2026-12-26</b><br>Unattributed WordPress operator (Censys)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/"><img src="days/2026/12/2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/kill_chain.svg" alt="2026-12-25 kill chain" width="240"></a><br><sub><b>2026-12-25</b><br>REF1732 (Elastic cluster, unattributed)</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/"><img src="days/2026/12/2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/kill_chain.svg" alt="2026-12-25 kill chain" width="240"></a><br><sub><b>2026-12-25</b><br>REF1732 (Elastic cluster, unattributed)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/"><img src="days/2026/12/2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/kill_chain.svg" alt="2026-12-24 kill chain" width="240"></a><br><sub><b>2026-12-24</b><br>Unattributed (compromised sre-ci-robot automation account)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-23_Demon-Cookies-M365-AiTM-Kit-Calendar-Invite-Client-Side-Code-ZeroBEC/"><img src="days/2026/12/2026-12-23_Demon-Cookies-M365-AiTM-Kit-Calendar-Invite-Client-Side-Code-ZeroBEC/kill_chain.svg" alt="2026-12-23 kill chain" width="240"></a><br><sub><b>2026-12-23</b><br>Demon Cookies kit (operators unattributed)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/"><img src="days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/kill_chain.svg" alt="2026-12-22 kill chain" width="240"></a><br><sub><b>2026-12-22</b><br>WhiteArmor (new ransomware brand)</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/"><img src="days/2026/12/2026-12-22_WhiteArmor-Ransomware-Rust-Encryptors-pxscan-CVE-2025-60349-Bitdefender-Kill-CloudSEK/kill_chain.svg" alt="2026-12-22 kill chain" width="240"></a><br><sub><b>2026-12-22</b><br>WhiteArmor (new ransomware brand)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/"><img src="days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/kill_chain.svg" alt="2026-12-21 kill chain" width="240"></a><br><sub><b>2026-12-21</b><br>Unnamed suspected Iran-nexus cluster (RandApp)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/"><img src="days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/kill_chain.svg" alt="2026-12-20 kill chain" width="240"></a><br><sub><b>2026-12-20</b><br>massimotest2028 (single GitHub account, unattributed)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/"><img src="days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/kill_chain.svg" alt="2026-12-19 kill chain" width="240"></a><br><sub><b>2026-12-19</b><br>Unattributed (exploitation of Barracuda ESG zero-day)</sub></td>
 </tr>
 </table>
 
@@ -42,10 +42,11 @@
 
 ## All cases by month
 
-<details><summary><b>2026-12</b> — 30 case(s)</summary>
+<details><summary><b>2026-12</b> — 31 case(s)</summary>
 
 | Date | Case | Clusters | Platforms |
 |---|---|---|---|
+| 2026-12-31 | [Argo CD repo-server RCE: a symlink into .git and a release name that Helm reads as a flag](days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/) | Unattributed | linux, cloud-multi, supply-chain |
 | 2026-12-30 | [AWS CloudWatch DKIM replay: a genuinely signed alert that carries a PayPal callback number](days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/) | Unattributed | cloud-multi |
 | 2026-12-29 | [Orlando Health names ARTEX: a hospital group on paper for a week, and what the public indicators can and cannot tell you](days/2026/12/2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/) | Unattributed (ARTEX operators) | windows, cloud-multi |
 | 2026-12-28 | [StormBamboo: a hijacked Nepalese government mailbox sends flood-victim appeals that deliver the HEADACHE loader and a Sliver implant](days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/) | StormBamboo | windows |

@@ -1,3 +1,21 @@
+## 2026.12.31 — Day 191 — Argo CD repo-server RCE: a symlink into .git and a release name that Helm reads as a flag
+
+### Added
+- `days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/` — two Critical Argo CD advisories (CVSS 9.9, published 2026-12-15; CVE ids 2026-12-24): committed symlinks into `.git` and a Kustomize Helm release name read as `--post-renderer`, both running code on the shared repo-server. Vulnerability case: no exploitation known, no vendor IOCs, hygiene hunts only.
+- Sigma (4): `01_argocd_helm_post_renderer_flag.yml`, `02_argocd_shell_spawned_by_git_or_helm.yml`, `03_argocd_service_writes_into_git_directory.yml`, `04_git_safe_barerepository_weakened.yml` — Helm option, shell children, `.git` writes, weakened `safe.bareRepository`.
+- KQL (3): `k1`..`k3` — repo-server child processes, API bursts and generation errors, image-version inventory.
+- YARA (1 file, 3 rules): saved git config with command keys, flag-like `releaseName`, `--post-renderer` in a Kustomization.
+- Suricata (1 file, 4 sids 9191000001-9191000004): API method name and flag text on decrypted traffic.
+- PEAK hunts (3): symlinks into `.git`, unexpected repo-server children and API bursts, credential and manifest abuse after compromise.
+- `iocs.csv` (15 entries) — CVEs, advisory ids, mechanism strings. `kev.md` — 0/2 CVEs on CISA KEV in the cached copy (predates the CVE ids; not verified live).
+- `kill_chain.svg` — template A, canonical palette, Argo CD lane vs advisory path, detection anchors.
+- Web: film, hook, line and glossary terms for the case; `tools/generate_games.py` made compatible with Python 3.10.
+
+### Pedagogy
+- A GitOps renderer interprets untrusted repo content: every path, name and option is an injection point.
+- A check that keeps links inside a folder does not protect the folder's control files (`.git`).
+- A name can become an option (CWE-88); `applications,get` can still trigger server-side rendering.
+
 ## 2026.12.30 — Day 190 — AWS CloudWatch DKIM replay: a genuinely signed alert that carries a PayPal callback number
 
 ### Added

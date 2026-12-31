@@ -13,20 +13,20 @@
 ## Gallery
 
 <!-- AUTOGEN:GALLERY:START -->
-**190 cases** · **253 actors/clusters** · **448 ATT&CK techniques** · **17 platforms** · **118 sectors** · 2026-04-28 -> 2026-12-30
+**191 cases** · **253 actors/clusters** · **448 ATT&CK techniques** · **17 platforms** · **118 sectors** · 2026-04-28 -> 2026-12-31
 
 > Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/"><img src="days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/kill_chain.svg" alt="2026-12-31 kill chain" width="240"></a><br><sub><b>2026-12-31</b><br>Unattributed</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/"><img src="days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/kill_chain.svg" alt="2026-12-30 kill chain" width="240"></a><br><sub><b>2026-12-30</b><br>Unattributed</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/"><img src="days/2026/12/2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/kill_chain.svg" alt="2026-12-29 kill chain" width="240"></a><br><sub><b>2026-12-29</b><br>Unattributed (ARTEX operators)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/"><img src="days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/kill_chain.svg" alt="2026-12-28 kill chain" width="240"></a><br><sub><b>2026-12-28</b><br>StormBamboo</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/"><img src="days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/kill_chain.svg" alt="2026-12-28 kill chain" width="240"></a><br><sub><b>2026-12-28</b><br>StormBamboo</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/"><img src="days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/kill_chain.svg" alt="2026-12-27 kill chain" width="240"></a><br><sub><b>2026-12-27</b><br>Multiple unattributed operators</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-26_Censys-WordPress-Plugin-Exploit-Operator-University-OPNsense-Firewall-AlfaTeam-Webshell/"><img src="days/2026/12/2026-12-26_Censys-WordPress-Plugin-Exploit-Operator-University-OPNsense-Firewall-AlfaTeam-Webshell/kill_chain.svg" alt="2026-12-26 kill chain" width="240"></a><br><sub><b>2026-12-26</b><br>Unattributed WordPress operator (Censys)</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/"><img src="days/2026/12/2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/kill_chain.svg" alt="2026-12-25 kill chain" width="240"></a><br><sub><b>2026-12-25</b><br>REF1732 (Elastic cluster, unattributed)</sub></td>
 </tr>
 </table>
 <!-- AUTOGEN:GALLERY:END -->

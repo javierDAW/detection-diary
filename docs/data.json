@@ -1,5 +1,44 @@
 [
  {
+  "date": "2026-12-31",
+  "year": "2026",
+  "month": "2026-12",
+  "slug": "2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer",
+  "title": "Argo CD repo-server RCE: a symlink into .git and a release name that Helm reads as a flag",
+  "clusters": [
+   "Unattributed"
+  ],
+  "country": "Unknown",
+  "platforms": [
+   "linux",
+   "cloud-multi",
+   "supply-chain"
+  ],
+  "sectors": [
+   "technology",
+   "finance",
+   "government"
+  ],
+  "techniques": [
+   "T1190",
+   "T1078",
+   "T1059.004",
+   "T1552.001"
+  ],
+  "tech_count": 4,
+  "tldr": "On 2026-12-15 the Argo CD project published two Critical advisories (CVSS 3.1 9.9) for its Kubernetes GitOps tool: GHSA-32j2-vqvw-hj3m, where committed symlinks that point into the clone's `.git` directory end in a command running on the repo-server, and GHSA-43vj-mr2c-f2gw, where a Kustomize `helmCharts` release name is read by Helm as the `--post-renderer` option. VulnCheck published the CVE ids",
+  "thumb": "thumbs/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer.svg",
+  "case_rel": "../days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/",
+  "category": "supply-chain",
+  "cat_label": "Supply chain",
+  "cat_color": "#b07a3a",
+  "actor": "Unattributed",
+  "cve_count": 2,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "argo cd repo-server rce: a symlink into .git and a release name that helm reads as a flag unattributed unknown linux cloud-multi supply-chain technology finance government t1190 t1078 t1059.004 t1552.001 supply chain "
+ },
+ {
   "date": "2026-12-30",
   "year": "2026",
   "month": "2026-12",

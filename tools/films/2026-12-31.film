@@ -1,0 +1,100 @@
+# Script for 31 December 2026
+
+@ 2026-12-31 | The name that became an order
+p adm "Platform team" 1,1
+r repo "Project repo" 2,1
+s srv "repo-server" 3,1
+k cloud "Kubernetes" 5,1
+> Argo CD keeps a Kubernetes cluster equal to what is written in Git. One part of it, the repo-server, copies the repositories and turns them into instructions. It does this for many projects at once.
+p>r file "a change"
+r>s data "copy"
+s>k pkg "instructions"
+k+ok
+$ tools it runs: Git, Kustomize, Helm
+= A normal day. The repo-server starts these tools all the time.
+> This is the path in the advisories, not a real attack: none is known. In the first flaw, somebody who can push commits a link. It has the name of a normal file, but it points into .git, where Git keeps its own control files.
++x evil "Attacker" 1,2
+x>r link "a link"
+x>r file "config"
+r+evil
+r>s data "copy"
+$$
+! kustomization.yaml -> .git/HEAD
+$ mode 120000: this entry is a link
+$ link leaves the project folder: no
+= A commit with a link in it. The check of Argo CD lets it pass.
+? The link never leaves the folder of the project. Is it safe? | Yes, it cannot touch anything outside | *No, the folder has files that control Git | Yes, a link only reads and never writes || Staying inside is not enough. The .git folder is inside too, and what is written there changes how Git behaves.
+> The repo-server writes its normal file. The write follows the link and lands on HEAD, a file that Git needs. Now Git does not recognize the project, and it reads the config file that the attacker committed.
++h file ".git/HEAD" 3,2
++g app "Git" 4,2
+s>h data "normal write"
+h+x
+h>g ask "what is this?"
+r>g file "their config"
+g+evil
+$$
+$ git rev-parse --is-bare-repository
+! true
+= In a healthy copy, the answer is false.
+> That config names a command. The next time the repo-server asks Git for changes, Git runs it. Nobody has deployed anything.
+s>g ask "any changes?"
+g>s cmd "their command"
+s+evil
+$$
+$ runs as: the repo-server user
+$ deployment needed: none
+! it can run again until the copy is deleted
+= Perhaps a shell whose parent is Git.
+> The second flaw needs no link and no push. An account that can view one application sends its own files to be rendered. In them, the name of a Helm release begins with two dashes, and Helm takes it for an option.
++u app "Kustomize" 2,3
++m app "Helm" 3,3
+x>s file "own files"
+s>u file "render this"
+u>m cmd "name: --..."
+m+evil
+m>s cmd "runs a program"
+$$
+$ needs: Helm support on, and Helm 3
+$ exact name: withheld by the project
+! helm template ... --post-renderer
+= Helm starts with an option that nobody on the team chose.
+> Both ways end in the same place. The repo-server works for many projects, so the credentials of other teams pass through it. The password of Redis is in its environment.
++c key "Passwords and keys" 5,2
+s>c ask "what is here?"
+c>s key "Redis"
+c>s& key "other projects"
+s>x data
+c+evil
+$$
+! Redis password
+! repository credentials of other projects
+= One flaw in a shared server is a problem for every team on it.
+> The fix is a new version. If there is any sign of abuse, first copy the evidence, then delete the damaged copies and change the credentials.
+p>s pkg "update"
+s-evil
+s+ok
+m-evil
+g-evil
+p>c key "new ones"
+c-evil
+c+ok
+$$
+$ fixed: 3.4.19, 3.5.13, 3.6.7
+$ lines 1.x and 2.x: no patch
+$ known attacks: none
+~ A link in a repository that points into .git, or a release name that begins with a dash. A normal project has no reason for either.
+tricks A name is only a name until a program reads it | Both flaws were published by the Argo CD project, with fixes. No attack is known. How links, Git settings and command lines work is general knowledge.
+trick link | The link that stays inside | Argo CD refuses links that leave the folder of the project. It did not check whether they go into .git, which is also in that folder. The server writes a normal file, the write follows the link, and a control file of Git is destroyed. The weakness is called link following, CWE-59. | In the repository, an entry with mode 120000 whose target is in .git.
+trick repo | Git obeys a file from a stranger | A bare repository is one without working files, only the data of Git. When HEAD is broken, Git takes the project folder for one of these and looks there for its settings. The attacker has committed a file called config. Some settings of Git name a command, and Git runs it. | In the copy on the server, "git rev-parse --is-bare-repository" answers true.
+trick cmd | A name that starts with two dashes | A program receives names and options in the same line, and the dashes mark the options. Kustomize passes the release name to Helm. Helm sees dashes and reads it as --post-renderer, which names a program that Helm must run. No password is guessed and no file is replaced. It is argument injection, CWE-88. | A helm process with --post-renderer, started below Kustomize or Argo CD.
+signal cmd | Helm starts with --post-renderer | Processes in the repo-server | sigma/01, kql/k1 | This is the option that the second flaw reaches. Some teams use it on purpose, so ask whether yours does. You need a sensor that sees inside the containers.
+signal srv | A shell started by Git or Helm | Processes in the repo-server | sigma/02, kql/k1 | Both flaws can end here. Login helpers of Git do the same, and a command that runs without a shell is missed. Use the Sigma rule only on machines that run Argo CD.
+signal file | A release name that begins with a dash | Kustomization files in your repositories | yara/argo | A real release has a plain name. The YARA file also looks for Git settings that name a command. Finding nothing is not proof, because the value can be written in other ways.
+blind The link itself | No rule here can see a link that points into .git. You have to list the links of every branch and tag, and hunt H1 explains how.
+blind What a real attack looks like | None is known, and the project published no indicators. The rules come from the advisories and none has been run on real data. A failed attempt may leave no trace.
+first Find every Argo CD that you have and write down its version. Fixed: 3.4.19, 3.5.13 and 3.6.7.
+first Before you update, look for links into .git in every branch and tag, and for copies on the server that answer true.
+first If something matches, save the pod and the copy. Then change the Redis password and the repository credentials.
+first Update. If you must wait, use both workarounds, because each one covers only one flaw.
+never Delete the damaged copy before you have saved it.
+never Trust a clean log as proof that nobody tried.
