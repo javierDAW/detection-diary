@@ -109,7 +109,7 @@ const story=c=>{
 };
 const ids=/^20\d\d-\d\d-\d\d(-\d)?$/,route=()=>{let h=location.hash.slice(1);if(ids.test(h)){location.replace('attacks/'+h+'.html');return}if(h==='cases')h='attacks';const v=h==='attacks'||h==='games'?h:'home';$('tip').hidden=true;
  for(const x of['home','attacks','games'])$(x).hidden=x!==v;$('na').classList.toggle('cur',v==='attacks');$('ng').classList.toggle('cur',v==='games');
- document.title={attacks:'Daily attacks, Detection Diary',games:'Weekly games, Detection Diary'}[v]||'Detection Diary';scrollTo(0,0)};
+ document.title={attacks:'Daily attacks, Devil in the Logs',games:'Weekly games, Devil in the Logs'}[v]||'Devil in the Logs';scrollTo(0,0)};
 const learn=t=>{TECH=t.tech;TERM=t.terms;RX=new RegExp('\\b(?:'+Object.keys(TERM).sort((a,b)=>b.length-a.length).join('|')+')\\b(?![-\\w])','g')};
 
 

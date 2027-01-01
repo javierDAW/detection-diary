@@ -1,4 +1,4 @@
-/* Detection Diary film player. Draws a script from docs/films.json as a stepped animation.
+/* Devil in the Logs film player. Draws a script from docs/films.json as a stepped animation.
    Everything on screen is computed from the current time, so any moment can be redrawn.
    kinds: evil usr adm vic crew pc mac ph srv db cloud web id mail cal crate repo bot ai plc ctl tank wall gate bank wallet disk chip box page fake shop tower doc log shield cert bin key eye clock plant cam coin mem kern app car plane ship hosp
    icons: mail file key cookie pkg cmd data coin ask ok no sms call cert bug imp lock img link drv wave talk

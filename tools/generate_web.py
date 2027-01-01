@@ -157,7 +157,7 @@ def pages(page: str, cases: list, films: dict, gl: dict):
     v = hashlib.sha1((css + js + (DOCS / "film.js").read_text(encoding="utf-8")).encode("utf-8")).hexdigest()[:8]
     fonts = re.search(r'<link rel="stylesheet" href="https://fonts[^>]*>', page)[0]
     sprite = re.search(r'<svg width="0" height="0".*?</svg>', page, re.S)[0]
-    top = re.search(r"<header>.*?</header>", page, re.S)[0].replace('href="#', 'href="../#').replace('href="../#"', 'href="../"')
+    top = re.search(r"<header>.*?</header>", page, re.S)[0].replace('<a class="name" href="#"', '<a class="name" href="../"').replace('<a href="#', '<a href="../#')
     foot = re.search(r"<footer>.*?</footer>", page, re.S)[0]
     (DOCS / "attacks").mkdir(exist_ok=True)
     blob = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

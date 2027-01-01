@@ -1,5 +1,7 @@
 # detection-diary
 
+The back room of **[Devil in the Logs](https://javierdaw.github.io/detection-diary/)**: the rules, the hunts and the full analysis of every case.
+
 **[Read it on the website](https://javierdaw.github.io/detection-diary/)**: each attack explained with an animation, a [game each week](https://javierdaw.github.io/detection-diary/#games), and complete computers to investigate. Start with [the friend who sent a program](https://javierdaw.github.io/detection-diary/lab/pc/2026-09-15.html). Follow the new ones by [RSS](https://javierdaw.github.io/detection-diary/feed.xml).
 
 [![A building at night with one window lit, and the words: take the night shift](docs/preview.png)](https://javierdaw.github.io/detection-diary/)
@@ -19,7 +21,7 @@
 <!-- AUTOGEN:GALLERY:START -->
 **192 cases** · **253 actors/clusters** · **448 ATT&CK techniques** · **17 platforms** · **118 sectors** · 2026-04-28 -> 2027-01-01
 
-> Read the cases on the website, with animations and games: **[javierdaw.github.io/detection-diary](https://javierdaw.github.io/detection-diary/)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
+> Read the cases on the website, with animations and games: **[Devil in the Logs](https://javierdaw.github.io/detection-diary/)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
 
 <table>
 <tr>

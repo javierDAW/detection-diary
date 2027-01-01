@@ -109,7 +109,7 @@ def render_index(days):
         f"**{c['cases']} cases** · **{c['clusters']} actors/clusters** · "
         f"**{c['techniques']} ATT&CK techniques** · **{c['platforms']} platforms** · "
         f"**{c['sectors']} sectors** · {c['span']}\n",
-        f"> Read the cases on the website, with animations and games: **[javierdaw.github.io/detection-diary]({PAGES_URL})**. "
+        f"> Read the cases on the website, with animations and games: **[Devil in the Logs]({PAGES_URL})**. "
         "Browse facets: [by actor](byActor/) · [by technique](byTechnique/) · [by platform](byPlatform/).\n",
         "\n<!-- Auto-generated. Edit per-day frontmatter to change anything here. -->\n",
         "---\n",
@@ -154,7 +154,7 @@ def render_readme_block(days):
         f"**{c['techniques']} ATT&CK techniques** · **{c['platforms']} platforms** · "
         f"**{c['sectors']} sectors** · {c['span']}",
         "",
-        f"> Read the cases on the website, with animations and games: **[javierdaw.github.io/detection-diary]({PAGES_URL})** · "
+        f"> Read the cases on the website, with animations and games: **[Devil in the Logs]({PAGES_URL})** · "
         "full list in **[INDEX.md](INDEX.md)** · facets: "
         "[actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)",
         "",

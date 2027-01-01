@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Detection Diary</title>
+<title>Devil in the Logs</title>
 <meta name="description" content="Investigate real cyberattacks from the evidence, step by step. Playable cases and daily reconstructed attacks with Sigma, KQL, YARA and Suricata rules.">
-<meta property="og:title" content="Detection Diary">
+<meta property="og:title" content="Devil in the Logs">
 <meta property="og:description" content="Real attacks, investigated from the evidence.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://javierdaw.github.io/detection-diary/">
@@ -14,7 +14,7 @@
 <meta property="og:image:alt" content="An office block at night with one lit window where someone with horns is working. Take the night shift.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://javierdaw.github.io/detection-diary/">
-<link rel="alternate" type="application/rss+xml" title="Detection Diary" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Devil in the Logs" href="feed.xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@900&family=JetBrains+Mono&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-110 -215 220 220'%3E%3Cpath fill='%23ff5b36' d='M0 0c-66 0-86-50-81-106-20-20-33-59-19-101 8 34 27 52 49 59 15-12 33-18 51-18s36 6 51 18c22-7 41-25 49-59 14 42 1 81-19 101 5 56-15 106-81 106z'/%3E%3C/svg%3E">
@@ -38,10 +38,10 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visi
 </defs></svg>
 <style>
 header{background:var(--deep)}header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:8px}
-header .name{font:900 28px/44px var(--serif);color:var(--ink);text-decoration:none}header nav{display:flex;align-items:center;gap:20px}header nav a{color:var(--ink);text-decoration:none;line-height:44px}
+header .name{font:900 28px/44px var(--serif);color:var(--ink);text-decoration:none}header .name{display:flex;align-items:center;gap:10px}header .name svg{width:38px;height:34px;flex:none;margin-top:-5px}header nav{display:flex;align-items:center;gap:20px}header nav a{color:var(--ink);text-decoration:none;line-height:44px}
 .sw{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}.sw input{appearance:none;width:38px;height:22px;border-radius:22px;background:var(--soft);margin:0;position:relative;cursor:pointer}.sw input::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--deep);top:3px;left:3px;transition:left .15s}.sw input:checked{background:var(--link)}.sw input:checked::after{left:19px}
 </style>
-<header><div class="in"><a class="name" href="#">Detection Diary</a><nav><a href="#attacks" id="na"><span>Daily </span>attacks</a><a href="#games" id="ng"><span>Weekly </span>games</a><a href="https://github.com/javierDAW/detection-diary" class="gh">GitHub</a><label class="sw"><input type="checkbox" id="notes" checked><span style="margin-right:-4px">Learner</span>notes</label></nav></div></header>
+<header><div class="in"><a class="name" href="#"><svg viewBox="-118 -210 236 214" aria-hidden="true"><use href="#dv" fill="#ff5b36"/><use href="#face" fill="#170d1f"/></svg>Devil in the Logs</a><nav><a href="#attacks" id="na"><span>Daily </span>attacks</a><a href="#games" id="ng"><span>Weekly </span>games</a><a href="https://github.com/javierDAW/detection-diary" class="gh">GitHub</a><label class="sw"><input type="checkbox" id="notes" checked><span style="margin-right:-4px">Learner</span>notes</label></nav></div></header>
 
 <style>
 /* the attack map, used on the cover and in every case */
@@ -128,11 +128,11 @@ pre,code{font-variant-ligatures:none!important}.ld{font-size:20px;line-height:1.
 <div id="tip" role="status" hidden></div>
 
 <style>footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--soft);font-size:16px}footer p{max-width:46em}footer p+p{margin-top:8px}</style>
-<footer><div class="in"><p>Detection Diary by <a href="https://www.linkedin.com/in/javierarminana-sec/">Javier Armiñana</a>. Rules, hunting hypotheses and the full analysis of every case are in the <a href="https://github.com/javierDAW/detection-diary">GitHub repository</a>, under the MIT licence. New attacks also come by <a href="https://javierdaw.github.io/detection-diary/feed.xml">RSS</a>.</p><p>The diagrams are schematic. They place each step by its ATT&amp;CK technique and do not show the victim's real network. A rule counts as watching a step when both carry the same technique, which does not prove that it fires.</p></div></footer>
+<footer><div class="in"><p>Devil in the Logs by <a href="https://www.linkedin.com/in/javierarminana-sec/">Javier Armiñana</a>. Rules, hunting hypotheses and the full analysis of every case are in the <a href="https://github.com/javierDAW/detection-diary">GitHub repository</a>, under the MIT licence. New attacks also come by <a href="https://javierdaw.github.io/detection-diary/feed.xml">RSS</a>.</p><p>The diagrams are schematic. They place each step by its ATT&amp;CK technique and do not show the victim's real network. A rule counts as watching a step when both carry the same technique, which does not prove that it fires.</p></div></footer>
 
-<script>window.DDV="18e5a9ed3c";// a reader who comes back gets today's page, and not the copy that the browser kept
+<script>window.DDV="cce73f94a4";// a reader who comes back gets today's page, and not the copy that the browser kept
 if(!window.CASE)fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async x=>{if(x.v===DDV||sessionStorage.getItem("dd-v")===x.v)return;sessionStorage.setItem("dd-v",x.v);await fetch(location.pathname,{cache:"reload"});location.reload()}).catch(()=>{})</script>
-<script src="film.js?v=18e5a9ed3c"></script>
+<script src="film.js?v=cce73f94a4"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`);
@@ -245,7 +245,7 @@ const story=c=>{
 };
 const ids=/^20\d\d-\d\d-\d\d(-\d)?$/,route=()=>{let h=location.hash.slice(1);if(ids.test(h)){location.replace('attacks/'+h+'.html');return}if(h==='cases')h='attacks';const v=h==='attacks'||h==='games'?h:'home';$('tip').hidden=true;
  for(const x of['home','attacks','games'])$(x).hidden=x!==v;$('na').classList.toggle('cur',v==='attacks');$('ng').classList.toggle('cur',v==='games');
- document.title={attacks:'Daily attacks, Detection Diary',games:'Weekly games, Detection Diary'}[v]||'Detection Diary';scrollTo(0,0)};
+ document.title={attacks:'Daily attacks, Devil in the Logs',games:'Weekly games, Devil in the Logs'}[v]||'Devil in the Logs';scrollTo(0,0)};
 const learn=t=>{TECH=t.tech;TERM=t.terms;RX=new RegExp('\\b(?:'+Object.keys(TERM).sort((a,b)=>b.length-a.length).join('|')+')\\b(?![-\\w])','g')};
 
 

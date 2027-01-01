@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SITE = "https://javierdaw.github.io/detection-diary/"
-NAME = "Detection Diary"
+NAME = "Devil in the Logs"
 
 
 def icon() -> str:
