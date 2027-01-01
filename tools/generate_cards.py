@@ -91,7 +91,7 @@ def main(argv) -> int:
             g.evaluate("document.fonts.ready"); g.evaluate(FIT, [{"a": 112, "g": 92, "h": 150}[kind], 0])
             f = DOCS / "preview.png" if kind == "h" else OUT / f"{key}.png"
             g.screenshot(path=str(f), animations="disabled")
-            if Image:  # flat drawings: 128 colours are enough and the file is four times smaller
+            if Image and kind != "h":  # flat drawings: 128 colours are enough and the file is four times smaller
                 Image.open(f).convert("RGB").quantize(128, dither=Image.Dither.NONE).save(f, optimize=True)
         b.close()
     print(f"Cards: {len(jobs)} drawn.")

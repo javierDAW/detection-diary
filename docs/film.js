@@ -9,7 +9,7 @@ esc=s=>String(s).replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`),
 r=(x,y,w,h,f,q=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,
 p=(d,f='none',s='',w=3)=>`<path d="${d}" fill="${f}"${s?` stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`:''}/>`,
 c=(x,y,q,f)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`,
-dv=(x,y,s,f=H,e=K)=>window.FI?window.FI(x,y,s,f,e):`<g transform="translate(${x} ${y}) scale(${s})"><path fill="${f}" d="M0 0c-66 0-86-50-81-106-20-20-33-59-19-101 8 34 27 52 49 59 15-12 33-18 51-18s36 6 51 18c22-7 41-25 49-59 14 42 1 81-19 101 5 56-15 106-81 106z"/><path fill="${e}" d="M-40-102l31 13-27 11zM40-102l-31 13 27 11zM-37-50q37 21 74 0-12 27-37 27t-37-27z"/></g>`,
+GB="#4558a8",dv=(x,y,s,f=GB,e=H)=>window.FI?window.FI(x,y,s,f===GB?H:f,e===H?K:e):`<g transform="translate(${x} ${y}) scale(${s})"><path fill="${f}" d="M0-200c55 0 78 45 78 95 23 15 31 50 31 105h-218c0-55 8-90 31-105 0-50 23-95 78-95z"/><path fill="${K}" d="M0-165c36 0 49 30 49 62s-18 53-49 53-49-21-49-53 13-62 49-62z"/><path fill="${e}" d="M-32-103a11 11 0 1022 0 11 11 0 10-22 0zM10-103a11 11 0 1022 0 11 11 0 10-22 0z"/></g>`,
 body=(a,b)=>c(0,-12,12,a)+p('M-23 25a23 22 0 0 1 46 0z',b);
 // who and what can appear, centred on 0,0 in about 60x56
 const N={
@@ -81,7 +81,7 @@ sms:p('M-16-12h32v20H-2l-8 8V8h-6z',T)+p('M-8-3H8','none',K),
 call:c(0,0,15,T)+p('M-6-6q0 12 12 12l2-5-5-2-2 2q-3-1-4-4l2-2-2-5z',K),
 cert:r(-15,-11,30,20,C,2)+c(8,6,6,H),
 bug:`<ellipse rx="10" ry="12" fill="${H}"/>`+p('M-10-6l-7-4M-10 1h-8M-9 7l-6 5M10-6l7-4M10 1h8M9 7l6 5M0-11V11','none',K,2.5),
-imp:dv(0,16,.17),
+imp:dv(0,16,.18,H,"#fff"),
 lock:r(-12,-3,24,17,P)+p('M-7-3v-5a7 7 0 0 1 14 0v5','none',P,4),
 img:r(-16,-12,32,24,C)+p('M-13 9l8-10 6 6 4-4 8 8z',G)+c(7,-5,3,H),
 link:`<g fill="none" stroke="${T}" stroke-width="5" stroke-linecap="round"><path d="M-3 4l-4 4a7 7 0 0 1-9-10l5-5a7 7 0 0 1 9 0M3-4l4-4a7 7 0 0 1 9 10l-5 5a7 7 0 0 1-9 0M-5 4L5-4"/></g>`,
@@ -128,7 +128,7 @@ window.ddFilm=(el,F,R)=>{
   if(ac.length){const m=ac.map(xy),x0=Math.min(...m.map(a=>a[0]))-50,x1=Math.max(...m.map(a=>a[0]))+50,y0=Math.min(...m.map(a=>a[1]))-46,y1=Math.max(...m.map(a=>a[1]))+58;h+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="26" fill="#1d1029"/>`}
   const seenL=new Set();F.s.slice(0,i+1).forEach(s=>s.o.forEach(o=>{if((o[0]==='>'||o[0]==='&')&&A[o[1]]&&A[o[2]]){const k=[o[1],o[2]].sort().join();if(!seenL.has(k)){seenL.add(k);h+=`<path d="M${xy(o[1])}L${xy(o[2])}" stroke="#5d4470" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>`}}}));
   for(const k in A){const a=A[k],[x,y]=xy(k),s=a.s,f=ac.includes(k),o=s.hide?1-.82*s.hide:s.off?1-.62*s.off:1,sh=s.evil>0&&s.evil<1?Math.sin(s.evil*30)*3:0,q=(t*.8)%1;
-   h+=`<g transform="translate(${x+sh} ${y}) scale(${pop(a.b)})" opacity="${o}">${s.evil?`<circle r="38" fill="#c33a2a" opacity="${.4*s.evil}"/>`:''}${s.alarm?`<circle r="${34+10*q}" fill="none" stroke="${P}" stroke-width="3" opacity="${s.alarm*(1-q)}"/>`:''}<g transform="scale(${f?1.08:1})">${window.FN?.[a.k]?'\u0001'+a.k+'\u0001':N[a.k]}</g>${s.mask?`<g opacity="${s.mask}">${hat}</g>`:''}${s.evil?`<g transform="translate(25 -18) scale(${pop(s.evil)})">${dv(0,12,.12)}</g>`:''}${Object.keys(badge).filter(z=>s[z]).map((z,m)=>`<g transform="translate(${-25+m*24} -20) scale(${pop(s[z])*.9})">${badge[z]}</g>`).join('')}`+wrap(a.l).map((w,m)=>`<text y="${44+m*16}"${tw(w,15)>90?` style="font-size:${(15*90/tw(w,15)).toFixed(1)}px"`:''}>${esc(w)}</text>`).join('')+'</g>'}
+   h+=`<g transform="translate(${x+sh} ${y}) scale(${pop(a.b)})" opacity="${o}">${s.evil?`<circle r="38" fill="#c33a2a" opacity="${.4*s.evil}"/>`:''}${s.alarm?`<circle r="${34+10*q}" fill="none" stroke="${P}" stroke-width="3" opacity="${s.alarm*(1-q)}"/>`:''}<g transform="scale(${f?1.08:1})">${window.FN?.[a.k]?'\u0001'+a.k+'\u0001':N[a.k]}</g>${s.mask?`<g opacity="${s.mask}">${hat}</g>`:''}${s.evil?`<g transform="translate(25 -18) scale(${pop(s.evil)})">${dv(0,12,.14,H,"#fff")}</g>`:''}${Object.keys(badge).filter(z=>s[z]).map((z,m)=>`<g transform="translate(${-25+m*24} -20) scale(${pop(s[z])*.9})">${badge[z]}</g>`).join('')}`+wrap(a.l).map((w,m)=>`<text y="${44+m*16}"${tw(w,15)>90?` style="font-size:${(15*90/tw(w,15)).toFixed(1)}px"`:''}>${esc(w)}</text>`).join('')+'</g>'}
   for(const[q,x,out]of S.mv){const a=xy(q[1]),b=xy(q[2]),u=ez(x),up=q[1]===q[2]?-34:Math.abs(a[1]-b[1])<9?-24:0,z=out?1-out:cl(x*7);h+=`<g transform="translate(${a[0]+(b[0]-a[0])*u} ${a[1]+(b[1]-a[1])*u+Math.sin(u*Math.PI)*up}) scale(${z*1.08})">${window.FN?.['i:'+q[3]]?'\u0001i:'+q[3]+'\u0001':I[q[3]]}${q[4]?`<text x="${(px=>{const m=tw(q[4],14.5)*.54+4;return(Math.max(m,Math.min(W-m,px))-px).toFixed(1)})(a[0]+(b[0]-a[0])*u)}" y="31" style="font-size:14.5px;fill:${P};paint-order:stroke;stroke:#0e0714;stroke-width:5px;stroke-linejoin:round">${esc(q[4])}</text>`:''}</g>`}
   if(S.num)h+=`<text x="${W/2}" y="${HH-7}" style="font-size:${Math.min(19,19*(W-12)/(tw(S.num[0].toLocaleString('en-GB')+' '+S.num[1],19)*1.08)).toFixed(1)}px;fill:${P};font-weight:700">${S.num[0].toLocaleString('en-GB')} ${esc(S.num[1])}</text>`;
   svg.innerHTML=window.FT?window.FT(h):h;
