@@ -89,7 +89,7 @@ def due(cid, cases):
 
 
 def needed(cid, docs):
-    out = ["index.html", "version.json", "stories.json", "films.json", "film.js", f"rules/{cid}.json"]
+    out = ["index.html", "version.json", "stories.json", "films.json", "film.js", "site.css", "site.js", "sitemap.xml", "feed.xml", f"attacks/{cid}.html", f"cards/{cid}.png", f"rules/{cid}.json"]
     if (docs / "play" / f"{cid}.html").is_file():
         out += [f"play/{x}" for x in (f"{cid}.html", "engine.js", "engine.css", "art.js", "looks.js", f"looks/{cid}.js", f"glyphs/{cid}.js", f"covers/{cid}.svg")]
     return [x for x in out if (docs / x).is_file()]
@@ -144,7 +144,7 @@ def browser(cid, docs, out):
                 g.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
                 try:
                     if name == "case":
-                        g.goto(base + "#" + cid)
+                        g.goto(base + f"attacks/{cid}.html")
                         g.wait_for_selector("#fm svg", timeout=20000); g.wait_for_selector(".sg", timeout=20000); g.wait_for_timeout(500)
                         tall = g.evaluate("document.querySelector('#fm').getBoundingClientRect().height")
                         if tall > h - 40: bad.append(f"case at {w}: the animation is {tall:.0f} high and the window {h}, so it cannot be seen at once")

@@ -12,10 +12,10 @@ from __future__ import annotations
 import hashlib, importlib.util, json, re, shutil, subprocess, sys
 from pathlib import Path
 
+import seo
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "tools" / "games", ROOT / "docs" / "play"
-# the icon of the browser tab, the same one as on the rest of the website
-ICON = re.search(r'<link rel="icon"[^\n]*?svg%3E">', (ROOT / "tools" / "web_template.html").read_text(encoding="utf-8"))[0]
 REPO = "https://github.com/javierDAW/detection-diary"
 FONTS = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono&display=swap"
 
@@ -28,6 +28,7 @@ def main(argv: list[str]) -> int:
     stories = json.loads((ROOT / "docs" / "stories.json").read_text(encoding="utf-8"))["cases"]
     sources = {c["id"]: c["sources"][0] for c in stories if c.get("sources")}
     errors, pages, before = [], [], None
+    deks = {}
     for src in sorted(SRC.glob("20*.js")):
         cid, text = src.stem, src.read_text(encoding="utf-8")
         folder = films.case_folder(cid)
@@ -48,6 +49,8 @@ def main(argv: list[str]) -> int:
             if not 1 <= int(a) <= int(b) <= steps:
                 errors.append(f"{cid}: film({a},{b}) but the film has {steps} steps")
         title = re.search(r"\btitle:\s*'((?:[^'\\]|\\.)*)'", text)[1].replace("\\'", "'")
+        m = re.search(r"\bdek:\s*'((?:[^'\\]|\\.)*)'", text)
+        deks[cid] = m[1].replace("\\'", "'") if m else ""
         case = {"id": cid, "repo": REPO, "path": folder.relative_to(ROOT).as_posix(), "files": files, "rule": rule, "rf": hit[0] if hit else "", "src": sources.get(cid), "before": before}
         before = [cid, title]
         look = f'<script src="looks.js"></script><script src="glyphs/{cid}.js"></script><script src="looks/{cid}.js"></script>' if (SRC / "looks" / f"{cid}.js").is_file() else ""
@@ -73,7 +76,7 @@ def main(argv: list[str]) -> int:
         for cid, html in pages:
             # a new version of a file has a new address, so that no browser shows the old one
             html = re.sub(r'(href|src)="((?:engine)\.(?:css|js))"', lambda m: f'{m[1]}="{m[2]}?v={hashlib.sha1((SRC / m[2]).read_bytes()).hexdigest()[:8]}"', html)
-            (OUT / f"{cid}.html").write_text(html.replace("<title>", ICON + "<title>", 1), encoding="utf-8")
+            (OUT / f"{cid}.html").write_text(seo.dress(html, f"play/{cid}.html", f"play-{cid}", deks[cid]), encoding="utf-8")
         for f in ("engine.js", "engine.css", "art.js", "looks.js"):
             shutil.copyfile(SRC / f, OUT / f)
         shutil.copytree(SRC / "looks", OUT / "looks", dirs_exist_ok=True)

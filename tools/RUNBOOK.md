@@ -32,6 +32,8 @@ python3 tools/generate_site.py
 #     Everything is explained in tools/WEB_GUIDE.md. Then build and check:
 python3 tools/generate_films.py
 python3 tools/generate_web.py
+python3 tools/generate_cards.py               # the picture of the shared link; it needs Playwright, and without it nothing breaks
+python3 tools/generate_web.py                 # again, so that the page uses the new picture
 python3 tools/generate_games.py
 python3 tools/check_web.py YYYY-MM-DD      # must end with WEB GATE OK
 

@@ -6,7 +6,7 @@
 
 **192 cases** · **253 actors/clusters** · **448 ATT&CK techniques** · **17 platforms** · **118 sectors** · 2026-04-28 -> 2027-01-01
 
-> Visual gallery (filterable, light/dark): **[open the Pages site](./docs/index.html)**. Browse facets: [by actor](byActor/) · [by technique](byTechnique/) · [by platform](byPlatform/).
+> Read the cases on the website, with animations and games: **[javierdaw.github.io/detection-diary](https://javierdaw.github.io/detection-diary/)**. Browse facets: [by actor](byActor/) · [by technique](byTechnique/) · [by platform](byPlatform/).
 
 
 <!-- Auto-generated. Edit per-day frontmatter to change anything here. -->

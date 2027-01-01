@@ -115,6 +115,8 @@ Run in this order, one command at a time, after `generate_site.py`:
 python3 tools/generate_films.py          # stops if a script has a mistake
 python3 tools/generate_web.py
 python3 tools/generate_games.py          # needs node for the covers
+python3 tools/generate_cards.py          # the picture of a shared link (needs Playwright; if it is missing, the page uses the general one)
+python3 tools/generate_web.py            # again, so that the pages use the new pictures
 python3 tools/check_web.py <date>        # must end with: WEB GATE OK
 ```
 
@@ -128,6 +130,14 @@ python3 tools/check_web.py <date> --files     # the files that the copy needs
 Look at the pictures before you finish: text on top of text, a drawing that is cut on the phone, a style that looks like last week's.
 
 If something of the website cannot be finished, publish the case anyway: the page works without these pieces. Say clearly what is missing, and complete it the next day before the new case. `check_web.py` lists the days that are behind.
+
+## How people find a case
+
+- Each case has its own page, `docs/attacks/<date>.html`, with its text inside. Google and the previews of LinkedIn or Slack read that page. The old addresses (`#<date>`) still work. To share a case, use the address of its page.
+- The `title` of the README is what Google shows, so begin it with the names that people search for: the malware, the product, the CVE. The title of the animation is for people.
+- `sitemap.xml` and `feed.xml` are built alone.
+- `tools/web_tools.yml` says in which cases the page recommends linPersist. Add a case only when the attack really stays in a place that linPersist collects.
+- All of `docs/attacks/`, `docs/cards/`, `docs/site.css`, `docs/site.js`, `docs/sitemap.xml` and `docs/feed.xml` go in the commit.
 
 ## How it reaches the internet
 

@@ -1,0 +1,12 @@
+# Cases in which the page recommends linPersist, a tool by the same author.
+# Only when the attack really survives in a place that linPersist collects (cron, systemd, SSH keys, PAM,
+# ld.so.preload, shell profiles...) and on a Linux where somebody can run it. Not for closed appliances.
+linpersist:
+  - "2026-10-22"
+  - "2026-08-06"
+  - "2026-07-31"
+  - "2026-07-14"
+  - "2026-06-12"
+  - "2026-05-28"
+  - "2026-05-14"
+  - "2026-05-07"
