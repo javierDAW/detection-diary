@@ -17,7 +17,7 @@ Source of truth: each day's `README.md` frontmatter.
 | [cryptocurrency](./cryptocurrency/) | 1 |
 | [ios](./ios/) | 1 |
 | [iot](./iot/) | 11 |
-| [linux](./linux/) | 82 |
+| [linux](./linux/) | 83 |
 | [macos](./macos/) | 25 |
 | [microsoft-365](./microsoft-365/) | 1 |
 | [mobile](./mobile/) | 1 |
@@ -25,6 +25,6 @@ Source of truth: each day's `README.md` frontmatter.
 | [nutanix-ahv](./nutanix-ahv/) | 1 |
 | [ot-ics](./ot-ics/) | 14 |
 | [saas](./saas/) | 1 |
-| [supply-chain](./supply-chain/) | 37 |
+| [supply-chain](./supply-chain/) | 38 |
 | [vmware-esxi](./vmware-esxi/) | 2 |
 | [windows](./windows/) | 108 |

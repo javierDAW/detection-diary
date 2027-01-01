@@ -4,11 +4,12 @@
 
 # Techniques: T1036
 
-13 day(s) covering this technique.
+14 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2027-01-01 | Debian anacron backdoor: a hash-check feature that runs a 4 KB file from /tmp as root | Unattributed | [`2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google/`](../../days/2027/01/2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google/) |
 | 2026-12-26 | WordPress plugin exploitation run from a university firewall: 351,000 sites scanned, Alfa Team web shells on six | Unattributed WordPress operator (Censys) | [`2026-12-26_Censys-WordPress-Plugin-Exploit-Operator-University-OPNsense-Firewall-AlfaTeam-Webshell/`](../../days/2026/12/2026-12-26_Censys-WordPress-Plugin-Exploit-Operator-University-OPNsense-Firewall-AlfaTeam-Webshell/) |
 | 2026-12-23 | Demon Cookies: a Microsoft 365 AiTM kit that makes its verification code in the browser and keeps its link alive in calendar invites | Demon Cookies kit (operators unattributed) | [`2026-12-23_Demon-Cookies-M365-AiTM-Kit-Calendar-Invite-Client-Side-Code-ZeroBEC/`](../../days/2026/12/2026-12-23_Demon-Cookies-M365-AiTM-Kit-Calendar-Invite-Client-Side-Code-ZeroBEC/) |
 | 2026-12-21 | RandApp: suspected Iran-nexus espionage uses fake Atlantic Council and CBS News pages to deliver DotNetAgent and a Windows backdoor | Unnamed suspected Iran-nexus cluster (RandApp) | [`2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/`](../../days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/) |

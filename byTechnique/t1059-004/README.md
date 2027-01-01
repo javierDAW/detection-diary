@@ -4,11 +4,12 @@
 
 # Techniques: T1059.004
 
-30 day(s) covering this technique.
+31 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2027-01-01 | Debian anacron backdoor: a hash-check feature that runs a 4 KB file from /tmp as root | Unattributed | [`2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google/`](../../days/2027/01/2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google/) |
 | 2026-12-31 | Argo CD repo-server RCE: a symlink into .git and a release name that Helm reads as a flag | Unattributed | [`2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/`](../../days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/) |
 | 2026-12-21 | RandApp: suspected Iran-nexus espionage uses fake Atlantic Council and CBS News pages to deliver DotNetAgent and a Windows backdoor | Unnamed suspected Iran-nexus cluster (RandApp) | [`2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/`](../../days/2026/12/2026-12-21_RandApp-DotNetAgent-Fake-Atlantic-Council-CBS-ClickFix-Iran-Nexus-Iru/) |
 | 2026-12-19 | Barracuda ESG CVE-2026-151754: unauthenticated log injection gives command execution and root, and attackers erase the logs | Unattributed (exploitation of Barracuda ESG zero-day) | [`2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/`](../../days/2026/12/2026-12-19_Barracuda-ESG-CVE-2026-151754-Log-Injection-Root-Log-Wipe-Mandiant/) |

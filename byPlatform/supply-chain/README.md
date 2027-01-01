@@ -4,11 +4,12 @@
 
 # Platforms: supply-chain
 
-37 day(s) covering this platform.
+38 day(s) covering this platform.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2027-01-01 | Debian anacron backdoor: a hash-check feature that runs a 4 KB file from /tmp as root | Unattributed | [`2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google/`](../../days/2027/01/2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google/) |
 | 2026-12-31 | Argo CD repo-server RCE: a symlink into .git and a release name that Helm reads as a flag | Unattributed | [`2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/`](../../days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/) |
 | 2026-12-24 | pymilvus 3.0.6: a credential stealer published to PyPI through the project's own trusted-publishing pipeline | Unattributed (compromised sre-ci-robot automation account) | [`2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/`](../../days/2026/12/2026-12-24_pymilvus-3-0-6-PyPI-Trusted-Publishing-sre-ci-robot-Credential-Stealer-StepSecurity/) |
 | 2026-12-20 | massimotest2028: one account, 20 fork pull requests, secrets stolen from Gemini CLI CI and preview builds of 11 open-source projects | massimotest2028 (single GitHub account, unattributed) | [`2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/`](../../days/2026/12/2026-12-20_massimotest2028-Fork-PR-CI-Secret-Theft-Gemini-CLI-Vercel-Netlify-ntfy-StepSecurity/) |

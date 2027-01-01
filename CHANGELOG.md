@@ -1,3 +1,21 @@
+## 2027.01.01 — Day 192 — Debian anacron backdoor: a hash-check feature that runs a 4 KB file from /tmp as root
+
+### Added
+- `days/2027/01/2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google/` — Google Security (oss-security, 2026-12-24) disclosed a backdoor in Debian anacron 2.3-46 to 2.3-53, inserted on 2025-12-16 in a commit that claimed to add job-script hash checks; a 4096-byte `/tmp/anacron-XXXXXXX` file whose SHA-256 matches a hidden hash runs as root. Unattributed; no confirmed exploitation; payload never recovered; no network indicators.
+- Sigma (4): `01_anacron_tmp_trigger_file_created_by_non_anacron.yml`, `02_anacron_spawns_shell_or_mailer_child.yml`, `03_anacron_binary_modified_or_replaced.yml`, `04_anacron_executed_from_unexpected_path_or_tmp_file_executed_by_root.yml` — trigger file, shell children, binary tampering, root execution of the file.
+- KQL (3): `k1`..`k3` — anacron version inventory, temp files not made by anacron, child processes and root execution.
+- YARA (1 file, 3 rules): ELF heuristics with Base64 forms derived from the published hash (not confirmed on a real binary), error message text, hex hash in text. Compiled and tested on synthetic data only.
+- PEAK hunts (3): version and binary exposure, trigger file size/owner/creator, root children after low-privilege activity.
+- No Suricata file: the mechanism is local.
+- `iocs.csv` (14 entries) — CVE, published payload hash, trigger path, commit ids, derived encodings. `kev.md` — 0/1 CVEs on CISA KEV in the cached copy (predates the CVE; not verified live).
+- `kill_chain.svg` — template C, canonical palette, supply-chain accent, single lane from pretext bug to revert.
+- Web: film, hook, line and glossary terms for the case.
+
+### Pedagogy
+- A feature that adds security is a good disguise: review what new code does, not what it claims.
+- A version check proves exposure, not compromise; `debsums` trusts the build.
+- A hidden job leaves silence in its own log: rely on process and file telemetry.
+
 ## 2026.12.31 — Day 191 — Argo CD repo-server RCE: a symlink into .git and a release name that Helm reads as a flag
 
 ### Added

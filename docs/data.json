@@ -1,5 +1,43 @@
 [
  {
+  "date": "2027-01-01",
+  "year": "2027",
+  "month": "2027-01",
+  "slug": "2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google",
+  "title": "Debian anacron backdoor: a hash-check feature that runs a 4 KB file from /tmp as root",
+  "clusters": [
+   "Unattributed"
+  ],
+  "country": "Unknown",
+  "platforms": [
+   "linux",
+   "supply-chain"
+  ],
+  "sectors": [
+   "technology"
+  ],
+  "techniques": [
+   "T1195.002",
+   "T1053.003",
+   "T1027",
+   "T1564",
+   "T1059.004",
+   "T1036"
+  ],
+  "tech_count": 6,
+  "tldr": "On 2026-12-24 Google Security (Charlie Schaezlein) disclosed on oss-security a backdoor in Debian's `anacron` scheduler, present in versions 2.3-46 to 2.3-53 and tracked as CVE-2026-159651 (CVSS 3.1 7.0). It entered on 2025-12-16 in a commit that claimed to add hash checking of job scripts, and stayed for about a year in Debian unstable, testing and experimental, Ubuntu 26.10 and Kali rolling. If ",
+  "thumb": "thumbs/2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google.svg",
+  "case_rel": "../days/2027/01/2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google/",
+  "category": "supply-chain",
+  "cat_label": "Supply chain",
+  "cat_color": "#b07a3a",
+  "actor": "Unattributed",
+  "cve_count": 1,
+  "kev_count": 0,
+  "kev_cves": [],
+  "q": "debian anacron backdoor: a hash-check feature that runs a 4 kb file from /tmp as root unattributed unknown linux supply-chain technology t1195.002 t1053.003 t1027 t1564 t1059.004 t1036 supply chain "
+ },
+ {
   "date": "2026-12-31",
   "year": "2026",
   "month": "2026-12",

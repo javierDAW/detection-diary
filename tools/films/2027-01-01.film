@@ -1,0 +1,90 @@
+# Script for 1 January 2027
+
+@ 2027-01-01 | The safety check with a secret
+a evil "Author of the change" 1,1
+r repo "Debian repo" 2,1
+k crate "anacron package" 3,1
+s srv "Linux machine" 5,1
+> Anacron is a small program in Debian that starts scheduled jobs. A bug report asks for more safety: it should check the hash of each job script. A month later, a change arrives that says it does this.
+a>r ask "more safety"
+a>r file "the change"
+r+ok
+$ 2025-11-18 the request
+$ 2025-12-16 the change
+= A request, and a change that answers it. Nothing looks strange.
+> The change brings a second thing. In the text of an error message there is a hidden hash, the fingerprint of one file that only the author is likely to know. Another line keeps one job out of the log.
++b bug "Hidden hash" 2,2
++l log "anacron log" 3,2
+a>b key "a fingerprint"
+b+mask
+r-ok
+r+evil
+l+mask
+$$
+$ message: "invalid hash information"
+! inside it: a hash in Base64
+= It looks like the text of an error.
+> Debian builds the package and sends it out. For about a year it reaches the test versions of Debian, and also Kali rolling and Ubuntu 26.10. The normal stable version, Debian 13, never had it.
+r>k pkg "build"
+k+evil
+k>s pkg "update"
++c clock "anacron" 5,2
+s>c cmd "starts it"
+c+evil
+$$
+$ affected: 2.3-46 to 2.3-53
+$ Debian 13: 2.3-43, not affected
+= A normal update from the official source.
+> This is how Google says it works. No real use is confirmed. Anacron looks in /tmp, a folder where every local user can write. It wants a file with a certain name and an exact size.
++u usr "Any local user" 3,3
++t file "/tmp/anacron- + 7 characters" 4,3
+u>t file "writes a file"
+c>t ask "name and size?"
+t+eye
+$$
+$ name: /tmp/anacron-XXXXXXX
+! size: exactly 4096 bytes
+= A file in /tmp with a name that looks like one of anacron's own.
+? You have an account on an affected machine, and you make a file with that name and size. What happens? | Anacron runs it as root | *Nothing, because something is still missing | Nothing, because only root can write in /tmp || The content must also match the hidden hash. You can read the hash, but you cannot work back from it to the file. The door is on every affected machine, and the key is with one author.
+> With the right file, the hash matches. Anacron builds a command from the content and runs it as root, the account that can do everything. Google proved this with a harmless command. Nobody has found the file that the author meant to use.
++j app "Command as root" 5,3
+t>c data "the content"
+b>c key "same hash"
+t+ok
+c>j cmd "run it"
+j+evil
+c>l no "no line"
+$$
+! hash: d7f2db3b224f... match
+$ runs as: root
+$ original file: never found
+= Anacron's own log says nothing about this job.
+> Google finds it while it reviews Debian packages. Debian takes the change out the day after the report. The new version closes the door, but it cannot tell you whether somebody used it before.
+r>k pkg "change removed"
+r-evil
+r+ok
+k-evil
+k+ok
+k>s pkg "fixed version"
+c-evil
+c+ok
+$$
+$ fixed in Debian: 2.3-53.1
+$ fixed in Ubuntu 26.10: 2.3-50ubuntu1.1
+! used before? nobody knows
+~ A file in /tmp whose name begins with anacron-, with exactly 4096 bytes, made by a program that is not anacron.
+tricks A lock that only one key opens | Google explained the mechanism and tested it. What a hash is and how /tmp works is general knowledge.
+trick bug | The check that hides the trigger | A change that adds hash checks is expected to contain hashes and error messages about them. That is where the secret was: a Base64 string inside an error text, which decodes to a SHA-256. A reviewer who looks for strange code finds a safety feature. The useful question is what else the new code does. | The text "invalid hash information" in the program. It shows that the added check is there, not that somebody used it.
+trick key | Everybody can knock, one person can enter | Every local user can create a file in /tmp, so delivery needs no special rights. Anacron checks the name, the exact size and then the hash. A hash works in one direction: it recognizes the right file, but it does not tell you what is in it. So readers of the code cannot open the door either. | A file /tmp/anacron- plus seven characters, with 4096 bytes. It can be deleted afterwards.
+trick shield | The package is exactly what was built | The tool debsums compares installed files with the checksums of their package. Here the bad code was in the package from the start, so the two agree. An independent blog, not Google, reports that it says OK. The version tells you more, but only that the door was there, not that somebody came in. | None in debsums. The version of the package, and its history in /var/log/dpkg.log.
+signal crate | A version from 2.3-46 to 2.3-53 | The list of installed software | kql/k1 | This is the first check, and the most reliable. It shows that the machine is exposed, not that it was attacked. Containers and disk images may not be in this list, so check them by hand.
+signal file | A file /tmp/anacron- that anacron did not make | New files in /tmp | sigma/01, kql/k2 | A clean anacron can make short-lived files with this name, so look at who made it and at the size. The Sigma rule does not check the size. The KQL query also looks for the published hash.
+signal cmd | Root runs a command that names the file | Processes of the root account | sigma/04, kql/k3 | Few normal tasks touch that file, apart from an administrator who inspects it. We do not know whether the name is visible when the backdoor runs, so silence proves nothing.
+blind A file that is already gone | If somebody used the file and deleted it, and nothing recorded new files at that time, there is nothing to find. Anacron's log does not help, because the job was hidden from it.
+blind What the file was going to do | The original was never recovered, so no rule can know its commands. The rules come from the published mechanism, and none has been run on real data.
+first Write down the anacron version of every Debian, Ubuntu and Kali machine, and of your images and containers.
+first On the affected ones, look in /tmp and /var/tmp for files that begin with anacron-. Compare the hash of their first 4096 bytes with the published one.
+first If something matches, isolate the machine and keep it on. Save the file and the program, change the passwords and keys it could read, and rebuild it.
+first Update to 2.3-53.1 on Debian or 2.3-50ubuntu1.1 on Ubuntu 26.10. Kali has the fix since 25 December.
+never Delete a suspicious file in /tmp before you have saved it.
+never Take an affected version as proof of an attack, or an empty /tmp as proof that nobody came.
