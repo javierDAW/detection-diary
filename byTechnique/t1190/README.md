@@ -4,11 +4,12 @@
 
 # Techniques: T1190
 
-70 day(s) covering this technique.
+71 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2027-01-02 | Linux/VC2 IoT botnet: DDoS floods, a SOCKS5 proxy relay and an Ethereum name fallback | Unattributed | [`2027-01-02_Linux-VC2-IoT-Botnet-DDoS-SOCKS5-Proxy-ENS-Relay-Fallback-MalwareMustDie/`](../../days/2027/01/2027-01-02_Linux-VC2-IoT-Botnet-DDoS-SOCKS5-Proxy-ENS-Relay-Fallback-MalwareMustDie/) |
 | 2026-12-31 | Argo CD repo-server RCE: a symlink into .git and a release name that Helm reads as a flag | Unattributed | [`2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/`](../../days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/) |
 | 2026-12-29 | Orlando Health names ARTEX: a hospital group on paper for a week, and what the public indicators can and cannot tell you | Unattributed (ARTEX operators) | [`2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/`](../../days/2026/12/2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/) |
 | 2026-12-27 | NemesIIS (CVE-2026-142748): one unauthenticated request runs code in IIS, then machine keys, web shells and sometimes ransomware | Multiple unattributed operators | [`2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/`](../../days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/) |

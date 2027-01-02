@@ -4,11 +4,12 @@
 
 # Techniques: T1105
 
-41 day(s) covering this technique.
+42 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2027-01-02 | Linux/VC2 IoT botnet: DDoS floods, a SOCKS5 proxy relay and an Ethereum name fallback | Unattributed | [`2027-01-02_Linux-VC2-IoT-Botnet-DDoS-SOCKS5-Proxy-ENS-Relay-Fallback-MalwareMustDie/`](../../days/2027/01/2027-01-02_Linux-VC2-IoT-Botnet-DDoS-SOCKS5-Proxy-ENS-Relay-Fallback-MalwareMustDie/) |
 | 2026-12-28 | StormBamboo: a hijacked Nepalese government mailbox sends flood-victim appeals that deliver the HEADACHE loader and a Sliver implant | StormBamboo | [`2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/`](../../days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/) |
 | 2026-12-27 | NemesIIS (CVE-2026-142748): one unauthenticated request runs code in IIS, then machine keys, web shells and sometimes ransomware | Multiple unattributed operators | [`2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/`](../../days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/) |
 | 2026-12-26 | WordPress plugin exploitation run from a university firewall: 351,000 sites scanned, Alfa Team web shells on six | Unattributed WordPress operator (Censys) | [`2026-12-26_Censys-WordPress-Plugin-Exploit-Operator-University-OPNsense-Firewall-AlfaTeam-Webshell/`](../../days/2026/12/2026-12-26_Censys-WordPress-Plugin-Exploit-Operator-University-OPNsense-Firewall-AlfaTeam-Webshell/) |

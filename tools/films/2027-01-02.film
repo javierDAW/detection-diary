@@ -1,0 +1,93 @@
+# Script for 2 January 2027
+
+@ 2027-01-02 | The camera that works for strangers
+b bot "Infected device" 1,1
+d cam "Camera or router" 3,1
+w srv "Download server" 1,2
+o evil "Operator" 1,3
+r srv "Relay" 3,3
+t web "Somebody's website" 3,2
+> This program lives in cameras, routers and small Linux machines. From there it looks for more. It tries 71 pairs of factory user names and passwords, and six old flaws. How the first real victims were infected is not published.
+b>d key "factory password"
+b>d bug "old flaw"
+$ Telnet: ports 23 and 2323
+$ 45 pairs tried per connection
+= Many failed sign-ins on a device that nobody watches.
+> The device downloads a script and the bot. The ARM version that was analyzed is packed, so a scanner does not see its text until somebody unpacks it.
+d>w ask
+w>d pkg "script and bot"
+d+evil
+$$
+$ packed:   111,112 bytes
+$ unpacked: 251,200 bytes
+= A camera downloads a program.
+> It makes sure that it comes back. It writes itself into every start-up place that it finds, and a small script checks each minute that it is running. The copies are called sshd, like the normal remote access service of Linux.
++k clock "Start-up places" 4,1
++p bin "Fake sshd" 5,1
+d>k file "cron, init, systemd"
+k>p cmd "every minute"
+p+evil
+$$
+$ /etc/cron.d/.vc2
+$ /etc/init.d/S99vc2
+! /var/tmp/.vc/sshd
+= A name that everybody knows, in a folder that nobody knows.
+> Then it hides. Linux shows each running program as a folder in /proc. The bot puts something empty on top of its own folder, and the list of programs no longer shows it.
++s log "Process list" 5,2
+p+mask
+s>p ask "who is running?"
+p>s no "nothing here"
+$$
+$ ps: no sign of the bot
+! mountinfo: a mount over /proc/<pid>
+= The list is clean. The mount table is not.
+> Now it calls its operator through a relay, a server in the middle. The connection is encrypted and goes out from your network. Both relay domains were registered on the same day, three seconds apart.
+d>r call "port 9001 or 443"
+o>r cmd
+$$
+$ 2026-12-19 both domains registered
+$ 2026-12-31 one of them on hold
+= A camera opens a long connection to a server that you do not know.
+? Suppose that both relay domains are taken down. What does the bot do? | It goes silent, with nobody to call | *It looks up another name on a public blockchain | It waits until the operator signs in by Telnet || The bot carries the name of a record on Ethereum. No domain company runs that record, so taking down the domains does not remove it. The infected device must be cleaned too.
+> Without its domains, the bot asks a public Ethereum service for a name, and the answer leads it to a relay. The service is legitimate. Seeing it in your logs proves nothing by itself.
++g cloud "Public Ethereum service" 5,3
+r+x
+r+off
+d>r no
+d>g ask "xvxvxvxvz.eth"
+g>d data "where to call"
+r-x
+r-off
+r="Next relay"
+d>r call
+$$
+$ ask:  xvxvxvxvz.eth
+= A normal request to a normal service, from a camera.
+> The operator can use the device in three ways: to flood a website, to lend your address to strangers, or to run commands on it. The name of the operator and the number of devices are not published.
+o>r cmd "flood"
+r>d cmd
+d>t data "flood"
+t+alarm
+r>d data "stranger's traffic"
+d>t data "from your address"
+$$
+$ !syn  !rapidreset   floods
+$ !socks              proxy
+$ !shell              commands
+= For the website, the attack comes from your address.
+~ A program called sshd that does not run from /usr/sbin, but from a hidden folder such as /var/tmp/.vc.
+tricks Three ways to stay in business | The behaviour comes from one analyzed sample. How /proc, proxies and Ethereum names work is general knowledge.
+trick eye | An empty cover over the process | Tools such as ps do not ask the kernel for a list. They read the numbered folders in /proc, one for each program. Linux lets root mount one thing on top of another, and the one below can no longer be seen. That is a bind mount. The program keeps running, but its folder looks empty. | A line in /proc/self/mountinfo with a mount over /proc and a number. The file and the connections are still there.
+trick talk | The proxy that calls from inside | A home router normally blocks connections from outside, so a stranger cannot use your camera directly. Here the camera calls the relay first. The stranger's traffic comes back along that open connection and leaves again from your address. The router only sees one of its own devices going out, which it allows. | Many short connections from one device to unrelated sites, next to a connection to a relay.
+trick link | A name that no domain company can cancel | A normal domain depends on a registrar, which can switch it off. An Ethereum name is a record on a public blockchain, and its owner can change what it says. The bot reads it through web services that many people use for honest reasons. Blocking two domains is useful, but it does not finish the botnet. | A request to nodes.mewapi.io or eth.blockscout.com from a device with no reason to make it.
+signal file | Hidden files in the start-up folders | New files on Linux machines | sigma/01, kql/k1 | Names such as /etc/cron.d/.vc2 and S99vc2 come from the report. They are specific, but easy to change in a new version. The rules do not cover normal files that the bot also edits, such as /etc/rc.local.
+signal bin | An sshd that runs from a hidden folder | Running programs on Linux machines | sigma/02, kql/k1 | The real one is normally in /usr/sbin. The rules look at the folder, so the familiar name does not help the bot. They need a sensor on the machine, and most cameras and routers cannot have one.
+signal cam | A camera that calls one of the relays | Firewall, proxy and DNS logs | kql/k3, suricata/vc2 | For a device without a sensor, this is the best view. The rules look for the published domains, addresses and web paths. Addresses change owner quickly, so check them again before you trust a match.
+blind The way in, and the hidden mount | How the first victims were infected is not published, so no rule covers it. If the bot hides with a direct system call and not with the mount command, our process rules see no mount.
+blind The new relay | If the bot finds a relay through Ethereum, you only see traffic to a legitimate service and an encrypted connection to an unknown address. No rule here alerts on that alone. None of these rules has run on real data.
+first Find out what the device is, and whether its Telnet or web panel can be reached from the internet.
+first Block the domains and addresses of the report, and write down which devices tried to reach them.
+first Cut the device off from the internet, but keep local access. Save the hidden folders, the start-up files and the mount table.
+first Install the maker's firmware again, change the factory password and close Telnet to the internet.
+never Restart a Linux server before you have saved its memory.
+never Trust the list of programs on an infected device, or think that deleting one file cleans it.

@@ -4,11 +4,12 @@
 
 # Techniques: T1573.002
 
-11 day(s) covering this technique.
+12 day(s) covering this technique.
 
 
 | Date | Title | Clusters | Path |
 |---|---|---|---|
+| 2027-01-02 | Linux/VC2 IoT botnet: DDoS floods, a SOCKS5 proxy relay and an Ethereum name fallback | Unattributed | [`2027-01-02_Linux-VC2-IoT-Botnet-DDoS-SOCKS5-Proxy-ENS-Relay-Fallback-MalwareMustDie/`](../../days/2027/01/2027-01-02_Linux-VC2-IoT-Botnet-DDoS-SOCKS5-Proxy-ENS-Relay-Fallback-MalwareMustDie/) |
 | 2026-12-25 | SUOMIRAT: a Rust backdoor delivered by ClickFix through KongTuke, hidden behind a signed Embarcadero binary, with an operator-triggered worm | REF1732 (Elastic cluster, unattributed) | [`2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/`](../../days/2026/12/2026-12-25_SUOMIRAT-Rust-Backdoor-KongTuke-ClickFix-Embarcadero-Sideload-DGA-Worm-Elastic/) |
 | 2026-12-11 | LawfulRAT: a Rust macOS RAT and infostealer that drives the victim's signed-in browser from a hidden virtual display | Unattributed (LawfulRAT operator) | [`2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/`](../../days/2026/12/2026-12-11_LawfulRAT-macOS-Rust-RAT-Hidden-Virtual-Display-CDP-Git-Hooks-Jamf/) |
 | 2026-08-14 | Operation Dream Job: Lazarus AFD.sys zero-day (CVE-2026-68820) to SYSTEM, FudModule 3.1, and the Troy backdoor | Lazarus Group | [`2026-08-14_DreamJob-Lazarus-AFDsys-ZeroDay-FudModule-Troy/`](../../days/2026/08/2026-08-14_DreamJob-Lazarus-AFDsys-ZeroDay-FudModule-Troy/) |

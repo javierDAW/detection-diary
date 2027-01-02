@@ -19,20 +19,20 @@ The back room of **[Devil in the Logs](https://javierdaw.github.io/detection-dia
 ## Gallery
 
 <!-- AUTOGEN:GALLERY:START -->
-**192 cases** · **253 actors/clusters** · **448 ATT&CK techniques** · **17 platforms** · **118 sectors** · 2026-04-28 -> 2027-01-01
+**193 cases** · **253 actors/clusters** · **450 ATT&CK techniques** · **17 platforms** · **118 sectors** · 2026-04-28 -> 2027-01-02
 
 > Read the cases on the website, with animations and games: **[Devil in the Logs](https://javierdaw.github.io/detection-diary/)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
 
 <table>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2027/01/2027-01-02_Linux-VC2-IoT-Botnet-DDoS-SOCKS5-Proxy-ENS-Relay-Fallback-MalwareMustDie/"><img src="days/2027/01/2027-01-02_Linux-VC2-IoT-Botnet-DDoS-SOCKS5-Proxy-ENS-Relay-Fallback-MalwareMustDie/kill_chain.svg" alt="2027-01-02 kill chain" width="240"></a><br><sub><b>2027-01-02</b><br>Unattributed</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2027/01/2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google/"><img src="days/2027/01/2027-01-01_Debian-anacron-Backdoor-CVE-2026-159651-Hidden-Hash-Trigger-Root-tmp-File-Google/kill_chain.svg" alt="2027-01-01 kill chain" width="240"></a><br><sub><b>2027-01-01</b><br>Unattributed</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/"><img src="days/2026/12/2026-12-31_Argo-CD-Repo-Server-RCE-CVE-2026-159562-CVE-2026-159564-Symlink-Git-Kustomize-Helm-Post-Renderer/kill_chain.svg" alt="2026-12-31 kill chain" width="240"></a><br><sub><b>2026-12-31</b><br>Unattributed</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/"><img src="days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/kill_chain.svg" alt="2026-12-30 kill chain" width="240"></a><br><sub><b>2026-12-30</b><br>Unattributed</sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/"><img src="days/2026/12/2026-12-30_AWS-CloudWatch-DKIM-Replay-PayPal-Callback-Phishing-KnowBe4/kill_chain.svg" alt="2026-12-30 kill chain" width="240"></a><br><sub><b>2026-12-30</b><br>Unattributed</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/"><img src="days/2026/12/2026-12-29_Orlando-Health-ARTEX-Hospital-Outage-Epic-Downtime-FBI-FLASH-Indicators/kill_chain.svg" alt="2026-12-29 kill chain" width="240"></a><br><sub><b>2026-12-29</b><br>Unattributed (ARTEX operators)</sub></td>
 <td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/"><img src="days/2026/12/2026-12-28_StormBamboo-Nepal-Tibet-Flood-Lure-HEADACHE-Sliver-Bagmati-Mailbox-Volexity/kill_chain.svg" alt="2026-12-28 kill chain" width="240"></a><br><sub><b>2026-12-28</b><br>StormBamboo</sub></td>
-<td align="center" valign="top" width="33%"><a href="days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/"><img src="days/2026/12/2026-12-27_NemesIIS-CVE-2026-142748-IIS-ASP-NET-Runtime-Compilation-RCE-Machine-Key-Theft-Ransomware-Huntress/kill_chain.svg" alt="2026-12-27 kill chain" width="240"></a><br><sub><b>2026-12-27</b><br>Multiple unattributed operators</sub></td>
 </tr>
 </table>
 <!-- AUTOGEN:GALLERY:END -->

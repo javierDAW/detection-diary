@@ -1,3 +1,21 @@
+## 2027.01.02 — Day 193 — Linux/VC2 IoT botnet: DDoS floods, a SOCKS5 proxy relay and an Ethereum name fallback
+
+### Added
+- `days/2027/01/2027-01-02_Linux-VC2-IoT-Botnet-DDoS-SOCKS5-Proxy-ENS-Relay-Fallback-MalwareMustDie/` — MalwareMustDie (MMD-074-2026, 2026-12-31) analysed Linux/VC2, a Mirai-style botnet with Telnet default credentials, six old exploits, floods including HTTP/2 rapid reset, a reverse SOCKS5 proxy, hidden persistence, a `/proc` bind mount and an Ethereum Name Service fallback. Unattributed; domains registered 2026-12-19. Slot #21 (122 days without a primary).
+- Sigma (4): `01`..`04` — persistence files, execution from hidden work folders and `/proc` bind mount, relay and hosting connections, DNS lookups.
+- KQL (3): `k1`..`k3` — persistence files and fake sshd, host connections, perimeter and DNS logs.
+- YARA (1 file, 3 rules): unpacked bot strings, UPX packer hint, persistence text. Compiled and tested on synthetic data only.
+- Suricata (1 file, 8 sids 3193000001-3193000008): DNS, TLS name, HTTP beacons, proxy request shape, relay addresses. Not loaded in an engine.
+- PEAK hunts (3): hidden persistence and fake sshd, relay egress and beacons, exposed IoT inventory and flood or proxy traffic.
+- `iocs.csv` (46 entries) — hashes, domains, ENS name, hosting addresses, paths, commands, CVEs. `kev.md` — 5/8 CVEs on CISA KEV in the cached copy (live fetch failed).
+- `kill_chain.svg` — template A, canonical palette, edge-network accent, infected device lane and operator lane.
+- Web: film, hook, line and glossary terms for the case.
+
+### Pedagogy
+- A botnet is sold as floods, proxy exits and remote shell; find out which one runs on your device.
+- A blockchain name fallback means domain takedowns alone do not end a botnet; block by behaviour too.
+- Hidden from `ps` is not hidden from `/proc/*/mountinfo` or flow logs.
+
 ## 2027.01.01 — Day 192 — Debian anacron backdoor: a hash-check feature that runs a 4 KB file from /tmp as root
 
 ### Added

@@ -16,12 +16,12 @@ Source of truth: each day's `README.md` frontmatter.
 | [cloud-multi](./cloud-multi/) | 61 |
 | [cryptocurrency](./cryptocurrency/) | 1 |
 | [ios](./ios/) | 1 |
-| [iot](./iot/) | 11 |
-| [linux](./linux/) | 83 |
+| [iot](./iot/) | 12 |
+| [linux](./linux/) | 84 |
 | [macos](./macos/) | 25 |
 | [microsoft-365](./microsoft-365/) | 1 |
 | [mobile](./mobile/) | 1 |
-| [network-edge](./network-edge/) | 51 |
+| [network-edge](./network-edge/) | 52 |
 | [nutanix-ahv](./nutanix-ahv/) | 1 |
 | [ot-ics](./ot-ics/) | 14 |
 | [saas](./saas/) | 1 |
