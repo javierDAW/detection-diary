@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-112 -212 224 224'%3E%3Cpath fill='%23566bc4' d='M0-200c55 0 78 45 78 95 23 15 31 50 31 105h-218c0-55 8-90 31-105 0-50 23-95 78-95z'/%3E%3Cpath fill='%23170d1f' d='M0-165c36 0 49 30 49 62s-18 53-49 53-49-21-49-53 13-62 49-62z'/%3E%3Cpath fill='%23ff5b36' d='M-35-103a14 14 0 1028 0 14 14 0 10-28 0zM7-103a14 14 0 1028 0 14 14 0 10-28 0z'/%3E%3C/svg%3E">
-<link rel="canonical" href="https://javierdaw.github.io/detection-diary/lab/2026-07-11.html">
+<link rel="canonical" href="https://javierdaw.github.io/devil-in-the-logs/lab/2026-07-11.html">
 <meta property="og:site_name" content="Devil in the Logs">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The ship that was not there">
 <meta property="og:description" content="Move a ship that does not exist past an alarm and past a person. Then find the one that is lying.">
-<meta property="og:url" content="https://javierdaw.github.io/detection-diary/lab/2026-07-11.html">
-<meta property="og:image" content="https://javierdaw.github.io/detection-diary/cards/lab-2026-07-11.png">
+<meta property="og:url" content="https://javierdaw.github.io/devil-in-the-logs/lab/2026-07-11.html">
+<meta property="og:image" content="https://javierdaw.github.io/devil-in-the-logs/cards/lab-2026-07-11.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,4 +19,4 @@
 <div id="sum" hidden></div></div>
 <section class="in true" style="margin-top:44px"><h2>What is real here</h2><p><b>Real:</b> false positions in the Baltic, ships that lie about where they are, the two versions of our alarm, which run in this page, and the idea of comparing with a second source.</p><p><b>Invented:</b> the bay, Marta, the ships, the hours and the distances. Real false signals usually affect all the receivers of an area at once, and moving one ship like this is a simplification.</p></section>
 </main>
-<script src="js-yaml.min.js"></script><script src="sigma.js?v=08e8149f"></script><script src="guard.js?v=90e9580e"></script><script>window.RULES=[{"text": "selection_msg:\n  MsgType:\n    - 1\n    - 2\n    - 3\nselection_jump:\n  JumpDistanceM|gt: 1000\nselection_speed:\n  ImpliedSpeedKn|gt: 120\ncondition: selection_msg and selection_jump and selection_speed\n", "url": "https://github.com/javierDAW/detection-diary/blob/main/days/2026/07/2026-07-11_AIS-GNSS-Spoofing-Maritime-Deception/sigma/ais_position_kinematic_jump.yml", "was": "selection_msg:\n  MsgType:\n    - 1\n    - 2\n    - 3\nselection_jump:\n  JumpDistanceM|gt: 5000\nselection_speed:\n  ImpliedSpeedKn|gt: 120\ncondition: selection_msg and selection_jump and selection_speed\n"}]</script><script src="2026-07-11.js?v=95b75986"></script></body></html>
+<script src="js-yaml.min.js"></script><script src="sigma.js?v=08e8149f"></script><script src="guard.js?v=90e9580e"></script><script>window.RULES=[{"text": "selection_msg:\n  MsgType:\n    - 1\n    - 2\n    - 3\nselection_jump:\n  JumpDistanceM|gt: 1000\nselection_speed:\n  ImpliedSpeedKn|gt: 120\ncondition: selection_msg and selection_jump and selection_speed\n", "url": "https://github.com/javierDAW/devil-in-the-logs/blob/main/days/2026/07/2026-07-11_AIS-GNSS-Spoofing-Maritime-Deception/sigma/ais_position_kinematic_jump.yml", "was": "selection_msg:\n  MsgType:\n    - 1\n    - 2\n    - 3\nselection_jump:\n  JumpDistanceM|gt: 5000\nselection_speed:\n  ImpliedSpeedKn|gt: 120\ncondition: selection_msg and selection_jump and selection_speed\n"}]</script><script src="2026-07-11.js?v=95b75986"></script></body></html>

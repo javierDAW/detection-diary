@@ -16,7 +16,7 @@ import seo
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "tools" / "games", ROOT / "docs" / "play"
-REPO = "https://github.com/javierDAW/detection-diary"
+REPO = "https://github.com/javierDAW/devil-in-the-logs"
 FONTS = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono&display=swap"
 
 

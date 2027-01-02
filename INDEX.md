@@ -6,7 +6,7 @@
 
 **193 cases** · **253 actors/clusters** · **450 ATT&CK techniques** · **17 platforms** · **118 sectors** · 2026-04-28 -> 2027-01-02
 
-> Read the cases on the website, with animations and games: **[Devil in the Logs](https://javierdaw.github.io/detection-diary/)**. Browse facets: [by actor](byActor/) · [by technique](byTechnique/) · [by platform](byPlatform/).
+> Read the cases on the website, with animations and games: **[Devil in the Logs](https://javierdaw.github.io/devil-in-the-logs/)**. Browse facets: [by actor](byActor/) · [by technique](byTechnique/) · [by platform](byPlatform/).
 
 
 <!-- Auto-generated. Edit per-day frontmatter to change anything here. -->

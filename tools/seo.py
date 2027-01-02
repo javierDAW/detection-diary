@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-SITE = "https://javierdaw.github.io/detection-diary/"
+SITE = "https://javierdaw.github.io/devil-in-the-logs/"
 NAME = "Devil in the Logs"
 
 

@@ -15,7 +15,7 @@ import seo
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "tools" / "labs", ROOT / "docs" / "lab"
-REPO = "https://github.com/javierDAW/detection-diary"
+REPO = "https://github.com/javierDAW/devil-in-the-logs"
 FONTS = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@900&family=JetBrains+Mono&display=swap"
 WALL = '<svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1000" height="640" fill="#1d3a40"/><circle cx="760" cy="150" r="74" fill="#ffd9a8"/><path d="M0 430l170-130 120 90 190-190 180 170 130-90 210 170v200H0z" fill="#2f6f73"/><path d="M0 520l220-110 210 90 230-130 340 160v120H0z" fill="#173036"/></svg>'
 

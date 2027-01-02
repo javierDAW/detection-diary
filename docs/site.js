@@ -1,6 +1,6 @@
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`);
-const GH='https://github.com/javierDAW/detection-diary/',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const GH='https://github.com/javierDAW/devil-in-the-logs/',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const CAT={ransomware:'Ransomware',espionage:'Espionage','supply-chain':'Supply chain','identity-cloud':'Identity and cloud','ot-ics':'Industrial systems','edge-network':'Network edge',mobile:'Mobile','crypto-defi':'Crypto','malware-re':'Malware',other:'Other'};
 const I={
 mail:'<rect x="-20" y="-14" width="40" height="28" rx="3" fill="#ff5b36"/><path d="M-20-12L0 4l20-16" fill="none" stroke="#170d1f" stroke-width="3"/>',

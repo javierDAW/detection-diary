@@ -1,10 +1,10 @@
-# detection-diary
+# Devil in the Logs
 
-The back room of **[Devil in the Logs](https://javierdaw.github.io/detection-diary/)**: the rules, the hunts and the full analysis of every case.
+Real cyberattacks, one each day: the rules, the hunts and the full analysis of every case. (This repository was called `detection-diary` until January 2027.)
 
-**[Read it on the website](https://javierdaw.github.io/detection-diary/)**: each attack explained with an animation, a [game each week](https://javierdaw.github.io/detection-diary/#games), and complete computers to investigate. Start with [the friend who sent a program](https://javierdaw.github.io/detection-diary/lab/pc/2026-09-15.html). Follow the new ones by [RSS](https://javierdaw.github.io/detection-diary/feed.xml).
+**[Read it on the website](https://javierdaw.github.io/devil-in-the-logs/)**: each attack explained with an animation, a [game each week](https://javierdaw.github.io/devil-in-the-logs/#games), and complete computers to investigate. Start with [the friend who sent a program](https://javierdaw.github.io/devil-in-the-logs/lab/pc/2026-09-15.html). Follow the new ones by [RSS](https://javierdaw.github.io/devil-in-the-logs/feed.xml).
 
-[![A building at night with one window lit, and the words: take the night shift](docs/preview.png)](https://javierdaw.github.io/detection-diary/)
+[![A building at night with one window lit, and the words: take the night shift](docs/preview.png)](https://javierdaw.github.io/devil-in-the-logs/)
 
 > Daily detection content — Sigma, KQL, YARA and Suricata — derived from real-world threat intel write-ups. One case per day, MITRE ATT&CK mapped and CISA KEV cross-referenced, with an aggregated IOC feed (CSV + STIX 2.1) and ATT&CK Navigator coverage layers. Sources cited.
 
@@ -21,7 +21,7 @@ The back room of **[Devil in the Logs](https://javierdaw.github.io/detection-dia
 <!-- AUTOGEN:GALLERY:START -->
 **193 cases** · **253 actors/clusters** · **450 ATT&CK techniques** · **17 platforms** · **118 sectors** · 2026-04-28 -> 2027-01-02
 
-> Read the cases on the website, with animations and games: **[Devil in the Logs](https://javierdaw.github.io/detection-diary/)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
+> Read the cases on the website, with animations and games: **[Devil in the Logs](https://javierdaw.github.io/devil-in-the-logs/)** · full list in **[INDEX.md](INDEX.md)** · facets: [actor](byActor/) · [technique](byTechnique/) · [platform](byPlatform/)
 
 <table>
 <tr>
@@ -66,7 +66,7 @@ Each entry is grounded on a published, sourced case, so it stays defensible and 
 ## Repository layout
 
 ```
-detection-diary/
+devil-in-the-logs/
 ├── README.md               ← landing page; gallery block is AUTO-GENERATED
 ├── INDEX.md                ← AUTO-GENERATED — gallery + chronological-by-month + facet links
 ├── CHANGELOG.md

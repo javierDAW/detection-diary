@@ -105,7 +105,7 @@ One game per calendar week, Monday to Sunday. `check_web.py` says when it is due
 - Do not say "every day" or give a number of cases unless it is true. The page counts them itself.
 - Do not draw characters, logos or works that belong to somebody else.
 - The character of the website is a **ghost in a blue hood with red eyes** (`#dv` and `#face` in the template, `dv()` in `film.js`). Do not draw devils, horns or angry faces. In the home page it appears only in the logo, in the window and in the drawing of the case.
-- The website is called **Devil in the Logs**. The repository is called `detection-diary`, and both names stay as they are: do not mix them in a text for readers.
+- The website is called **Devil in the Logs**. The repository is `devil-in-the-logs` (until January 2027 it was `detection-diary`; the local folder, the STIX bundle and its identifiers keep the old name, so that nobody who uses the feeds gets duplicates).
 - Do not change the name of the blog, the lettering, the page colours or the structure of the home page. Those are the author's decisions.
 - Do not edit anything in `docs/` by hand: it is generated.
 
